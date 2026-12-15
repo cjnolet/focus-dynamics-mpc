@@ -205,6 +205,7 @@ def analyze(root, exe, report_path):
                          'sample_identity_failures': sum(not p['sample_identity_gate_pass'] for p in probes),
                          'all_pass': all(p['sample_identity_gate_pass'] for p in probes)}
     report['core_source_sha256'] = digest(Path('include/focus/dynamics.hpp'))
+    report['dsp_sources_sha256'] = {str(p): digest(p) for p in Path('include/focus').glob('*.hpp')}
     report['renderer_sha256'] = digest(Path(exe).resolve())
     report['verification_script_sha256'] = digest(Path(__file__))
     report['reference_manifest_sha256'] = digest(root / 'manifest.json')

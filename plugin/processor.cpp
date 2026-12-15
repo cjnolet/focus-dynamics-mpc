@@ -50,7 +50,7 @@ public:
     const juce::String getName() const override { return "FOCUS Dynamics"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 0.; }
+    double getTailLengthSeconds() const override { return 2. * dsp.latencySamples() / (getSampleRate()>0 ? getSampleRate() : 48000.); }
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }
     void setCurrentProgram(int) override {}
@@ -62,19 +62,22 @@ public:
     }
     void prepareToPlay(double sampleRate, int) override {
         dsp.prepare(static_cast<float>(sampleRate));
+        setLatencySamples(dsp.latencySamples());
         matchCorrection.store(0.f);
     }
     void releaseResources() override {}
     void reset() override {
-        dsp.prepare(static_cast<float>(getSampleRate()));
+        dsp.reset();
         matchCorrection.store(0.f);
     }
     juce::AudioProcessorParameter* getBypassParameter() const override { return state.getParameter("bypass"); }
-    void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override {
+    void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override { processAudio(buffer,false); }
+    void processBlockBypassed(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override { processAudio(buffer,true); }
+    void processAudio(juce::AudioBuffer<float>& buffer,bool forceBypass) {
         juce::ScopedNoDenormals noDenormals;
         if (buffer.getNumChannels() != 2) { buffer.clear(); return; }
         focus::Parameters p;
-        p.bypass = value(0) > .5f;
+        p.bypass = forceBypass || value(0) > .5f;
         p.threshold = value(1);
         p.auto_gain = value(2) > .5f;
         p.output = value(3);

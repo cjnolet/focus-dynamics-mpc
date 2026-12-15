@@ -8,7 +8,7 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-CMake builds the DSP control tests and the raw PCM renderer. The renderer reads and writes interleaved stereo float32 at the specified sample rate. It processes 512-frame blocks and preserves a final short block. Invalid parameter names, enum values and incomplete frames fail with an error.
+CMake builds the DSP control tests and the raw PCM renderer. The renderer reads and writes interleaved stereo float32 at the specified sample rate. It processes 512-frame blocks, preserves a final short block and flushes/removes the declared DSP latency to retain the original frame count. Invalid parameter names, enum values and incomplete frames fail with an error.
 
 For the reference/comparison tools:
 ```sh

@@ -21,7 +21,7 @@ DEFAULTS = {
     'speed': 10., 'knee': 'Soft ', 'priority': 0., 'tilt': 0., 'mix': 100.,
     'priority_freq': 1000., 'priority_type': 'Bell ', 'priority_on_off': 'On ',
 }
-CALIBRATION_DEFAULTS = [.7984393, .0643509, 1., 6.]
+CALIBRATION_DEFAULTS = [0.7592923531, 0.7753318588, 1., 6.2828133771]
 
 
 def calibration_values(path):

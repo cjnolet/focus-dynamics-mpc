@@ -64,6 +64,12 @@ int main(int argc,char** argv) {
   constexpr std::size_t blockSize=512;
   std::array<float,blockSize*2> interleaved{};
   std::array<float,blockSize> left{},right{};
+  std::size_t discard=static_cast<std::size_t>(d.latencySamples());
+  auto emit=[&](std::size_t frames) {
+   const auto skip=std::min(discard,frames);discard-=skip;
+   for(std::size_t i=skip;i<frames;++i) {interleaved[2*(i-skip)]=left[i];interleaved[2*(i-skip)+1]=right[i];}
+   std::cout.write(reinterpret_cast<char*>(interleaved.data()),static_cast<std::streamsize>((frames-skip)*2*sizeof(float)));
+  };
   while(std::cin) {
    std::cin.read(reinterpret_cast<char*>(interleaved.data()),sizeof(interleaved));
    const auto bytes=std::cin.gcount();
@@ -71,8 +77,11 @@ int main(int argc,char** argv) {
    const auto frames=static_cast<std::size_t>(bytes)/(2*sizeof(float));
    for(std::size_t i=0;i<frames;++i) {left[i]=interleaved[2*i];right[i]=interleaved[2*i+1];}
    d.process(left.data(),right.data(),frames,p);
-   for(std::size_t i=0;i<frames;++i) {interleaved[2*i]=left[i];interleaved[2*i+1]=right[i];}
-   std::cout.write(reinterpret_cast<char*>(interleaved.data()),bytes);
+   emit(frames);
+  }
+  for(std::size_t remaining=static_cast<std::size_t>(d.latencySamples());remaining;) {
+   const auto frames=std::min(remaining,blockSize);left.fill(0.f);right.fill(0.f);
+   d.process(left.data(),right.data(),frames,p);emit(frames);remaining-=frames;
   }
   return std::cout && std::cin.eof()?0:2;
  } catch(const std::exception& e) {

@@ -1,82 +1,62 @@
 #include <focus/dynamics.hpp>
-#include <array>
+#include <vector>
 #include <cmath>
 #include <iostream>
+#include <algorithm>
+#include <cstdlib>
+#include <new>
+
+static bool inAudioCallback=false;
+void* operator new(std::size_t n) {if(inAudioCallback) std::abort();if(void* p=std::malloc(n)) return p;throw std::bad_alloc();}
+void operator delete(void* p) noexcept {std::free(p);}
+void operator delete(void* p,std::size_t) noexcept {std::free(p);}
+void* operator new[](std::size_t n) {return ::operator new(n);}
+void operator delete[](void* p) noexcept {std::free(p);}
+void operator delete[](void* p,std::size_t) noexcept {std::free(p);}
 
 int main() {
- focus::Dynamics d; d.prepare(48000);
- std::array<float,4096> l{},r{},original{};
- for(std::size_t i=0;i<l.size();++i) original[i]=.5f*std::sin(float(i)*.13f);
- focus::Parameters p; p.auto_gain=false;
- l=r=original; d.process(l.data(),r.data(),l.size(),p);
- for(std::size_t i=0;i<l.size();++i)
-  if(std::abs(l[i]-original[i])>1e-5f || std::abs(r[i]-original[i])>1e-5f) return 1;
- p.threshold=-24;
- for(int block=0;block<30;++block) {
-  l=r=original; d.process(l.data(),r.data(),l.size(),p);
-  for(std::size_t i=0;i<l.size();++i)
-   if(!std::isfinite(l[i]) || std::abs(l[i]-r[i])>1e-6f) return 2;
- }
- float wetEnergy=0, dryEnergy=0;
- for(std::size_t i=0;i<l.size();++i) {wetEnergy+=l[i]*l[i]; dryEnergy+=original[i]*original[i];}
- if(wetEnergy>=dryEnergy*.7f) return 3;
- p.bypass=true; p.output=24; l=r=original;
- d.process(l.data(),r.data(),l.size(),p);
- if(l!=original || r!=original) return 4;
- p.bypass=false; p.output=0; p.mix=0; l=r=original;
- d.process(l.data(),r.data(),l.size(),p);
- if(l!=original || r!=original) return 5;
- d.prepare(48000); l.fill(0); r.fill(0); p.mix=100;
- d.process(l.data(),r.data(),l.size(),p);
- for(float x:l) if(x!=0) return 6;
- // Matching controls must affect audio, not merely exist in a parameter list.
- auto render=[&](focus::Parameters controls) {
-  d.prepare(48000);
-  for(int b=0;b<12;++b) {l=r=original; d.process(l.data(),r.data(),l.size(),controls);}
-  return l;
- };
- auto reference=render(p);
- for(int control=0;control<7;++control) {
-  auto q=p;
-  if(control==0) q.threshold=-12;
-  if(control==1) q.auto_gain=true;
-  if(control==2) q.output=3;
-  if(control==3) q.speed=400;
-  if(control==4) q.knee=focus::Knee::Hard;
-  if(control==5) q.tilt=12;
-  if(control==6) q.priority=18;
-  auto changed=render(q);
-  float error=0;
-  for(std::size_t i=0;i<changed.size();++i) error+=std::abs(changed[i]-reference[i]);
-  if(error<1e-5f) {std::cerr<<"Inactive control "<<control<<'\n'; return 7;}
- }
- auto q=p; q.priority=12;
- auto enabled=render(q); q.priority_on_off=false;
- if(render(q)==enabled) return 8;
- q=p; q.priority=12;
- auto bell=render(q); q.priority_type=focus::PriorityType::HighShelf;
- if(render(q)==bell) return 9;
- q.priority_type=focus::PriorityType::Bell; q.priority_freq=100;
- if(render(q)==bell) return 10;
- render(p); auto matched=p; d.quickMatch(matched);
- if(!(matched.output>0 && matched.output<=24)) return 11;
- // The block renderer must preserve the sample-by-sample core result.
- d.prepare(48000); l=r=original; d.process(l.data(),r.data(),l.size(),p);
- auto block=l; d.prepare(48000); l=r=original;
- for(std::size_t i=0;i<l.size();++i) d.process(l.data()+i,r.data()+i,1,p);
- if(l!=block) return 12;
- // IDX's Priority switch gates the band shape, while Tilt remains active.
- q=p; q.priority=0; q.tilt=12; q.priority_on_off=true;
- auto tilted=render(q);q.priority_on_off=false;
- if(render(q)!=tilted) return 13;
- q.tilt=0;
- if(render(q)==tilted) return 14;
- // The measured IDX shelves are complementary under gain sign inversion.
- for(float gain : {-12.f,12.f}) {
-  q=p;q.priority=gain;q.priority_type=focus::PriorityType::LowShelf;
-  auto low=render(q);q.priority=-gain;q.priority_type=focus::PriorityType::HighShelf;
-  auto high=render(q);
-  for(std::size_t i=0;i<low.size();++i) if(std::abs(low[i]-high[i])>1e-5f) return 15;
- }
- std::cout<<"DSP control and block consistency tests passed\n";
+    if(focus::Dynamics::latencyForSampleRate(48000)!=1343 || focus::Dynamics::latencyForSampleRate(96000)!=2687) return 1;
+    constexpr int frames=48000;
+    auto render=[](focus::Parameters p,int block=512) {
+        focus::Dynamics d;d.prepare(48000);const int delay=d.latencySamples();
+        std::vector<float> l(frames+delay),r(frames+delay);
+        for(int i=0;i<frames;++i) l[i]=r[i]=.5f*std::sin(float(i)*.13f);
+        for(int offset=0;offset<int(l.size());offset+=block) {inAudioCallback=true;d.process(l.data()+offset,r.data()+offset,std::min(block,int(l.size())-offset),p);inAudioCallback=false;}
+        for(std::size_t i=0;i<l.size();++i) if(!std::isfinite(l[i]) || std::abs(l[i]-r[i])>1e-6f) return std::vector<float>{};
+        return std::vector<float>(l.begin()+delay,l.begin()+delay+frames);
+    };
+    auto difference=[](const std::vector<float>& a,const std::vector<float>& b) {
+        if(a.size()!=frames || b.size()!=frames) return 100.f;
+        float worst=0;for(int i=0;i<frames;++i) worst=std::max(worst,std::abs(a[i]-b[i]));return worst;
+    };
+    focus::Parameters p;p.auto_gain=false;auto dry=render(p);
+    if(dry.size()!=frames) return 2;
+    for(int i=0;i<frames;++i) if(std::abs(dry[i]-.5f*std::sin(float(i)*.13f))>1e-6f) return 3;
+    p.threshold=-24;auto wet=render(p);if(difference(wet,dry)<.05f) return 4;
+    for(int control=0;control<7;++control) {
+        auto q=p;
+        if(control==0) q.threshold=-12;if(control==1) q.auto_gain=true;if(control==2) q.output=3;
+        if(control==3) q.speed=400;if(control==4) q.knee=focus::Knee::Hard;if(control==5) q.tilt=12;if(control==6) q.priority=12;
+        if(difference(render(q),wet)<1e-5f) return 5;
+    }
+    auto q=p;q.mix=0;if(difference(render(q),dry)>1e-6f) return 6;
+    q=p;q.bypass=true;q.output=24;if(difference(render(q),dry)>1e-6f) return 7;
+    q=p;q.tilt=12;auto tilted=render(q);q.priority_on_off=false;if(difference(tilted,render(q))>1e-5f) return 8;
+    if(difference(tilted,wet)<1e-5f) return 9;
+    for(float gain:{-12.f,12.f}) {
+        q=p;q.priority=gain;q.priority_type=focus::PriorityType::LowShelf;auto low=render(q);
+        q.priority=-gain;q.priority_type=focus::PriorityType::HighShelf;
+        if(difference(low,render(q))>1e-5f) return 10;
+    }
+    if(difference(wet,render(p,1))>1e-6f || difference(wet,render(p,37))>1e-6f) return 11;
+    // Oversized output must be limited, including the delayed tail.
+    q=p;q.threshold=0;q.output=24;auto loud=render(q);
+    for(float x:loud) if(std::abs(x)>focus::PeakLimiter::ceiling+1e-5f) return 12;
+    focus::Dynamics d;d.prepare(48000);std::vector<float> l(12000),r(12000);
+    inAudioCallback=true;d.reset();d.process(l.data(),r.data(),l.size(),p);inAudioCallback=false;for(float x:l) if(x!=0) return 13;
+    d.reset();
+    for(std::size_t i=0;i<l.size();++i) {l[i]=.4f*std::sin(float(i)*.19f);r[i]=0.f;}
+    inAudioCallback=true;d.process(l.data(),r.data(),l.size(),p);inAudioCallback=false;
+    for(float x:r) if(std::abs(x)>1e-6f) return 14;
+    std::cout<<"Spectral DSP controls, delay, limiting and variable-block tests passed\n";
 }

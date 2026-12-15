@@ -13,8 +13,9 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=201; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
-        info.tailSamples=0;
+        info.version=202; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.latencySamples=focus::Dynamics::latencyForSampleRate(44100.f);
+        info.tailSamples=2*info.latencySamples;
         return info;
     }
     FOCUSDynamics() : mpc::Plugin(makeInfo()) {
@@ -41,10 +42,11 @@ public:
     }
     void prepare(double sampleRate,int) override {
         rate=static_cast<float>(sampleRate); dsp.prepare(rate);
+        if(info().latencySamples!=dsp.latencySamples()) setLatency(dsp.latencySamples());
         matchCorrection.store(0.f,std::memory_order_relaxed);
     }
     void reset() override {
-        dsp.prepare(rate); matchCorrection.store(0.f,std::memory_order_relaxed);
+        dsp.reset(); matchCorrection.store(0.f,std::memory_order_relaxed);
     }
     void process(mpc::ProcessContext& ctx) override {
         if(ctx.numOutputs<2 || !ctx.outputs[0] || !ctx.outputs[1]) return;
