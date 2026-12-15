@@ -7,3 +7,7 @@ enable_testing()
 add_executable(focus_test tests/dynamics.cpp)
 target_link_libraries(focus_test PRIVATE focus)
 add_test(NAME focus_test COMMAND focus_test)
+
+
+add_executable(focus_render tools/render.cpp)
+target_link_libraries(focus_render PRIVATE focus)
