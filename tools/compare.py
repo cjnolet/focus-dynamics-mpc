@@ -1,5 +1,5 @@
 """Render licensed reference and compiled candidate; fit on deterministic probes."""
-import argparse, json, itertools, subprocess
+import argparse, json, itertools, subprocess, sys
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -23,10 +23,24 @@ def generate(root):
         wavfile.write(root/(name+'.wav'),SR,np.stack([x,x],axis=1).astype('float32'))
     wavfile.write(root/'stereo.wav',SR,np.stack([probes['step_80'],probes['step_3000']],axis=1).astype('float32'))
 
+def discover():
+    """Locate plugin bundles without loading arbitrary plugins or needing pedalboard."""
+    roots = [Path('/Library/Audio/Plug-Ins'), Path.home()/'Library/Audio/Plug-Ins',
+             Path('/usr/lib/vst3'), Path.home()/'.vst3']
+    found = sorted({str(p) for root in roots if root.exists()
+                    for pattern in ('**/*WaveShell*.vst3', '**/*IDX*.vst3',
+                                    '**/*WaveShell*.component', '**/*IDX*.component')
+                    for p in root.glob(pattern)})
+    print(json.dumps({'reference_candidates': found,
+                      'next': 'Use list --reference PATH; a Waves shell may require --plugin-name.'}, indent=2))
+    if not found:
+        raise SystemExit('No Waves/IDX bundles found in standard locations. Supply --reference explicitly.')
+
 def read(path):
     sr,x=wavfile.read(path)
     if sr!=SR or x.dtype!=np.float32 or x.ndim!=2 or x.shape[1]!=2:
         raise ValueError(f'Expected stereo float32 {SR} Hz: {path}')
+    if not np.isfinite(x).all(): raise ValueError(f'Nonfinite audio: {path}')
     return x
 
 def features(x):
@@ -44,7 +58,7 @@ def candidate(exe,x,amount,tilt,hard,ingain=0,outgain=0,mix=1):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=['generate','list','render','compare','tune'])
+    p.add_argument('command',choices=['discover','generate','list','render','compare','tune'])
     p.add_argument('--inputs',type=Path,default=Path('measurements/input'))
     p.add_argument('--reference',type=Path)
     p.add_argument('--plugin-name')
@@ -53,20 +67,26 @@ def main():
     p.add_argument('--exe',default='build/focus_render')
     p.add_argument('--amount',type=float,default=.5)
     p.add_argument('--tilt',type=float,default=0)
+    p.add_argument('--output-db',type=float,default=0,help='Candidate output gain, including replay of fitted mappings')
     p.add_argument('--hard',action='store_true')
     p.add_argument('--latency',type=int,default=0,help='Measured reference delay in samples')
     a=p.parse_args()
+    if a.command=='discover': discover(); return
     if a.command=='generate': generate(a.inputs); return
     if a.command in ['list','render']:
+        if a.reference is None: p.error('--reference is required for list/render')
         from pedalboard import load_plugin
         def load():
             return load_plugin(str(a.reference),**({'plugin_name':a.plugin_name} if a.plugin_name else {}))
         if a.command=='list':
             for k,v in load().parameters.items(): print(k,v)
             return
+        if a.settings is None: p.error('--settings is required for render')
         settings=json.loads(a.settings.read_text())
+        paths=sorted(a.inputs.glob('*.wav'))
+        if not paths: p.error(f'No WAV probes in {a.inputs}; run generate first')
         a.out.mkdir(parents=True,exist_ok=False)
-        for path in sorted(a.inputs.glob('*.wav')):
+        for path in paths:
             fx=load()
             for k,v in settings.items():
                 if k not in fx.parameters: raise ValueError(k)
@@ -77,6 +97,8 @@ def main():
                 elif actual!=v: raise ValueError((k,v,actual))
             x=read(path)
             y=fx(x.T,SR,reset=True).T
+            if y.shape!=x.shape or not np.isfinite(y).all():
+                raise ValueError(f'Invalid reference output: {path.name}')
             wavfile.write(a.out/path.name,SR,y.astype('float32'))
         (a.out/'manifest.json').write_text(json.dumps({'plugin':str(a.reference),'settings':settings,'sample_rate':SR},indent=2))
         return
@@ -93,16 +115,18 @@ def main():
             if a.latency: y=y[:-a.latency]
             pred=features(y)
             mask=target>-85
-            result.extend((pred-target)[mask])
+            if mask.any(): result.extend((pred-target)[mask])
+        if not result: raise ValueError('No reference energy above the scoring floor')
         return np.asarray(result)
-    initial=[a.amount,a.tilt,0.]
+    initial=[a.amount,a.tilt,a.output_db]
     train=[c for i,c in enumerate(cases) if i%5!=0]
     test=[c for i,c in enumerate(cases) if i%5==0]
     rms=lambda v: float(np.sqrt(np.mean(v*v)))
     if a.command=='compare':
         print(json.dumps({c[0]:rms(residual(initial,[c])) for c in cases},indent=2)); return
     fit=least_squares(lambda v:residual(v,train),initial,bounds=([0,-1,-12],[1,1,12]),max_nfev=30,diff_step=.01)
-    report={'amount':float(fit.x[0]),'tilt':float(fit.x[1]),'output_db':float(fit.x[2]),'hard':a.hard,'baseline_holdout_db':rms(residual(initial,test)),'fitted_holdout_db':rms(residual(fit.x,test)),'training_db':rms(fit.fun),'holdout':[c[0] for c in test]}
+    report={'amount':float(fit.x[0]),'tilt':float(fit.x[1]),'output_db':float(fit.x[2]),'hard':a.hard,'baseline_holdout_db':rms(residual(initial,test)),'fitted_holdout_db':rms(residual(fit.x,test)),'training_db':rms(fit.fun),'holdout':[c[0] for c in test],'optimizer_success':bool(fit.success),'optimizer_message':fit.message,'evaluations':fit.nfev}
     (a.out/'fit.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
 if __name__=='__main__': main()
+
