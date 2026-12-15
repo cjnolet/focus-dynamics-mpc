@@ -4,16 +4,18 @@
 #include "mpc_plugin.h"
 #include "../../../../include/focus/dynamics.hpp"
 #include <atomic>
+#include <chrono>
+#include <thread>
 
 class FOCUSDynamics final : public mpc::Plugin {
 public:
     enum { Output, Threshold, AutoGain, Speed, Knee, Priority, Tilt, Mix,
-           PriorityFreq, PriorityType, PriorityOn, Bypass, QuickMatch, Count };
+           PriorityFreq, PriorityType, PriorityOn, Bypass, QuickMatch, OutL, OutR, Count };
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
+        info.name="Focus Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=200; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=201; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.tailSamples=0;
         return info;
     }
@@ -34,17 +36,38 @@ public:
         auto match=boolParam("quick_match","Quick Match",false);
         match.automatable=false;
         addParam(match);
+        auto meterL=floatParam("out_l","Out L",-60,6,-60,"dBFS",1);
+        auto meterR=floatParam("out_r","Out R",-60,6,-60,"dBFS",1);
+        meterL.automatable=meterR.automatable=false;
+        addParam(meterL);addParam(meterR);
         addProgram("Full Reset",{0,0,1,10,1,0,0,100,1000,0,1,0,0});
         addProgram("Gentle Control",{0,-12,1,20,1,0,0,100,1000,0,1,0,0});
         addProgram("Bus Focus",{0,-24,1,10,1,0,0,75,1000,0,1,0,0});
         addProgram("Fast Hard",{0,-18,1,3,0,0,0,100,1000,0,1,0,0});
+        // Notify the host at UI rate, outside the real-time audio callback.
+        meterThread=std::thread([this] {
+            while(!stopMeters.load(std::memory_order_acquire)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(33));
+                if(stopMeters.load(std::memory_order_acquire)) break;
+                if(metersDirty.exchange(false,std::memory_order_acq_rel)) {
+                    notifyHostParameterChanged(OutL);notifyHostParameterChanged(OutR);
+                    requestDisplayUpdate();
+                }
+            }
+        });
+    }
+    ~FOCUSDynamics() override {
+        stopMeters.store(true,std::memory_order_release);
+        if(meterThread.joinable())meterThread.join();
     }
     void prepare(double sampleRate,int) override {
         rate=static_cast<float>(sampleRate); dsp.prepare(rate);
         matchCorrection.store(0.f,std::memory_order_relaxed);
+        resetMeters();
     }
     void reset() override {
         dsp.prepare(rate); matchCorrection.store(0.f,std::memory_order_relaxed);
+        resetMeters();
     }
     void process(mpc::ProcessContext& ctx) override {
         if(ctx.numOutputs<2 || !ctx.outputs[0] || !ctx.outputs[1]) return;
@@ -61,6 +84,18 @@ public:
         p.priority_type=static_cast<focus::PriorityType>(getInt(PriorityType));
         p.priority_on_off=getInt(PriorityOn)==1;p.bypass=getBool(Bypass);
         dsp.process(left,right,static_cast<std::size_t>(ctx.numFrames),p);
+        float peaks[2]={0,0};
+        for(int i=0;i<ctx.numFrames;++i) {
+            peaks[0]=std::max(peaks[0],std::abs(left[i]));
+            peaks[1]=std::max(peaks[1],std::abs(right[i]));
+        }
+        const float fall=24.f*float(ctx.numFrames)/std::max(rate,8000.f);
+        for(int channel=0;channel<2;++channel) {
+            const float db=20.f*std::log10(std::max(peaks[channel],1e-3f));
+            meterLevels[channel]=std::clamp(std::max(db,meterLevels[channel]-fall),-60.f,6.f);
+            set(channel==0?OutL:OutR,meterLevels[channel]);
+        }
+        metersDirty.store(true,std::memory_order_release);
         const float previous=p.output;
         if(!p.bypass) dsp.quickMatch(p);
         matchCorrection.store(p.output-previous,std::memory_order_relaxed);
@@ -70,8 +105,16 @@ public:
         }
     }
 private:
+    void resetMeters() noexcept {
+        meterLevels[0]=meterLevels[1]=-60.f;
+        set(OutL,-60.f);set(OutR,-60.f);
+        metersDirty.store(true,std::memory_order_release);
+    }
     focus::Dynamics dsp;
     float rate=48000.f;
     std::atomic<float> matchCorrection{0.f};
+    float meterLevels[2]={-60.f,-60.f};
+    std::atomic<bool> metersDirty{false},stopMeters{false};
+    std::thread meterThread;
 };
 MPC_PLUGIN_ENTRY(FOCUSDynamics)

@@ -1,11 +1,12 @@
-# FOCUS Dynamics MPC
+# Focus Dynamics MPC
 
-FreqHeads FOCUS Dynamics is an experimental adaptive spectral dynamics effect intended for standalone MPC. Development uses an installed, licensed Waves IDX VST3 as a reference. FOCUS has an original DSP implementation and is not affiliated with Waves or Akai.
+FreqHeads Focus Dynamics is an experimental adaptive spectral dynamics effect intended for standalone MPC. Development uses an installed, licensed Waves IDX VST3 as a reference. Focus has an original DSP implementation and is not affiliated with Waves or Akai.
 
 ## Documentation
 - [Controls and current capabilities](docs/USER_GUIDE.md)
 - [Build and test](docs/BUILD.md)
 - [Installation and native deployment status](docs/INSTALL.md)
+- [MPC skin and previews](docs/MPC-SKIN.md)
 - [IDX comparison and tuning](docs/COMPARISON.md)
 - [Initial measurements](docs/measurements/2026-12-15.json)
 
@@ -24,4 +25,4 @@ The core, native MPC adapter, desktop VST3 and renderer use IDX's audio control 
 
 ## Status
 
-Version 0.2.0 is an offline-validated preview with ARM32/ARM64 MPC packages and an optional macOS VST3. See [installation](docs/INSTALL.md). The native MPC adapter, touchscreen knobs/faders/switches, four original starting presets, host state persistence and a desktop VST3 are implemented. Spectrum graphs, Waves factory Bank presets, generic MIDI controller parameters and physical hardware validation remain pending. DSP control coverage does not establish sonic identity: measurable spectral and transient differences remain. There is no explicit sample delay; filter phase differs from IDX. The initial offline fit is provisional and has not been validated on music. No license has been selected yet.
+Version 0.2.1 is an offline-validated preview with ARM32/ARM64 MPC packages and an optional macOS VST3. See [installation](docs/INSTALL.md). The native MPC adapter, touchscreen knobs/faders/switches, four original starting presets, host state persistence and a desktop VST3 are implemented. Spectrum graphs, Waves factory Bank presets, generic MIDI controller parameters and physical hardware validation remain pending. DSP control coverage does not establish sonic identity: measurable spectral and transient differences remain. There is no explicit sample delay; filter phase differs from IDX. The initial offline fit is provisional and has not been validated on music. No license has been selected yet.

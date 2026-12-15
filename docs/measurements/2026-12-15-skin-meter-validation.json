@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "native_builds": [
+    "ARM32",
+    "ARM64"
+  ],
+  "sdk_package_validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "host_simulator": {
+    "persistent_control_checks": 13,
+    "volatile_monitors_exempted": [
+      "Out L",
+      "Out R"
+    ],
+    "passed": 19,
+    "warnings": 0,
+    "failures": 0
+  },
+  "adapter_tests": [
+    "Audio parity at five sample rates and eight configurations",
+    "Variable block sizes",
+    "Stereo post-output meter precision",
+    "24 dB/second fall",
+    "Non-automatable output monitors",
+    "Asynchronous host notifications and orderly worker shutdown"
+  ],
+  "visual_checks": [
+    "Original standalone logo enlarged with aspect ratio preserved",
+    "Units placed 8 pixels after value bounds",
+    "No accent line beside Knee",
+    "Stereo output meter between Output and Mix faders",
+    "Priority frequency and gain have no duplicate knobs"
+  ],
+  "source_sha256": {
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "06a49f6e280f485d91432fb501b85aca653d0049502239a7a5dd95825ae72cca",
+    "mpc/plugins/FOCUS Dynamics/skins/TUI.json": "417f54adf726b0ee4514a69635359ccd1e41b2affef8924382d46d4de5423e8f",
+    "mpc/plugins/FOCUS Dynamics/skins/Q-Links.json": "f2f8842a3cc95cc022e846a4d8531265c0df4b94235abfd75ffae5f367dcd680",
+    "assets/freqheads-logo.png": "ec32faa5855fa730c5b7fa7a66af928f6583b1e675291cf55635c78097d6d5a2"
+  },
+  "previews": "Offline native skin rendering; meter demonstration at -12/-18 dBFS",
+  "hardware_test": "NOT RUN"
+}

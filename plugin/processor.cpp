@@ -2,6 +2,9 @@
 #include <focus/dynamics.hpp>
 #include <atomic>
 #include "PriorityView.h"
+#if FOCUS_HAS_BRAND_LOGO
+ #include "FocusBrandAssets.h"
+#endif
 
 namespace {
 using State = juce::AudioProcessorValueTreeState;
@@ -48,7 +51,7 @@ public:
                             "priority", "tilt", "mix", "priority_freq", "priority_type", "priority_on_off"};
         for (std::size_t i = 0; i < values.size(); ++i) values[i] = state.getRawParameterValue(ids[i]);
     }
-    const juce::String getName() const override { return "FOCUS Dynamics"; }
+    const juce::String getName() const override { return "Focus Dynamics"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.; }
@@ -121,26 +124,46 @@ private:
     std::atomic<float> matchCorrection{0.f};
 };
 
+class BrandMark final : public juce::Component {
+public:
+    void paint(juce::Graphics& g) override {
+       #if FOCUS_HAS_BRAND_LOGO
+        const auto image=juce::ImageCache::getFromMemory(FocusBrandAssets::freqheadslogo_png,
+                                                        FocusBrandAssets::freqheadslogo_pngSize);
+        g.drawImage(image,getLocalBounds().toFloat(),juce::RectanglePlacement::centred);
+       #else
+        g.setColour(juce::Colours::white);
+        g.setFont(juce::Font(juce::FontOptions(28.f)));
+        g.drawText("FreqHeads",getLocalBounds(),juce::Justification::centredRight);
+       #endif
+    }
+};
+
 class Editor final : public juce::AudioProcessorEditor {
 public:
     explicit Editor(Processor& owner) : AudioProcessorEditor(owner), priority(owner.parameters()), controls(owner) {
-        title.setText("FreqHeads | FOCUS Dynamics", juce::dontSendNotification);
+        title.setText("Focus Dynamics", juce::dontSendNotification);
         title.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(title);
+        brand.setInterceptsMouseClicks(false, false);
+        addAndMakeVisible(brand);
         match.setButtonText("Quick Match");
         match.onClick = [&owner] { owner.applyQuickMatch(); };
         addAndMakeVisible(match);
         addAndMakeVisible(priority);
         addAndMakeVisible(controls);
-        setSize(760, 820);
+        setSize(760, 856);
         setResizable(true, true);
         setResizeLimits(680, 720, 1200, 1200);
     }
     void paint(juce::Graphics& g) override { g.fillAll(juce::Colour(0xff202428)); }
     void resized() override {
         auto area = getLocalBounds().reduced(12);
-        auto header = area.removeFromTop(40);
-        match.setBounds(header.removeFromRight(120).reduced(0, 4));
+        auto header = area.removeFromTop(76);
+        brand.setBounds(header.removeFromRight(264));
+        header.removeFromRight(16);
+        match.setBounds(header.removeFromRight(120).withSizeKeepingCentre(120, 32));
+        header.removeFromRight(12);
         title.setBounds(header);
         area.removeFromTop(8);
         priority.setBounds(area.removeFromTop(260));
@@ -149,6 +172,7 @@ public:
     }
 private:
     juce::Label title;
+    BrandMark brand;
     juce::TextButton match;
     focus_ui::PriorityView priority;
     juce::GenericAudioProcessorEditor controls;

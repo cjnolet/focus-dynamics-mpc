@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 0.2.0 LANGUAGES CXX)
+project(focus_dynamics VERSION 0.2.1 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
@@ -12,9 +12,10 @@ add_test(NAME focus_test COMMAND focus_test)
 
 set(FOCUS_MPC_SDK_DIR "" CACHE PATH "Optional MPC Plugin SDK checkout for adapter parity tests")
 if(FOCUS_MPC_SDK_DIR)
+  find_package(Threads REQUIRED)
   add_executable(focus_mpc_test tests/mpc_adapter.cpp)
   target_include_directories(focus_mpc_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
-  target_link_libraries(focus_mpc_test PRIVATE focus ${CMAKE_DL_LIBS})
+  target_link_libraries(focus_mpc_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
   add_test(NAME focus_mpc_test COMMAND focus_mpc_test)
 endif()
 
@@ -32,13 +33,29 @@ if(FOCUS_BUILD_PLUGIN)
     PLUGIN_MANUFACTURER_CODE Freq
     PLUGIN_CODE Fdyn
     FORMATS VST3
-    PRODUCT_NAME "FOCUS Dynamics"
+    PRODUCT_NAME "Focus Dynamics"
     COPY_PLUGIN_AFTER_BUILD FALSE)
   target_sources(FocusDynamics PRIVATE plugin/processor.cpp)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/freqheads-logo.png")
+    juce_add_binary_data(FocusBrandAssets HEADER_NAME FocusBrandAssets.h
+      NAMESPACE FocusBrandAssets SOURCES assets/freqheads-logo.png)
+    target_link_libraries(FocusDynamics PRIVATE FocusBrandAssets)
+    target_compile_definitions(FocusDynamics PRIVATE FOCUS_HAS_BRAND_LOGO=1)
+  else()
+    target_compile_definitions(FocusDynamics PRIVATE FOCUS_HAS_BRAND_LOGO=0)
+  endif()
   target_compile_definitions(FocusDynamics PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_link_libraries(FocusDynamics PRIVATE focus juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags)
+  option(FOCUS_BUILD_SKIN_PREVIEW "Build an offline renderer for the native MPC skin" OFF)
+  if(FOCUS_BUILD_SKIN_PREVIEW)
+    juce_add_console_app(FocusSkinPreview PRODUCT_NAME "FocusSkinPreview")
+    target_sources(FocusSkinPreview PRIVATE tools/preview_mpc_skin.cpp)
+    target_compile_definitions(FocusSkinPreview PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_features(FocusSkinPreview PRIVATE cxx_std_17)
+    target_link_libraries(FocusSkinPreview PRIVATE juce::juce_gui_basics)
+  endif()
   option(FOCUS_BUILD_UI_TESTS "Build priority graph interaction checks" OFF)
   if(FOCUS_BUILD_UI_TESTS)
     juce_add_console_app(FocusPriorityViewTest PRODUCT_NAME "FocusPriorityViewTest")

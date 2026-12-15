@@ -2,9 +2,18 @@
 #include <array>
 #include <iostream>
 
+namespace {
+std::atomic<int> meterCallbacks{0};
+VstIntPtr meterHost(AEffect*,VstInt32 opcode,VstInt32 index,VstIntPtr,void*,float) {
+    if(opcode==audioMasterAutomate && (index==FOCUSDynamics::OutL || index==FOCUSDynamics::OutR))
+        meterCallbacks.fetch_add(1,std::memory_order_relaxed);
+    return 0;
+}
+}
+
 int main() {
     FOCUSDynamics adapter;
-    if(adapter.numParams()!=13 || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
+    if(adapter.numParams()!=15 || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
     std::array<float,512> inputL{},inputR{},actualL{},actualR{},expectedL{},expectedR{};
     for(float rate : {8000.f,44100.f,48000.f,96000.f,192000.f}) {
         for(int configuration=0;configuration<8;++configuration) {
@@ -44,5 +53,27 @@ int main() {
             }
         }
     }
-    std::cout<<"MPC/core parity passed: 5 rates, 8 control configurations, variable blocks\n";
+    // Metering is post-output, stereo-independent and read-only to automation.
+    adapter.prepare(48000,512);adapter.set(FOCUSDynamics::Bypass,1);
+    inputL.fill(.5f);inputR.fill(.25f);
+    const float* input[]={inputL.data(),inputR.data()};
+    float* output[]={actualL.data(),actualR.data()};
+    mpc::ProcessContext ctx;ctx.inputs=input;ctx.outputs=output;
+    ctx.numInputs=ctx.numOutputs=2;ctx.numFrames=512;ctx.sampleRate=48000;
+    adapter.process(ctx);
+    if(std::abs(adapter.get(FOCUSDynamics::OutL)+6.0206f)>.002f ||
+       std::abs(adapter.get(FOCUSDynamics::OutR)+12.0412f)>.002f) return 3;
+    if(adapter.param(FOCUSDynamics::OutL).automatable || adapter.param(FOCUSDynamics::OutR).automatable) return 4;
+    inputL.fill(0);inputR.fill(0);adapter.process(ctx);
+    if(std::abs(adapter.get(FOCUSDynamics::OutL)-(-6.0206f-24.f*512/48000))>.002f) return 5;
+    {
+        AEffect effect{};
+        FOCUSDynamics publisher;
+        publisher.host_=meterHost;publisher.effect_=&effect;
+        publisher.prepare(48000,512);publisher.set(FOCUSDynamics::Bypass,1);
+        inputL.fill(.5f);inputR.fill(.25f);publisher.process(ctx);
+        std::this_thread::sleep_for(std::chrono::milliseconds(90));
+        if(meterCallbacks.load(std::memory_order_relaxed)<2) return 6;
+    }
+    std::cout<<"MPC/core parity passed: 5 rates, 8 control configurations, variable blocks; stereo output meters passed\n";
 }

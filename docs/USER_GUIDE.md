@@ -1,6 +1,6 @@
-# FOCUS Dynamics controls
+# Focus Dynamics controls
 
-FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. The control contract follows the installed IDX Intelligent Dynamics Stereo VST3. The MPC has MAIN and PRIORITY touchscreen pages with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
+FreqHeads Focus Dynamics includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. The control contract follows the installed IDX Intelligent Dynamics Stereo VST3. The MPC has MAIN and PRIORITY touchscreen pages with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
 
 | IDX control / JSON key | Range / choices | Default |
 |---|---|---|
@@ -25,6 +25,6 @@ Auto Gain uses a curve measured through the reference plugin: `max(0, (-threshol
 
 `Dynamics::quickMatch(parameters)` adjusts Output using recent stereo input/output power. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
 
-The previous Amount, Input and Delta controls have been removed from the public parameter contract. IDX factory Bank presets, MIDI controls and visual meters remain unavailable. Four original FOCUS starting presets are included on MPC. Saved settings from the previous prototype require updating to the new parameter names and units.
+The previous Amount, Input and Delta controls have been removed from the public parameter contract. IDX factory Bank presets, MIDI controls, input meters and live spectrum traces remain unavailable. The native MPC Output Stage includes stereo output peak meters. Four original Focus Dynamics starting presets are included on MPC. Saved settings from the previous prototype require updating to the new parameter names and units.
 
 See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
