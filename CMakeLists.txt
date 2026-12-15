@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 0.2.2 LANGUAGES CXX)
+project(focus_dynamics VERSION 0.2.3 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)

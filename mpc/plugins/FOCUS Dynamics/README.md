@@ -1,4 +1,4 @@
-# FreqHeads FOCUS Dynamics 0.2.2
+# FreqHeads FOCUS Dynamics 0.2.3
 
 Experimental stereo spectral dynamics for MPC standalone. The same original DSP core also builds as a desktop VST3. Its audio controls use the names, units and defaults of Waves IDX. This is an early reference-tuned model, not a sonically identical replacement. No Waves binaries, source or factory presets are included. No project source license has been selected; the external MPC SDK is MIT licensed.
 
@@ -20,8 +20,8 @@ This effect also has the SDK's Knob FX mapping for MPC Sample firmware **1.4.0+*
 
 ## Validation and limitations
 
-ARM32/ARM64 builds and package validation pass. The native host simulator passes 20 checks with no warnings, including variable blocks, parameter sweeps, state restore, in-place processing and silence. Desktop timing is approximately 0.82% of one core at 128 frames/44.1 kHz; this is not an MPC CPU measurement. The spectral core computes its nonlinear coefficients per analysis frame and uses a packed stereo FFT. Processing and reset allocate no memory.
+ARM32/ARM64 builds and package validation pass. The native host simulator passes 20 checks with no warnings, including variable blocks, parameter sweeps, state restore, in-place processing and silence. Desktop timing is approximately 0.84% of one core at 128 frames/44.1 kHz; this is not an MPC CPU measurement. The spectral core computes its nonlinear coefficients per analysis frame and uses a packed stereo FFT. Processing and reset allocate no memory.
 
 The spectral bank still differs from IDX in gain, harmonics, priority curves and transients. The fitted lookahead limiter is much closer, but not identical. No visual spectrum graph, Waves factory Bank presets, Live component emulation or device installation is included in this preview. Standalone MPC hardware and music listening tests are the next step.
 
-Version 0.2.2 replaces the causal bank with a fitted spectral engine and lookahead limiter. It reports 1343 samples of delay at 44.1/48 kHz and 2687 at 96 kHz; dry and bypass are delayed too. Expanded waveform verification still finds substantial differences from IDX; do not treat passing host tests as sonic equivalence.
+Version 0.2.3 refines the spectral windows, stereo-mid detector, frequency-dependent timing, and Priority/Tilt controls. Mean relative waveform error is 61.5% lower than 0.2.2 across the active suite, but 206/248 strict comparisons still fail. It reports 1343 samples of delay at 44.1/48 kHz and 2687 at 96 kHz; dry and bypass are delayed too. Expanded waveform verification still finds substantial differences from IDX; do not treat passing host tests as sonic equivalence.

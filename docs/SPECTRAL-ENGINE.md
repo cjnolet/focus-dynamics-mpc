@@ -1,51 +1,62 @@
-# Spectral engine 0.2.2
+# Spectral engine 0.2.3
 
-FOCUS now uses a streaming, phase-preserving spectral bank and a stereo-linked lookahead limiter. It is substantially closer to the installed IDX reference, but it is **not sonically identical**. The strict waveform suite still rejects 208 of 248 comparisons.
+FOCUS is closer to the installed IDX Intelligent Dynamics Stereo reference, but **is not sonically identical**. Across the original 208 active-processing comparisons, mean relative waveform RMS error falls from **0.13177 to 0.05074**, a **61.5% reduction from 0.2.2**. This is an arithmetic mean of residual RMS divided by reference RMS for each clip, not a perceptual similarity percentage.
 
-## Measured change from 0.2.1
+All 26 setting/rate averages improve or remain unchanged; the unchanged group is the output-ceiling test. Of the active clips, **176 improve, 24 regress and eight remain unchanged** under the report's numerical tolerance. The strict gate passes 42 of 248 comparisons and **fails 206**. Each regression remains in the numerical report.
 
-Across 208 active-processing clips, mean relative waveform RMS error fell from **0.4155 to 0.1318**, a **68.3% reduction**. This score averages each clip's residual RMS divided by its reference RMS; it is not a perceptual similarity percentage. All 26 active setting/rate groups improved on average. Of the individual clips, **203 improved and five regressed**.
+## Measured changes
 
-| 48 kHz setting, eight probes each | 0.2.1 mean relative error | 0.2.2 mean relative error |
+| 48 kHz setting, eight probes each | 0.2.2 mean relative error | 0.2.3 mean relative error |
 |---|---:|---:|
-| Soft, threshold -24 dB | 0.2954 | 0.0847 |
-| Hard, threshold -24 dB | 0.3023 | 0.1162 |
-| Soft, threshold -12 dB | 0.3132 | 0.0507 |
-| Output-ceiling test | 0.6169 | 0.0035 |
+| Soft, threshold -24 dB | 0.08473 | 0.03878 |
+| Hard, threshold -24 dB | 0.11622 | 0.05486 |
+| Soft, threshold -12 dB | 0.05075 | 0.01996 |
+| Speed 1 | 0.12447 | 0.03608 |
+| Speed 100 | 0.12519 | 0.02803 |
+| Speed 400 | 0.14513 | 0.02584 |
+| Output ceiling | 0.00354 | 0.00354 |
 
-The five regressions are the Hard 250 Hz probe at all three rates, the 48 kHz 4 kHz probe with Bell priority -12 dB, and the 48 kHz 250 Hz probe with Priority Frequency 250 Hz. They remain in the report. Reset, bypass and dry Mix retain their 40 passing waveform checks. The 208 active clips remain outside the strict equivalence gate.
+The spectral analysis now uses a full 2048-point Hann-to-the-power-0.75 window and a centered 512-sample synthesis window with per-hop overlap normalization, at 44.1/48 kHz. The hop remains 256. Analysis uses squared normalized band weights, while synthesis blends amplitude weights. Sizes double at 96 kHz. The packed stereo transform retains separate audio channels.
 
-## Signal path
+Independent phase probes show the spectral detector responds to coherent stereo mid level. Opposite-polarity stereo therefore remains effectively uncompressed by the spectral stage, as it does in the reference. The detector now smooths band amplitude. Hard and Soft transfer coefficients were refitted to the public plugin's measured responses. A measured bias improves Speed settings below five.
 
-A Hann analysis window feeds an 18-band log-frequency bank with real spectral gains and weighted overlap-add synthesis. At 44.1/48 kHz, the FFT has 2048 points, the window 1280 samples and the hop 256 samples. Sizes double at 96 kHz. A packed complex FFT carries both real channels with a shared spectral gain, avoiding duplicate transforms without intentional channel mixing.
+Soft timing includes a frequency term: `seconds = speed * (0.0013 + 0.14 / bandHz)`. This models the slower settling of low bands observed in original Speed sweeps. Hard uses `seconds = speed * 0.0034`. These are fitted approximations, not claims about Waves' implementation. They add no user controls and do not remap public parameter units.
 
-The bank spacing and response were fitted to 194 frequencies in each knee mode. Hard uses a rectified excess-level curve; Soft uses a smooth softplus curve fitted with 15 additional tone/level measurements. The detector time constant was selected against stepped/noise/stereo/synthesized-bus probes. The numerical frequency/level targets and stationary fitting script are included. These are empirical models, not Waves source or a claim about Waves' internal design. The static fitting approximation does not replace compiled waveform verification.
+Tilt now has a fixed 1 kHz pivot independent of Priority Frequency. Refitted Priority/Tilt curves preserve reciprocal shelves, including simultaneous Tilt. The 99 invariants pass with maximum sample difference below 9e-8. Separate control suites improve from 0.17238 to 0.07213 (108 tones), 0.20929 to 0.06825 (80 additional controls), and 0.19826 to 0.07716 (32 simultaneous-control clips). The 80-control set partly informed curve fitting; the 108 tones and 32 simultaneous controls were held out from that fit. Individual regressions remain recorded.
 
-The limiter uses a linked rolling peak, two convex gain-smoothing windows and a delay. Its approximately -0.1 dBFS ceiling follows the measured installation; the earlier prototype used a hard clamp. The limiter alone reduced mean relative error on the eight ceiling probes from 0.6169 to approximately 0.0035. Transient and interpolation differences remain.
+## Procedural music validation
 
-Total reported delay is **1343 samples at 44.1/48 kHz** and **2687 at 96 kHz**, matching the reference's reported latency at those rates. Dry Mix and bypass carry the same delay. The command-line renderer flushes and removes that delay so output PCM retains the input frame count; VST3 hosts use the plugin's reported latency. Native MPC delay compensation still needs hardware confirmation.
+Four six-second signals cover drums, bass/pluck, stereo pad and a formant bus, each at eight settings. They are synthesized validation material, not recorded music or a listening test.
 
-## Runtime validation
+| Set | 0.2.2 mean relative error | 0.2.3 mean relative error | Individual regressions |
+|---|---:|---:|---:|
+| Original 48 kHz, 123 bpm | 0.17385 | 0.06964 | 3/32 |
+| New 44.1 kHz, 97 bpm, transposed -3 | 0.17778 | 0.08132 | 8/32 |
 
-- Both ARM32 and ARM64 builds pass SDK package validation.
-- Native MPC host simulator: 20 passed, no warnings/failures; approximately 0.82% average desktop CPU at 128 frames/44.1 kHz. This is not an MPC CPU measurement.
-- Core/MPC adapter parity passes at five sample rates with variable blocks.
-- VST3/core equality and state restore pass 63 render comparisons at 44.1/48/96 kHz, including bypass and overdriven output.
-- Unit tests protect delay, block partitioning, clipping bounds, stereo isolation and allocation-free processing/reset. Packed/unpacked FFT output differed by at most 0.000000328 in 64 comparisons.
+All eight setting averages improve in both sets. No clip in either set passes the strict identity gate. The original set was not used for coefficient fitting, but its diagnostic results motivated the later timing investigation. The new set was generated and captured only after final timing coefficients were frozen; it uses a new noise seed and different notes and tempo. Requested reference controls were checked by readback. An incomplete capture with Priority Frequency 600 Hz was excluded because the reference read back 601 Hz; the completed set explicitly uses 1000 Hz in its simultaneous-control case. Original-set parameter readback was not recorded. Do not treat the two sets as identical settings across rates.
 
-Preparing the engine allocates its plans and buffers. Audio processing and reset do not allocate. Logarithms and exponentials occur per analysis frame, not per sample. Sparse band spans and reciprocal coefficients reduce work. Physical MPC CPU, GUI behavior, real project recall and level-matched music listening remain untested.
+## Limiter and latency
 
-## Calibration and evidence
+The 0.2.2 lookahead limiter remains unchanged. A more accurate isolated-spike prototype fails to generalize to sustained peaks and worsens the worst sample error; it was deferred. [Limiter research](LIMITER-RESEARCH.md) documents the unresolved history-dependent release.
+
+Reported latency remains **1343 samples at 44.1/48 kHz** and **2687 at 96 kHz**, matching the reference at those rates. Dry Mix and bypass preserve that delay. The renderer flushes/removes it; VST3 reports it to its host. MPC delay compensation requires device validation.
+
+## Runtime validation and remaining work
+
+Native, ARM32 and ARM64 builds validate. All 20 native host checks pass with zero warnings; both CTest targets pass. The actual VST3 matches the core across 63 renders, including state recall, all twelve audio control keys and latency. Allocation guards, coherent-mid and fixed-Tilt regressions, reciprocal shelves, multi-rate wet unity, reset and variable-block tests pass. AddressSanitizer and UndefinedBehaviorSanitizer pass. Desktop timing is approximately one percent of one core at 44.1/48 kHz; this does not measure MPC CPU.
+
+Manufacturer FreqHeads, UID FQsg, parameter IDs/order/defaults/ranges, Q-Link mappings and latency are preserved. No device installation occurred. Recorded-music listening, MPC CPU/UI/project recall, dynamic automation, remaining transient/priority errors and the limiter release still need work.
+
+## Evidence and reproduction
+
+Reference WAVs remain local in ignored `measurements/`; no Waves files or audio are committed. Main and extra waveform reports include source, renderer and capture hashes. Portable tools accept the same physical control settings for both processors:
 
 ```sh
-python tools/measure_frequency_response.py --out measurements/frequency-grid-new
-python tools/fit_spectral_bank.py
-python tools/verify_reference.py capture --root measurements/waveform-new
-python tools/verify_reference.py analyze --root measurements/waveform-new
+python tools/verify_reference.py analyze --root measurements/verification-v2 --report measurements/main-report.json
+python tools/verify_priority_controls.py analyze --root measurements/priority-controls-20261215/independent108 --report measurements/priority-report.json
+python tools/verify_musiclike.py analyze --root measurements/musiclike-holdout-v2 --baseline build/focus_render-0.2.2-baseline --report measurements/music-report.json
 ```
 
-The frequency capture is a continuous stepped signal with silent gaps and settling intervals, not a fresh instance for every frequency. The fitting split is diagnostic; model selection used available measurements and is not blind statistical validation. Reference WAVs remain local. Only numerical targets/results and hashes are committed.
+Capture commands and options are listed by each tool's `--help`; use a new output directory and a licensed installed IDX. The waveform and Priority tools return a failing exit status when their strict gate fails, even when report generation succeeds.
 
-See [the 0.2.2 summary](measurements/2026-12-15-engine-0.2.2-summary.json), [main waveforms](measurements/2026-12-15-waveform-0.2.2-main.json), [additional controls](measurements/2026-12-15-waveform-0.2.2-extra.json), [frequency grid](measurements/2026-12-15-frequency-grid.json) and [static fit](measurements/2026-12-15-spectral-fit.json).
-
-Next work is the remaining gain/depth errors, Hard low-mid response, priority shapes, detector and harmonic behavior, limiter transients, independent music listening and MPC hardware validation. No equivalence claim is made.
+See [current summary](measurements/2026-12-15-engine-0.2.3-summary.json), [main waveforms](measurements/2026-12-15-waveform-0.2.3-main.json), [extra controls](measurements/2026-12-15-waveform-0.2.3-extra.json), [control suites](measurements/2026-12-15-controls-0.2.3-summary.json), [original procedural set](measurements/2026-12-15-musiclike-0.2.3.json), [new procedural set](measurements/2026-12-15-musiclike-v2-0.2.3.json), [timing evidence](measurements/2026-12-15-frequency-timing.json), and [build/package hashes](measurements/2026-12-15-build-0.2.3.json). The [0.2.2 report](SPECTRAL-ENGINE-0.2.2.md) retains historical results.

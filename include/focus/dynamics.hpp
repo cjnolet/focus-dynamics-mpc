@@ -30,10 +30,10 @@ struct Parameters {
 
 // Offline calibration constants, not additional user controls.
 struct Calibration {
-    float ratio = 0.7592923531f;
-    float threshold_offset = 0.7753318588f;
+    float ratio = 0.9900247598f;
+    float threshold_offset = 2.9057196802f;
     float release_multiplier = 1.f;
-    float knee_width = 6.2828133771f;
+    float knee_width = 8.277108132234114f;
 };
 
 class Dynamics {
@@ -53,31 +53,40 @@ public:
         windowSize=5*fftSize/8;hop=fftSize/8;bins=fftSize/2+1;
         capacity=2*fftSize;mask=std::size_t(capacity-1);cursor=0;untilFrame=hop;
         for(int c=0;c<2;++c) {raw[c].assign(capacity,0.f);overlap[c].assign(capacity,0.f);spectrum[c].assign(fftSize,{});}
-        window.resize(windowSize);twiddles.resize(fftSize/2);reverse.resize(fftSize);
-        for(int i=0;i<windowSize;++i) window[i]=.5f-.5f*std::cos(6.283185307179586f*float(i)/float(windowSize));
+        analysisSize=fftSize;synthesisSize=fftSize/4;synthesisStart=3*fftSize/8;
+        window.resize(analysisSize);synthesisWindow.resize(synthesisSize);twiddles.resize(fftSize/2);reverse.resize(fftSize);
+        for(int i=0;i<analysisSize;++i) window[i]=std::pow(.5f-.5f*std::cos(6.283185307179586f*float(i)/float(analysisSize)),0.75f);
+        for(int i=0;i<synthesisSize;++i) {
+            float sum=0.f;for(int j=i%hop;j<synthesisSize;j+=hop) sum+=window[synthesisStart+j]*(.5f-.5f*std::cos(6.283185307179586f*float(j)/float(synthesisSize)));
+            synthesisWindow[i]=(.5f-.5f*std::cos(6.283185307179586f*float(i)/float(synthesisSize)))/sum;
+        }
         for(int i=0;i<fftSize/2;++i) {float angle=-6.283185307179586f*float(i)/float(fftSize);twiddles[i]={std::cos(angle),std::sin(angle)};}
         for(int i=0,j=0;i<fftSize;++i) {
             reverse[i]=j;int bit=fftSize>>1;while(bit && (j&bit)) {j^=bit;bit>>=1;}if(bit) j^=bit;
         }
-        weights.assign(bands*std::size_t(bins),0.f);weightSum.assign(bins,0.f);power.assign(bins,0.f);field.assign(bins,0.f);
+        analysisWeights.assign(bands*std::size_t(bins),0.f);weights.assign(bands*std::size_t(bins),0.f);weightSum.assign(bins,0.f);power.assign(bins,0.f);field.assign(bins,0.f);
         for(std::size_t b=0;b<bands;++b) {
-            frequency[b]=22.1615708154f*std::pow(2.f,float(b)*0.5754476947f);
+            frequency[b]=22.1624900981f*std::pow(2.f,float(b)*0.5755051632f);
             for(int k=0;k<bins;++k) {
                 float f=float(std::max(k,1))*sr/float(fftSize);
-                float octaves=std::log2(f/frequency[b]);float h=std::exp(-.5f*(octaves/0.2410583364f)*(octaves/0.2410583364f));
-                if((b==0 && float(k)*sr/fftSize<frequency[0]) || (b==bands-1 && float(k)*sr/fftSize>frequency[b])) h=1.f;
-                const float w=h*h;weights[b*bins+std::size_t(k)]=w;weightSum[k]+=w;
+                float octaves=std::log2(f/frequency[b]);
+                float h=std::exp(-std::pow(std::abs(octaves/0.2879262335f),1.9900636149f));
+                float analysis=std::exp(-std::pow(std::abs(octaves/0.3002685095f),1.9900636149f));
+                if((b==0 && float(k)*sr/fftSize<frequency[0]) || (b==bands-1 && float(k)*sr/fftSize>frequency[b])) h=analysis=1.f;
+                weights[b*bins+std::size_t(k)]=h;analysisWeights[b*bins+std::size_t(k)]=analysis;weightSum[k]+=h;
             }
+        }
+        for(int k=0;k<bins;++k) {
+            float sum=0.f;for(std::size_t b=0;b<bands;++b) sum+=analysisWeights[b*bins+std::size_t(k)];
+            for(std::size_t b=0;b<bands;++b) {float& value=analysisWeights[b*bins+std::size_t(k)];value=value/sum;value*=value;}
         }
         for(std::size_t b=0;b<bands;++b) {
             firstBin[b]=0;lastBin[b]=bins;
-            while(firstBin[b]<bins && weights[b*bins+std::size_t(firstBin[b])]<1e-16f) ++firstBin[b];
-            while(lastBin[b]>firstBin[b] && weights[b*bins+std::size_t(lastBin[b]-1)]<1e-16f) --lastBin[b];
+            while(firstBin[b]<bins && std::max(weights[b*bins+std::size_t(firstBin[b])],analysisWeights[b*bins+std::size_t(firstBin[b])])<1e-16f) ++firstBin[b];
+            while(lastBin[b]>firstBin[b] && std::max(weights[b*bins+std::size_t(lastBin[b]-1)],analysisWeights[b*bins+std::size_t(lastBin[b]-1)])<1e-16f) --lastBin[b];
         }
         for(auto& sum:weightSum) sum=1.f/std::max(sum,1e-20f);
-        const float sumWindow=float(windowSize)*.5f;
-        powerScale=(2.f*float(windowSize)/(1.5f*float(fftSize)))/(sumWindow*sumWindow);
-        synthesisScale=1.f/(float(windowSize)/float(hop)*.375f);
+        float squareSum=0.f;for(float v:window) squareSum+=v*v;powerScale=2.f/(float(fftSize)*squareSum);
         reset();
         // Below 44.1 kHz the FFT is shorter, but the peak guard remains 64 samples.
     }
@@ -132,39 +141,53 @@ private:
     void renderFrame(const Parameters& p) noexcept {
         // A complex transform carries the two real channels. Shared real gains
         // preserve their separation and halve the forward/inverse FFT work.
-        for(int j=0;j<windowSize;++j) {
-            const auto index=(cursor+1-std::size_t(windowSize)+std::size_t(j))&mask;
+        for(int j=0;j<analysisSize;++j) {
+            const auto index=(cursor+1-std::size_t(analysisSize)+std::size_t(j))&mask;
             spectrum[0][j]={raw[0][index]*window[j],raw[1][index]*window[j]};
         }
-        std::fill(spectrum[0].begin()+windowSize,spectrum[0].end(),Complex{});transform(spectrum[0],false);
+        std::fill(spectrum[0].begin()+analysisSize,spectrum[0].end(),Complex{});transform(spectrum[0],false);
         for(int k=0;k<bins;++k) {
             const auto a=spectrum[0][k],b=spectrum[0][k==0?0:fftSize-k];
-            power[k]=.5f*(a.re*a.re+a.im*a.im+b.re*b.re+b.im*b.im)*powerScale;field[k]=0.f;
+            // Recover coherent L+R from the packed two-channel spectrum.
+            // Opposite-polarity stereo does not trigger IDX spectral reduction.
+            const float mr=a.re+b.re+a.im+b.im,mi=a.im-b.im+b.re-a.re;
+            power[k]=.125f*(mr*mr+mi*mi)*powerScale;field[k]=0.f;
         }
+        // Empirical control curves fitted through the reference public interface.
+        // Tilt pivots at 1 kHz independently of the Priority frequency control.
         std::array<float,bands> curve{};
-        float priorityEnergy=0.f;
+        float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
         for(std::size_t b=0;b<bands;++b) {
             const float octaves=std::log2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
-            float weight=std::exp(-.5f*octaves*octaves);
-            if(p.priority_type==PriorityType::LowShelf) weight=1.f/(1.f+std::exp(2.f*octaves));
-            if(p.priority_type==PriorityType::HighShelf) weight=1.f/(1.f+std::exp(-2.f*octaves));
-            float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight:0.f;
-            priorityEnergy+=std::pow(10.f,shape/10.f);
-            curve[b]=shape+std::clamp(p.tilt,-12.f,12.f)*std::clamp(octaves/5.f,-1.f,1.f);
+            const float tiltOctaves=std::log2(frequency[b]/1000.f);
+            const float centered=octaves-(-0.618470812487771f);
+            float weight=std::exp(-.5f*centered*centered/((1.0758604549990405f)*(1.0758604549990405f)));
+            if(p.priority_type==PriorityType::LowShelf) weight=1.f/(1.f+std::exp((4.012060378268219f)*centered));
+            if(p.priority_type==PriorityType::HighShelf) weight=1.f/(1.f+std::exp(-(4.012060378268219f)*centered));
+            float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
+            tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+            const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
+            curve[b]=shape+tiltCurve;
+            combinedEnergy+=std::pow(10.f,curve[b]/(22.235610575870407f));
+            tiltReferenceEnergy+=std::pow(10.f,tiltCurve/(22.235610575870407f));
         }
-        const float normalize=10.f*std::log10(priorityEnergy/float(bands));
-        const float seconds=std::clamp(p.speed,1.f,400.f)*.008f;
-        const float attack=1.f-std::exp(-float(hop)/(sr*seconds));
-        const float release=1.f-std::exp(-float(hop)/(sr*seconds*std::max(.01f,calibration.release_multiplier)));
+        const float normalize=(22.235610575870407f)*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
+        const float speed=std::clamp(p.speed,1.f,400.f);
+        const float fastBias=1.3453701917f*std::max(0.f,2.2360679775f-std::sqrt(speed));
         for(std::size_t b=0;b<bands;++b) {
+            // Slow low-band settling is measured independently in IDX Speed sweeps.
+            const float seconds=speed*(p.knee==Knee::Hard?.0034f:(.0013f+.14f/frequency[b]));
+            const float attack=1.f-std::exp(-float(hop)/(sr*seconds));
+            const float release=1.f-std::exp(-float(hop)/(sr*seconds*std::max(.01f,calibration.release_multiplier)));
             const auto offset=b*std::size_t(bins);float instantaneous=0.f;
-            for(int k=firstBin[b];k<lastBin[b];++k) instantaneous+=weights[offset+std::size_t(k)]*power[k];
+            for(int k=firstBin[b];k<lastBin[b];++k) instantaneous+=analysisWeights[offset+std::size_t(k)]*power[k];
+            instantaneous=std::sqrt(std::max(instantaneous,0.f));
             energy[b]+=(instantaneous-energy[b])*(instantaneous>energy[b]?attack:release);
-            float excess=10.f*std::log10(std::max(energy[b],1e-15f))-std::clamp(p.threshold,-48.f,0.f)-curve[b]+normalize-calibration.threshold_offset;
+            float excess=20.f*std::log10(std::max(energy[b],3.1622776602e-8f))-std::clamp(p.threshold,-48.f,0.f)-curve[b]+normalize-calibration.threshold_offset+fastBias;
             float amount=std::max(excess,0.f);const float knee=std::max(calibration.knee_width,1.f);
             if(p.knee==Knee::Soft) {
-                const float x=(excess+6.8018860403f)/knee;
-                amount=0.8174645719f*knee*(x>20.f?x:std::log1p(std::exp(x)));
+                const float x=(excess+1.6065943625529377f)/knee;
+                amount=0.9298802711318368f*knee*(x>20.f?x:std::log1p(std::exp(x)));
             }
             reduction[b]=p.threshold==0.f?0.f:std::clamp(amount*calibration.ratio,0.f,72.f);
             const float gain=std::pow(10.f,-reduction[b]/20.f);
@@ -176,18 +199,19 @@ private:
             if(k>0 && k<fftSize/2) {spectrum[0][fftSize-k].re*=gain;spectrum[0][fftSize-k].im*=gain;}
         }
         transform(spectrum[0],true);
-        for(int j=0;j<windowSize;++j) {
-            const auto index=(cursor+std::size_t(j))&mask;const float scale=window[j]*synthesisScale;
-            overlap[0][index]+=spectrum[0][j].re*scale;overlap[1][index]+=spectrum[0][j].im*scale;
+        for(int j=0;j<synthesisSize;++j) {
+            const auto index=(cursor+std::size_t(j))&mask;const float scale=synthesisWindow[j];
+            overlap[0][index]+=spectrum[0][j+synthesisStart].re*scale;overlap[1][index]+=spectrum[0][j+synthesisStart].im*scale;
         }
     }
-    float sr=48000.f,powerScale=1.f,synthesisScale=1.f,inputPower=0.f,outputPower=0.f;
+    float sr=48000.f,powerScale=1.f,inputPower=0.f,outputPower=0.f;
+    int analysisSize=2048,synthesisSize=512,synthesisStart=768;
     int fftSize=2048,windowSize=1280,hop=256,bins=1025,capacity=4096,untilFrame=256;
     std::size_t cursor=0,mask=4095;
     Calibration calibration{};PeakLimiter limiter;
     std::array<std::vector<float>,2> raw,overlap;
     std::array<std::vector<Complex>,2> spectrum;
-    std::vector<float> window,weights,weightSum,power,field;
+    std::vector<float> window,synthesisWindow,weights,analysisWeights,weightSum,power,field;
     std::vector<Complex> twiddles;
     std::vector<int> reverse;
     std::array<float,bands> frequency{},energy{},reduction{};

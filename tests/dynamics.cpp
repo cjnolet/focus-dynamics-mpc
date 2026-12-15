@@ -48,6 +48,22 @@ int main() {
         q.priority=-gain;q.priority_type=focus::PriorityType::HighShelf;
         if(difference(low,render(q))>1e-5f) return 10;
     }
+    // Tilt is global: disabled or neutral Priority cannot move its fixed pivot.
+    for(float tilt:{-12.f,12.f}) for(bool enabled:{false,true}) {
+        q=p;q.tilt=tilt;q.priority_on_off=enabled;q.priority=enabled?0.f:18.f;
+        const auto reference=render(q);
+        for(float frequency:{20.f,250.f,4000.f,20000.f}) {
+            q.priority_freq=frequency;
+            if(difference(reference,render(q))>1e-6f) return 16;
+        }
+    }
+    // Reciprocal shelves remain equivalent when combined with nonzero Tilt.
+    for(float frequency:{250.f,4000.f}) for(float gain:{6.f,18.f}) for(float tilt:{-6.f,6.f}) {
+        q=p;q.priority_freq=frequency;q.priority=gain;q.tilt=tilt;q.priority_type=focus::PriorityType::LowShelf;
+        const auto low=render(q);
+        q.priority=-gain;q.priority_type=focus::PriorityType::HighShelf;
+        if(difference(low,render(q))>1e-6f) return 17;
+    }
     if(difference(wet,render(p,1))>1e-6f || difference(wet,render(p,37))>1e-6f) return 11;
     // Oversized output must be limited, including the delayed tail.
     q=p;q.threshold=0;q.output=24;auto loud=render(q);
@@ -58,5 +74,35 @@ int main() {
     for(std::size_t i=0;i<l.size();++i) {l[i]=.4f*std::sin(float(i)*.19f);r[i]=0.f;}
     inAudioCallback=true;d.process(l.data(),r.data(),l.size(),p);inAudioCallback=false;
     for(float x:r) if(std::abs(x)>1e-6f) return 14;
+    // IDX links its spectral detector from the coherent mid signal: a
+    // polarity-inverted stereo pair retains its dry level at active threshold.
+    for(int block:{1,37,512}) {
+        focus::Dynamics anti;anti.prepare(48000);const int delay=anti.latencySamples();
+        std::vector<float> al(frames+delay),ar(frames+delay);
+        for(int i=0;i<frames;++i) {al[i]=.4f*std::sin(float(i)*.13f);ar[i]=-al[i];}
+        for(int offset=0;offset<int(al.size());offset+=block) {inAudioCallback=true;anti.process(al.data()+offset,ar.data()+offset,std::min(block,int(al.size())-offset),p);inAudioCallback=false;}
+        for(int i=0;i<frames;++i) if(std::abs(al[i+delay]-.4f*std::sin(float(i)*.13f))>2e-6f || std::abs(al[i+delay]+ar[i+delay])>1e-6f) return 15;
+    }
+    // Exercise the analysis/synthesis path just below the Hard threshold.
+    // Threshold zero bypasses it, so dry/reset tests alone cannot establish unity.
+    for(float rate:{8000.f,12000.f,12001.f,24000.f,24001.f,44100.f,48000.f,48001.f,96000.f,96001.f,192000.f}) {
+        focus::Dynamics whole,split;whole.prepare(rate);split.prepare(rate);
+        const int delay=whole.latencySamples(),length=8192+delay;
+        std::vector<float> input(length),a(length),ar(length),b(length),br(length);
+        for(int i=0;i<8192;++i) input[i]=.02f*(std::sin(.071f*i)+.3f*std::sin(.317f*i));
+        a=ar=b=br=input;
+        focus::Parameters unity;unity.auto_gain=false;unity.knee=focus::Knee::Hard;unity.threshold=-.001f;
+        auto process=[&](focus::Dynamics& engine,std::vector<float>& left,std::vector<float>& right,int block) {
+            for(int offset=0;offset<length;offset+=block) {
+                inAudioCallback=true;engine.process(left.data()+offset,right.data()+offset,std::min(block,length-offset),unity);inAudioCallback=false;
+            }
+        };
+        process(whole,a,ar,128);process(split,b,br,37);
+        if(delay!=focus::Dynamics::latencyForSampleRate(rate)) return 18;
+        for(int i=0;i<8192;++i) if(!std::isfinite(a[i+delay]) || std::abs(a[i+delay]-input[i])>1e-6f || std::abs(a[i+delay]-b[i+delay])>1e-6f) return 19;
+        inAudioCallback=true;whole.reset();inAudioCallback=false;
+        a=ar=input;process(whole,a,ar,17);
+        for(int i=0;i<length;++i) if(std::abs(a[i]-b[i])>1e-6f) return 20;
+    }
     std::cout<<"Spectral DSP controls, delay, limiting and variable-block tests passed\n";
 }

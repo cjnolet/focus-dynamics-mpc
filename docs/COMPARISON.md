@@ -54,4 +54,8 @@ The [expanded waveform suite](WAVEFORM-VERIFICATION.md) finds 208 differences in
 
 ## Streaming engine 0.2.2
 
-The [spectral engine report](SPECTRAL-ENGINE.md) documents the new phase-preserving bank, lookahead limiter, 68.3% reduction in mean relative waveform error, and five individual regressions. Strict equivalence remains unachieved. Historical 0.2.0/0.2.1 reports above retain their original source hashes and metrics.
+The [0.2.2 spectral engine report](SPECTRAL-ENGINE-0.2.2.md) documents the new phase-preserving bank, lookahead limiter, 68.3% reduction in mean relative waveform error, and five individual regressions. Strict equivalence remains unachieved. Historical 0.2.0/0.2.1 reports above retain their original source hashes and metrics.
+
+## Detector and control refinement 0.2.3
+
+The [current engine report](SPECTRAL-ENGINE.md) covers coherent-mid detection, asymmetric spectral windows, frequency-dependent Soft timing, Fast compensation, fixed Tilt pivot and refitted Priority curves. Mean relative waveform error falls a further 61.5% versus 0.2.2; 206/248 strict comparisons still fail. Both procedural-music sets improve in every setting average, with individual transient regressions retained. The limiter experiment remains deferred.

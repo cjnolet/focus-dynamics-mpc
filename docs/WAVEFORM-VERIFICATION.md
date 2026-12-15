@@ -1,6 +1,6 @@
 # IDX waveform verification baseline, 0.2.1
 
-This is the 0.2.1 baseline. See [the 0.2.2 engine report](SPECTRAL-ENGINE.md) for current results.
+This is the 0.2.1 baseline. See [the current engine report](SPECTRAL-ENGINE.md) for current results.
 
 **FOCUS is not sonically identical to the tested Waves IDX component.** The expanded suite rejects waveform equivalence in **208 of 248** comparisons. The **40 passing comparisons** are reset, bypass and fully dry cases. No listening test or physical MPC test was performed.
 

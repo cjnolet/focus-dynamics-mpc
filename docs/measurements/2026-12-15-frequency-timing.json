@@ -1,0 +1,25 @@
+{
+  "reference_dataset": "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/measurements/verification-v2",
+  "signal": "tone_60,tone_250,tone_1000,tone_4000,tone_10000; noise_steps; stereo_steps; synthetic_bus",
+  "capture_manifest_sha256": "adf35a2135bdd8abc03c4d5e1f6c5999b75fc752329f3545e6238547afe8048f",
+  "method": "Final steady reference gain taken from Soft24 samples48000:90000; quoted transient gains measured relative to this in50ms windows beginning at specifiedtime, at48000Hz. Existing fresh-instance IDX captures, no new reference captures or holdout fitting. Values rounded to.001dB.",
+  "speed100_tone60_gain_above_final_db_at_1_5sec": {
+    "reference": 0.108,
+    "constant_soft_tau": -0.132
+  },
+  "speed100_tone1000_gain_above_final_db_at_0_5sec": {
+    "reference": 0.111,
+    "constant_soft_tau": 0.294
+  },
+  "speed400_tone60_gain_above_final_db_at_1_9sec": {
+    "reference": 1.763,
+    "constant_soft_tau": 0.14
+  },
+  "speed400_tone1000_gain_above_final_db_at_1_9sec": {
+    "reference": 0.153,
+    "constant_soft_tau": 0.376
+  },
+  "interpretation": "IDX low-band envelopes settle much more slowly than high-band envelopes at the sameSpeed. Constant per-band time cannot match both. Inverse-frequency extra detector time is a calibration model consistent with constant-Q analysis; it is not proof of IDX internal implementation.",
+  "model": "seconds=speed*(.0013+.14/frequency[band]) forSoft only; Hardseconds=speed*.0034; symmetric attack/release with existing release_multiplier",
+  "fixed_before_holdout": true
+}
