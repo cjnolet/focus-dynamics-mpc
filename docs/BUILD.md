@@ -1,40 +1,62 @@
 # Build and test
 
-## Supported development target
-
-The portable C++17 DSP core targets desktop Linux/macOS for initial development. Native MPC ARM32/ARM64 builds are planned but not implemented. A C++17 compiler, CMake 3.16+ and Git are required. On macOS install Xcode command line tools; on Linux install your distribution's compiler and CMake packages.
+The portable C++17 core currently supports desktop development. A C++17 compiler and CMake 3.16+ are required. Native MPC and desktop VST3 builds are described below.
 
 ```sh
-git clone https://github.com/cjnolet/focus-dynamics-mpc.git
-cd focus-dynamics-mpc
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-c++ -O3 -std=c++17 -Iinclude tools/render.cpp -o focus_render
 ```
 
-The CMake build creates a smoke-test executable; the separate compiler command builds the raw PCM renderer. GitHub Actions is configured for Linux/macOS. Check actual CI results before relying on a build.
+CMake builds the DSP control tests and the raw PCM renderer. The renderer reads and writes interleaved stereo float32 at the specified sample rate. It processes 512-frame blocks and preserves a final short block. Invalid parameter names, enum values and incomplete frames fail with an error.
 
-## Render a WAV locally
-
-Install Python 3 and the comparison dependencies (see COMPARISON.md). Generate probes using python tools/compare.py generate. The following example renders one stereo 48 kHz float32 probe using the compiled core:
-```python
-from scipy.io import wavfile
-import numpy as np
-import subprocess
-sr, x = wavfile.read("measurements/input/tone_1000_-12.wav")
-assert x.ndim == 2 and x.shape[1] == 2 and x.dtype == np.float32
-args = ["./focus_render", str(sr), "0.35", "0", "0", "0", "0", "1"]
-raw = subprocess.run(args, input=x.astype("<f4").tobytes(),
-                     stdout=subprocess.PIPE, check=True).stdout
-y = np.frombuffer(raw, dtype="<f4").reshape(-1, 2)
-assert y.shape == x.shape and np.isfinite(y).all()
-wavfile.write("focus-output.wav", sr, y)
+For the reference/comparison tools:
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r tools/requirements.txt
+python tools/compare.py generate
+python tools/compare.py candidate --settings tools/settings/idx-soft-threshold24.json --out measurements/focus-soft24
 ```
-Renderer arguments: sample rate, amount (0–1), tilt (-1–1), hard (0/1), input dB, output dB, mix (0–1). Delta is available in the C++ API but not exposed by this renderer.
 
-## Native build roadmap
+The same settings file can be passed to IDX; see [COMPARISON.md](COMPARISON.md). To render PCM directly:
+```sh
+build/focus_render --sample-rate 48000 --threshold -24 --auto_gain 'Manual ' --speed 10 --knee 'Soft ' < input.f32 > output.f32
+```
 
-A native adapter must be implemented against a verified MPC SDK/Open MPC host ABI, with parameter/state mapping, UI assets, synchronized meters and target-specific toolchains. Follow the SDK's validation and packaging requirements before publishing any binary. Do not treat the desktop executable as an MPC plugin.
+All twelve audio parameters are accepted as named `--key value` pairs using [the IDX units and enum values](USER_GUIDE.md). Unspecified controls use IDX's reset defaults. Internal `--calibration-*` options are available only for offline DSP fitting; they are not plugin controls.
 
-See [installation](INSTALL.md) for current restrictions.
+On the development Mac, AppleClang could not find its standard library headers although they existed in the SDK. This local configuration worked:
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  '-DCMAKE_CXX_FLAGS=-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1'
+```
+
+That path is a local toolchain workaround, not a portable project requirement. The normal CMake configuration should be used on other systems. Physical MPC CPU, touchscreen behavior and project recall still require device validation.
+
+## Native MPC package
+
+The repository includes an adapter at `mpc/plugins/FOCUS Dynamics`. Supply an external MPC Plugin SDK checkout:
+```sh
+export MPC_SDK_DIR=/path/to/mpc-plugin-builder-sdk
+python3 "$MPC_SDK_DIR/tools/build.py" 'mpc/plugins/FOCUS Dynamics'
+"$MPC_SDK_DIR/.sdk-tools/host_sim" 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib' test --seconds 3
+python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
+```
+
+The SDK generates native, ARM32 and ARM64 builds and validates the skins and package identity. If a sandbox blocks Zig's normal cache, set `ZIG_GLOBAL_CACHE_DIR` and `ZIG_LOCAL_CACHE_DIR` to writable task directories. The adapter includes the shared core directly; keep the repository layout intact when building. The core/adapter parity test is optional:
+```sh
+cmake -S . -B build -DFOCUS_MPC_SDK_DIR="$MPC_SDK_DIR"
+cmake --build build --target focus_test focus_mpc_test
+ctest --test-dir build --output-on-failure
+```
+
+## Desktop VST3 for reference testing
+
+Supply a JUCE 8 checkout; it is not bundled or automatically downloaded:
+```sh
+cmake -S . -B build -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
+cmake --build build --target FocusDynamics_VST3 --parallel
+```
+
+On the development Mac, setting `CPLUS_INCLUDE_PATH` to the SDK's `usr/include/c++/v1` was also necessary for JUCE's helper sub-build. The VST3 uses the same audio control IDs, names, enum strings, units and defaults as the renderer. The UI uses a generic parameter panel and Quick Match button. Host save/restore uses the audio parameter state tree. Native MPC uses the lightweight SDK wrapper and generated touchscreen skins, not JUCE.

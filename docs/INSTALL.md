@@ -1,11 +1,25 @@
 # Installation
 
-## Current version (0.1.0)
+## MPC standalone preview
 
-There is no installable MPC package, VST3 or AU binary. Do not copy the desktop renderer to the MPC plugin directory or modify system files. For desktop evaluation, clone the repository and follow [BUILD.md](BUILD.md). The renderer runs directly from the checkout; no system installation is required.
+The native package is built at:
+```
+mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.2.0-mpc.zip
+```
 
-## Future native installation checklist
+It contains `FreqHeads - VST - FOCUS Dynamics/`, with ARM32 and ARM64 binaries, `plugin.json`, `version.xml`, native touchscreen skins, and installation instructions. The desktop VST3 is a separate build and does not run on the MPC.
 
-Once a native release exists and has been validated, confirm the exact MPC model, firmware version, CPU architecture, supported Open MPC loader and package format in the release notes. Back up projects and existing plugin configurations. Use the documented loader/USB installation method for that release, then verify plugin discovery, stereo audio, bypass, parameter changes, project save/reload and CPU usage in a disposable project. Remove only the installed package using the loader's documented uninstall procedure if problems occur.
+MPC standalone requires **MPC OS 3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled under Preferences > Enhancements (Beta). Unzip the archive and copy the entire `FreqHeads - VST - FOCUS Dynamics` folder into `VST2 Plugins` at the root of a drive. Rescan/restart as appropriate for the host, load the external effect, and verify audio, every control, Q-Links, save/reload and CPU in a disposable project. Both binaries pass offline validation; no physical MPC test has been performed yet.
 
-No exact USB directory, firmware compatibility, network deployment command or installer is currently verified. This guide deliberately does not invent those instructions. Native installation steps will be added alongside a real package.
+For **MPC Sample**, this effect supports the SDK's Knob FX format on firmware **1.4.0+**. Enable MIDI Config > Dev Enhancements (Beta) > Custom Plug-In Support and install via microSD in SD Card Access mode. Knobs: Threshold, Speed, Tilt. SHIFT knobs: Output, Mix, Auto Gain. The other settings use the reset preset. See the SDK's `docs/knob-fx.md` for the device-specific SD procedure.
+
+A network test install uses the SDK's official `mpc_remote.py` workflow and needs the target IP and explicit user authorization. No device files have been modified in this session.
+
+## Desktop VST3
+
+With the optional JUCE build enabled, macOS output is:
+```
+build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3
+```
+
+This stereo effect has all twelve audio controls, a Quick Match button and host state saving. Copy the bundle to your user VST3 directory if desired and rescan your DAW. It has been hosted with Pedalboard and compared against the compiled renderer, but the editor still needs interactive visual review. See [BUILD.md](BUILD.md).

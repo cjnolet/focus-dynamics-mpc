@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "mpc_package": {
+    "path": "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.2.0-mpc.zip",
+    "sha256": "56dc4ad4a17971cdb25871d264826060ce1b1986ce22e59f2c308cab3dbecf79",
+    "bytes": 348754,
+    "archive_crc": "PASS",
+    "targets": [
+      "ARM32",
+      "ARM64"
+    ],
+    "manufacturer": "FreqHeads",
+    "uid": "FQsg"
+  },
+  "host_sim": {
+    "passed": 20,
+    "warnings": 0,
+    "failures": 0,
+    "sample_rate": 44100,
+    "block_sizes": [
+      32,
+      128,
+      512
+    ],
+    "timing_desktop_average_percent": 0.46
+  },
+  "mpc_adapter_parity": {
+    "status": "PASS",
+    "sample_rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "control_configurations": 8,
+    "variable_frames": [
+      37,
+      512
+    ],
+    "tolerance": 1e-05
+  },
+  "vst3": {
+    "status": "PASS",
+    "state_restore": "PASS",
+    "parameter_keys": "PASS",
+    "renders": [
+      {
+        "probe": "noise.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 5.960464477539063e-08
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 5.960464477539063e-08
+      }
+    ]
+  },
+  "physical_mpc_test": "NOT RUN",
+  "interactive_editor_review": "NOT RUN",
+  "source_sha256": {
+    "include/focus/dynamics.hpp": "e45c2fd837ebf7b4c5aced677bf862d37b62047ff7b13f427adf889970e80b9a",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "455944efefdd7e9571c2298cc6da0d26b91cf9d7d015cdfa142b4494fb8fe829",
+    "plugin/processor.cpp": "25471567e9987963d5e14ee1ceb1b64e258b6e17989188cc17bdd994d01f01ef"
+  }
+}

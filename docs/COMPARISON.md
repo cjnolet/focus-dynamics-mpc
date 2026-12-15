@@ -1,26 +1,49 @@
-# Waves IDX comparison
+# Waves IDX comparison and tuning
 
-Use a licensed Waves IDX installation. No Waves binaries or source are distributed. This harness compares the actual compiled C++ core (not a Python approximation) with reference renders. It is not yet runtime-validated.
+Use a licensed Waves IDX installation. Waves binaries, source and reference audio are not distributed. The comparison renders the compiled C++ core using the same audio settings as IDX. Internal detector coefficients may be fitted; user controls are never remapped.
 
 ## Setup
-From the repository root:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r tools/requirements.txt
-c++ -O3 -std=c++17 -Iinclude tools/render.cpp -o focus_render
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
 python tools/compare.py generate
 ```
-Locate your installed Waves VST3 or AU shell and identify the IDX plugin name using your host. For example:
-```sh
-python tools/compare.py list --reference "$WAVES_SHELL" --plugin-name "$IDX_NAME"
-```
-Create settings.json using the exact discovered parameter names and values (including mode, amount, tilt and gain as available). Do not assume units or names. Disable automatic gain where possible and document all settings. Then:
-```sh
-python tools/compare.py render --reference "$WAVES_SHELL" --plugin-name "$IDX_NAME" --settings settings.json --out measurements/soft50
-python tools/compare.py compare --exe ./focus_render --out measurements/soft50 --amount .5
-python tools/compare.py tune --exe ./focus_render --out measurements/soft50 --amount .5
-```
-Repeat for each amount, tilt, input level and mode using a new output directory and settings JSON. Use --hard for the candidate hard mode. Measure reference latency separately and pass --latency SAMPLES if needed. Do not assume zero latency. If Waves shell hosting fails, render the generated probes in a licensed DAW at 48 kHz stereo float32, with identical lengths, no normalization and fresh plugin state per file, and place them in the same output directory with original filenames.
 
-The probes include level sweeps across frequencies, stepped tones, multitone, noise, bursts and asymmetric stereo. The objective is time-resolved log spectral energy error across nine frequency bands and both channels. Every fifth probe is held out. The initial optimizer fits amount, tilt and output gain only, not internal attack/release or filter coefficients; fit.json is a candidate control mapping, not an automatic DSP rewrite. Review held-out error and listen to level-matched music before applying any mapping. Future work: internal coefficient fitting, automatic parameter sweeps, measured latency estimation, dedicated attack/release and transient metrics, CPU profiling and physical MPC comparison.
+The tested reference on this Mac is:
+- Shell: `/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3`
+- Component: `IDX Intelligent Dynamics Stereo`
+- Reported latency: 1343 samples at 48 kHz
+- Pedalboard compensates the plugin latency in returned audio. Noise cross-correlation measured zero residual delay; do not pass 1343 to `--latency` for these captures.
+
+The Waves support and licensing services required running the reference host outside the development sandbox. No Waves files were changed.
+
+## Identical settings
+```sh
+python tools/compare.py list --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo'
+python tools/compare.py render --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo' --settings tools/settings/idx-soft-threshold24.json --out measurements/soft24
+python tools/compare.py compare --out measurements/soft24
+python tools/compare.py tune --out measurements/soft24
+```
+
+Comparison reads the controls from the capture manifest. If `--settings` is provided, it must resolve to those same settings. Render manifests include the exact component name, host latency behavior, settings and SHA-256 hashes of input WAVs. Earlier development captures may lack hashes. Each reference file is rendered with a fresh plugin instance and reset state. Output directories must be new to avoid mixing captures. Enum strings retain IDX's trailing spaces.
+
+`list` prints the audio controls and host Bank selector, omitting generic MIDI parameters. Bank preset browsing is not implemented in FOCUS. Expand any preset into its audio controls before passing settings to the renderer; unsupported keys fail explicitly.
+
+If Waves hosting is unavailable, use a licensed DAW to render stereo float32 WAVs at 48 kHz with no normalization and fresh state for each file. Supply the same settings and a manifest. Measure any residual delay separately and use `--latency` only for that uncompensated delay.
+
+## Objective and limits
+
+The 22 deterministic probes cover frequencies, levels, stepped tones, multitone, noise, bursts and asymmetric stereo. The objective measures time-resolved log spectral energy in nine bands across both channels, keeping target bins above -85 dB. Every fifth alphabetically sorted probe is held out. The optimizer fits only internal compression strength, detector threshold offset, release multiplier and soft-knee width.
+
+`fit.json` contains a provisional internal calibration, held-out error and optimizer status. Inspect the status and validate additional settings before applying constants. Use `--calibration fit.json` with `compare` to evaluate a fit. The spectral objective includes low-energy harmonics and transients, so it does not directly measure perceptual similarity. It is not a null test or evidence of sonic identity.
+
+## Initial session, 2026-12-15
+
+The original Amount-based prototype was replaced with threshold-dependent dynamics and the direct IDX audio controls. At threshold -24 dB, speed 10 ms, Soft knee, Manual gain, full Mix and priority disabled, the initial revised detector had 3.86 dB held-out spectral RMSE. A provisional three-coefficient fit reduced this to 2.56 dB; it reached its 20-evaluation limit and its release parameter reached the lower bound. Those constants improved training errors at additional thresholds and Hard knee and became the current starting defaults. Soft-knee width was subsequently exposed for future offline fitting; the initial fit kept it at 6 dB.
+
+Auto Gain was measured independently at thresholds 0, -1, -2, -3, -6, -12, -24, -36 and -48 dB and follows `max(0, (-threshold - 2.4) / 4.14)` dB on the tested noise probe. See [the committed measurement summary](measurements/2026-12-15.json) for current results and capture details. WAV captures remain local under ignored `measurements/`.
+
+Next work includes broader speed/priority/tilt sweeps, reference limiter characterization, sample rates, explicit transient and harmonic measurements, level-matched music listening, MPC CPU/hardware validation and interactive desktop UI review. The current causal 24-band model still differs audibly and measurably from IDX, especially in knee, frequency response and transients. Live IDX is a separate component and has not been tuned.
