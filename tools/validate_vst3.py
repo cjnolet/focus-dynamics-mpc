@@ -16,7 +16,9 @@ results = []
 for controls in [DEFAULTS, settings(Path('tools/settings/idx-soft-threshold24.json')),
                  settings(Path('tools/settings/idx-hard24.json')),
                  DEFAULTS | {'threshold': -24., 'auto_gain': 'Manual ', 'priority': 6.,
-                             'priority_freq': 400., 'priority_type': 'Hi-Shelf ', 'tilt': -3., 'mix': 75.}]:
+                             'priority_freq': 400., 'priority_type': 'Hi-Shelf ', 'tilt': -3., 'mix': 75.},
+                 DEFAULTS | {'threshold': -24., 'auto_gain': 'Manual ',
+                             'priority_on_off': 'Off ', 'tilt': 12.}]:
     for probe in ['noise.wav', 'step_500.wav', 'stereo.wav']:
         plugin = load_plugin(str(args.plugin.resolve()))
         if set(plugin.parameters) != AUDIO_KEYS:

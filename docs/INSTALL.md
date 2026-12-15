@@ -4,7 +4,7 @@
 
 The native package is built at:
 ```
-mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.2.0-mpc.zip
+mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.2.1-mpc.zip
 ```
 
 It contains `FreqHeads - VST - FOCUS Dynamics/`, with ARM32 and ARM64 binaries, `plugin.json`, `version.xml`, native touchscreen skins, and installation instructions. The desktop VST3 is a separate build and does not run on the MPC.

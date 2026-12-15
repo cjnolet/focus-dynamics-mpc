@@ -65,5 +65,18 @@ int main() {
  auto block=l; d.prepare(48000); l=r=original;
  for(std::size_t i=0;i<l.size();++i) d.process(l.data()+i,r.data()+i,1,p);
  if(l!=block) return 12;
+ // IDX's Priority switch gates the band shape, while Tilt remains active.
+ q=p; q.priority=0; q.tilt=12; q.priority_on_off=true;
+ auto tilted=render(q);q.priority_on_off=false;
+ if(render(q)!=tilted) return 13;
+ q.tilt=0;
+ if(render(q)==tilted) return 14;
+ // The measured IDX shelves are complementary under gain sign inversion.
+ for(float gain : {-12.f,12.f}) {
+  q=p;q.priority=gain;q.priority_type=focus::PriorityType::LowShelf;
+  auto low=render(q);q.priority=-gain;q.priority_type=focus::PriorityType::HighShelf;
+  auto high=render(q);
+  for(std::size_t i=0;i<low.size();++i) if(std::abs(low[i]-high[i])>1e-5f) return 15;
+ }
  std::cout<<"DSP control and block consistency tests passed\n";
 }

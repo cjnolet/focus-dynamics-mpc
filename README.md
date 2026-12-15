@@ -8,6 +8,7 @@ FreqHeads FOCUS Dynamics is an experimental adaptive spectral dynamics effect in
 - [Installation and native deployment status](docs/INSTALL.md)
 - [IDX comparison and tuning](docs/COMPARISON.md)
 - [Initial measurements](docs/measurements/2026-12-15.json)
+- [Waveform verification and remaining differences](docs/WAVEFORM-VERIFICATION.md)
 
 ## Build and test
 ```sh
@@ -24,4 +25,6 @@ The core, native MPC adapter, desktop VST3 and renderer use IDX's audio control 
 
 ## Status
 
-Version 0.2.0 is an offline-validated preview with ARM32/ARM64 MPC packages and an optional macOS VST3. See [installation](docs/INSTALL.md). The native MPC adapter, touchscreen knobs/faders/switches, four original starting presets, host state persistence and a desktop VST3 are implemented. Spectrum graphs, Waves factory Bank presets, generic MIDI controller parameters and physical hardware validation remain pending. DSP control coverage does not establish sonic identity: measurable spectral and transient differences remain. There is no explicit sample delay; filter phase differs from IDX. The initial offline fit is provisional and has not been validated on music. No license has been selected yet.
+Version 0.2.1 is an offline-validated preview with ARM32/ARM64 MPC packages and an optional macOS VST3. See [installation](docs/INSTALL.md). The native MPC adapter, touchscreen knobs/faders/switches, four original starting presets, host state persistence and a desktop VST3 are implemented. Spectrum graphs, Waves factory Bank presets, generic MIDI controller parameters and physical hardware validation remain pending. DSP control coverage does not establish sonic identity: measurable spectral and transient differences remain. There is no explicit sample delay; filter phase differs from IDX. The initial offline fit is provisional and has not been validated on music. No license has been selected yet.
+
+The current waveform suite rejects equivalence in 208 of 248 comparisons. Version 0.2.1 improves priority behavior, but the measured differences require further DSP work.

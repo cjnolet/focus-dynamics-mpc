@@ -76,15 +76,24 @@ public:
         const float out=std::pow(10.f,(std::clamp(p.output,-30.f,24.f)+makeup)/20.f);
         const float limit=std::pow(10.f,-.01f/20.f);
         std::array<float,bands> thresholdDb{};
+        const bool usePriority=p.priority_on_off && p.priority!=0.f;
+        float priorityEnergy=0.f;
         for(std::size_t i=0;i<bands;++i) {
             float octaves=std::log2(frequency[i]/std::clamp(p.priority_freq,20.f,20000.f));
             float weight=std::exp(-.5f*octaves*octaves);
             if(p.priority_type==PriorityType::LowShelf) weight=1.f/(1.f+std::exp(2.f*octaves));
             if(p.priority_type==PriorityType::HighShelf) weight=1.f/(1.f+std::exp(-2.f*octaves));
             // Positive tilt lowers the low-frequency threshold (brighter output).
-            float curve=p.priority_on_off?(std::clamp(p.priority,-18.f,18.f)*weight+std::clamp(p.tilt,-12.f,12.f)*std::clamp(octaves/5.f,-1.f,1.f)):0.f;
+            float curve=std::clamp(p.tilt,-12.f,12.f)*std::clamp(octaves/5.f,-1.f,1.f);
+            const float shape=usePriority?std::clamp(p.priority,-18.f,18.f)*weight:0.f;
+            curve+=shape;
+            if(usePriority) priorityEnergy+=std::pow(10.f,shape/10.f);
             thresholdDb[i]=threshold+curve+calibration.threshold_offset;
         }
+        // Normalize the shaping energy, not the user parameter. Opposite shelf
+        // shapes with opposite gains then define the same threshold curve.
+        const float priorityNormalize=usePriority?10.f*std::log10(priorityEnergy/float(bands)):0.f;
+        for(auto& thresholdValue:thresholdDb) thresholdValue-=priorityNormalize;
         for(std::size_t s=0;s<n;++s) {
             float x[2]={left[s],right[s]};
             float b[2][bands]{};

@@ -1,4 +1,4 @@
-# FreqHeads FOCUS Dynamics 0.2.0
+# FreqHeads FOCUS Dynamics 0.2.1
 
 Experimental stereo spectral dynamics for MPC standalone. The same original DSP core also builds as a desktop VST3. Its audio controls use the names, units and defaults of Waves IDX. This is an early reference-tuned model, not a sonically identical replacement. No Waves binaries, source or factory presets are included. No project source license has been selected; the external MPC SDK is MIT licensed.
 
@@ -23,3 +23,5 @@ This effect also has the SDK's Knob FX mapping for MPC Sample firmware **1.4.0+*
 ARM32/ARM64 builds and package validation pass. The native host simulator passes 20 checks with no warnings, including variable blocks, parameter sweeps, state restore, in-place processing and silence. Desktop timing is approximately 0.5% of one core at 128 frames/44.1 kHz; this is not an MPC CPU measurement. The shared core uses lookup tables to avoid per-sample transcendental math.
 
 The causal filter bank still differs from IDX in phase, harmonics, soft knee, priority curves and transients. The hard output ceiling is not a reproduction of IDX's limiter. No visual spectrum graph, Waves factory Bank presets, Live component emulation or device installation is included in this preview. Standalone MPC hardware and music listening tests are the next step.
+
+Version 0.2.1 keeps Tilt active when Priority is off and normalizes priority shaping energy. Expanded waveform verification still finds substantial differences from IDX; do not treat passing host tests as sonic equivalence.

@@ -13,7 +13,7 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=200; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=201; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.tailSamples=0;
         return info;
     }

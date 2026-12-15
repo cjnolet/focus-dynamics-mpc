@@ -1,0 +1,120 @@
+{
+  "version": "0.2.1",
+  "host_sim": {
+    "passed": 20,
+    "warnings": 0,
+    "failures": 0
+  },
+  "cpp_tests": [
+    "DSP controls and shelf/Tilt regression",
+    "MPC/shared-core parity across five rates"
+  ],
+  "python_metric_tests": 4,
+  "vst3": {
+    "status": "PASS",
+    "state_restore": "PASS",
+    "parameter_keys": "PASS",
+    "renders": [
+      {
+        "probe": "noise.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": 0.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Hard ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 2.9802322387695312e-08
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 5.960464477539063e-08
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 5.960464477539063e-08
+      },
+      {
+        "probe": "noise.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "step_500.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      },
+      {
+        "probe": "stereo.wav",
+        "threshold": -24.0,
+        "knee": "Soft ",
+        "max_absolute_error": 0.0
+      }
+    ]
+  },
+  "mpc_package": {
+    "path": "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.2.1-mpc.zip",
+    "sha256": "e7f47c28624a975a4c3729fcad425911b2619cf3d6abc47659f0b07e3c6406dd",
+    "bytes": 349285,
+    "archive_crc": "PASS"
+  },
+  "physical_mpc_test": "NOT RUN",
+  "interactive_gui_review": "NOT RUN",
+  "sonic_equivalence": "FAIL; see waveform reports",
+  "core_source_sha256": "90cf2ae65bec65d9612c016c9a348ddd2c823c652847c49480c28b6e6ab1b92d"
+}

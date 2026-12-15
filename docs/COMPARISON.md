@@ -47,3 +47,7 @@ The original Amount-based prototype was replaced with threshold-dependent dynami
 Auto Gain was measured independently at thresholds 0, -1, -2, -3, -6, -12, -24, -36 and -48 dB and follows `max(0, (-threshold - 2.4) / 4.14)` dB on the tested noise probe. See [the committed measurement summary](measurements/2026-12-15.json) for current results and capture details. WAV captures remain local under ignored `measurements/`.
 
 Next work includes broader speed/priority/tilt sweeps, reference limiter characterization, sample rates, explicit transient and harmonic measurements, level-matched music listening, MPC CPU/hardware validation and interactive desktop UI review. The current causal 24-band model still differs audibly and measurably from IDX, especially in knee, frequency response and transients. Live IDX is a separate component and has not been tuned.
+
+## Expanded waveform verification
+
+The [expanded waveform suite](WAVEFORM-VERIFICATION.md) finds 208 differences in 248 comparisons. It includes phase, gain, harmonics, envelopes, reference repeatability and additional sample rates. The 0.2.1 corrections keep Tilt active independently of Priority and normalize priority-shape energy. The core is still not equivalent to IDX. Use the waveform verification CLI alongside the spectral fitter; a lower spectral score alone does not establish identity.

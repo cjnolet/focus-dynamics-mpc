@@ -55,10 +55,10 @@ def read(path):
     return x
 
 
-def features(x):
-    f, _, z = stft(x.T, fs=SR, nperseg=2048, noverlap=1536, axis=-1)
+def features(x, sample_rate=SR):
+    f, _, z = stft(x.T, fs=sample_rate, nperseg=2048, noverlap=1536, axis=-1)
     power = np.abs(z) ** 2
-    edges = [0, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, 24001]
+    edges = [0, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, sample_rate / 2 + 1]
     return np.stack([10 * np.log10(np.maximum(power[:, (f >= a) & (f < b)].sum(axis=1), 1e-10))
                      for a, b in zip(edges, edges[1:])])
 
@@ -71,8 +71,8 @@ def settings(path):
     return DEFAULTS | supplied
 
 
-def candidate(exe, x, controls, calibration=None):
-    args = [str(Path(exe).resolve()), '--sample-rate', str(SR)]
+def candidate(exe, x, controls, calibration=None, sample_rate=SR):
+    args = [str(Path(exe).resolve()), '--sample-rate', str(sample_rate)]
     for key, value in controls.items():
         args.extend(['--' + key, str(value).lower() if isinstance(value, bool) else str(value)])
     if calibration is not None:
