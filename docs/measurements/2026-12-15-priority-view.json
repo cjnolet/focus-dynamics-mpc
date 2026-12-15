@@ -1,0 +1,28 @@
+{
+  "scope": "interactive priority UI only",
+  "desktop": {
+    "build": "PASS",
+    "mouse_event_checks": "PASS",
+    "checks": [
+      "20 Hz / +18 dB upper-left",
+      "20 kHz / -18 dB lower-right",
+      "clamped out-of-bounds drag",
+      "1 kHz / 0 dB double-click reset",
+      "balanced host parameter gestures",
+      "negative gain from external control"
+    ]
+  },
+  "native_mpc": {
+    "arm32_build": "PASS",
+    "arm64_build": "PASS",
+    "skin_validation": "PASS (0 errors, 0 warnings)",
+    "xy_parameter_handles": {
+      "x": "Parameter 8",
+      "y": "Invert/Parameter 5"
+    },
+    "duplicate_overlay_json_keys": "PRESERVED",
+    "qlink_rectangles": "IN BOUNDS",
+    "physical_touch_test": "NOT RUN"
+  },
+  "isolated_build_directory": "/tmp/focus-priority-view-build"
+}

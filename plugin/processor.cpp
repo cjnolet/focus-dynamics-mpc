@@ -1,6 +1,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <focus/dynamics.hpp>
 #include <atomic>
+#include "PriorityView.h"
 
 namespace {
 using State = juce::AudioProcessorValueTreeState;
@@ -103,6 +104,7 @@ public:
         output->endChangeGesture();
     }
     bool hasEditor() const override { return true; }
+    State& parameters() noexcept { return state; }
     juce::AudioProcessorEditor* createEditor() override;
     void getStateInformation(juce::MemoryBlock& data) override {
         if (auto xml = state.copyState().createXml()) copyXmlToBinary(*xml, data);
@@ -121,17 +123,18 @@ private:
 
 class Editor final : public juce::AudioProcessorEditor {
 public:
-    explicit Editor(Processor& owner) : AudioProcessorEditor(owner), controls(owner) {
+    explicit Editor(Processor& owner) : AudioProcessorEditor(owner), priority(owner.parameters()), controls(owner) {
         title.setText("FreqHeads | FOCUS Dynamics", juce::dontSendNotification);
         title.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(title);
         match.setButtonText("Quick Match");
         match.onClick = [&owner] { owner.applyQuickMatch(); };
         addAndMakeVisible(match);
+        addAndMakeVisible(priority);
         addAndMakeVisible(controls);
-        setSize(580, 560);
+        setSize(760, 820);
         setResizable(true, true);
-        setResizeLimits(480, 420, 1000, 1000);
+        setResizeLimits(680, 720, 1200, 1200);
     }
     void paint(juce::Graphics& g) override { g.fillAll(juce::Colour(0xff202428)); }
     void resized() override {
@@ -140,11 +143,14 @@ public:
         match.setBounds(header.removeFromRight(120).reduced(0, 4));
         title.setBounds(header);
         area.removeFromTop(8);
+        priority.setBounds(area.removeFromTop(260));
+        area.removeFromTop(12);
         controls.setBounds(area);
     }
 private:
     juce::Label title;
     juce::TextButton match;
+    focus_ui::PriorityView priority;
     juce::GenericAudioProcessorEditor controls;
 };
 
