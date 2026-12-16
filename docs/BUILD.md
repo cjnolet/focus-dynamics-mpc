@@ -24,7 +24,7 @@ The same settings file can be passed to IDX; see [COMPARISON.md](COMPARISON.md).
 build/focus_render --sample-rate 48000 --threshold -24 --auto_gain 'Manual ' --speed 10 --knee 'Soft ' < input.f32 > output.f32
 ```
 
-All twelve audio parameters are accepted as named `--key value` pairs using [the IDX units and enum values](USER_GUIDE.md). Unspecified controls use IDX's reset defaults. Internal `--calibration-*` options are available only for offline DSP fitting; they are not plugin controls.
+All twelve audio parameters are accepted as named `--key value` pairs using [the IDX units and enum values](USER_GUIDE.md). Unspecified controls use IDX's reset defaults. The structural engine introduced in 0.4 retires the old `--calibration-*` fitting hooks. Historical coefficient fitting requires an archived pre-0.4 renderer; these hooks were never plugin controls.
 
 On the development Mac, AppleClang could not find its standard library headers although they existed in the SDK. This local configuration worked:
 ```sh
@@ -47,7 +47,7 @@ python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
 The SDK generates native, ARM32 and ARM64 builds and validates the skins and package identity. If a sandbox blocks Zig's normal cache, set `ZIG_GLOBAL_CACHE_DIR` and `ZIG_LOCAL_CACHE_DIR` to writable task directories. The adapter includes the shared core directly; keep the repository layout intact when building. The core/adapter parity test is optional:
 ```sh
 cmake -S . -B build -DFOCUS_MPC_SDK_DIR="$MPC_SDK_DIR"
-cmake --build build --target focus_test focus_gain_clock_test focus_mpc_test
+cmake --build build --target focus_test focus_gain_clock_test focus_measured_dynamics_test focus_mpc_test
 ctest --test-dir build --output-on-failure
 ```
 
@@ -89,3 +89,18 @@ python tools/verify_vst3_automation.py \
 ```
 
 The datasets `gain-hard-offgrid-v024` and `gain-chain-holdout-v024` contain local NPY captures and manifests; licensed reference audio is not distributed. Linux uses the built `.so` core library. The verifier checks fresh streaming, reference/input hashes, parameter readbacks, latency, exact event boundaries, wrapper/core parity and buffers 37/512. It requires the nine below-onset Hard gain-stage gates to pass; Soft/limiter reference differences remain diagnostic and are reported separately. It never loads or modifies the installed IDX plugin.
+
+
+The active-control and precision collection can also be replayed against the signed bundle. Supply the local capture roots used by the measurement reports:
+```sh
+python tools/verify_vst3_active_automation.py \
+  --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
+  --core-library build/libfocus_automation_core.dylib \
+  --full-audio-root /path/to/local/full-audio-captures \
+  --control-root /path/to/local/control-captures \
+  --include-zero-edge --include-static-neutral \
+  --include-neutral-discriminators --include-threshold-precision \
+  --report build/vst3-active-automation.json
+```
+
+Run `--help` for capture layout options and optional binary-hash pinning. This verifier retains captured event boundaries and latency, checks wrapper/core parity, and reports the remaining IDX residuals. It does not load IDX. The 0.4 measured-dynamics test uses sparse observed anchors with tolerances for remaining filter error; passing these regression guards does not establish sonic identity.

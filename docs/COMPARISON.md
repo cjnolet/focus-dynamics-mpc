@@ -38,7 +38,7 @@ If Waves hosting is unavailable, use a licensed DAW to render stereo float32 WAV
 
 The 22 deterministic probes cover frequencies, levels, stepped tones, multitone, noise, bursts and asymmetric stereo. The objective measures time-resolved log spectral energy in nine bands across both channels, keeping target bins above -85 dB. Every fifth alphabetically sorted probe is held out. The optimizer fits only internal compression strength, detector threshold offset, release multiplier and soft-knee width.
 
-`fit.json` contains a provisional internal calibration, held-out error and optimizer status. Inspect the status and validate additional settings before applying constants. Use `--calibration fit.json` with `compare` to evaluate a fit. The spectral objective includes low-energy harmonics and transients, so it does not directly measure perceptual similarity. It is not a null test or evidence of sonic identity.
+The `tune`/`--calibration` workflow is historical and requires `--exe` pointing to a pre-0.4 renderer. The current structural engine has no scalar calibration hooks. For archived renderers, `fit.json` contains a provisional internal calibration, held-out error and optimizer status. Inspect the status and validate additional settings before applying constants. Use `--calibration fit.json` with `compare` to evaluate a fit. The spectral objective includes low-energy harmonics and transients, so it does not directly measure perceptual similarity. It is not a null test or evidence of sonic identity.
 
 ## Initial session, 2026-12-15
 
@@ -67,3 +67,7 @@ The [current engine report](SPECTRAL-ENGINE.md) documents resonant shelf magnitu
 ## Gain controls 0.3.0
 
 [The gain-control report](GAIN-CONTROLS-0.3.0.md) records wet-only routing, 20 ms gain/Mix smoothing, native target timing and the separate Hard-knee makeup curve. Dynamic captures use fresh `reset=False` streaming from the first call and a stable initial buffer; initial `reset=True` streaming can advance the target clock during latency flushing. Nine fresh low-level off-grid Hard gain-stage automation cases pass both strict gates. Procedural mixtures improve without individual regressions; the original static gate still rejects 206/248.
+
+## Structural engine 0.4.0
+
+[The structural report](STRUCTURAL-ENGINE-0.4.0.md) covers analytic FIR synthesis, continuous rectification, measured gain laws, native control staging and the zero-Threshold range limit. Mean active error is 68.1% below 0.3;205/248 strict original checks still fail. Actual wrappers agree with the core. Full sonic identity remains unestablished.

@@ -102,9 +102,11 @@ def main():
     p.add_argument('--settings', type=Path)
     p.add_argument('--out', type=Path, default=Path('measurements/reference'))
     p.add_argument('--exe', default='build/focus_render')
-    p.add_argument('--calibration', type=Path, help='JSON containing ratio, threshold_offset, release_multiplier')
+    p.add_argument('--calibration', type=Path, help='Legacy pre-0.4 renderer calibration JSON (ratio, threshold_offset, release_multiplier, knee_width)')
     p.add_argument('--latency', type=int, default=0, help='Residual delay in reference WAVs; Pedalboard already compensates plugin latency')
     a = p.parse_args()
+    if a.command == 'tune' and a.exe == 'build/focus_render':
+        p.error('tune requires --exe pointing to an archived pre-0.4 renderer')
     if a.command == 'generate':
         generate(a.inputs)
         return
@@ -152,14 +154,14 @@ def main():
         controls = settings(a.settings)
         a.out.mkdir(parents=True, exist_ok=False)
         for path in paths:
-            y = candidate(a.exe, read(path), controls, calibration_values(a.calibration))
+            y = candidate(a.exe, read(path), controls, calibration_values(a.calibration) if a.calibration else None)
             wavfile.write(a.out / path.name, SR, y)
         return
     manifest = json.loads((a.out / 'manifest.json').read_text())
     controls = settings(a.settings) if a.settings else DEFAULTS | manifest['settings']
     if controls != DEFAULTS | manifest['settings']:
         raise ValueError('Candidate and reference must use identical user settings')
-    initial = calibration_values(a.calibration)
+    initial = calibration_values(a.calibration) if a.calibration or a.command == 'tune' else None
     cases = []
     for path in paths:
         expected = manifest.get('input_sha256', {}).get(path.name)

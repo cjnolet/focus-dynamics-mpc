@@ -1,0 +1,204 @@
+{
+  "decision": "Approved for the float32 Threshold range\u221248..0dB, with the documented microscopic tie-neighborhood bias.",
+  "implementation": "Exact shared quantizeThreshold function copied verbatim into shared_quantizer_snapshot.hpp for isolated testing. Clamp first; use magnitude in scaled tenths; identify bounded half ties; round away in that band; restore the negative sign for the nonpositive Threshold range.",
+  "source_sha256": {
+    "dynamics.hpp": "5c24185f994559d3085241bbc5a1bfad49920550149a7215571969967e6b5ee9",
+    "mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "juce_NormalisableRange.h": "dcd8ff586b564904fdac5a1f4b5b67d6778df490a35c31cf46222b6f756a6937",
+    "extracted_quantizer_function_sha256": "2c725cecb79c8dfcd5a8bb115b7b97c240b347261a4bba3b8231a390b41c70d8"
+  },
+  "tests": {
+    "default_fp_contract": [
+      {
+        "example_db": -49,
+        "raw": -0.0208333,
+        "plain": -48,
+        "old": -48,
+        "proposed": -48
+      },
+      {
+        "example_db": -48,
+        "raw": 0,
+        "plain": -48,
+        "old": -48,
+        "proposed": -48
+      },
+      {
+        "example_db": -0.25,
+        "raw": 0.994792,
+        "plain": -0.249999,
+        "old": -0.2,
+        "proposed": -0.3
+      },
+      {
+        "example_db": -0.15,
+        "raw": 0.996875,
+        "plain": -0.150001,
+        "old": -0.2,
+        "proposed": -0.2
+      },
+      {
+        "example_db": -0.05,
+        "raw": 0.998958,
+        "plain": -0.0499992,
+        "old": 0,
+        "proposed": -0.1
+      },
+      {
+        "example_db": 0,
+        "raw": 1,
+        "plain": 0,
+        "old": 0,
+        "proposed": 0
+      },
+      {
+        "example_db": 1,
+        "raw": 1.02083,
+        "plain": 0,
+        "old": 0,
+        "proposed": 0
+      },
+      {
+        "tolerance_scaled_tenths": 5.72205e-05,
+        "tolerance_db": 5.72205e-06,
+        "tick_cases": 962,
+        "tick_failures": 0,
+        "tie_cases": 960,
+        "tie_failures": 0,
+        "old_tie_failures": 147,
+        "maximum_tie_roundtrip_error_db": 2.47955e-06,
+        "maximum_scaled_half_deviation": 3.05176e-05,
+        "mapping_differences_native_vs_juce_linear": 0,
+        "monotonicity_failures": 0,
+        "million_grid_changed_values": 31,
+        "maximum_changed_distance_to_exact_half_db": 1.52588e-06,
+        "maximum_changed_raw_neighbors_within33": 15,
+        "original_request_values": 85,
+        "original_request_failures": 0,
+        "original_normalized_failures": 0
+      }
+    ],
+    "fp_contract_off": [
+      {
+        "example_db": -49,
+        "raw": -0.0208333,
+        "plain": -48,
+        "old": -48,
+        "proposed": -48
+      },
+      {
+        "example_db": -48,
+        "raw": 0,
+        "plain": -48,
+        "old": -48,
+        "proposed": -48
+      },
+      {
+        "example_db": -0.25,
+        "raw": 0.994792,
+        "plain": -0.25,
+        "old": -0.3,
+        "proposed": -0.3
+      },
+      {
+        "example_db": -0.15,
+        "raw": 0.996875,
+        "plain": -0.150002,
+        "old": -0.2,
+        "proposed": -0.2
+      },
+      {
+        "example_db": -0.05,
+        "raw": 0.998958,
+        "plain": -0.0499992,
+        "old": 0,
+        "proposed": -0.1
+      },
+      {
+        "example_db": 0,
+        "raw": 1,
+        "plain": 0,
+        "old": 0,
+        "proposed": 0
+      },
+      {
+        "example_db": 1,
+        "raw": 1.02083,
+        "plain": 0,
+        "old": 0,
+        "proposed": 0
+      },
+      {
+        "tolerance_scaled_tenths": 5.72205e-05,
+        "tolerance_db": 5.72205e-06,
+        "tick_cases": 962,
+        "tick_failures": 0,
+        "tie_cases": 960,
+        "tie_failures": 0,
+        "old_tie_failures": 151,
+        "maximum_tie_roundtrip_error_db": 3.05176e-06,
+        "maximum_scaled_half_deviation": 3.05176e-05,
+        "mapping_differences_native_vs_juce_linear": 0,
+        "monotonicity_failures": 0,
+        "million_grid_changed_values": 33,
+        "maximum_changed_distance_to_exact_half_db": 3.05176e-06,
+        "maximum_changed_raw_neighbors_within33": 14,
+        "original_request_values": 85,
+        "original_request_failures": 0,
+        "original_normalized_failures": 0
+      }
+    ]
+  },
+  "original_request_manifests": [
+    {
+      "manifest": "/tmp/focus-full-audio-automation-20261215/manifest.json",
+      "sha256": "433901146f35f6229e08b83729d28a6be57cdadde60a97793bc130311179f99c",
+      "cases": 3,
+      "threshold_values": 24
+    },
+    {
+      "manifest": "/tmp/focus-control-staging-20261215/holdout/manifest.json",
+      "sha256": "3ab8f56e85f8e59a83857318ec444a17d3ed5c3a1b31727725f480e4df88621b",
+      "cases": 3,
+      "threshold_values": 24
+    },
+    {
+      "manifest": "/tmp/focus-control-staging-20261215/zero-threshold/manifest.json",
+      "sha256": "486839b5ec7e9a5ebcbe69a735f51243b20679078340d425bd402902263d4993",
+      "cases": 2,
+      "threshold_values": 8
+    },
+    {
+      "manifest": "/tmp/focus-control-staging-20261215/near-zero-static/manifest.json",
+      "sha256": "b50edc4ca644d9bd55ee3623f330503a722fb44160177f7f9b6588dd09fa6a88",
+      "cases": 10,
+      "threshold_values": 10
+    },
+    {
+      "manifest": "/tmp/focus-control-staging-20261215/neutral-discriminators/manifest.json",
+      "sha256": "2801a8f9c6c68136122a784de2c1ff46b699d52a695247165bfcb8aa8e8d3fb7",
+      "cases": 6,
+      "threshold_values": 12
+    },
+    {
+      "manifest": "/tmp/focus-control-staging-20261215/threshold-precision/manifest.json",
+      "sha256": "e8571339280931b6fb5719540c80503d07949aedcfae1c2280fef54d67d9069c",
+      "cases": 7,
+      "threshold_values": 7
+    }
+  ],
+  "findings": [
+    "Both contraction modes pass962validtickroundtrips and960half-tie roundtrips. These exhaust all481validtenth-dB values and480half-tenth values through the actualSDKParam converter, with native float and public double-inverted normalized encodings.",
+    "Every85Thresholdrequest values across31capturedcases preserve the existing direct quantizer scalar. Both normalized encodings now map to the same direct-request result. No actual plugin/core was loaded by this review.",
+    "The 1million-point normalized sweep and33neighboring raw-float sweeps at each half tie are monotone. Endpoint clamps are unchanged. The native linear conversion matches the JUCE Threshold linear formula exactly in tested points.",
+    "Worst observed physical half-tie roundtrip error is3.05176e-6dB and worst scaled half deviation3.05176e-5tenths; tolerance is5.72205e-5tenths or5.72205e-6dB. The latter comfortably covers both fused/default and uncontracted arithmetic in the exhaustive half-tie set.",
+    "The bounded tie rule intentionally moves effective decision boundaries by at most5.72microdB. Real continuous requests inside that tiny band are indistinguishable from normalization error and receive the away-from-zero choice. This does not affect valid0.1dB ticks or endpoints.",
+    "Monotonicity follows structurally: on positive magnitude, the rule only extends the upper quantization bin slightly below its half-step boundary. Above the half step its result equals ordinary nearest. Restoring negative sign preserves ordering of the original nonpositive Threshold.",
+    "For the reusable VST3setter, declared linear ranges/centre-skew formula and enum/bypass mappings match processor.cpp. Public raw setters avoid formatted-text inversion; original physical requests remain unchanged for independent-core replay. No nudges, gain fitting, alignment, reset, plugin load or core load occur in normalization."
+  ],
+  "limitations": [
+    "This verifies float32 mapping and shared quantization behavior, not an actual native-binary or VST3 audio replay. Parent agents own full wrapper execution and final signed binary checks.",
+    "The tolerance is specific to Threshold width48dB and scaling10. Do not reuse its numeric bound for different parameter ranges without deriving the new conversion error.",
+    "No parent checkout or production file was edited. All files from this review stay in/tmp."
+  ]
+}

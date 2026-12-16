@@ -121,5 +121,40 @@ int main() {
         a=ar=input;process(whole,a,ar,17);
         for(int i=0;i<length;++i) if(std::abs(a[i]-b[i])>1e-6f) return 20;
     }
+    // Observed IDX Soft Threshold-to-zero behavior reaches dry smoothly;
+    // a rejected prototype retained attenuation then jumped at about 610 ms.
+    for(int block:{37,512}) {
+        constexpr int change=48033,total=change+48000;
+        focus::Dynamics neutral;neutral.prepare(48000);const int delay=neutral.latencySamples();
+        std::vector<float> input(total),left(total),right(total);
+        for(int i=0;i<total;++i)input[i]=.25f*float(std::sin(6.283185307179586*1200.*double(i)/48000.));
+        left=right=input;focus::Parameters controls;controls.auto_gain=false;controls.threshold=-24;controls.priority_on_off=false;
+        for(int at=0;at<total;) {
+            if(at==change)controls.threshold=0;
+            const int end=at<change?change:total,count=std::min(block,end-at);
+            inAudioCallback=true;neutral.process(left.data()+at,right.data()+at,count,controls);inAudioCallback=false;at+=count;
+        }
+        for(int i=change+16800;i<total;++i)if(std::abs(left[i]-input[i-delay])>2e-6f) {
+            std::cerr<<"Soft Threshold zero failed to settle to dry without a late gain jump\n";return 23;
+        }
+        for(int i=change+1;i<total;++i)if(std::abs(left[i]-left[i-1])>.045f) {
+            std::cerr<<"Soft Threshold zero produced a discontinuous transition\n";return 24;
+        }
+    }
+    // Effective Threshold ticks observed through IDX's public normalized API.
+    // Include the float normalization roundtrip used by the MPC/VST hosts.
+    for(const auto tick:std::array<std::array<float,2>,8>{{{{-.05f,-.1f}},{{-.15f,-.2f}},{{-.25f,-.3f}},{{-.35f,-.4f}},{{-.249f,-.2f}},{{-.251f,-.3f}},{{-48.1f,-48.f}},{{.1f,0.f}}}}) {
+        for(bool normalized:{false,true}) {
+            focus::Dynamics actual,expected;actual.prepare(48000);expected.prepare(48000);
+            constexpr int n=8192;std::vector<float> al(n),ar(n),el(n),er(n);
+            for(int i=0;i<n;++i)al[i]=ar[i]=el[i]=er[i]=.25f*float(std::sin(6.283185307179586*1200.*double(i)/48000.));
+            focus::Parameters a;a.auto_gain=false;a.priority_on_off=false;
+            a.threshold=normalized?-48.f+48.f*((tick[0]+48.f)/48.f):tick[0];auto e=a;e.threshold=tick[1];
+            inAudioCallback=true;actual.process(al.data(),ar.data(),n,a);expected.process(el.data(),er.data(),n,e);inAudioCallback=false;
+            for(int i=0;i<n;++i)if(al[i]!=el[i] || ar[i]!=er[i]) {
+                std::cerr<<"Observed Threshold tick differs after host normalization: "<<tick[0]<<"\n";return 25;
+            }
+        }
+    }
     std::cout<<"Spectral DSP controls, delay, limiting and variable-block tests passed\n";
 }

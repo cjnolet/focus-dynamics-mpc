@@ -13,18 +13,23 @@ State::ParameterLayout layout() {
         result.add(std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID{id, 1}, name, range, initial,
             juce::AudioParameterFloatAttributes()
-                .withStringFromValueFunction([suffix = juce::String(unit)](float value, int) {
+                .withStringFromValueFunction([suffix = juce::String(unit), thresholdParameter = juce::String(id) == "threshold"](float value, int) {
+                    if (thresholdParameter) value = focus::quantizeThresholdDb(value);
                     return juce::String(value, suffix == "ms" ? 2 : (suffix == "Hz" || suffix == "%" ? 0 : 1))
                          + " " + suffix;
                 })
-                .withValueFromStringFunction([](const juce::String& text) { return text.getFloatValue(); })));
+                .withValueFromStringFunction([thresholdParameter = juce::String(id) == "threshold"](const juce::String& text) {
+                    const auto value = text.getFloatValue();
+                    return thresholdParameter ? focus::quantizeThresholdDb(value) : value;
+                })));
     };
     auto choice = [&](const char* id, const char* name, juce::StringArray values, int initial) {
         result.add(std::make_unique<juce::AudioParameterChoice>(
             juce::ParameterID{id, 1}, name, values, initial));
     };
     result.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"bypass", 1}, "Bypass", false));
-    continuous("threshold", "Threshold", -48, 0, .1f, 0, "dB");
+    // Quantize the effective Threshold in the shared DSP so every host uses the same tie rule.
+    continuous("threshold", "Threshold", -48, 0, 0.f, 0, "dB");
     choice("auto_gain", "Auto Gain", {"Manual ", "Auto "}, 1);
     continuous("output", "Output", -30, 24, .1f, 0, "dB");
     continuous("speed", "Speed", 1, 400, .01f, 10, "ms", 10);

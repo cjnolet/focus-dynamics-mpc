@@ -1,0 +1,367 @@
+{
+  "status": "Research analyticgenerator independently improves both new frequencyholdouts; no production change or sonicidentity claim.",
+  "baseline_version": "0.3.0",
+  "frozen_candidate": {
+    "frozen_utc": "2026-12-16T03:57:37.586534+00:00",
+    "parameters": [
+      802.6512476368179,
+      0.5756502318469995,
+      0.24510889404192926,
+      4.0,
+      1.6661001324296527
+    ],
+    "parameters_order": [
+      "anchor_band9_hz",
+      "spacing_octaves",
+      "sinh_width",
+      "rational_power",
+      "denominator_exponent"
+    ],
+    "axis": "sinh(log_ratio) = (f/fc \u2212 fc/f)/2",
+    "underlying_profile": "h = (1 + abs(x/width)^power)^(-denominator_exponent)",
+    "normalization": "All18bands h_i / sum_j h_j; endpointfirst/last set1 outsidefirst/lastcenter.",
+    "sample_rate": 48000,
+    "kernel_samples": 2048,
+    "dense_multiplier": 32,
+    "linear_lags": [
+      -1023,
+      1024
+    ],
+    "window": "Kaiser beta3, I0(3 sqrt(1-(2lag/N)^2))/I0(3)",
+    "reference_parameters_sha256": "82298959a176166354a0863f883471ef4445eec0dc77bbce116c4d9b2ed2640e",
+    "window_diagnostics_sha256": "2180a82e7807810b910a6abc3033bb8e0c5da4a79d5056700f5724aeb83e5919",
+    "new_frequency_holdouts_hz": [
+      360,
+      8750
+    ],
+    "no_refitting_permitted": true
+  },
+  "frozen_candidate_sha256": "dfead141a1bc5dd34cf040b8493bc9f7e15aefe70abcfd02f8b0cf51d57122e8",
+  "method": "Independentcarrier ladder c+K/A only calibrates measured pump gain. Recover actualband h=halo*(1\u2212c)/(G\u22121), compare absolutephysical2048tapkernel with frozenanalyticmodels. Noamplitudescalar,timealignment,phaserealignment or perbandgainfit.",
+  "aggregate_static_kernel_comparisons": [
+    {
+      "pump_hz": 240,
+      "role": "window_selection_diagnostic",
+      "rational_kaiser_absolute_kernel_error": 0.005242434931175427,
+      "old_frozen_gaussian_absolute_kernel_error": 0.006416906080506724
+    },
+    {
+      "pump_hz": 360,
+      "role": "untouched_new_frequency_holdout",
+      "rational_kaiser_absolute_kernel_error": 0.0017322579996829626,
+      "old_frozen_gaussian_absolute_kernel_error": 0.005035327042740143
+    },
+    {
+      "pump_hz": 1200,
+      "role": "analytic_shape_training",
+      "rational_kaiser_absolute_kernel_error": 0.0015218468072465908,
+      "old_frozen_gaussian_absolute_kernel_error": 0.012311002927974508
+    },
+    {
+      "pump_hz": 6000,
+      "role": "analytic_shape_training",
+      "rational_kaiser_absolute_kernel_error": 0.0015529321149496279,
+      "old_frozen_gaussian_absolute_kernel_error": 0.018246339757019878
+    },
+    {
+      "pump_hz": 8750,
+      "role": "untouched_new_frequency_holdout",
+      "rational_kaiser_absolute_kernel_error": 0.001557100395736698,
+      "old_frozen_gaussian_absolute_kernel_error": 0.018996667758805735
+    }
+  ],
+  "new_band_details": [
+    {
+      "pump_hz": 360,
+      "band_index": 7,
+      "independent_carrier_calibration": {
+        "c": 0.05710223422729742,
+        "K": 0.08625779368323352,
+        "Wcarrier": 0.9428977657727026,
+        "linear_ladder_gain_rmse": 6.750468232635306e-07,
+        "linear_ladder_gain_peak_error": 1.1628958895837371e-06,
+        "levels": [
+          {
+            "amplitude": 0.003,
+            "gain_mean_real": 1.0000000016258686,
+            "gain_imaginary_rms": 1.1872599490127283e-08,
+            "gain_real_rms_ripple": 2.1502339074458784e-08
+          },
+          {
+            "amplitude": 0.0625,
+            "gain_mean_real": 1.000000004012128,
+            "gain_imaginary_rms": 1.8979408413996854e-08,
+            "gain_real_rms_ripple": 1.9833786368440507e-08
+          },
+          {
+            "amplitude": 0.125,
+            "gain_mean_real": 0.747165094702293,
+            "gain_imaginary_rms": 7.055697614408033e-07,
+            "gain_real_rms_ripple": 0.003571418763200645
+          },
+          {
+            "amplitude": 0.1875,
+            "gain_mean_real": 0.5171426376419866,
+            "gain_imaginary_rms": 1.3460530145845467e-06,
+            "gain_real_rms_ripple": 0.002380925425731536
+          },
+          {
+            "amplitude": 0.25,
+            "gain_mean_real": 0.4021339384409511,
+            "gain_imaginary_rms": 1.6840461902817246e-06,
+            "gain_real_rms_ripple": 0.001785719006522495
+          },
+          {
+            "amplitude": 0.375,
+            "gain_mean_real": 0.287122644337731,
+            "gain_imaginary_rms": 1.998246418842742e-06,
+            "gain_real_rms_ripple": 0.0011904664372763085
+          },
+          {
+            "amplitude": 0.5,
+            "gain_mean_real": 0.22961831704466307,
+            "gain_imaginary_rms": 2.188094417028057e-06,
+            "gain_real_rms_ripple": 0.00089290451208372
+          }
+        ],
+        "gain_wave_fold_real_residual_rms": 3.260146145784108e-07,
+        "max_output_peak": 0.30386435985565186,
+        "calibration_level_window_seconds_before_segment_end": [
+          0.6,
+          0.2
+        ],
+        "gain_fold_window_seconds_before_file_end": [
+          1.0,
+          0.6
+        ],
+        "recalibration_script_sha256": "f4d769a7e1f7e33cf65221649c3bfdcfedd071d65144e809ab4004f06a3afbc3",
+        "window_note": "Interior windows exclude state-transition lookahead and hostcompensated filetail; no raw audio or shapeparameters changed."
+      },
+      "carrier_recovery_relative_error": 2.0773894443424063e-06,
+      "carrier_recovered_real": 0.942897399511196,
+      "carrier_recovered_imaginary": 1.924218341425457e-06,
+      "phase_kernel_relative_rms_difference": 2.6684472009247155e-05,
+      "phase_kernel_max_tap_difference": 1.5467794624410454e-07,
+      "phases": [
+        {
+          "phase_samples": 0,
+          "manifest_sha256": "7935d8d7f19069ca4275b17623da0ff3c67c03266e170d321b3a692143b5561b",
+          "quality": {
+            "mid_output_relative_rms_error": 8.512804514031897e-08,
+            "mid_output_max_error": 1.0058283805847168e-07,
+            "max_output_peak": 0.5
+          },
+          "hop_kernel_relative_rms_variation_max": 5.637745556572443e-05,
+          "outside_2048_support_peak": 2.7959281244284636e-07,
+          "outside_2048_support_energy_fraction": 3.481322440109458e-10
+        },
+        {
+          "phase_samples": 100,
+          "manifest_sha256": "631e0510ec5ed9922473679eb6e385a83a6d091cf7dbc1533cadd8c2af26a3ce",
+          "quality": {
+            "mid_output_relative_rms_error": 8.762558041945317e-08,
+            "mid_output_max_error": 1.043081283569336e-07,
+            "max_output_peak": 0.5
+          },
+          "hop_kernel_relative_rms_variation_max": 5.4642903143054717e-05,
+          "outside_2048_support_peak": 3.160614911379968e-07,
+          "outside_2048_support_energy_fraction": 3.4207912967623404e-10
+        }
+      ],
+      "models": {
+        "frozen_rational_sinh_kaiser3": {
+          "absolute_kernel_relative_rms": 0.0017322579996829626,
+          "maximum_tap_error": 6.675880394942969e-06,
+          "spectral_mask_peak_error": 0.0023432341084741277,
+          "carrier_prediction_real": 0.9420766333892031,
+          "per_phase_absolute_kernel_errors": [
+            0.0017317626306585703,
+            0.0017328450886202793
+          ]
+        },
+        "old_frozen_gaussian_discrete": {
+          "absolute_kernel_relative_rms": 0.005035327042740143,
+          "maximum_tap_error": 1.9559237297347455e-05,
+          "spectral_mask_peak_error": 0.006123629411429286,
+          "carrier_prediction_real": 0.9447369168600928,
+          "per_phase_absolute_kernel_errors": [
+            0.005033683128655931,
+            0.005037002020245228
+          ]
+        },
+        "old_frozen_gaussian_densecrop": {
+          "absolute_kernel_relative_rms": 0.005071848747153705,
+          "maximum_tap_error": 1.9673162649680507e-05,
+          "spectral_mask_peak_error": 0.006043532994251408,
+          "carrier_prediction_real": 0.9443675924078988,
+          "per_phase_absolute_kernel_errors": [
+            0.0050701693948378935,
+            0.005073558915805764
+          ]
+        }
+      }
+    },
+    {
+      "pump_hz": 8750,
+      "band_index": 15,
+      "independent_carrier_calibration": {
+        "c": 0.05092678817909287,
+        "K": 0.0862573449243801,
+        "Wcarrier": 0.9490732118209071,
+        "linear_ladder_gain_rmse": 4.808194137516501e-07,
+        "linear_ladder_gain_peak_error": 8.23518146453317e-07,
+        "levels": [
+          {
+            "amplitude": 0.003,
+            "gain_mean_real": 0.9999999930851963,
+            "gain_imaginary_rms": 1.0893735812615929e-08,
+            "gain_real_rms_ripple": 2.0188188297882905e-08
+          },
+          {
+            "amplitude": 0.0625,
+            "gain_mean_real": 0.9999999945247229,
+            "gain_imaginary_rms": 1.7328980023623282e-08,
+            "gain_real_rms_ripple": 2.2261871939995207e-08
+          },
+          {
+            "amplitude": 0.125,
+            "gain_mean_real": 0.7409859195828626,
+            "gain_imaginary_rms": 4.6523878617896454e-08,
+            "gain_real_rms_ripple": 0.00022581776820083452
+          },
+          {
+            "amplitude": 0.1875,
+            "gain_mean_real": 0.5109651375909736,
+            "gain_imaginary_rms": 9.843235514188909e-08,
+            "gain_real_rms_ripple": 0.00015053905697195842
+          },
+          {
+            "amplitude": 0.25,
+            "gain_mean_real": 0.39595651588554354,
+            "gain_imaginary_rms": 1.3620936138433446e-07,
+            "gain_real_rms_ripple": 0.00011286060476132365
+          },
+          {
+            "amplitude": 0.375,
+            "gain_mean_real": 0.2809461001294882,
+            "gain_imaginary_rms": 2.6015578268901574e-07,
+            "gain_real_rms_ripple": 7.530987224237985e-05
+          },
+          {
+            "amplitude": 0.5,
+            "gain_mean_real": 0.2234418560429587,
+            "gain_imaginary_rms": 3.2207601883805476e-07,
+            "gain_real_rms_ripple": 5.645250953064878e-05
+          }
+        ],
+        "gain_wave_fold_real_residual_rms": 2.7624595614335175e-07,
+        "max_output_peak": 0.2872636914253235,
+        "calibration_level_window_seconds_before_segment_end": [
+          0.6,
+          0.2
+        ],
+        "gain_fold_window_seconds_before_file_end": [
+          1.0,
+          0.6
+        ],
+        "recalibration_script_sha256": "f4d769a7e1f7e33cf65221649c3bfdcfedd071d65144e809ab4004f06a3afbc3",
+        "window_note": "Interior windows exclude state-transition lookahead and hostcompensated filetail; no raw audio or shapeparameters changed."
+      },
+      "carrier_recovery_relative_error": 1.0615547938174994e-07,
+      "carrier_recovered_real": 0.9490731282544385,
+      "carrier_recovered_imaginary": -5.627673726353979e-08,
+      "phase_kernel_relative_rms_difference": 2.3866495515766096e-06,
+      "phase_kernel_max_tap_difference": 9.419948054489174e-08,
+      "phases": [
+        {
+          "phase_samples": 0,
+          "manifest_sha256": "3f874817973d72e948abc502ccb0c68a838c62226f4c5ac4fe3e4eae726e3def",
+          "quality": {
+            "mid_output_relative_rms_error": 5.077910918929465e-08,
+            "mid_output_max_error": 8.940696716308594e-08,
+            "max_output_peak": 0.5
+          },
+          "hop_kernel_relative_rms_variation_max": 7.70402135533767e-06,
+          "outside_2048_support_peak": 0.0,
+          "outside_2048_support_energy_fraction": 0.0
+        },
+        {
+          "phase_samples": 48,
+          "manifest_sha256": "f1a5158c5099b8f341dafead96ba926c6772efdb8dff770874ee8c7c096a12a7",
+          "quality": {
+            "mid_output_relative_rms_error": 8.93830747426302e-08,
+            "mid_output_max_error": 1.0803341865539551e-07,
+            "max_output_peak": 0.5
+          },
+          "hop_kernel_relative_rms_variation_max": 7.352090542571741e-06,
+          "outside_2048_support_peak": 2.428199609233555e-08,
+          "outside_2048_support_energy_fraction": 1.5098630336434985e-12
+        }
+      ],
+      "models": {
+        "frozen_rational_sinh_kaiser3": {
+          "absolute_kernel_relative_rms": 0.001557100395736698,
+          "maximum_tap_error": 0.00011289347808423819,
+          "spectral_mask_peak_error": 0.0021705977428958887,
+          "carrier_prediction_real": 0.9488360621446086,
+          "per_phase_absolute_kernel_errors": [
+            0.0015570498342218552,
+            0.001557151868097324
+          ]
+        },
+        "old_frozen_gaussian_discrete": {
+          "absolute_kernel_relative_rms": 0.018996667758805735,
+          "maximum_tap_error": 0.0022748233157352526,
+          "spectral_mask_peak_error": 0.01794383035011411,
+          "carrier_prediction_real": 0.9667568405961688,
+          "per_phase_absolute_kernel_errors": [
+            0.018996640485541134,
+            0.018996695106799626
+          ]
+        },
+        "old_frozen_gaussian_densecrop": {
+          "absolute_kernel_relative_rms": 0.018996668438926046,
+          "maximum_tap_error": 0.002274823359328021,
+          "spectral_mask_peak_error": 0.017943840685722252,
+          "carrier_prediction_real": 0.9667568925799248,
+          "per_phase_absolute_kernel_errors": [
+            0.018996641165725248,
+            0.018996695786856126
+          ]
+        }
+      }
+    }
+  ],
+  "candidate_improves_both_new_bands": true,
+  "limitations": [
+    "These are absolute isolatedband kernel checks, not wholeplugin audio null tests.",
+    "The1200/6000 shapes selected analyticparameters;240Hz selected the diagnostic Kaiserwindow. Only360/8750 are untouched new frequencyholdouts.",
+    "The remaining~0.15\u20130.17percent isolatedkernel error is above observed phaseconsistency error, so the exact original generator is still unidentified.",
+    "Carrier c/K are independent measurement calibrations, not new fitted shape or windowparameters.",
+    "Normalized18band formula and fixed endpoint handling require testing across remaining bands/rates and programmaterial before any production use.",
+    "No capturedtap array, complexreferencemask, or densecoefficienttable is included here or copied into production.",
+    "Rawcaptures and recoveredtargets remain private in /tmp/focus-final-generator-holdout-20261215; only numericalaggregate/scripts are archived to ignored measurements.",
+    "Production DSP, Git state, installedplugins, and MPCdevices were untouched."
+  ],
+  "source_sha256": {
+    "validate_final_generator_holdout.py": "c41b88faab2a86cc03699b36f843a40344301aeaffdc1c80887b0a6de2b1bc37",
+    "summarize_final_generator.py": "280bf6a8ffe2d99a8daddf05fe9c717a9152f28df783b01e63dac01954badf78",
+    "recalibrate_final_carrier.py": "f4d769a7e1f7e33cf65221649c3bfdcfedd071d65144e809ab4004f06a3afbc3",
+    "capture_final_generator_holdout.py": "a2201378badabe95fdaf3af1d94d49f7d072c26d24fe9459707da778340f776b"
+  },
+  "preparation_helper": {
+    "filename": "frozen_analytic_synthesis.hpp",
+    "sha256": "67c016acad19b580e6f9e89c5490da2e2e22544fcba1e222c427d6995a10f14c",
+    "verification": {
+      "header_sha256": "67c016acad19b580e6f9e89c5490da2e2e22544fcba1e222c427d6995a10f14c",
+      "frozen_candidate_sha256": "dfead141a1bc5dd34cf040b8493bc9f7e15aefe70abcfd02f8b0cf51d57122e8",
+      "sample_rate": 48000,
+      "physical_size": 2048,
+      "dense_size": 65536,
+      "maximum_cpp_python_weight_error": 6.661338147750939e-16,
+      "maximum_cpp_python_window_error": 8.881784197001252e-16,
+      "maximum_derived_kernel_tap_error": 5.551115123125783e-17,
+      "maximum_partition_error": 6.661338147750939e-16
+    }
+  }
+}

@@ -7,7 +7,6 @@
 int main(int argc,char** argv) {
  try {
   focus::Parameters p;
-  focus::Calibration calibration;
   float sampleRate=48000.f;
   auto boolean=[](const std::string& v) {
    if(v=="true" || v=="1") return true;
@@ -52,15 +51,12 @@ int main(int argc,char** argv) {
     else if(value=="Off ") p.priority_on_off=false;
     else throw std::invalid_argument("Expected IDX priority_on_off enum");
    }
-   else if(key=="--calibration-ratio") calibration.ratio=number(value);
-   else if(key=="--calibration-threshold-offset") calibration.threshold_offset=number(value);
-   else if(key=="--calibration-release-multiplier") calibration.release_multiplier=number(value);
-   else if(key=="--calibration-knee-width") calibration.knee_width=number(value);
+   else if(key.rfind("--calibration-",0)==0) throw std::invalid_argument("Legacy calibration flags require an archived pre-0.4 renderer");
    else throw std::invalid_argument("Unknown parameter: "+key);
   }
   std::ios::sync_with_stdio(false);
   std::cin.tie(nullptr);
-  focus::Dynamics d; d.prepare(sampleRate); d.setCalibration(calibration);
+  focus::Dynamics d; d.prepare(sampleRate);
   constexpr std::size_t blockSize=512;
   std::array<float,blockSize*2> interleaved{};
   std::array<float,blockSize> left{},right{};

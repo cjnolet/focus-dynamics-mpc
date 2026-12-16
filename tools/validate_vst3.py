@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from pedalboard import load_plugin
+from vst3_controls import set_controls_precisely
 from scipy.signal import resample_poly
 from compare import AUDIO_KEYS, DEFAULTS, SR, candidate, read, settings
 
@@ -29,13 +30,9 @@ for controls in [DEFAULTS, settings(Path('tools/settings/idx-soft-threshold24.js
             plugin = load_plugin(str(args.plugin.resolve()))
             if set(plugin.parameters) != AUDIO_KEYS:
                 raise AssertionError((set(plugin.parameters), AUDIO_KEYS))
-            for key, value in controls.items():
-                setattr(plugin, key, value)
-                actual = getattr(plugin, key)
-                if isinstance(value, (float, int)) and not isinstance(value, bool):
-                    assert abs(actual - value) < .05, (key, actual, value)
-                else:
-                    assert actual == value, (key, actual, value)
+            readback = set_controls_precisely(plugin, controls)
+            if readback['issues']:
+                raise AssertionError(readback['issues'])
             state = plugin.raw_state
             plugin.threshold = -6
             plugin.raw_state = state

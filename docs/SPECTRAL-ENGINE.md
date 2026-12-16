@@ -1,6 +1,6 @@
 # Spectral engine 0.2.4
 
-This spectral algorithm is retained in the [0.3.0 gain-control preview](GAIN-CONTROLS-0.3.0.md), which corrects wet gain, Mix and automation without replacing the filterbank.
+This is the historical WOLA bank retained through 0.3.0. The [0.4 structural engine](STRUCTURAL-ENGINE-0.4.0.md) replaces it. Results below remain the 0.2.4 baseline.
 
 FOCUS remains an approximation of the installed Waves IDX Intelligent Dynamics Stereo. With identical silent initialization, mean relative waveform RMS error across the original 208 active clips is **0.04776**, down from **0.05108 in 0.2.3** and **0.13176 in 0.2.2**. This is **6.5% lower than 0.2.3 and 63.8% lower than 0.2.2**, not a perceptual similarity percentage. The strict gate still **fails 206 of 248 comparisons**; sonic identity is not established.
 
@@ -10,7 +10,7 @@ Fresh steady grids support a resonant EQ magnitude model for Low-Shelf and High-
 
 Bell retains its 0.2.3 calculation: all **388 checked Bell renders are bit-identical**. Tilt still pivots at 1 kHz independently of Priority Frequency. All 99 control invariants pass, including reciprocal shelves with simultaneous Tilt. The limiter, detector timing, windows, parameter order/IDs and latency are unchanged by this version.
 
-The training grid has 608 steady observations across frequencies, levels, shapes and neutral thresholds. Six fresh isolated-tone checks agree with grid tails within 6.7e-7 relative RMS. A broader Bell+shelf experiment improved overall scores but regressed alternate-frequency Bell cases; that Bell change was deferred. Existing validation informed choosing shelves only, with no further coefficient fitting. The [research note](PRIORITY-STRUCTURE-RESEARCH.md) records the model and provenance.
+The training grid has 608 steady observations across frequencies, levels, shapes and neutral thresholds. Six fresh isolated-tone checks agree with grid tails within 6.7 e-7 relative RMS. A broader Bell+shelf experiment improved overall scores but regressed alternate-frequency Bell cases; that Bell change was deferred. Existing validation informed choosing shelves only, with no further coefficient fitting. The [research note](PRIORITY-STRUCTURE-RESEARCH.md) records the model and provenance.
 
 ## Validation and regressions
 

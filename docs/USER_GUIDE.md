@@ -5,7 +5,7 @@ FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and
 | IDX control / JSON key | Range / choices | Default |
 |---|---|---|
 | Bypass / `bypass` | false, true | false |
-| Threshold / `threshold` | -48 to 0 dB | 0 dB |
+| Threshold / `threshold` | -48 to 0 dB, effective 0.1 dB ticks | 0 dB |
 | Auto Gain / `auto_gain` | `Manual `, `Auto ` | `Auto ` |
 | Output / `output` | -30 to +24 dB | 0 dB |
 | Speed / `speed` | 1 to 400 ms | 10 ms |
@@ -29,4 +29,6 @@ The previous Amount, Input and Delta controls have been removed from the public 
 
 See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
 
-The 0.3.0 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the gain-control report](GAIN-CONTROLS-0.3.0.md) for measured improvements and remaining differences.
+The 0.4.0 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the structural report](STRUCTURAL-ENGINE-0.4.0.md) for measured improvements and remaining differences.
+
+The structural detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix have measured smoothing; a near-zero gain-range limit returns Threshold smoothly to no attenuation. Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.

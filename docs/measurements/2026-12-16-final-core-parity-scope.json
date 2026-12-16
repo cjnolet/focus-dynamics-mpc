@@ -1,0 +1,212 @@
+{
+  "root_source_sha256": "78bcb88dcf0b8a6a00c0eebea44644211b27ffd31d97e881e0799034e755b00b",
+  "root_library_sha256": "597b7c7c37ba463fd942b3ddc7e1fa227310fd924039aa8c4db55c18744dc843",
+  "private_source_sha256": "dc397e5fdfcf2db30faf10d8168520aa807d7d6c4a600badad9111051477f5a2",
+  "all31_audio_bit_identical": true,
+  "parity_cases": [
+    {
+      "dataset": "original",
+      "name": "threshold",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "original",
+      "name": "speed",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "original",
+      "name": "knee",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "holdout",
+      "name": "mixed44100",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "holdout",
+      "name": "knee48000",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "holdout",
+      "name": "mixed96000",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "zero-threshold",
+      "name": "Soft",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "zero-threshold",
+      "name": "Hard",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-6",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-5",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-4.5",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-4",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-3",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-2",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-1",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-0.5",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t-0.1",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "near-zero-static",
+      "name": "t0",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "low_static",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "high_static",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "mid_static",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "rise_from6",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "rise_from12",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "neutral-discriminators",
+      "name": "high_rise24",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.05",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.15",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.2",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.3",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.35",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.249",
+      "bit_identical_to_private_dc397": true
+    },
+    {
+      "dataset": "threshold-precision",
+      "name": "t-0.251",
+      "bit_identical_to_private_dc397": true
+    }
+  ],
+  "range_checks": [
+    {
+      "parameter": "threshold",
+      "value": -100.0,
+      "bound": -48.0,
+      "bit_identical_after_clamp": true
+    },
+    {
+      "parameter": "threshold",
+      "value": -48.05,
+      "bound": -48.0,
+      "bit_identical_after_clamp": true
+    },
+    {
+      "parameter": "threshold",
+      "value": 0.05,
+      "bound": 0.0,
+      "bit_identical_after_clamp": true
+    },
+    {
+      "parameter": "threshold",
+      "value": 100.0,
+      "bound": 0.0,
+      "bit_identical_after_clamp": true
+    },
+    {
+      "parameter": "speed",
+      "value": -1.0,
+      "bound": 1.0,
+      "bit_identical_after_clamp": true
+    },
+    {
+      "parameter": "speed",
+      "value": 1000.0,
+      "bound": 400.0,
+      "bit_identical_after_clamp": true
+    }
+  ],
+  "curve_lookup_scope": {
+    "legal_grid_cases": 27027,
+    "minimum_curve_db": -32.77750103579715,
+    "maximum_curve_db": 18.907481755134533,
+    "lookup_db_range": [
+      -120,
+      60
+    ],
+    "no_observed_clipping": true,
+    "scope": "Priority/Tiltlegalcornersplus1001frequenciespercombination;finitegriddoesnotproveallreals."
+  }
+}

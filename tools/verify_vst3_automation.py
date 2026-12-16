@@ -14,8 +14,10 @@ from pedalboard import load_plugin
 
 if __package__:
     from .core_host import Core, DEFAULTS
+    from .vst3_controls import set_controls_precisely
 else:
     from core_host import Core, DEFAULTS
+    from vst3_controls import set_controls_precisely
 
 
 def digest(path):
@@ -37,16 +39,9 @@ def source_hashes(root):
 
 
 def assign(plugin, controls):
-    if set(plugin.parameters) != set(DEFAULTS):
-        raise ValueError('VST3 parameter keys differ from the twelve IDX audio controls')
-    for key, value in controls.items():
-        setattr(plugin, key, value)
-        actual = getattr(plugin, key)
-        if isinstance(value, (int, float)) and not isinstance(value, bool):
-            if abs(float(actual) - value) > .05:
-                raise ValueError((key, value, actual))
-        elif actual != value:
-            raise ValueError((key, value, actual))
+    assignment = set_controls_precisely(plugin, controls)
+    if assignment['issues']:
+        raise ValueError(assignment['issues'])
 
 
 def metrics(actual, expected):
@@ -186,6 +181,7 @@ def main():
         'source_files_sha256': before_sources, 'core_library_sha256': library_hash,
         'verifier_sha256': digest(Path(__file__)),
         'core_host_sha256': digest(Path(__file__).with_name('core_host.py')),
+        'vst3_controls_sha256': digest(Path(__file__).with_name('vst3_controls.py')),
         'rows': rows, 'buffer_boundary_checks': boundaries,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)

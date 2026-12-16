@@ -13,7 +13,7 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=300; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=400; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.latencySamples=focus::Dynamics::latencyForSampleRate(44100.f);
         info.tailSamples=2*info.latencySamples;
         return info;
@@ -39,6 +39,11 @@ public:
         addProgram("Gentle Control",{0,-12,1,20,1,0,0,100,1000,0,1,0,0});
         addProgram("Bus Focus",{0,-24,1,10,1,0,0,75,1000,0,1,0,0});
         addProgram("Fast Hard",{0,-18,1,3,0,0,0,100,1000,0,1,0,0});
+    }
+    bool formatValue(int index,float plain,std::string& out) override {
+        if(index!=Threshold)return false;
+        out=param(index).display(focus::quantizeThresholdDb(plain));
+        return true;
     }
     void prepare(double sampleRate,int) override {
         rate=static_cast<float>(sampleRate); dsp.prepare(rate);
