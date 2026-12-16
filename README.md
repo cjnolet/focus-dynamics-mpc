@@ -8,6 +8,7 @@ FreqHeads branding, native UID `FQsg`, all parameter IDs/order, four native prog
 
 - [Current engine, latency measurements and limits](docs/LOW-LATENCY-0.5.0.md)
 - [Independent fresh validation](docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md)
+- [Extended parameter audit and rejected candidates](docs/LIVE-PARAMETER-AUDIT-2026-12-16.md)
 - [Controls](docs/USER_GUIDE.md), [behavior acceptance](docs/BEHAVIOR-ACCEPTANCE.md), [build/test](docs/BUILD.md), [installation](docs/INSTALL.md)
 
 The causal core, actual native wrapper and signed VST3 have zero reported/measured fixed latency in the tested configurations. Frequency-dependent filter phase and dynamics attack/release remain measurable; they are separate from common signal delay. Audio-interface/MPC roundtrip latency and physical MPC CPU performance have not been measured. No hardware installation occurred.

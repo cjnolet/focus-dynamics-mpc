@@ -55,3 +55,16 @@ Generate procedural wrapper inputs with `python tools/compare.py generate`, then
 `tools/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
 
 The renderer accepts the twelve named physical controls and emits interleaved stereo float32. It reports zero processing latency in the new engine; there is no latency-removal buffer in its Live path. See [the independent validation](LIVE-INDEPENDENT-VALIDATION-0.5.0.md) for the prospective reference protocol and retained failures.
+
+
+`tools/verify_vst3_adjustments.py` supports the local parameter-change plans, including every event, cold and late window. It opens only FOCUS and requires a fresh report path so existing captures cannot be overwritten:
+
+```sh
+python tools/verify_vst3_adjustments.py --source-root . \
+  --plan /local/HOLDOUT-FREEZE.json --run /local/RUN.json \
+  --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
+  --core-library build/libfocus_automation_core.dylib \
+  --report build/live-adjustment-replay.json
+```
+
+Use `--expected-binary-sha256` and `--expected-core-sha256` to pin the compiled artifacts. `--prediction-key` additionally requires bit-exact core replay of that plan's frozen prediction. Leave it out when the plan has no prediction entries. Failures and missing windows stay in the scalar report; a failed gate returns a nonzero exit status. Reference arrays are local inputs and are not distributed.

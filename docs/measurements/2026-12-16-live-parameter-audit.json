@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "scope": "Sanitized scalar ledger. Reference PCM, impulses, dense responses, coefficient arrays and local reference paths are excluded. Development results and prospectively frozen validation are identified separately.",
+  "reference": "Installed Waves IDX LIVE Intelligent Dynamics Stereo, WaveShell VST3 15.5",
+  "production": {
+    "version": "0.5.0",
+    "commit": "206d847a3318a04ce22c4cbd5295ff137381d2f6",
+    "DSP_promoted": false,
+    "full_sonic_identity": false,
+    "added_audio_latency_samples": 0
+  },
+  "protocol": {
+    "original_physical_controls": true,
+    "sample_exact_events": true,
+    "per_case_time_alignment": false,
+    "per_case_gain_fit": false,
+    "reference_audio_published": false,
+    "development_reference_streams": 14,
+    "prospective_validation_reference_streams": 20,
+    "new_reference_streams_total": 34,
+    "new_reference_latency_readbacks_total": 498,
+    "nonzero_new_reference_latency_readbacks": 0
+  },
+  "trials": [
+    {
+      "hypothesis": "Residual DF1 without per-edge unity erasure",
+      "stage": "First prospective unseen eight-stream validation",
+      "status": "FAIL",
+      "counts": {
+        "streams": 8,
+        "baseline_full_strict": 0,
+        "candidate_full_strict": 0,
+        "baseline_scored_subwindow_strict": 16,
+        "candidate_preserves_baseline_strict_subwindows": 13,
+        "strict_subwindows_lost": 3
+      },
+      "strict_subwindow_losses": 3,
+      "individual_full_or_post200ms_bound_failures": 0,
+      "reason": "Loses three previously strict near-neutral Priority windows at the same event (5, 20 and 200 ms). Aggregate and continuity improvements do not override those losses.",
+      "fullstream_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.2843431096256218,
+          "peak_error": 0.17671293951570988
+        },
+        "noidentity": {
+          "relative_rms": 0.04362386514866176,
+          "peak_error": 0.03662114343023859
+        }
+      }
+    },
+    {
+      "hypothesis": "20 ms per-band dB curve ramp on residual DF1",
+      "stage": "Same first prospective unseen eight-stream validation",
+      "status": "FAIL",
+      "counts": {
+        "streams": 8,
+        "baseline_full_strict": 0,
+        "candidate_full_strict": 0,
+        "baseline_scored_subwindow_strict": 16,
+        "candidate_preserves_baseline_strict_subwindows": 13,
+        "strict_subwindows_lost": 3
+      },
+      "unique_individual_post200ms_windows_failed": 3,
+      "strict_subwindow_losses_against_original_baseline": 3,
+      "reason": "Retains the same three strict losses and adds three material post-200 ms regressions.",
+      "target_post200ms_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.34395798575617315,
+          "peak_error": 0.05960508934232941
+        },
+        "noidentity": {
+          "relative_rms": 0.06320683314292631,
+          "peak_error": 0.01749072121984446
+        },
+        "db20ms": {
+          "relative_rms": 0.030917358203234654,
+          "peak_error": 0.004252798148728389
+        }
+      },
+      "fullstream_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.2843431096256218,
+          "peak_error": 0.17671293951570988
+        },
+        "noidentity": {
+          "relative_rms": 0.04362386514866176,
+          "peak_error": 0.03662114343023859
+        },
+        "db20ms": {
+          "relative_rms": 0.03762020833074477,
+          "peak_error": 0.02854316495358944
+        }
+      }
+    },
+    {
+      "hypothesis": "Amplitude or dB curve ramps with the original DF1 unity policy restored",
+      "stage": "Development only after the first failed validation; no new acceptance claim",
+      "status": "REJECTED",
+      "development_streams": 69,
+      "strict_windows_lost_each_variant": 3,
+      "post200ms_regression_records_by_variant": {
+        "db20ms": 4,
+        "amplitude20ms": 3
+      },
+      "reason": "Restoring the original state policy does not remove near-neutral strict losses; the existing large frequency/enable failure worsens."
+    },
+    {
+      "hypothesis": "TPT audio shelf realization",
+      "stage": "Development only, 69 previously observed streams",
+      "status": "REJECTED",
+      "baseline_full_strict": 20,
+      "candidate_full_strict": 21,
+      "lost_strict_windows": 0,
+      "material_regression_records": 223,
+      "fullstream_RMS_improved": 5,
+      "fullstream_RMS_worsened": 44,
+      "fullstream_bitexact": 20,
+      "mean_relative_RMS_excluding_known_baseline_outlier": {
+        "baseline": 0.06483253351281931,
+        "candidate": 0.0688061352205448
+      },
+      "reason": "Strong conditioned DC improvement does not generalize; the mean improvement over all 69 streams is dominated by one large baseline outlier. Static math, sanitizers and zero-latency tests pass."
+    },
+    {
+      "hypothesis": "Double precision fallback only when the float sixth-root rounds a non-unity input to exactly one",
+      "stage": "Development only, 69 previously observed streams",
+      "status": "REJECTED",
+      "lost_strict_windows": 0,
+      "material_fullstream_regressions": 1,
+      "cold_failure": {
+        "case": "heldout-active-06-priority-shape-events-r48000",
+        "baseline_relative_RMS": 0.00024786152780311186,
+        "candidate_relative_RMS": 0.21912362532995996,
+        "baseline_peak_error": 0.0006514787673950195,
+        "candidate_peak_error": 0.35950653068721294
+      },
+      "reason": "The numerical fallback is mathematically sound but causes a large cold-start waveform regression; passing later event windows is insufficient."
+    },
+    {
+      "hypothesis": "Residual DF1 with residual clearing only when all 16 band gains equal one",
+      "stage": "Development only, 69 previously observed streams",
+      "status": "SUPPORTED FOR FRESH RESEARCH, NOT RELEASED",
+      "baseline_full_strict": 20,
+      "baseline_event_strict": 36,
+      "all_prior_strict_preserved": true,
+      "candidate_full_strict": 21,
+      "known_material_regression_events": 1,
+      "known_material_regression_nested_windows": 3,
+      "reason": "Broader development results justify independent testing, with a retained known Priority-toggle peak regression."
+    },
+    {
+      "hypothesis": "Same immutable global-neutral residual candidate",
+      "stage": "Second prospective unseen eight-stream validation",
+      "status": "FAIL",
+      "counts": {
+        "streams": 8,
+        "baseline_full_strict": 0,
+        "candidate_full_strict": 0,
+        "baseline_scored_subwindow_strict": 19,
+        "candidate_preserves_baseline_strict_subwindows": 19,
+        "strict_subwindows_lost": 0
+      },
+      "prospective_gate_groups_passed": 4,
+      "prospective_gate_groups_failed": 1,
+      "individual_nonregression_failures": 0,
+      "qualifying_predeclared_state_target_improvements": 0,
+      "reference_latency_readbacks": 114,
+      "fullstream_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.0699708194435689,
+          "peak_error": 0.05566107761114836
+        },
+        "global-neutral": {
+          "relative_rms": 0.06545471290900519,
+          "peak_error": 0.04755762359127402
+        }
+      },
+      "reason": "No qualifying improvement in the predeclared state-target event windows. A large unexpected improvement in a guard stream is retained as a new research observation and does not convert this failed trial into a pass."
+    },
+    {
+      "hypothesis": "Same immutable global-neutral candidate reproduces the unexpected cold Soft onset benefit",
+      "stage": "Third prospective validation: three never-seen cold onsets plus one near-neutral/control guard",
+      "status": "FAIL",
+      "counts": {
+        "streams": 4,
+        "baseline_full_strict": 0,
+        "candidate_full_strict": 0,
+        "baseline_scored_subwindow_strict": 5,
+        "candidate_preserves_baseline_strict_subwindows": 5,
+        "strict_subwindows_lost": 0
+      },
+      "prospective_gate_groups_passed": 4,
+      "prospective_gate_groups_failed": 3,
+      "individual_nonregression_failures": 0,
+      "qualifying_predeclared_cold_windows": 0,
+      "reference_latency_readbacks": 40,
+      "cold_200ms_family_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.07172588009448039,
+          "peak_error": 0.01374255120754242
+        },
+        "global-neutral": {
+          "relative_rms": 0.07172519527111319,
+          "peak_error": 0.01374288151661555
+        }
+      },
+      "fullstream_mean": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.03770880612427206,
+          "peak_error": 0.02077537775039673
+        },
+        "global-neutral": {
+          "relative_rms": 0.03757875520970327,
+          "peak_error": 0.020775599405169487
+        }
+      },
+      "reason": "The large prior guard-stream benefit does not reproduce across the new cold-onset family. The required 5% mean RMS improvement, non-increasing mean peak and one qualifying cold window all fail. Other guardrails pass."
+    }
+  ],
+  "additional_diagnostics": [
+    {
+      "name": "Threshold smoothing domain",
+      "observed": "Inverse-drive smoothing retains the measured activation crossings at 85 and 60 samples after two DC threshold changes. Forward-amplitude and dB alternatives predict later crossings and score worse overall. No threshold-domain change promoted."
+    },
+    {
+      "name": "Audio realization scalar diagnostic",
+      "observed": "Four exact-static-transfer realizations were compared on the same fixed conditioned DC trajectory. TPT improves that diagnostic, but its later 69-stream development score rejects a general replacement."
+    },
+    {
+      "name": "Fractional Speed",
+      "observed": "Paired reference audio supports integer-quantized behavior away from exact half ties. The exact-half public normalized boundary remains unresolved; no production quantization correction or continuous candidate was promoted."
+    },
+    {
+      "name": "Cold Soft onset localization",
+      "observed": "One unexpected guard-stream benefit occurred before any control edit. Exact single-frame traces locate nonzero per-edge state being discarded before the error burst. Three new cold-onset target signals did not reproduce the required benefit; no cold-onset or automation fix promoted."
+    }
+  ],
+  "known_limitations": {
+    "known_baseline_large_error": {
+      "case": "unseen-03-frequency-enable-r88200",
+      "baseline_relative_RMS": 1.9839887717563665,
+      "baseline_peak_error": 1.145558089017868,
+      "context": "Synthetic AM input with Priority frequency/enable changes. This large baseline error can dominate arithmetic means; results excluding it were also reviewed. No accepted production correction yet."
+    },
+    "known_candidate_development_peak_regression": {
+      "case": "adjust-priority-tilt-r48000",
+      "event_frame": 388800,
+      "baseline_peak_error": 0.011456822045147419,
+      "candidate_peak_error": 0.01268648449331522,
+      "nested_windows_ms": [
+        5,
+        20,
+        200
+      ]
+    },
+    "MPC_hardware_validation_of_candidates": false,
+    "production_version_changed": false,
+    "all_prior_failures_retained": true
+  },
+  "replay_tool_validation": {
+    "complete": true,
+    "actual_signed_vst3_streams": 36,
+    "completed_windows": {
+      "segments": 207,
+      "events": 469,
+      "cold_windows": 8,
+      "late_windows": 96
+    },
+    "missing_windows": 0,
+    "failures": 0,
+    "max_wrapper_core_peak_error": 1.2852251529693604e-06,
+    "core_frozen_bit_exact_cases": 24,
+    "all_reported_latency_samples_zero": true,
+    "batches": [
+      {
+        "batch": "development12",
+        "cases": 12,
+        "report_sha256": "83efb46118e5787e6a47cb10e756cdd493df4773aa47d43adb00a5f5d7e5a5e3",
+        "all_required_gates_pass": true
+      },
+      {
+        "batch": "baseline12",
+        "cases": 12,
+        "report_sha256": "aa55fc8b4e9153080b44c04aea79743a9810d7c84b42d131014755d61f7f3796",
+        "all_required_gates_pass": true
+      },
+      {
+        "batch": "globalneutral8",
+        "cases": 8,
+        "report_sha256": "6669c0ade3c1fc7b87f73d180875438974bbc88e007427fe6240f18e8e3c745a",
+        "all_required_gates_pass": true
+      },
+      {
+        "batch": "cold4",
+        "cases": 4,
+        "report_sha256": "2ad69da02cdbf0bc9feeba5ce94ebeb3ec6986d22b15379ef0fe5f8ae3548b01",
+        "all_required_gates_pass": true
+      }
+    ],
+    "host_free_fixtures": 9,
+    "host_free_all_pass": true,
+    "tool_sha256": "e5c4120c801ac35e389902b85b8ef21b0f33290a90c67609a2c45be41bbfc2e3",
+    "interpretation": "Wrapper/core protocol validation; reference sonic-identity gates remain separate and failed as recorded above."
+  },
+  "baseline_preservation": {
+    "complete": true,
+    "all_unchanged": true,
+    "baseline_version": "0.5.0",
+    "sha256": {
+      "include/focus/dynamics.hpp": "230db70a7306b61f9941354c05517ae8be5cdb298f13fdca129c9af441d0a956",
+      "include/focus/live_analysis.hpp": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+      "include/focus/live_shelf.hpp": "a40e189cfb756147eeb4cefcaa972ba545a2551bcfe3e68bdf6be528505ace81",
+      "plugin/processor.cpp": "e93db2602ceab6a54d1d93122d6ad3898287411ed0a7cc406041cca35738f6d1",
+      "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "0e87004c69deb55f5eaa8a4f76955cd4fbfabbee62cd3abe7ea445d1e4f67539",
+      "mpc/plugins/FOCUS Dynamics/plugin.json": "bab0cdc0b7db985de87ac113d555a207e72eccc81e6687073febf30e14911b62",
+      "mpc/plugins/FOCUS Dynamics/ui.json": "89a2103954709f0308f1e0337175c24761c81d62a32842e3e1c9f47be4b52b03",
+      "build/libfocus_automation_core.dylib": "8b9673a847da4a3edcf27b463d57135efea75fb2662fece29800e5eba8a40e77",
+      "mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib": "b58a02f26af7a94ea9d6f3746e98aada19b187a732138b9ebd311cf8c4fe7779",
+      "build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3/Contents/MacOS/FOCUS Dynamics": "76dfe0cea55fe307e461950c583791abc45ec6320768b5fa02e74951f5ab75ef",
+      "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.0-mpc.zip": "365897d6bf1c6e6ba8b076d27b717d35d85f70926b65537f5c5a2e20610e0f45",
+      "dist/focus-dynamics-0.5.0-macos-vst3.zip": "52bab24e849f30e1507a9fca0da7bb4862570a11241830ed3d1049b08a6e3860"
+    }
+  }
+}
