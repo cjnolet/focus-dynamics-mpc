@@ -5,6 +5,7 @@ FreqHeads FOCUS Dynamics is an experimental adaptive spectral dynamics effect in
 ## Documentation
 
 - [Controls and current capabilities](docs/USER_GUIDE.md)
+- [IDX behavior and workflow acceptance](docs/BEHAVIOR-ACCEPTANCE.md)
 - [Build and test](docs/BUILD.md)
 - [Installation and native deployment status](docs/INSTALL.md)
 - [IDX comparison and tuning](docs/COMPARISON.md)
