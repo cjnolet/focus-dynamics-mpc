@@ -2,7 +2,8 @@
 
 Retains original physical requests, event frames and reset=False timestamps.
 No reference plugin/device is opened and no offset or gain is fitted. Reports
-all planned cases/windows, including cold/late windows and incomplete failures.
+all planned cases/windows, including cold/late and SIDE/MID probe windows and
+incomplete failures. SIDE uses only the original declared impulse amplitude.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -31,7 +32,7 @@ def load_module(path, name):
 
 
 def extra_windows(case):
-    """Normalize the three archived event schemas and explicit cold/late scopes."""
+    """Normalize archived event schemas, cold/late scopes and declared probes."""
     windows = []
     for event in case.get('event_windows', []):
         for label, bounds in event.items():
@@ -46,11 +47,23 @@ def extra_windows(case):
         windows.append(('cold', bounds[0], label, bounds))
     for index, bounds in enumerate(case.get('late_windows', [])):
         windows.append(('late', bounds[0], f'late{index}', bounds))
+    for field in ['side_tail_windows', 'side_target_windows']:
+        mapping = case.get(field, {})
+        require(isinstance(mapping, dict), 'SIDE window collection must be a mapping')
+        for label, bounds in mapping.items():
+            require(isinstance(label, str) and label, 'SIDE window label must be nonempty')
+            windows.append(('side', 0, field + '.' + label, bounds))
+    for field in ['side_tail_window', 'first_side_measurement_window', 'pre_side_zero_window']:
+        if field in case:
+            windows.append(('side', 0, field, case[field]))
+    for field in ['steady_mid_measurement_window', 'pre_side_mid_window']:
+        if field in case:
+            windows.append(('probe', 0, field, case[field]))
     return windows
 
 
 def event_windows(case):
-    """Compatibility view; includes cold/late windows rather than dropping them."""
+    """Compatibility view of every declared extra window."""
     return [(frame, label, bounds) for _, frame, label, bounds in extra_windows(case)]
 
 
@@ -70,14 +83,64 @@ def planned_windows(case):
         require(isinstance(window, (list, tuple)) and len(window) == 2
                 and all(type(v) is int for v in window), 'Invalid window bounds')
         start, end = window
+        if kind in ['side', 'probe']:
+            frame = start
         require(type(frame) is int and 0 <= frame < bounds[-1]
                 and 0 <= start < end <= bounds[-1], 'Out-of-range event/segment window')
         key = (kind, frame, label, start, end)
         require(key not in seen, 'Duplicate window in frozen plan')
         seen.add(key)
-        result.append({'kind': kind, 'frame': frame, 'label': label,
-                       'bounds': list(window), 'status': 'pending'})
+        item = {'kind': kind, 'frame': frame, 'label': label,
+                'bounds': list(window), 'status': 'pending',
+                'quantity': {'side': 'normalized_side', 'probe': 'mid'}.get(kind, 'stereo')}
+        if kind == 'side':
+            amplitude = case.get('side_amplitude')
+            require(type(amplitude) in [int, float] and np.isfinite(amplitude)
+                    and amplitude > 0, 'SIDE windows require the positive original side_amplitude')
+            item['original_side_amplitude'] = amplitude
+            item['normalization'] = '(L-R)/(2*original_side_amplitude)'
+            if label == 'first_side_measurement_window':
+                require(end == start + 1, 'First SIDE measurement must cover exactly one sample')
+        result.append(item)
     return result
+
+
+def window_samples(data, item):
+    """Project the original-frame window without any fitted gain or offset."""
+    start, end = item['bounds']
+    value = data[start:end]
+    if item['quantity'] == 'normalized_side':
+        return (value[:, 0].astype(np.float64) - value[:, 1].astype(np.float64)) / (
+            2. * item['original_side_amplitude'])
+    if item['quantity'] == 'mid':
+        return .5 * (value[:, 0].astype(np.float64) + value[:, 1].astype(np.float64))
+    return value
+
+
+def validate_original_side_amplitude(case, data):
+    """Check a declared first probe against its original input, never output."""
+    if 'first_side_measurement_window' not in case:
+        return
+    frame = case['first_side_measurement_window'][0]
+    observed = .5 * (float(data[frame, 0]) - float(data[frame, 1]))
+    amplitude = case['side_amplitude']
+    tolerance = 4. * np.finfo(np.float32).eps * max(
+        1., abs(amplitude), float(np.max(np.abs(data[frame]))))
+    require(abs(observed-amplitude) <= tolerance,
+            'Declared original SIDE amplitude differs from the first input probe')
+
+
+def window_metrics(actual, expected, item, verify):
+    a, b = window_samples(actual, item), window_samples(expected, item)
+    if item['quantity'] == 'stereo':
+        return verify.metrics(a, b)
+    require(a.shape == b.shape and a.ndim == 1 and len(a) > 0
+            and np.isfinite(a).all() and np.isfinite(b).all(), 'Invalid projected probe samples')
+    error = a-b
+    relative = float(np.linalg.norm(error) / max(float(np.linalg.norm(b)), 1e-20))
+    peak = float(np.max(np.abs(error)))
+    return {'relative_rms': relative, 'peak_error': peak,
+            'strict_identity_gate_pass': relative <= 1e-4 and peak <= 1e-4}
 
 
 def main():
@@ -116,7 +179,8 @@ def main():
         'audio_arrays_written': False}, 'gate': {
         'wrapper_core_relative_rms_and_peak': 1e-5,
         'core_frozen_relative_rms_and_peak': 1e-5,
-        'core_frozen_bit_exact_required': bool(args.prediction_key)},
+        'core_frozen_bit_exact_required': bool(args.prediction_key),
+        'reference_probe_relative_rms_and_peak_report_only': 1e-4},
         'cases': [], 'failures': [], 'all_wrapper_gates_pass': False,
         'all_required_gates_pass': False, 'phase': 'preflight'}
     file_pins, verifier_before, before, verify = {}, None, None, None
@@ -181,10 +245,12 @@ def main():
         for case in plan['cases']:
             windows = planned_windows(case)
             row = {'name': case['name'], 'rate': case['rate'], 'status': 'pending',
-                   'segments': [], 'events': [], 'cold_windows': [], 'late_windows': []}
+                   'segments': [], 'events': [], 'cold_windows': [], 'late_windows': [],
+                   'side_windows': [], 'probe_windows': []}
             for window in windows:
                 row[{'segment': 'segments', 'event': 'events', 'cold': 'cold_windows',
-                     'late': 'late_windows'}[window['kind']]].append(window)
+                     'late': 'late_windows', 'side': 'side_windows',
+                     'probe': 'probe_windows'}[window['kind']]].append(window)
             report['cases'].append(row)
         before = verify.snapshot(args)
         report['artifact_snapshot_before'] = before
@@ -205,6 +271,7 @@ def main():
                     and ref.shape == x.shape and np.isfinite(ref).all(),
                     'Expected matching finite stereo float32 input/reference')
             require(case['bounds'][-1] == len(x), 'Input length differs from frozen bounds')
+            validate_original_side_amplitude(case, x)
             for requested in case['controls']:
                 require(set(requested) == controls.PARAMETER_KEYS, 'Incomplete physical control state')
                 controls.raw_controls(requested)
@@ -246,16 +313,21 @@ def main():
                 gate(name, 'full core/frozen', row['core_frozen_candidate'])
                 if not row['core_frozen_candidate_bit_exact']:
                     report['failures'].append({'case': name, 'kind': 'core_frozen_not_bit_exact'})
-            for category in ['segments', 'events', 'cold_windows', 'late_windows']:
+            for category in ['segments', 'events', 'cold_windows', 'late_windows', 'side_windows', 'probe_windows']:
                 for item in row[category]:
                     start, end = item['bounds']
-                    item.update({'wrapper_core': verify.metrics(actual[start:end], expected[start:end]),
-                                 'core_reference': verify.metrics(expected[start:end], ref[start:end]),
-                                 'wrapper_reference': verify.metrics(actual[start:end], ref[start:end])})
+                    item.update({'wrapper_core': window_metrics(actual, expected, item, verify),
+                                 'core_reference': window_metrics(expected, ref, item, verify),
+                                 'wrapper_reference': window_metrics(actual, ref, item, verify)})
                     gate(name, f'{category} {item["frame"]} {item["label"]}', item['wrapper_core'])
                     if frozen is not None:
-                        item['core_frozen_candidate'] = verify.metrics(expected[start:end], frozen[start:end])
+                        item['core_frozen_candidate'] = window_metrics(expected, frozen, item, verify)
                         gate(name, f'{category} {item["frame"]} {item["label"]} core/frozen', item['core_frozen_candidate'])
+                    if item['quantity'] == 'normalized_side':
+                        item['normalized_side_first_sample'] = {
+                            'wrapper': float(window_samples(actual, item)[0]),
+                            'core': float(window_samples(expected, item)[0]),
+                            'reference': float(window_samples(ref, item)[0])}
                     item['status'] = 'complete'
             row['status'] = 'complete'
             save()
@@ -299,7 +371,7 @@ def main():
         count = lambda category, status=None: sum(
             1 for case in report['cases'] for item in case[category]
             if status is None or item['status'] == status)
-        categories = ['segments', 'events', 'cold_windows', 'late_windows']
+        categories = ['segments', 'events', 'cold_windows', 'late_windows', 'side_windows', 'probe_windows']
         planned = {key: count(key) for key in categories}
         completed = {key: count(key, 'complete') for key in categories}
         report['summary'] = {'planned_cases': len(report['cases']),
@@ -308,7 +380,11 @@ def main():
             'missing_window_count': sum(planned.values()) - sum(completed.values()),
             'maximum_wrapper_core_peak_error': max((m['peak_error'] for m in full_metrics), default=None),
             'zero_reported_latency': bool(report['cases']) and all(
-                c['status'] == 'complete' and not any(c['reported_latency_samples']) for c in report['cases'])}
+                c['status'] == 'complete' and not any(c['reported_latency_samples']) for c in report['cases']),
+            'completed_side_reference_strict_windows': {key: sum(
+                item['status'] == 'complete' and item.get(key, {}).get('strict_identity_gate_pass') is True
+                for case in report['cases'] for item in case['side_windows'])
+                for key in ['wrapper_reference', 'core_reference']}}
         invariants = [report['artifacts_sources_and_signature_unchanged'],
                       report['all_plan_run_helpers_and_data_pins_unchanged'], report['verifier_files_unchanged']]
         if not all(invariants):

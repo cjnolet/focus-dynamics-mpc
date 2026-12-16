@@ -15,7 +15,7 @@
 
 namespace {
 double hostRate=48000.;
-int expectedVersion=500;
+int expectedVersion=501;
 int automateCalls=0,displayCalls=0;
 VstIntPtr host(AEffect*,VstInt32 op,VstInt32,VstIntPtr,void* ptr,float) {
     switch(op) {
@@ -215,12 +215,12 @@ int runCase(Entry entry,const Config& config,int rate) {
 }
 int main(int argc,char** argv) {
     try {
-        require(argc==2||argc==3,"Usage: native_quickmatch_audit actual-native-plugin.dylib [native-version=500]");if(argc==3)expectedVersion=std::stoi(argv[2]);require(expectedVersion>0,"Invalid expected native version");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
+        require(argc==2||argc==3,"Usage: native_quickmatch_audit actual-native-plugin.dylib [native-version=501]");if(argc==3)expectedVersion=std::stoi(argv[2]);require(expectedVersion>0,"Invalid expected native version");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
         if(!library){const char* error=dlerror();throw std::runtime_error(error?error:"dlopen failed");}
         auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"VSTPluginMain not found");
         std::cout<<std::setprecision(17)<<"{\"scope\":\"Own FOCUS native QuickMatch functional audit; actual dlopen/processReplacing ABI; no source-included DSP adapter or IDX queries\",\"uid\":\"FQsg\",\"version\":"<<expectedVersion<<",\"programs\":4,\"parameters\":13,\"state_version\":2,\"parameter_ids\":[";
         for(int i=0;i<13;++i){if(i)std::cout<<',';std::cout<<quote(ids[i]);}
-        std::cout<<"],\"protocol\":{\"warmup_seconds\":3,\"settle_seconds_after_each_click\":2,\"RMS_window_seconds\":1,\"clicks_per_case\":3,\"process_block_frames\":128,\"meter\":\"Source-defined300ms exponential recent stereo power, independently traced from actual native audio; float state for402, double for500; not an IDX window claim\",\"meter_prediction_tolerance_db\":0.002,\"fullwet_below_limiting_one_click_tolerance_db\":0.1,\"alignment_or_waveform_gain_fit\":false},\"cases\":[";
+        std::cout<<"],\"protocol\":{\"warmup_seconds\":3,\"settle_seconds_after_each_click\":2,\"RMS_window_seconds\":1,\"clicks_per_case\":3,\"process_block_frames\":128,\"meter\":\"Source-defined300ms exponential recent stereo power, independently traced from actual native audio; float state for402, double for500+; not an IDX window claim\",\"meter_prediction_tolerance_db\":0.002,\"fullwet_below_limiting_one_click_tolerance_db\":0.1,\"alignment_or_waveform_gain_fit\":false},\"cases\":[";
         bool first=true;int failures=0;for(int rate:{48000,96000})for(const auto& config:configs){if(!first)std::cout<<',';first=false;failures+=runCase(entry,config,rate);}
         std::cout<<"],\"summary\":{\"cases\":24,\"clicks\":72,\"baseline_control_and_fullwet_check_failures\":"<<failures<<",\"baseline_control_and_fullwet_checks_pass\":"<<(failures?"false":"true")<<"}}\n";
         dlclose(library);return failures?1:0;

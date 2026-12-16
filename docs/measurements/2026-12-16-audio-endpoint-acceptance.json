@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "scope": "Sanitized scalar record of a prospectively frozen, independent four-stream sonic acceptance experiment. No reference PCM, dense impulse responses, coefficient arrays or private paths are included.",
+  "reference": "Installed Waves IDX LIVE Intelligent Dynamics Stereo, WaveShell VST3 15.5",
+  "baseline_DSP": {
+    "version": "0.5.0",
+    "commit": "206d847a3318a04ce22c4cbd5295ff137381d2f6"
+  },
+  "change_under_test": {
+    "candidate": "endpoints60_16000",
+    "candidate_freeze_sha256": "727184836271e6df8e8b9081acbcd47897e5dd2d412fc3cc155cd33185eb7ce5",
+    "frozen_core_sha256": "209462e313d3fc587475aa6e4d793c6560e58bdbc1e7c3e52b3ce8bd5a4df57c",
+    "audio_shelf_design_edges_analog_hz": {
+      "baseline_first": 59.84580209162728,
+      "candidate_first": 60.0,
+      "baseline_last": 16016.64412284403,
+      "candidate_last": 16000.0
+    },
+    "units": "Analog frequencies used to construct the audio shelf coefficients; these are internal design anchors, not displayed EQ cutoff values.",
+    "scope_limit": "Only the first and last audio shelf design edges change. The thirteen interior audio edges, analysis filters, detector envelopes, controls, timing, state realization and float sixth-root calculation retain the baseline implementation.",
+    "rejected_alternative": "Moving all fifteen audio edges to logarithmic spacing is rejected after 29 material development regression windows. It is not a fallback."
+  },
+  "prospective_protocol": {
+    "new_streams": 4,
+    "designated_endpoint_targets": 2,
+    "fresh_mixed_parameter_guards": 2,
+    "raw_streaming": true,
+    "buffer_frames": 128,
+    "original_physical_requests": true,
+    "time_alignment_samples": 0,
+    "per_case_gain_or_phase_fit": false,
+    "SIDE_observable": "(L-R)/(2*original input SIDE amplitude), beginning at the declared original impulse frame after exactly zero previous SIDE input.",
+    "metric_units": "Relative RMS residual and peak absolute error in normalized sample units. SIDE normalization uses the original input amplitude and does not fit or adjust output level.",
+    "strict_criterion": {
+      "maximum_relative_RMS": 0.0001,
+      "maximum_peak_error": 0.0001
+    }
+  },
+  "fresh_result": {
+    "sonic_and_measured_onset_acceptance_pass": true,
+    "all_frozen_gate_results": {
+      "both_designated_SIDE8192_strict": true,
+      "endpoint_family_mean_relative_RMS_improves_atleast50pct": true,
+      "endpoint_family_mean_peak_nonincrease": true,
+      "all_fresh_baseline_full_event_cold_late_strict_preserved": true,
+      "fresh_full_and_post200ms_individual_nonregression": true,
+      "all4_full_mean_relative_RMS_nonregression": true,
+      "all4_full_mean_peak_nonregression": true,
+      "measured_endpoint_SIDE_onsets_zero": true,
+      "fresh_sonic_and_measured_onset_acceptance_pass": true
+    },
+    "designated_SIDE8192_means": {
+      "baseline-0.5.0": {
+        "relative_rms": 0.0010209595752985402,
+        "peak_error": 0.00020633544772863388
+      },
+      "endpoints60_16000": {
+        "relative_rms": 1.2503740455338783e-05,
+        "peak_error": 3.691762685775757e-06
+      }
+    },
+    "designated_SIDE_relative_RMS_reduction_percent": 98.77529524597655,
+    "designated_SIDE_peak_reduction_percent": 98.21079570843733,
+    "strict_designated_SIDE_windows": {
+      "baseline": 0,
+      "candidate": 2
+    },
+    "full_stereo_means": {
+      "baseline-0.5.0": {
+        "relative_rms": 0.07914855822057766,
+        "peak_error": 0.0678238719701767
+      },
+      "endpoints60_16000": {
+        "relative_rms": 0.07915488595504144,
+        "peak_error": 0.06783276237547398
+      }
+    },
+    "full_mean_changes": {
+      "relative_rms": {
+        "absolute_increase": 6.3277344637818755e-06,
+        "relative_increase_percent": 0.007994756450457885
+      },
+      "peak_error": {
+        "absolute_increase": 8.890405297279358e-06,
+        "relative_increase_percent": 0.013108076904222443
+      }
+    },
+    "full_mean_interpretation": "Both four-stream full-stereo mean errors increase slightly. They remain within the predeclared 1.005*baseline+1e-6 bounds; these results do not show a general full-waveform improvement. The 98.8% reduction applies only to the two designated endpoint SIDE comparisons.",
+    "lost_fresh_baseline_strict_windows": 0,
+    "fresh_material_individual_regressions": 0,
+    "zero_reported_latency_readbacks": 36,
+    "nonzero_reported_latency_readbacks": 0,
+    "measured_reference_and_candidate_SIDE_onsets_samples": [
+      0,
+      0
+    ]
+  },
+  "prior_development_regression": {
+    "streams": 81,
+    "scored_subwindows": 1051,
+    "baseline_full_strict_preserved": 20,
+    "baseline_subwindow_strict_preserved": 136,
+    "lost_strict_windows": 0,
+    "material_regressions": 0,
+    "material_boundary": "For each full/subwindow RMS and peak, candidate-baseline must not exceed max(0.001, 0.05*baseline).",
+    "fullstream_means": {
+      "baseline": {
+        "relative_rms": 0.08769386210708295,
+        "peak_error": 0.0602047621160421
+      },
+      "endpoints": {
+        "relative_rms": 0.08758121168276077,
+        "peak_error": 0.060204778580905394
+      }
+    },
+    "peak_mean_interpretation": "The mean peak error increases by approximately 1.65e-8; it is retained and is not described as an improvement.",
+    "independent_check": {
+      "actual_CAPI_rerender_cases": 37,
+      "actual_channel_values_rendered": 28529160,
+      "all_prior_strict_cases_rerendered": true,
+      "root_subwindow_bounds_checked_against_original_manifests": 1051,
+      "all_reported_metric_inequalities_independently_reclassified": true
+    }
+  },
+  "cases": [
+    {
+      "name": "accept-end01-dc-t27p3-r44100",
+      "rate_hz": 44100,
+      "family": "endpoint_side_target",
+      "full_stereo": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.1414066232137347,
+          "peak_error": 0.08696657419204712,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 0.14148917303882616,
+          "peak_error": 0.08700210601091385,
+          "strict": false
+        }
+      },
+      "endpoint_SIDE8192": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.00026466077643412636,
+          "peak_error": 2.4825334548950195e-05,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 3.871337806703379e-06,
+          "peak_error": 1.817941665649414e-06,
+          "strict": true
+        }
+      },
+      "measured_SIDE_onset_samples": {
+        "reference": 0,
+        "baseline": 0,
+        "candidate": 0
+      },
+      "reference_pre_pulse_SIDE_maximum": 0.0
+    },
+    {
+      "name": "accept-end02-nyquist-t39p1-r88200",
+      "rate_hz": 88200,
+      "family": "endpoint_side_target",
+      "full_stereo": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.02662989632658937,
+          "peak_error": 0.006451413035392761,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 0.02662988239696342,
+          "peak_error": 0.006451413035392761,
+          "strict": false
+        }
+      },
+      "endpoint_SIDE8192": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.0017772583741629542,
+          "peak_error": 0.00038784556090831757,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 2.1136143103974185e-05,
+          "peak_error": 5.5655837059021e-06,
+          "strict": true
+        }
+      },
+      "measured_SIDE_onset_samples": {
+        "reference": 0,
+        "baseline": 0,
+        "candidate": 0
+      },
+      "reference_pre_pulse_SIDE_maximum": 0.0
+    },
+    {
+      "name": "accept-end03-mixed-low-high-r48000",
+      "rate_hz": 48000,
+      "family": "mixed_parameter_guard",
+      "full_stereo": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.09481833669090654,
+          "peak_error": 0.1348067820072174,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 0.09477344685182294,
+          "peak_error": 0.13480675220489502,
+          "strict": false
+        }
+      }
+    },
+    {
+      "name": "accept-end04-mixed-automation-r96000",
+      "rate_hz": 96000,
+      "family": "mixed_parameter_guard",
+      "full_stereo": {
+        "baseline-0.5.0": {
+          "relative_rms": 0.05373937665108001,
+          "peak_error": 0.0430707186460495,
+          "strict": false
+        },
+        "endpoints60_16000": {
+          "relative_rms": 0.05372704153255324,
+          "peak_error": 0.043070778250694275,
+          "strict": false
+        }
+      }
+    }
+  ],
+  "limits": {
+    "full_sonic_identity": false,
+    "all_input_or_parameter_combinations_certified": false,
+    "interior_log_spacing_identified": false,
+    "MPC_hardware_installation_or_deadline_claim": false,
+    "engineering_and_format_validation": "Fresh sonic gates pass. Release additionally requires the separately documented native/VST/ARM, state/ID, allocation, sanitizer, reset/partition and zero-latency checks. This score does not substitute for them.",
+    "prior_failed_studies": "Prior residual-state, curve-ramp, TPT, root-precision and global-neutral prospective failures remain unchanged; none were relabeled or used as a fallback."
+  },
+  "provenance": {
+    "prospective_plan_sha256": "4309f7296907ffbfabe3766b35b1c14eba8b9630d8816dfa89a838dcbbe401e5",
+    "reference_capture_freeze_sha256": "d3e3512612988c664fdffcdfed6a2cef79de70d2dfb3d564dd3298147c0924e8",
+    "reference_run_sha256": "9a7d274ced4e27ab69e47e1360fc9df6332852fea130bbe16c197473761f7a73",
+    "reference_host_report_sha256": "5186ac141922ca573be7f1f90e6b4f7110b52e21450dfc2f1311e615b9f162ad",
+    "independent_scorer_sha256": "7e364bd69d4fbfc2851f7cb5c412b5d218bc10f6a2c523729156db33f9dd22b4",
+    "independent_acceptance_report_sha256": "ad327333544ba50fc18536aee3506f31d934f32b367889592ca6265829478038",
+    "prior_strict_rerender_report_sha256": "a31d8ba37d4fec6da21bbf15be9e7dab233841c6af99f0463747eff5288b7fb0",
+    "prior_metric_bounds_report_sha256": "3ca0aef1093cfd832b270b24d78edbd99bb25dac3cec55785bd43269caab2bb2"
+  },
+  "final_format_validation": {
+    "complete": true,
+    "cases": 67,
+    "windows": {
+      "segments": 341,
+      "events": 778,
+      "cold_windows": 16,
+      "late_windows": 194,
+      "side_windows": 105,
+      "probe_windows": 25
+    },
+    "total_windows": 1459,
+    "missing_windows": 0,
+    "failures": 0,
+    "max_full_wrapper_core_peak_error": 1.2814998626708984e-06,
+    "core_frozen_candidate_bit_exact_cases": 12,
+    "all_reported_latency_zero": true,
+    "actual_VST3_fresh_designated_SIDE_targets": [
+      {
+        "name": "accept-end01-dc-t27p3-r44100",
+        "actual_VST3_reference": {
+          "relative_rms": 3.871337806703379e-06,
+          "peak_error": 1.817941665649414e-06,
+          "strict_identity_gate_pass": true
+        },
+        "final_core_reference": {
+          "relative_rms": 3.871337806703379e-06,
+          "peak_error": 1.817941665649414e-06,
+          "strict_identity_gate_pass": true
+        }
+      },
+      {
+        "name": "accept-end02-nyquist-t39p1-r88200",
+        "actual_VST3_reference": {
+          "relative_rms": 2.1136143103974185e-05,
+          "peak_error": 5.5655837059021e-06,
+          "strict_identity_gate_pass": true
+        },
+        "final_core_reference": {
+          "relative_rms": 2.1136143103974185e-05,
+          "peak_error": 5.5655837059021e-06,
+          "strict_identity_gate_pass": true
+        }
+      }
+    ],
+    "static_VST3_contracts": 63,
+    "static_actual_exposed_values_pass": true,
+    "retained_nominal_request_exceptions": [
+      {
+        "probe": "noise.wav",
+        "rate": 48000,
+        "actual_exposed_controls_core_peak_error": 0.0,
+        "original_requested_controls_core_peak_error": 0.00020656734704971313
+      },
+      {
+        "probe": "noise.wav",
+        "rate": 96000,
+        "actual_exposed_controls_core_peak_error": 0.0,
+        "original_requested_controls_core_peak_error": 0.00027833878993988037
+      }
+    ],
+    "reference_controls_modified": false
+  }
+}

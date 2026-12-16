@@ -9,8 +9,8 @@
 #include "live_analysis.hpp"
 #include "live_shelf.hpp"
 
-// PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
-// replace the delayed FFT path. Existing curve/envelope laws remain approximate.
+// Zero added signal latency: causal analysis and BW6 shelf audio.
+// Existing control curves and envelope laws remain approximate.
 namespace focus {
 inline float quantizeThresholdDb(float db) noexcept {
     const float scaled=std::abs(10.f*std::clamp(db,-48.f,0.f));
@@ -61,7 +61,12 @@ public:
                 releaseTable[b][k]=float(1.-std::exp(-1./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
             }
         }
-        for(std::size_t b=0;b+1<bands;++b)shelves[b].prepare(crossovers[b],sr);
+        // Outer audio boundaries are measured analog-frequency parameters.
+        // Analysis uses its separately prewarped grid above.
+        for(std::size_t b=0;b+1<bands;++b) {
+            const double audioHz=b==0?60.:(b+2==bands?16000.:crossovers[b]);
+            shelves[b].prepare(audioHz,sr);
+        }
         sixthRoot.prepare();
         for(std::size_t i=0;i<amplitudeTable.size();++i)amplitudeTable[i]=float(std::pow(10.,(-120.+.005*double(i))/20.));
         for(std::size_t i=0;i<logMantissa.size();++i)logMantissa[i]=float(std::log2(1.+double(i)/1024.));
@@ -101,7 +106,7 @@ public:
         const double amplitudeTarget=amplitudeFromDb(p.threshold);
         const double kneeTarget=p.knee==Knee::Soft?1.:0.;
         if(!initialized) {
-            // Live development hypothesis: keep neutral reset control states.
+            // Keep neutral reset states as controls approach their first targets.
             if(p.bypass)blend=0.;initialized=true;
         }
         setDesiredSpeed(p.speed);

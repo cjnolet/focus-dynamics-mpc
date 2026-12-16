@@ -1,0 +1,236 @@
+{
+  "version": "0.5.1",
+  "base_commit": "8c3b30bc76772b386fe230af9107d2def5f35353",
+  "branch": "codex/idx-waveform-verification",
+  "manufacturer": "FreqHeads",
+  "reference_component": "IDX LIVE Intelligent Dynamics Stereo",
+  "reference_shell": "WaveShell1-VST3 15.5.vst3",
+  "change": "Only the two outer audio shelf analog design frequencies are calibrated to60/16000Hz. Interior13audioedges,analysis,DF1states,rootapproximation,controltimingandparameterinventorypreserved.",
+  "native_uid": "FQsg",
+  "native_version": 501,
+  "parameter_contract": {
+    "native_parameters": 13,
+    "native_programs": 4,
+    "desktop_audio_parameters": 12,
+    "state_version": 2,
+    "state_bytes": 239,
+    "IDs_order_ranges_defaults_preserved": true
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "d94b4a6f0ce4b116114c84c0637b227ada41e2983a25fb3e550a2aec869ac7fc",
+    "include/focus/dynamics.hpp": "4b9717e52c2bd06e0562359bcec7921263b4e4427df748913a2de5d678d296ae",
+    "include/focus/live_analysis.hpp": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+    "include/focus/live_shelf.hpp": "a40e189cfb756147eeb4cefcaa972ba545a2551bcfe3e68bdf6be528505ace81",
+    "plugin/processor.cpp": "e93db2602ceab6a54d1d93122d6ad3898287411ed0a7cc406041cca35738f6d1",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "d796bd89558310334603a7e7657a08fad3c5f9b9353bd903eea3ebbb11426c6c",
+    "mpc/plugins/FOCUS Dynamics/plugin.json": "1fd3111c6567a5b0e27fa1523a7e5c5625840c16eb292182c5b6840c61a16396",
+    "mpc/plugins/FOCUS Dynamics/ui.json": "89a2103954709f0308f1e0337175c24761c81d62a32842e3e1c9f47be4b52b03",
+    "tests/live_audio_endpoints_observed.cpp": "069e5ac1d7e0a3cb8dc53f90c8e90311cf751ac3a1958c248bf44324f0d72198",
+    "tools/verify_vst3_adjustments.py": "4f2f060d510e460cc9e522f9426cfeccdb100744b0be821e7387c304383223b4",
+    "tools/verify_native_automation.cpp": "b4a7ac4991811e90394c758087602f64b5caf12c7d89e529f4e68cfc87cf198c",
+    "tools/verify_native_quickmatch.cpp": "cdae197ade7414d39f605fcf5ab88299f83bda3e186e39390c3ac0675967de57"
+  },
+  "artifacts_sha256": {
+    "build/libfocus_automation_core.dylib": "e97922be932b70176976b1f22004bd223c229aadbd72d4c6f9ec1877c2f06856",
+    "mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib": "0b881c402e6e8aa4e7c88d2aab59def7494b0930648e9458d6f9d9f8873e9756",
+    "build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3/Contents/MacOS/FOCUS Dynamics": "1147126f44f7f55e379b5268159c56da84d2d0dd19f7a14af3c2ee10dc7c7bb4",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm32.so": "87fff82b80ebea84b8ee789b3fed4be4c07601b6f29ec3df82635530cfd50555",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm64.so": "f82cca6afdea0f43b7cc2a380f748e9638eb2149a9420c07ccb2d4e808d01269",
+    "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.1-mpc.zip": "1be39558e0fe5bac37d33b81d3318e83e713fa34d2480de2fec411e556309121",
+    "dist/focus-dynamics-0.5.1-macos-vst3.zip": "43faf23090abfa8655e91d5f82dc5a1f73483d76dfa07585d497df527da3cd75"
+  },
+  "validation": {
+    "release_ctest": {
+      "passed": 4,
+      "failed": 0
+    },
+    "asan_ubsan": {
+      "passed": 4,
+      "failed": 0,
+      "optimization": "-O1 -g",
+      "leak_sanitizer": "Disabled; unsupported on this macOS platform"
+    },
+    "sparse_observed_endpoint_checks": 112,
+    "sdk_native_ARM32_ARM64": {
+      "errors": 0,
+      "warnings": 0,
+      "toolchain": "zig0.17.1,SDK1.1"
+    },
+    "native_host_sim": {
+      "passed": 20,
+      "warnings": 0,
+      "failures": 0,
+      "desktop_average_CPU_percent": 1.26,
+      "desktop_worst_block_CPU_percent": 1.86,
+      "MPC_CPU_measured": false
+    },
+    "native_actual_ABI": {
+      "comparisons": 96,
+      "failures": 0,
+      "maximum_absolute_error": 0,
+      "maximum_relative_rms_error": 0,
+      "io_changed_callbacks": 0,
+      "all_pass": true
+    },
+    "native_actual_metadata": [
+      {
+        "rate": 44100,
+        "uid": "FQsg",
+        "version": 501,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      },
+      {
+        "rate": 48000,
+        "uid": "FQsg",
+        "version": 501,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      },
+      {
+        "rate": 96000,
+        "uid": "FQsg",
+        "version": 501,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      }
+    ],
+    "native_QuickMatch": {
+      "cases": 24,
+      "clicks": 72,
+      "baseline_control_and_fullwet_check_failures": 0,
+      "baseline_control_and_fullwet_checks_pass": true
+    },
+    "signal_timing": {
+      "measurements": 96,
+      "rates": [
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "blocks": [
+        1,
+        37,
+        128,
+        512
+      ],
+      "reported_and_measured_fixed_latency_samples": 0,
+      "all_partitions_bit_exact": true,
+      "alignment_or_gain_fit": false,
+      "hardware_roundtrip_measured": false
+    },
+    "signed_VST3_replay": {
+      "complete": true,
+      "cases": 67,
+      "windows": {
+        "segments": 341,
+        "events": 778,
+        "cold_windows": 16,
+        "late_windows": 194,
+        "side_windows": 105,
+        "probe_windows": 25
+      },
+      "total_windows": 1459,
+      "missing_windows": 0,
+      "failures": 0,
+      "max_full_wrapper_core_peak_error": 1.2814998626708984e-06,
+      "core_frozen_candidate_bit_exact_cases": 12,
+      "all_reported_latency_zero": true,
+      "actual_VST3_fresh_designated_SIDE_targets": [
+        {
+          "name": "accept-end01-dc-t27p3-r44100",
+          "actual_VST3_reference": {
+            "relative_rms": 3.871337806703379e-06,
+            "peak_error": 1.817941665649414e-06,
+            "strict_identity_gate_pass": true
+          },
+          "final_core_reference": {
+            "relative_rms": 3.871337806703379e-06,
+            "peak_error": 1.817941665649414e-06,
+            "strict_identity_gate_pass": true
+          }
+        },
+        {
+          "name": "accept-end02-nyquist-t39p1-r88200",
+          "actual_VST3_reference": {
+            "relative_rms": 2.1136143103974185e-05,
+            "peak_error": 5.5655837059021e-06,
+            "strict_identity_gate_pass": true
+          },
+          "final_core_reference": {
+            "relative_rms": 2.1136143103974185e-05,
+            "peak_error": 5.5655837059021e-06,
+            "strict_identity_gate_pass": true
+          }
+        }
+      ]
+    },
+    "static_VST3": {
+      "contracts": 63,
+      "status": "PASS",
+      "all_exposed_physical_values_bit_exact": true,
+      "retained_nominal_request_exceptions": 2,
+      "reference_controls_modified": false
+    },
+    "new_verifier_host_free_fixtures": 20,
+    "steady_endpoint_gain_law_regression": {
+      "cells": 80,
+      "strict_passes": 80,
+      "law_changed": false
+    }
+  },
+  "sonic_acceptance_record": "2026-12-16-audio-endpoint-acceptance.json",
+  "full_sonic_identity": false,
+  "hardware_installation": false,
+  "desktop_installation": false,
+  "physical_MPC_CPU_and_project_recall_tested": false,
+  "reference_audio": "Local ignored captures only; no PCM/dense IR/coefficient tables in source or packages.",
+  "package_audit": {
+    "all_pass": true,
+    "mpc_payload_files": 18,
+    "VST3_payload_files": 7,
+    "total_payload_files": 25,
+    "all_CRC_and_payload_hashes_match": true,
+    "original_and_extracted_VST3_codesign_deep_strict_pass": true,
+    "ARM32_and_ARM64_architectures_and_755_modes_pass": true,
+    "old_0_4_2_and_0_5_0_ZIPs_preserved": true,
+    "shared_checkout_copies_identical": true,
+    "UI_and_notice_payloads_unchanged_from_0_5_0": 12,
+    "audit_sha256": "79900c7385b729e2dd4017444b8e03b1bd9afde468bedf3f3796f617c4f8529f",
+    "provenance_and_all67_replay_audit_sha256": "59ba641eaf2f59d4fad984a931b43054f8dc3d1707ee77a7f8b6993edd9070c5"
+  }
+}
