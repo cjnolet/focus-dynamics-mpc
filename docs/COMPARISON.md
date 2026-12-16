@@ -58,4 +58,8 @@ The [0.2.2 spectral engine report](SPECTRAL-ENGINE-0.2.2.md) documents the new p
 
 ## Detector and control refinement 0.2.3
 
-The [current engine report](SPECTRAL-ENGINE.md) covers coherent-mid detection, asymmetric spectral windows, frequency-dependent Soft timing, Fast compensation, fixed Tilt pivot and refitted Priority curves. Mean relative waveform error falls a further 61.5% versus 0.2.2; 206/248 strict comparisons still fail. Both procedural-music sets improve in every setting average, with individual transient regressions retained. The limiter experiment remains deferred.
+The [0.2.3 engine report](SPECTRAL-ENGINE-0.2.3.md) covers coherent-mid detection, asymmetric spectral windows, frequency-dependent Soft timing, Fast compensation, fixed Tilt pivot and refitted Priority curves. Mean relative waveform error falls a further 61.5% versus 0.2.2; 206/248 strict comparisons still fail. Both procedural-music sets improve in every setting average, with individual transient regressions retained. The limiter experiment remains deferred.
+
+## Resonant Priority shelves 0.2.4
+
+The [current engine report](SPECTRAL-ENGINE.md) documents resonant shelf magnitudes and sixteen-band amplitude normalization, retaining every Bell output. With matched initialization, active mean relative error is 0.0477628 versus 0.0510755 in 0.2.3 and 0.131764 in 0.2.2. Original strict checks still fail 206/248. New unfitted shelf-setting comparisons improve 22.4% on average with six individual regressions. The grids can be recaptured with tools/capture_priority_grid.py and checked against the compiled renderer with tools/analyze_priority_grid.py; reference WAVs stay local.

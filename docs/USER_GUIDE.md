@@ -19,7 +19,7 @@ FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and
 
 Trailing spaces in enum strings come from IDX's VST3 interface and are intentionally preserved in settings files. Frequency and speed use physical units; they are not normalized values. Knob movement curves and display quantization are framework-specific; the control contract shares the same physical values and ranges.
 
-Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Speed controls detector response; Knee selects the Hard or smooth Soft transfer curve. The priority band shifts the frequency-dependent threshold, with its shaping energy normalized across analysis bands. Its frequency and gain correspond to dragging the graph handle; its three shapes correspond to the shape selector. Positive Tilt favors low-frequency attenuation. Priority On/Off disables the shaped priority band; Tilt remains active and pivots at 1 kHz independently of Priority Frequency. These are approximations of IDX's behavior, pending further characterization.
+Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Speed controls detector response; Knee selects the Hard or smooth Soft transfer curve. The priority band shifts the frequency-dependent threshold, with its overall profile normalized. Its frequency and gain correspond to dragging the graph handle; its three shapes correspond to the shape selector. Positive Tilt favors low-frequency attenuation. Priority On/Off disables the shaped priority band; Tilt remains active and pivots at 1 kHz independently of Priority Frequency. These are approximations of IDX's behavior, pending further characterization.
 
 Auto Gain uses a curve measured through the reference plugin: `max(0, (-threshold - 2.4) / 4.14)` dB. Output applies a manual trim and Mix blends dry and processed audio. The stereo lookahead limiter has an approximately -0.1 dBFS ceiling fitted to the measured reference. Limiter matching is improved but not exact. Bypass returns dry audio with the reported plugin delay.
 
@@ -29,4 +29,4 @@ The previous Amount, Input and Delta controls have been removed from the public 
 
 See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
 
-The 0.2.3 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the engine report](SPECTRAL-ENGINE.md) for measured improvements and remaining differences.
+The 0.2.4 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the engine report](SPECTRAL-ENGINE.md) for measured improvements and remaining differences.

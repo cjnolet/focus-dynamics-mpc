@@ -1,0 +1,4878 @@
+{
+  "interpretation": "Independent final-source safety and control-equivalence verification. No tuning performed. This does not establish sonic identity.",
+  "final_source_sha256": "cc29b3a2b897870ea6a5c38d999fbd0e986170c80f5455081cee237842be1b97",
+  "limiter_sha256": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+  "renderer_sha256": "4780cc2cd7372205ac45f3a57d93efe525d687e9149928a4409c54ab4e6fb4bc",
+  "Bell_equivalence": {
+    "checks": 388,
+    "pass": true,
+    "maximum_sample_delta": 0.0,
+    "rows": [
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_60",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "c7f88ec7285518969f424e361709fb9df53905e9a7ef450ea3896f19a49e9d59",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_250",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "52786fb65fe5dd46d05b7417f752d3d997eedf85f6084290e49fa6a3fc16b886",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_1000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "1c64ec2b362d1916f08604d404da94616dcb8a3a923d84e308a2e14d0d5d18d4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_4000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "acc3efd62782c99d6f3b647815cedfaf11b28583c54a4011c2d1305ca3509b07",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_10000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "e45db2cb3b55a981f5061491723c585ad81ae221fcaaaceaf3c17b2d6d8ae09e",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "noise_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "93a4ba378f3e961ba556015116478080dabce5e0dd02e344d16666e57d3328ea",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "stereo_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "ad2795af86b81e765bae131c8b0ab58f145acaf354316576e1b5b5f0bde0ecb5",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "synthetic_bus",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "bf29c66ce798ec20e7edacdd0c4c3e496fa2124b25dc72e0a65319b49516880b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_60",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "c7f88ec7285518969f424e361709fb9df53905e9a7ef450ea3896f19a49e9d59",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_250",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "52786fb65fe5dd46d05b7417f752d3d997eedf85f6084290e49fa6a3fc16b886",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_1000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "1c64ec2b362d1916f08604d404da94616dcb8a3a923d84e308a2e14d0d5d18d4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_4000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "acc3efd62782c99d6f3b647815cedfaf11b28583c54a4011c2d1305ca3509b07",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_10000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "e45db2cb3b55a981f5061491723c585ad81ae221fcaaaceaf3c17b2d6d8ae09e",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "noise_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "93a4ba378f3e961ba556015116478080dabce5e0dd02e344d16666e57d3328ea",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "stereo_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "ad2795af86b81e765bae131c8b0ab58f145acaf354316576e1b5b5f0bde0ecb5",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "synthetic_bus",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "bf29c66ce798ec20e7edacdd0c4c3e496fa2124b25dc72e0a65319b49516880b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_60",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "c7f88ec7285518969f424e361709fb9df53905e9a7ef450ea3896f19a49e9d59",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_250",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "52786fb65fe5dd46d05b7417f752d3d997eedf85f6084290e49fa6a3fc16b886",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_1000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "1c64ec2b362d1916f08604d404da94616dcb8a3a923d84e308a2e14d0d5d18d4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_4000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "acc3efd62782c99d6f3b647815cedfaf11b28583c54a4011c2d1305ca3509b07",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_10000",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "e45db2cb3b55a981f5061491723c585ad81ae221fcaaaceaf3c17b2d6d8ae09e",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "noise_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "93a4ba378f3e961ba556015116478080dabce5e0dd02e344d16666e57d3328ea",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "stereo_steps",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "ad2795af86b81e765bae131c8b0ab58f145acaf354316576e1b5b5f0bde0ecb5",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "synthetic_bus",
+        "rate": 44100,
+        "candidate_silent_pre_roll_samples": 22050,
+        "input_sha256": "bf29c66ce798ec20e7edacdd0c4c3e496fa2124b25dc72e0a65319b49516880b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "bypass",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft36",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed1",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed100",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "speed400",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "auto24",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix0",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "mix50",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "output6",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_off",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "tilt_on",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_-12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "priority_bell_12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_60",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "4822d60fbb67b1c73e994bfa0b0136a523e42ac8378581d15c9ac3b67784899d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_250",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "48ef1170f43bdc0bdc9c3aff33b8b6ce0b74d279979324f49c0de6066c817fbd",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_1000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "da2f4f63b0fcc8e11a056c67427f7d91fce8764d514a0c944bfcf815cc6a83e1",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_4000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "65c91349fbd452abd32738ec5973addd1db90f4498bc88d6147cdc7bfd2e916a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "tone_10000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "77ee09a221be52637593a1957211a4a6bd39a85d8e2c5660fdab9199b33583c0",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "noise_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "ab3c5a94fc24ba7a1f2860b0049ee1d7136bb8737a98f891d166f51342dc43ba",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "stereo_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "90ca217297799b1973c5b80a069a146ca16e0f55530b79850c6530887d5765a2",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "reset",
+        "probe": "synthetic_bus",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "eef3710797e1a3ab85074e5e53f7b1bf9a4b54501708621c7936e1b45e4fe3c4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_60",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "4822d60fbb67b1c73e994bfa0b0136a523e42ac8378581d15c9ac3b67784899d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_250",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "48ef1170f43bdc0bdc9c3aff33b8b6ce0b74d279979324f49c0de6066c817fbd",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_1000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "da2f4f63b0fcc8e11a056c67427f7d91fce8764d514a0c944bfcf815cc6a83e1",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_4000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "65c91349fbd452abd32738ec5973addd1db90f4498bc88d6147cdc7bfd2e916a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "tone_10000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "77ee09a221be52637593a1957211a4a6bd39a85d8e2c5660fdab9199b33583c0",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "noise_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "ab3c5a94fc24ba7a1f2860b0049ee1d7136bb8737a98f891d166f51342dc43ba",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "stereo_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "90ca217297799b1973c5b80a069a146ca16e0f55530b79850c6530887d5765a2",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "soft24",
+        "probe": "synthetic_bus",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "eef3710797e1a3ab85074e5e53f7b1bf9a4b54501708621c7936e1b45e4fe3c4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_60",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "4822d60fbb67b1c73e994bfa0b0136a523e42ac8378581d15c9ac3b67784899d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_250",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "48ef1170f43bdc0bdc9c3aff33b8b6ce0b74d279979324f49c0de6066c817fbd",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_1000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "da2f4f63b0fcc8e11a056c67427f7d91fce8764d514a0c944bfcf815cc6a83e1",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_4000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "65c91349fbd452abd32738ec5973addd1db90f4498bc88d6147cdc7bfd2e916a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "tone_10000",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "77ee09a221be52637593a1957211a4a6bd39a85d8e2c5660fdab9199b33583c0",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "noise_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "ab3c5a94fc24ba7a1f2860b0049ee1d7136bb8737a98f891d166f51342dc43ba",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "stereo_steps",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "90ca217297799b1973c5b80a069a146ca16e0f55530b79850c6530887d5765a2",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-v2",
+        "group": "hard24",
+        "probe": "synthetic_bus",
+        "rate": 96000,
+        "candidate_silent_pre_roll_samples": 48000,
+        "input_sha256": "eef3710797e1a3ab85074e5e53f7b1bf9a4b54501708621c7936e1b45e4fe3c4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "tilt_negative",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq250",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "priority_freq4000",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "verification-controls-extra",
+        "group": "ceiling",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "base",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_pos",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "tilt_neg",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_pos",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_neg",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_250",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_90",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "95d19603d7c15969eeb5c3e6e0fcba35eadf68bbf1eff34ab55e91fefb104830",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_140",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "275ef3fc8ea9d8669997a0dedce933177fbbe11c446e9f5fd29ba3376bc4c523",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_200",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "0a79f2047765a2e35a0c009e3ef26c75023c707403928a61b916dd4eefff7ff3",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_350",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "2ae140457fb97f698ee18512cada4a70d22b52c07e2929e2604959da5ca22a48",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_500",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "102fcd915c1467928ddd490e9a4caf0f9bad6498e62f418a38ab5ead7599cbb4",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_700",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "3cd966c7347d020575d162304646416c09b1ac0c8342168e133e0b901fda0eeb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_1400",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "6da454b6e84424d6ce94ae991d18cd591631ea783321c3288f075ea946abe606",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_2000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "ba607b19f2647a15c05b1f9f07af33280bd2cd0567ebef4535bedbbc02b7534b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_2800",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "727bc5f8e000790b0768ab0990329ae7075ea088cef7235a06ebbc4ac273e17b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_5600",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "71d992b73f137d2b85b7e1bd6b202e8892a5aa7e5cfbe585532cd78ae99050af",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_8000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "f7956f0cd4be4070bfa45674cb7c0fa2e6710f5104992a817e6ccae06e1a4b5a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "independent108",
+        "group": "bell_4000",
+        "probe": "tone_14000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "07b0c0b360d5dd2d005a5bce8edf4f0b41f2ff9653168006180a190106aafb4b",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq250",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt12_freq4000",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell6",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell18",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "bell_neg18",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt6",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "tilt_neg6",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_bell12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "controls80",
+        "group": "hard_tilt12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell12_tilt12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "tone_60",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "fde92ec5091d8278a55443e7a9ae3c56d8fbbdd5d5dee126cb943f28c7d6b22f",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "tone_250",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "8bc03bc2a4bef28e6f7d1a4b013adf49129c0284d386fe328b0f80025d1da204",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "d48770555d676bfbbb789b25f080a8e5a8cf6413b449b5df2631486edf96ef97",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "4f8d37f297712397b05a07d2242b3f6d01d40e7fb544a5952df729e026d612fb",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "87971e445c80a1e2c67c540d869cf7eaa9f30017b21ddea1fcf8e21bcd9a398d",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "e24d4e01abe338fb29297a79aab88d0c44bebd634d6caaf4ff4b62b8a77e6593",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "259a5d8e3e689910ade4b677e992db4f5975f8c15691e9362f97e47251c23d7a",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      },
+      {
+        "dataset": "simultaneous32",
+        "group": "bell_neg12_tilt_neg12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "candidate_silent_pre_roll_samples": 24000,
+        "input_sha256": "466d96508779d9ed89b85b4718a371b75460e1a86da79061ea8083bb03dc9e32",
+        "maximum_sample_delta": 0.0,
+        "bit_identical": true
+      }
+    ],
+    "executables_sha256": {
+      "base": "4481b7d40149033765b4861d56b19ef7ce31c5d1d02d5c0f007efad98f96cb35",
+      "final": "4780cc2cd7372205ac45f3a57d93efe525d687e9149928a4409c54ab4e6fb4bc"
+    },
+    "final_source_sha256": "cc29b3a2b897870ea6a5c38d999fbd0e986170c80f5455081cee237842be1b97",
+    "baseline_source_sha256": "43981997edfb77b3a63c3ccdb19c5d723f1c74c90130143edac3ef857f24c0fa",
+    "manifest_sha256": {
+      "verification-v2": "adf35a2135bdd8abc03c4d5e1f6c5999b75fc752329f3545e6238547afe8048f",
+      "verification-controls-extra": "7c7f2083982b97cf67749957e105a5c4e6d1372d38964f5add6cbaa6510e44db",
+      "independent108": "1e3ddf8af512e6e365085dc8a5d90c973b22e695ab41217731ebdc5e31600804",
+      "controls80": "b4bdc7d33a05d931a8f556ae29322e88714c6047b4092f1416081861346fb86d",
+      "simultaneous32": "4ea48e1e615994b7836f08005e3f8050b2da233494d9d9250468845feb1beec5"
+    },
+    "script_sha256": "f880398cbc9250d9b2181c37bfbec896e937b0990036626e6404673d52bda4dc"
+  },
+  "invariants": {
+    "checks": 99,
+    "maximum_delta": 1.1920928955078125e-07,
+    "pass": true,
+    "results": [
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 1.1920928955078125e-07
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 1.1920928955078125e-07
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      }
+    ],
+    "idx_reciprocal_shelf_with_tilt_reference": [
+      {
+        "probe": "synthetic_bus",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "tone_1000",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "noise_steps",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "tone_10000",
+        "max_delta": 1.4901161193847656e-08
+      },
+      {
+        "probe": "tone_4000",
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "probe": "tone_60",
+        "max_delta": 4.470348358154297e-08
+      },
+      {
+        "probe": "stereo_steps",
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "probe": "tone_250",
+        "max_delta": 2.9802322387695312e-08
+      }
+    ],
+    "sha256": {
+      "render-final-root": "4780cc2cd7372205ac45f3a57d93efe525d687e9149928a4409c54ab4e6fb4bc",
+      "dynamics.hpp": "cc29b3a2b897870ea6a5c38d999fbd0e986170c80f5455081cee237842be1b97",
+      "peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "invariants.py": "24326e09087922efbdbaf14b53e71760310a95e0871664c1e501aa30a081d683"
+    }
+  },
+  "runtime_review": {
+    "passed": true,
+    "rates_requested": [
+      0,
+      8000,
+      12000,
+      12001,
+      24000,
+      24001,
+      44100,
+      48000,
+      48001,
+      96000,
+      96001,
+      192000,
+      384000
+    ],
+    "maximum_wet_unity_error": 1.11759e-08,
+    "block_and_reset_maximum_error": 0,
+    "allocation_guard_passed": true,
+    "asan_ubsan_passed": true,
+    "desktop_cpu_average_percent_48k": 0.718018,
+    "MPC_hardware_measured": false,
+    "review_source_sha256": "6d1c940a3327c32c04ad8a726b291f3e77a3d6edb0cef9284060887b404a9fc0",
+    "release_review_stdout": "rate 0 latency 383 unity 8.3819e-09 blocks 0 reset 0\nrate 8000 latency 383 unity 8.3819e-09 blocks 0 reset 0\nrate 12000 latency 383 unity 1.11759e-08 blocks 0 reset 0\nrate 12001 latency 703 unity 9.31323e-09 blocks 0 reset 0\nrate 24000 latency 703 unity 9.31323e-09 blocks 0 reset 0\nrate 24001 latency 1343 unity 9.31323e-09 blocks 0 reset 0\nrate 44100 latency 1343 unity 9.31323e-09 blocks 0 reset 0\nrate 48000 latency 1343 unity 9.31323e-09 blocks 0 reset 0\nrate 48001 latency 2687 unity 9.54606e-09 blocks 0 reset 0\nrate 96000 latency 2687 unity 9.77889e-09 blocks 0 reset 0\nrate 96001 latency 5375 unity 1.11759e-08 blocks 0 reset 0\nrate 192000 latency 5375 unity 1.11759e-08 blocks 0 reset 0\nrate 384000 latency 5375 unity 1.11759e-08 blocks 0 reset 0\ncpu 44100 average_percent 0.639199 worst_block_percent 2.2768\ncpu 48000 average_percent 0.718018 worst_block_percent 3.12967\ncpu 96000 average_percent 1.44057 worst_block_percent 23.6313\ncpu 192000 average_percent 2.8787 worst_block_percent 27.1562\n",
+    "release_review_stdout_sha256": "804b0952606b034aac25449f17d99d93d39e0732dbf3745058df94320bd2cd0f",
+    "sanitized_review_stdout_sha256": "a7347606ce147ea3c009e531403775ecb735c3cc31b9fc98d4d5b1d55249fd34"
+  },
+  "core_tests_passed": true,
+  "frozen_to_cleaned_shelf_holdout_equivalence": {
+    "comparisons": 32,
+    "pass": true,
+    "maximum_sample_delta": 0.0,
+    "rows": [
+      {
+        "group": "Low9_250",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "Low9_250",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "Low9_250",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "Low9_250",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "LowNeg9_250Slow",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "LowNeg9_250Slow",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "LowNeg9_250Slow",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "LowNeg9_250Slow",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "High15_4k",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "High15_4k",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "High15_4k",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "High15_4k",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHigh9_250Slow",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHigh9_250Slow",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHigh9_250Slow",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHigh9_250Slow",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "drum_loop",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "bass_pluck",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "stereo_pad",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "formant_bus",
+        "bit_identical": true,
+        "maximum_sample_delta": 0.0
+      }
+    ],
+    "original_frozen_header_sha256": "b79e4f76e11558f11698c1133a240cf973a25c9222f327db8fa95514db0f0551",
+    "final_cleaned_header_sha256": "cc29b3a2b897870ea6a5c38d999fbd0e986170c80f5455081cee237842be1b97",
+    "reference_manifest_sha256": "841b15b6737bcbf8bf712cea11205c975beb8ceb831ab040fc6b46286d7196e9"
+  }
+}

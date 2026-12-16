@@ -156,22 +156,44 @@ private:
         // Empirical control curves fitted through the reference public interface.
         // Tilt pivots at 1 kHz independently of the Priority frequency control.
         std::array<float,bands> curve{};
-        float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
-        for(std::size_t b=0;b<bands;++b) {
-            const float octaves=std::log2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
-            const float tiltOctaves=std::log2(frequency[b]/1000.f);
-            const float centered=octaves-(-0.618470812487771f);
-            float weight=std::exp(-.5f*centered*centered/((1.0758604549990405f)*(1.0758604549990405f)));
-            if(p.priority_type==PriorityType::LowShelf) weight=1.f/(1.f+std::exp((4.012060378268219f)*centered));
-            if(p.priority_type==PriorityType::HighShelf) weight=1.f/(1.f+std::exp(-(4.012060378268219f)*centered));
-            float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
-            tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
-            const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
-            curve[b]=shape+tiltCurve;
-            combinedEnergy+=std::pow(10.f,curve[b]/(22.235610575870407f));
-            tiltReferenceEnergy+=std::pow(10.f,tiltCurve/(22.235610575870407f));
+        float normalize=0.f;
+        if(p.priority_type==PriorityType::Bell) {
+            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
+            for(std::size_t b=0;b<bands;++b) {
+                const float octaves=std::log2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
+                const float tiltOctaves=std::log2(frequency[b]/1000.f);
+                const float centered=octaves-(-0.618470812487771f);
+                float weight=std::exp(-.5f*centered*centered/((1.0758604549990405f)*(1.0758604549990405f)));
+                float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
+                tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
+                curve[b]=shape+tiltCurve;
+                combinedEnergy+=std::pow(10.f,curve[b]/(22.235610575870407f));
+                tiltReferenceEnergy+=std::pow(10.f,tiltCurve/(22.235610575870407f));
+            }
+            normalize=(22.235610575870407f)*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
+        } else {
+            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
+            const float priority=p.priority_on_off?std::clamp(p.priority,-18.f,18.f):0.f;
+            const float amplitude=std::pow(10.f,priority/40.f);
+            const float center=std::clamp(p.priority_freq,20.f,20000.f)*0.7071067811865475f;
+            for(std::size_t b=0;b<bands;++b) {
+                const float ratio=frequency[b]/center,ratio2=ratio*ratio;
+                // Measured resonant shelf magnitude, with Q=1.
+                const float numerator=(amplitude-ratio2)*(amplitude-ratio2)+amplitude*ratio2;
+                const float denominator=(1.f-amplitude*ratio2)*(1.f-amplitude*ratio2)+amplitude*ratio2;
+                float shape=priority*.5f+10.f*std::log10(numerator/denominator);
+                if(p.priority_type==PriorityType::HighShelf) shape=priority-shape;
+                const float tiltOctaves=std::log2(frequency[b]/1000.f);
+                tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
+                curve[b]=shape+tiltCurve;
+                // Reference normalization spans the upper 16 analysis bands.
+                if(b>=2) {combinedEnergy+=std::pow(10.f,curve[b]/20.f);
+                    tiltReferenceEnergy+=std::pow(10.f,tiltCurve/20.f);}
+            }
+            normalize=20.f*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
         }
-        const float normalize=(22.235610575870407f)*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
         const float speed=std::clamp(p.speed,1.f,400.f);
         const float fastBias=1.3453701917f*std::max(0.f,2.2360679775f-std::sqrt(speed));
         for(std::size_t b=0;b<bands;++b) {

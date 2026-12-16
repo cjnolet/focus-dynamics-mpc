@@ -1,0 +1,3132 @@
+{
+  "interpretation": "Frozen structural research candidate validated against0.2.3. No coefficients fitted to independent108, simultaneous32 or either procedural music set. Improvements are waveform residual metrics, not perceptual identity. Candidate remains outside strict identity gates and has alternate-frequency Bell regressions.",
+  "base_commit": "a00ee8a",
+  "source_sha256": {
+    "base_header": "43981997edfb77b3a63c3ccdb19c5d723f1c74c90130143edac3ef857f24c0fa",
+    "candidate_header": "b405dde15f898a8703cf1694222f16edd983bf0e873c0e67604b91551f869b5f",
+    "limiter": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126"
+  },
+  "candidate_model": {
+    "bell": "Analog peaking magnitude, Q0.5",
+    "shelves": "Analog low-shelf magnitude,Q1; complementary high shelf",
+    "effective_center_ratio": 0.7071067811865476,
+    "priority_gain_scale": 1,
+    "normalizer": "20log10 amplitude mean over analysis bands2..17, with existing Tilt correction; means applied to combined Priority+Tilt",
+    "tilt_only": "Unchanged0.2.3 fixed1000Hz model",
+    "new_controls": false,
+    "latency_changed": false
+  },
+  "new_training_reference": {
+    "plugin": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3",
+    "component": "IDX Intelligent Dynamics Stereo",
+    "sample_rate": 48000,
+    "grid_observations": 608,
+    "settings_count": 19,
+    "frequencies_hz": [
+      40,
+      60,
+      90,
+      135,
+      200,
+      300,
+      450,
+      670,
+      1000,
+      1500,
+      2200,
+      3300,
+      4900,
+      7300,
+      11000,
+      16000
+    ],
+    "peak_levels_db": [
+      -18,
+      -6
+    ],
+    "fresh_instance_per_grid": true,
+    "silent_pre_roll_samples": 24000,
+    "dwell_samples": 48000,
+    "gap_samples": 12000,
+    "fit_samples_per_tone": 19200,
+    "spot_checks": [
+      {
+        "setting": "neutral",
+        "frequency": 40,
+        "peak_db": -18,
+        "fresh_isolated_reference_sha256": "8b291e628d2b1d04faeb7213edc7e367d2acb0521112007a2365abb2c3da0af8",
+        "tail_relative_rms_vs_grid": 8.18966857624379e-08,
+        "maximum_absolute_error": 2.9802322387695312e-08
+      },
+      {
+        "setting": "neutral",
+        "frequency": 16000,
+        "peak_db": -6,
+        "fresh_isolated_reference_sha256": "4c32f6d69ac88f7cc80c68fe365a4107546b7321d5f561668c9ea894eb416177",
+        "tail_relative_rms_vs_grid": 1.7218457630744826e-07,
+        "maximum_absolute_error": 7.450580596923828e-08
+      },
+      {
+        "setting": "low_-12",
+        "frequency": 60,
+        "peak_db": -6,
+        "fresh_isolated_reference_sha256": "88f80fc383be143c30944a9ec92d5feeeab17cf8e52fe295cf265117ad04ce92",
+        "tail_relative_rms_vs_grid": 6.694306199118441e-07,
+        "maximum_absolute_error": 1.6391277313232422e-07
+      },
+      {
+        "setting": "low_12",
+        "frequency": 300,
+        "peak_db": -18,
+        "fresh_isolated_reference_sha256": "e9a6c3e2d4779c48ef9d43876e155fb88f58f1f074c258a23367e4d367e29074",
+        "tail_relative_rms_vs_grid": 1.3393158317788234e-15,
+        "maximum_absolute_error": 9.992007221626409e-15
+      },
+      {
+        "setting": "bell_12",
+        "frequency": 1000,
+        "peak_db": -6,
+        "fresh_isolated_reference_sha256": "a6f7cb41244a86b9cf2cf0618810ef3a91105765a997857a002a4a2b78ac9d94",
+        "tail_relative_rms_vs_grid": 1.1872413105319376e-07,
+        "maximum_absolute_error": 1.1920928955078125e-07
+      },
+      {
+        "setting": "tilt_-12",
+        "frequency": 40,
+        "peak_db": -6,
+        "fresh_isolated_reference_sha256": "22c6429c3baa59b494d63c6d9d27a62100a02aad635ad39025bb88b28cd2f8af",
+        "tail_relative_rms_vs_grid": 1.6163853968836806e-07,
+        "maximum_absolute_error": 1.4901161193847656e-07
+      }
+    ],
+    "maximum_reference_gain_nonhomogeneity_db": 7.564993350683835e-05,
+    "reference_manifest_sha256": "53f02e4783ce1924a8ff45c8b24e7ae88264465963ba4923f396483bb81bd11f",
+    "input_sha256": "e6bd1b68930d2948a00de9071ba737a576a5a8506785c4b1dde5f954bd624a96",
+    "capture_scripts_sha256": {
+      "capture_grid.py": "d24e617815e7f7eae659cab00ff1f10815aca48d587c29569a17b38969c74288",
+      "capture_neutral.py": "111607e4af37c0b4c7ba08dadcc75c3e28e1b9baee9ddf34001b61796f764e07"
+    },
+    "manifest_contains_per_reference_hashes_and_parameter_readbacks": true
+  },
+  "new_training_steady_grid": {
+    "bell": {
+      "observations": 128,
+      "steady_results": {
+        "base": {
+          "absolute_gain_rmse_db": 1.0597487836509976,
+          "priority_change_rmse_db": 0.4956328206401789
+        },
+        "biquad16": {
+          "absolute_gain_rmse_db": 1.0064663083992145,
+          "priority_change_rmse_db": 0.40630779949043044
+        }
+      }
+    },
+    "low": {
+      "observations": 128,
+      "steady_results": {
+        "base": {
+          "absolute_gain_rmse_db": 1.2211745942843923,
+          "priority_change_rmse_db": 0.8302182484241643
+        },
+        "biquad16": {
+          "absolute_gain_rmse_db": 1.0161903828277812,
+          "priority_change_rmse_db": 0.569356167117905
+        }
+      }
+    }
+  },
+  "full248": {
+    "comparisons": 248,
+    "active_comparisons": 208,
+    "mean_relative_rms": {
+      "base": 0.04283748392973017,
+      "biquad16": 0.03914668990786766
+    },
+    "active_mean_relative_rms": {
+      "base": 0.051075461356947405,
+      "biquad16": 0.04667489925395749
+    },
+    "identity_passes": {
+      "base": 42,
+      "biquad16": 42
+    },
+    "regressions": [
+      {
+        "group": "priority_bell_-12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.06113006475353885,
+            "peak_error": 0.23518964648246765,
+            "steady_relative_rms": 0.010166603019381944
+          },
+          "biquad16": {
+            "relative_rms": 0.07338044502088781,
+            "peak_error": 0.2399139106273651,
+            "steady_relative_rms": 0.03838964391567438
+          }
+        }
+      },
+      {
+        "group": "priority_bell_12",
+        "probe": "stereo_steps",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.022214622451974402,
+            "peak_error": 0.08034484088420868,
+            "steady_relative_rms": 0.01680708742692728
+          },
+          "biquad16": {
+            "relative_rms": 0.0268537351909958,
+            "peak_error": 0.0770188421010971,
+            "steady_relative_rms": 0.024379985141349824
+          }
+        }
+      },
+      {
+        "group": "priority_bell_12",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.05912192083392043,
+            "peak_error": 0.02851267158985138,
+            "steady_relative_rms": 0.06011052516908673
+          },
+          "biquad16": {
+            "relative_rms": 0.06287341550293016,
+            "peak_error": 0.03239372372627258,
+            "steady_relative_rms": 0.06466016236087911
+          }
+        }
+      },
+      {
+        "group": "priority_low_-12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Lo-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.053073726642465874,
+            "peak_error": 0.21543079614639282,
+            "steady_relative_rms": 0.024497531470403306
+          },
+          "biquad16": {
+            "relative_rms": 0.053965970688913886,
+            "peak_error": 0.22286319732666016,
+            "steady_relative_rms": 0.018363650010028543
+          }
+        }
+      },
+      {
+        "group": "priority_low_12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Lo-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.0628425974957924,
+            "peak_error": 0.12811413407325745,
+            "steady_relative_rms": 0.037834547256388434
+          },
+          "biquad16": {
+            "relative_rms": 0.07886144075662274,
+            "peak_error": 0.12436062097549438,
+            "steady_relative_rms": 0.06292957622830857
+          }
+        }
+      },
+      {
+        "group": "priority_low_12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Lo-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.11320270492566331,
+            "peak_error": 0.2524126172065735,
+            "steady_relative_rms": 0.03092496635356056
+          },
+          "biquad16": {
+            "relative_rms": 0.12025073405482554,
+            "peak_error": 0.2548036277294159,
+            "steady_relative_rms": 0.04812851742094912
+          }
+        }
+      },
+      {
+        "group": "priority_low_12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Lo-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.10224541768183709,
+            "peak_error": 0.31087857484817505,
+            "steady_relative_rms": 0.00883696411328188
+          },
+          "biquad16": {
+            "relative_rms": 0.10245129437932309,
+            "peak_error": 0.31140878796577454,
+            "steady_relative_rms": 0.005342733596832958
+          }
+        }
+      },
+      {
+        "group": "priority_low_12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Lo-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.029576287623769047,
+            "peak_error": 0.061624675989151,
+            "steady_relative_rms": 0.020975945168156134
+          },
+          "biquad16": {
+            "relative_rms": 0.031114957610683773,
+            "peak_error": 0.061773672699928284,
+            "steady_relative_rms": 0.022591485788772344
+          }
+        }
+      },
+      {
+        "group": "priority_high_-12",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.0628425612944275,
+            "peak_error": 0.12811416387557983,
+            "steady_relative_rms": 0.03783448414711686
+          },
+          "biquad16": {
+            "relative_rms": 0.07886139076049069,
+            "peak_error": 0.12436068058013916,
+            "steady_relative_rms": 0.06292951158546156
+          }
+        }
+      },
+      {
+        "group": "priority_high_-12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.11320271286785313,
+            "peak_error": 0.2524126172065735,
+            "steady_relative_rms": 0.03092497110514499
+          },
+          "biquad16": {
+            "relative_rms": 0.12025073177647069,
+            "peak_error": 0.2548036277294159,
+            "steady_relative_rms": 0.04812852072087334
+          }
+        }
+      },
+      {
+        "group": "priority_high_-12",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.10224541537277607,
+            "peak_error": 0.31087857484817505,
+            "steady_relative_rms": 0.008836963820056434
+          },
+          "biquad16": {
+            "relative_rms": 0.10245129560259462,
+            "peak_error": 0.31140878796577454,
+            "steady_relative_rms": 0.005342756880598486
+          }
+        }
+      },
+      {
+        "group": "priority_high_-12",
+        "probe": "noise_steps",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": -12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.029576268235871964,
+            "peak_error": 0.06162466108798981,
+            "steady_relative_rms": 0.020975922491229777
+          },
+          "biquad16": {
+            "relative_rms": 0.031114957658688085,
+            "peak_error": 0.06177368760108948,
+            "steady_relative_rms": 0.022591485111304228
+          }
+        }
+      },
+      {
+        "group": "priority_high_12",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.053073770267193135,
+            "peak_error": 0.21543073654174805,
+            "steady_relative_rms": 0.02449763122317066
+          },
+          "biquad16": {
+            "relative_rms": 0.053965941712859136,
+            "peak_error": 0.22286313772201538,
+            "steady_relative_rms": 0.018363558771291758
+          }
+        }
+      },
+      {
+        "group": "priority_freq250",
+        "probe": "tone_60",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 250.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.02867991797159012,
+            "peak_error": 0.05278879776597023,
+            "steady_relative_rms": 0.031005717899887014
+          },
+          "biquad16": {
+            "relative_rms": 0.049696430606746354,
+            "peak_error": 0.05549895018339157,
+            "steady_relative_rms": 0.05028511581092236
+          }
+        }
+      },
+      {
+        "group": "priority_freq250",
+        "probe": "tone_1000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 250.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.04530273067042304,
+            "peak_error": 0.13872283697128296,
+            "steady_relative_rms": 0.011014776790574391
+          },
+          "biquad16": {
+            "relative_rms": 0.04869827036564748,
+            "peak_error": 0.1331566572189331,
+            "steady_relative_rms": 0.02652059491249363
+          }
+        }
+      },
+      {
+        "group": "priority_freq250",
+        "probe": "tone_4000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 250.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.09037982403306602,
+            "peak_error": 0.2517552077770233,
+            "steady_relative_rms": 0.00933219400245724
+          },
+          "biquad16": {
+            "relative_rms": 0.09992504122540447,
+            "peak_error": 0.25703901052474976,
+            "steady_relative_rms": 0.035232917078536985
+          }
+        }
+      },
+      {
+        "group": "priority_freq250",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 250.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.03047450132273167,
+            "peak_error": 0.01930984854698181,
+            "steady_relative_rms": 0.0317545514946857
+          },
+          "biquad16": {
+            "relative_rms": 0.05416344318240684,
+            "peak_error": 0.032734185457229614,
+            "steady_relative_rms": 0.056564153911523626
+          }
+        }
+      },
+      {
+        "group": "priority_freq4000",
+        "probe": "tone_250",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 4000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.03902035800124988,
+            "peak_error": 0.06583310663700104,
+            "steady_relative_rms": 0.013637322834747962
+          },
+          "biquad16": {
+            "relative_rms": 0.04525010962732438,
+            "peak_error": 0.07033149898052216,
+            "steady_relative_rms": 0.020955269457270772
+          }
+        }
+      },
+      {
+        "group": "priority_freq4000",
+        "probe": "tone_10000",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 4000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.06401223002297107,
+            "peak_error": 0.27195075154304504,
+            "steady_relative_rms": 0.01011934989660002
+          },
+          "biquad16": {
+            "relative_rms": 0.06689843708137949,
+            "peak_error": 0.265895277261734,
+            "steady_relative_rms": 0.029971672716390386
+          }
+        }
+      },
+      {
+        "group": "priority_freq4000",
+        "probe": "synthetic_bus",
+        "rate": 48000,
+        "controls": {
+          "bypass": false,
+          "threshold": -24.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Soft ",
+          "priority": 12.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 4000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        "metrics": {
+          "base": {
+            "relative_rms": 0.055245932906511565,
+            "peak_error": 0.027106471359729767,
+            "steady_relative_rms": 0.055444478320663924
+          },
+          "biquad16": {
+            "relative_rms": 0.06727091263917319,
+            "peak_error": 0.030789047479629517,
+            "steady_relative_rms": 0.0687108500219027
+          }
+        }
+      }
+    ],
+    "group_means": {
+      "reset": {
+        "base": 1.3634353585076328e-09,
+        "biquad16": 1.3634353585076328e-09
+      },
+      "soft24": {
+        "base": 0.042491797610551794,
+        "biquad16": 0.042491797610551794
+      },
+      "hard24": {
+        "base": 0.057088698645764456,
+        "biquad16": 0.057088698645764456
+      },
+      "bypass": {
+        "base": 1.2253483167390072e-09,
+        "biquad16": 1.2253483167390072e-09
+      },
+      "soft12": {
+        "base": 0.020061772775974714,
+        "biquad16": 0.020061772775974714
+      },
+      "soft36": {
+        "base": 0.0980788598275031,
+        "biquad16": 0.0980788598275031
+      },
+      "speed1": {
+        "base": 0.036243622035313415,
+        "biquad16": 0.036243622035313415
+      },
+      "speed100": {
+        "base": 0.0281412869422675,
+        "biquad16": 0.0281412869422675
+      },
+      "speed400": {
+        "base": 0.025844492389092165,
+        "biquad16": 0.025844492389092165
+      },
+      "auto24": {
+        "base": 0.03929247957038344,
+        "biquad16": 0.03929247957038344
+      },
+      "mix0": {
+        "base": 1.2253483167390072e-09,
+        "biquad16": 1.2253483167390072e-09
+      },
+      "mix50": {
+        "base": 0.009336758077381909,
+        "biquad16": 0.009336758077381909
+      },
+      "output6": {
+        "base": 0.03929246631046165,
+        "biquad16": 0.03929246631046165
+      },
+      "tilt_off": {
+        "base": 0.06379260775293122,
+        "biquad16": 0.06379260775293122
+      },
+      "tilt_on": {
+        "base": 0.06379260775293122,
+        "biquad16": 0.06379260775293122
+      },
+      "priority_bell_-12": {
+        "base": 0.05134925193039718,
+        "biquad16": 0.04116873615380345
+      },
+      "priority_bell_12": {
+        "base": 0.05948964179707038,
+        "biquad16": 0.0512980466212165
+      },
+      "priority_low_-12": {
+        "base": 0.0846711990440068,
+        "biquad16": 0.050612891422475485
+      },
+      "priority_low_12": {
+        "base": 0.06843390544131117,
+        "biquad16": 0.059427575821906706
+      },
+      "priority_high_-12": {
+        "base": 0.06843387896241915,
+        "biquad16": 0.05942756619532351
+      },
+      "priority_high_12": {
+        "base": 0.08467119031088309,
+        "biquad16": 0.05061289999539077
+      },
+      "tilt_negative": {
+        "base": 0.07845997368536835,
+        "biquad16": 0.07845997368536835
+      },
+      "priority_freq250": {
+        "base": 0.05106629872341234,
+        "biquad16": 0.05231568374527776
+      },
+      "priority_freq4000": {
+        "base": 0.05522417462046941,
+        "biquad16": 0.0440615261968377
+      },
+      "ceiling": {
+        "base": 0.0035440385621055832,
+        "biquad16": 0.0035440385621055832
+      }
+    }
+  },
+  "validation": {
+    "independent108": {
+      "summary": {
+        "base": 0.07283732778635639,
+        "biquad16": 0.06442223974163774
+      },
+      "groups": {
+        "base": {
+          "base": 0.051526349660746006,
+          "biquad16": 0.051526349660746006
+        },
+        "tilt_pos": {
+          "base": 0.06401358395506627,
+          "biquad16": 0.06401358395506627
+        },
+        "tilt_neg": {
+          "base": 0.09894039020031105,
+          "biquad16": 0.09894039020031105
+        },
+        "bell_pos": {
+          "base": 0.06694962341255108,
+          "biquad16": 0.06260180822416427
+        },
+        "bell_neg": {
+          "base": 0.06926155746041009,
+          "biquad16": 0.05259792527160701
+        },
+        "low_pos": {
+          "base": 0.0967406508280952,
+          "biquad16": 0.07780019729345994
+        },
+        "low_neg": {
+          "base": 0.09353554134539804,
+          "biquad16": 0.05434923592037231
+        },
+        "bell_250": {
+          "base": 0.056712364731503116,
+          "biquad16": 0.06685037621264966
+        },
+        "bell_4000": {
+          "base": 0.05785588848312665,
+          "biquad16": 0.051120290936363194
+        }
+      },
+      "regressions": [
+        {
+          "group": "bell_pos",
+          "probe": "tone_140",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08311122410743597,
+              "peak_error": 0.04648372530937195,
+              "steady_relative_rms": 0.08000138223121539
+            },
+            "biquad16": {
+              "relative_rms": 0.09833404364871708,
+              "peak_error": 0.049004942178726196,
+              "steady_relative_rms": 0.09557943294483602
+            }
+          }
+        },
+        {
+          "group": "bell_pos",
+          "probe": "tone_200",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.0328784625500237,
+              "peak_error": 0.04290631413459778,
+              "steady_relative_rms": 0.02643484946624071
+            },
+            "biquad16": {
+              "relative_rms": 0.08031709041775437,
+              "peak_error": 0.050087571144104004,
+              "steady_relative_rms": 0.07728961404063535
+            }
+          }
+        },
+        {
+          "group": "bell_pos",
+          "probe": "tone_2000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04890311736551469,
+              "peak_error": 0.18780261278152466,
+              "steady_relative_rms": 0.008505422277422656
+            },
+            "biquad16": {
+              "relative_rms": 0.054930329266736015,
+              "peak_error": 0.1846064329147339,
+              "steady_relative_rms": 0.029542475560437532
+            }
+          }
+        },
+        {
+          "group": "bell_pos",
+          "probe": "tone_5600",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.0863845502274277,
+              "peak_error": 0.2667824327945709,
+              "steady_relative_rms": 0.00638400528014569
+            },
+            "biquad16": {
+              "relative_rms": 0.08716205607228608,
+              "peak_error": 0.26713141798973083,
+              "steady_relative_rms": 0.009897423357296741
+            }
+          }
+        },
+        {
+          "group": "bell_pos",
+          "probe": "tone_8000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08187542902140253,
+              "peak_error": 0.251443088054657,
+              "steady_relative_rms": 0.005078359096505487
+            },
+            "biquad16": {
+              "relative_rms": 0.08806809100749134,
+              "peak_error": 0.2548461854457855,
+              "steady_relative_rms": 0.026206498064480502
+            }
+          }
+        },
+        {
+          "group": "bell_neg",
+          "probe": "tone_2000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.054864677277175984,
+              "peak_error": 0.1958017349243164,
+              "steady_relative_rms": 0.006080950741654732
+            },
+            "biquad16": {
+              "relative_rms": 0.06104990760001039,
+              "peak_error": 0.19947224855422974,
+              "steady_relative_rms": 0.02327361358680164
+            }
+          }
+        },
+        {
+          "group": "bell_neg",
+          "probe": "tone_2800",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.060751029613645,
+              "peak_error": 0.21474528312683105,
+              "steady_relative_rms": 0.012153392629421266
+            },
+            "biquad16": {
+              "relative_rms": 0.07068075234662469,
+              "peak_error": 0.2213934361934662,
+              "steady_relative_rms": 0.031907038633960556
+            }
+          }
+        },
+        {
+          "group": "low_pos",
+          "probe": "tone_700",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.05003302377614864,
+              "peak_error": 0.11169609427452087,
+              "steady_relative_rms": 0.036037608038093916
+            },
+            "biquad16": {
+              "relative_rms": 0.07008660742567417,
+              "peak_error": 0.10205575823783875,
+              "steady_relative_rms": 0.06451079817407675
+            }
+          }
+        },
+        {
+          "group": "low_pos",
+          "probe": "tone_2800",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.098491082243525,
+              "peak_error": 0.22321361303329468,
+              "steady_relative_rms": 0.003717428167570762
+            },
+            "biquad16": {
+              "relative_rms": 0.1063719931643925,
+              "peak_error": 0.22765633463859558,
+              "steady_relative_rms": 0.03278960410790838
+            }
+          }
+        },
+        {
+          "group": "low_pos",
+          "probe": "tone_5600",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.10895543132656602,
+              "peak_error": 0.27140846848487854,
+              "steady_relative_rms": 0.01737635477131372
+            },
+            "biquad16": {
+              "relative_rms": 0.11186740321058662,
+              "peak_error": 0.272382527589798,
+              "steady_relative_rms": 0.027888754548776776
+            }
+          }
+        },
+        {
+          "group": "low_pos",
+          "probe": "tone_8000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.1096251048399166,
+              "peak_error": 0.2647143602371216,
+              "steady_relative_rms": 0.03366934400481691
+            },
+            "biquad16": {
+              "relative_rms": 0.11221475182773408,
+              "peak_error": 0.2653983235359192,
+              "steady_relative_rms": 0.04023678865644466
+            }
+          }
+        },
+        {
+          "group": "low_pos",
+          "probe": "tone_14000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.11391763094270467,
+              "peak_error": 0.32923951745033264,
+              "steady_relative_rms": 0.023371560319481528
+            },
+            "biquad16": {
+              "relative_rms": 0.11484696523030236,
+              "peak_error": 0.3295842409133911,
+              "steady_relative_rms": 0.026563561617760835
+            }
+          }
+        },
+        {
+          "group": "low_neg",
+          "probe": "tone_140",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.05175027404003537,
+              "peak_error": 0.023824542760849,
+              "steady_relative_rms": 0.049895291162704365
+            },
+            "biquad16": {
+              "relative_rms": 0.0809125027124692,
+              "peak_error": 0.036945149302482605,
+              "steady_relative_rms": 0.07486507884384595
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_90",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.037247100715532014,
+              "peak_error": 0.016703426837921143,
+              "steady_relative_rms": 0.03851680904211043
+            },
+            "biquad16": {
+              "relative_rms": 0.06982938081820503,
+              "peak_error": 0.03193467855453491,
+              "steady_relative_rms": 0.06788024551136505
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_140",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.024206559099827357,
+              "peak_error": 0.0319598913192749,
+              "steady_relative_rms": 0.022458738931069165
+            },
+            "biquad16": {
+              "relative_rms": 0.07949861704702271,
+              "peak_error": 0.04468494653701782,
+              "steady_relative_rms": 0.07893397098302907
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_200",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.02231153219015756,
+              "peak_error": 0.03192642331123352,
+              "steady_relative_rms": 0.020516104693339306
+            },
+            "biquad16": {
+              "relative_rms": 0.043130766271602186,
+              "peak_error": 0.03583419322967529,
+              "steady_relative_rms": 0.04206421722175259
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_350",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.03623793374539016,
+              "peak_error": 0.08035096526145935,
+              "steady_relative_rms": 0.025091929035849152
+            },
+            "biquad16": {
+              "relative_rms": 0.03672461602199032,
+              "peak_error": 0.0800478458404541,
+              "steady_relative_rms": 0.02587129731518848
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_500",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.0346156490852579,
+              "peak_error": 0.09987398982048035,
+              "steady_relative_rms": 0.010212804824449098
+            },
+            "biquad16": {
+              "relative_rms": 0.04026561514621326,
+              "peak_error": 0.09539321064949036,
+              "steady_relative_rms": 0.026270842551133388
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_700",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04138724088033975,
+              "peak_error": 0.11270308494567871,
+              "steady_relative_rms": 0.020972472573318496
+            },
+            "biquad16": {
+              "relative_rms": 0.042014731687794175,
+              "peak_error": 0.10752034187316895,
+              "steady_relative_rms": 0.02688328884267317
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_1400",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.05618964359920489,
+              "peak_error": 0.17078372836112976,
+              "steady_relative_rms": 0.014217364563452023
+            },
+            "biquad16": {
+              "relative_rms": 0.05785653467957294,
+              "peak_error": 0.16911229491233826,
+              "steady_relative_rms": 0.022141733380904607
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_2800",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08292087242733735,
+              "peak_error": 0.22214177250862122,
+              "steady_relative_rms": 0.0175749537557344
+            },
+            "biquad16": {
+              "relative_rms": 0.08575334615331286,
+              "peak_error": 0.22642004489898682,
+              "steady_relative_rms": 0.017597916509139985
+            }
+          }
+        },
+        {
+          "group": "bell_250",
+          "probe": "tone_8000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 250.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08536933553074089,
+              "peak_error": 0.25052958726882935,
+              "steady_relative_rms": 0.023382767861698454
+            },
+            "biquad16": {
+              "relative_rms": 0.09184607026260967,
+              "peak_error": 0.2567596435546875,
+              "steady_relative_rms": 0.031128806881865007
+            }
+          }
+        },
+        {
+          "group": "bell_4000",
+          "probe": "tone_140",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 4000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.03783853029925742,
+              "peak_error": 0.03664381802082062,
+              "steady_relative_rms": 0.03060040587022704
+            },
+            "biquad16": {
+              "relative_rms": 0.0867661903553091,
+              "peak_error": 0.044203981757164,
+              "steady_relative_rms": 0.08290939997769324
+            }
+          }
+        },
+        {
+          "group": "bell_4000",
+          "probe": "tone_200",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 4000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.025526781865386435,
+              "peak_error": 0.04137435555458069,
+              "steady_relative_rms": 0.009446991256705142
+            },
+            "biquad16": {
+              "relative_rms": 0.056300728364725876,
+              "peak_error": 0.047317832708358765,
+              "steady_relative_rms": 0.04884541212018945
+            }
+          }
+        },
+        {
+          "group": "bell_4000",
+          "probe": "tone_350",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 4000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04225223148025847,
+              "peak_error": 0.08325347304344177,
+              "steady_relative_rms": 0.01032000861110056
+            },
+            "biquad16": {
+              "relative_rms": 0.04874427914141269,
+              "peak_error": 0.0859459936618805,
+              "steady_relative_rms": 0.02385947968245731
+            }
+          }
+        },
+        {
+          "group": "bell_4000",
+          "probe": "tone_500",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 4000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04000005592957573,
+              "peak_error": 0.09828373789787292,
+              "steady_relative_rms": 0.008260882825202064
+            },
+            "biquad16": {
+              "relative_rms": 0.04314790570881736,
+              "peak_error": 0.10042700171470642,
+              "steady_relative_rms": 0.016294424843071396
+            }
+          }
+        }
+      ],
+      "reference_manifest_sha256": "1e3ddf8af512e6e365085dc8a5d90c973b22e695ab41217731ebdc5e31600804"
+    },
+    "simultaneous32": {
+      "summary": {
+        "base": 0.07762041408263981,
+        "biquad16": 0.06462468936078455
+      },
+      "groups": {
+        "bell12_tilt12": {
+          "base": 0.08036668693454375,
+          "biquad16": 0.07214262892644019
+        },
+        "bell_neg12_tilt_neg12": {
+          "base": 0.10476564627925398,
+          "biquad16": 0.081937362524105
+        },
+        "low12_tilt6": {
+          "base": 0.06267467340298837,
+          "biquad16": 0.052209380715272403
+        },
+        "high_neg12_tilt6": {
+          "base": 0.06267464971377314,
+          "biquad16": 0.05220938527732061
+        }
+      },
+      "regressions": [
+        {
+          "group": "bell12_tilt12",
+          "probe": "tone_1000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 12.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.021250995886839624,
+              "peak_error": 0.111185222864151,
+              "steady_relative_rms": 0.00700037592544366
+            },
+            "biquad16": {
+              "relative_rms": 0.02445410457413452,
+              "peak_error": 0.10998138785362244,
+              "steady_relative_rms": 0.014807592185107778
+            }
+          }
+        },
+        {
+          "group": "bell_neg12_tilt_neg12",
+          "probe": "tone_4000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": -12.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.13449372381899885,
+              "peak_error": 0.25938746333122253,
+              "steady_relative_rms": 0.07965814799290166
+            },
+            "biquad16": {
+              "relative_rms": 0.1410008950364191,
+              "peak_error": 0.2606774866580963,
+              "steady_relative_rms": 0.08944036444867766
+            }
+          }
+        },
+        {
+          "group": "bell_neg12_tilt_neg12",
+          "probe": "stereo_steps",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": -12.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.01586680271030468,
+              "peak_error": 0.10585911571979523,
+              "steady_relative_rms": 0.010155702303960297
+            },
+            "biquad16": {
+              "relative_rms": 0.026271865388727826,
+              "peak_error": 0.10823352634906769,
+              "steady_relative_rms": 0.022843852571801906
+            }
+          }
+        },
+        {
+          "group": "low12_tilt6",
+          "probe": "tone_1000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04749791427745311,
+              "peak_error": 0.1352638602256775,
+              "steady_relative_rms": 0.007516041863655713
+            },
+            "biquad16": {
+              "relative_rms": 0.060384963226115126,
+              "peak_error": 0.12998676300048828,
+              "steady_relative_rms": 0.0416369890518221
+            }
+          }
+        },
+        {
+          "group": "low12_tilt6",
+          "probe": "tone_4000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08796658745161144,
+              "peak_error": 0.2540851831436157,
+              "steady_relative_rms": 0.020292950211605845
+            },
+            "biquad16": {
+              "relative_rms": 0.089495387434972,
+              "peak_error": 0.25458917021751404,
+              "steady_relative_rms": 0.02483665425175548
+            }
+          }
+        },
+        {
+          "group": "low12_tilt6",
+          "probe": "tone_10000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.07539116616969951,
+              "peak_error": 0.26740777492523193,
+              "steady_relative_rms": 0.04550727772201384
+            },
+            "biquad16": {
+              "relative_rms": 0.08045439847150897,
+              "peak_error": 0.2660478353500366,
+              "steady_relative_rms": 0.0545158494288663
+            }
+          }
+        },
+        {
+          "group": "low12_tilt6",
+          "probe": "noise_steps",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.022062933288830903,
+              "peak_error": 0.03634969890117645,
+              "steady_relative_rms": 0.020336732189575744
+            },
+            "biquad16": {
+              "relative_rms": 0.025442206033429938,
+              "peak_error": 0.03552195429801941,
+              "steady_relative_rms": 0.024145207085443782
+            }
+          }
+        },
+        {
+          "group": "high_neg12_tilt6",
+          "probe": "tone_1000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.04749792942608,
+              "peak_error": 0.1352638602256775,
+              "steady_relative_rms": 0.007516174457478259
+            },
+            "biquad16": {
+              "relative_rms": 0.060385029736172796,
+              "peak_error": 0.12998676300048828,
+              "steady_relative_rms": 0.04163709170638925
+            }
+          }
+        },
+        {
+          "group": "high_neg12_tilt6",
+          "probe": "tone_4000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.08796657441781132,
+              "peak_error": 0.2540852129459381,
+              "steady_relative_rms": 0.02029289289956937
+            },
+            "biquad16": {
+              "relative_rms": 0.08949534003578025,
+              "peak_error": 0.25458917021751404,
+              "steady_relative_rms": 0.024836494504340105
+            }
+          }
+        },
+        {
+          "group": "high_neg12_tilt6",
+          "probe": "tone_10000",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.07539112687584255,
+              "peak_error": 0.26740777492523193,
+              "steady_relative_rms": 0.04550720097322445
+            },
+            "biquad16": {
+              "relative_rms": 0.08045442144880421,
+              "peak_error": 0.2660478353500366,
+              "steady_relative_rms": 0.05451588192524254
+            }
+          }
+        },
+        {
+          "group": "high_neg12_tilt6",
+          "probe": "noise_steps",
+          "rate": 48000,
+          "controls": {
+            "bypass": false,
+            "threshold": -24.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": -12.0,
+            "tilt": 6.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          },
+          "metrics": {
+            "base": {
+              "relative_rms": 0.02206292380921122,
+              "peak_error": 0.036349713802337646,
+              "steady_relative_rms": 0.020336722353173523
+            },
+            "biquad16": {
+              "relative_rms": 0.025442210859517825,
+              "peak_error": 0.0355219691991806,
+              "steady_relative_rms": 0.024145213221395782
+            }
+          }
+        }
+      ],
+      "reference_manifest_sha256": "4ea48e1e615994b7836f08005e3f8050b2da233494d9d9250468845feb1beec5"
+    },
+    "controls80": {
+      "summary": {
+        "comparisons": 80,
+        "mean_relative_rms": 0.06194384634164043,
+        "identity_passes": 1,
+        "baseline_mean_relative_rms": 0.06866572398052884,
+        "regressions_vs_baseline": 10
+      },
+      "groups": {
+        "tilt12_freq250": {
+          "mean_relative_rms": 0.06379260775293122,
+          "baseline_mean_relative_rms": 0.06379260775293122
+        },
+        "tilt12_freq4000": {
+          "mean_relative_rms": 0.06379260775293122,
+          "baseline_mean_relative_rms": 0.06379260775293122
+        },
+        "bell6": {
+          "mean_relative_rms": 0.04301004677797872,
+          "baseline_mean_relative_rms": 0.043224247038021746
+        },
+        "bell18": {
+          "mean_relative_rms": 0.06259989327534021,
+          "baseline_mean_relative_rms": 0.08332682852648561
+        },
+        "bell_neg18": {
+          "mean_relative_rms": 0.04411183897111278,
+          "baseline_mean_relative_rms": 0.06807349424300052
+        },
+        "low18": {
+          "mean_relative_rms": 0.07364999560456849,
+          "baseline_mean_relative_rms": 0.08171364994917149
+        },
+        "tilt6": {
+          "mean_relative_rms": 0.045675742503910495,
+          "baseline_mean_relative_rms": 0.045675742503910495
+        },
+        "tilt_neg6": {
+          "mean_relative_rms": 0.05855053775132685,
+          "baseline_mean_relative_rms": 0.05855053775132685
+        },
+        "hard_bell12": {
+          "mean_relative_rms": 0.06539165184698482,
+          "baseline_mean_relative_rms": 0.07964398310818968
+        },
+        "hard_tilt12": {
+          "mean_relative_rms": 0.09886354117931948,
+          "baseline_mean_relative_rms": 0.09886354117931948
+        }
+      },
+      "regressions": [],
+      "reference_manifest_sha256": "b4bdc7d33a05d931a8f556ae29322e88714c6047b4092f1416081861346fb86d"
+    },
+    "musiclike-holdout": {
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.06879473795995558,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.06979777616392885,
+          "identity_passes": 0
+        }
+      },
+      "groups": {
+        "soft24": {
+          "candidate": {
+            "mean_relative_rms": 0.05629299518712976,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.05629299518712976,
+            "identity_passes": 0
+          }
+        },
+        "hard24": {
+          "candidate": {
+            "mean_relative_rms": 0.061971057358795226,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.061971057358795226,
+            "identity_passes": 0
+          }
+        },
+        "soft36": {
+          "candidate": {
+            "mean_relative_rms": 0.10601116213676784,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.10601116213676784,
+            "identity_passes": 0
+          }
+        },
+        "slow400": {
+          "candidate": {
+            "mean_relative_rms": 0.03672437381621093,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.03672437381621093,
+            "identity_passes": 0
+          }
+        },
+        "tilt12": {
+          "candidate": {
+            "mean_relative_rms": 0.08154269629192096,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.08154269629192096,
+            "identity_passes": 0
+          }
+        },
+        "bell4k": {
+          "candidate": {
+            "mean_relative_rms": 0.07083084103046479,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.05900252354624004,
+            "identity_passes": 0
+          }
+        },
+        "coupled": {
+          "candidate": {
+            "mean_relative_rms": 0.05417663424182661,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.0740292573578375,
+            "identity_passes": 0
+          }
+        },
+        "parallel_auto": {
+          "candidate": {
+            "mean_relative_rms": 0.08280814361652859,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.08280814361652859,
+            "identity_passes": 0
+          }
+        }
+      },
+      "regressions": [
+        {
+          "group": "bell4k",
+          "probe": "drum_loop",
+          "baseline": 0.07533461777343885,
+          "candidate": 0.09556846214859738
+        },
+        {
+          "group": "bell4k",
+          "probe": "bass_pluck",
+          "baseline": 0.09112818027123785,
+          "candidate": 0.0966300206901363
+        },
+        {
+          "group": "bell4k",
+          "probe": "stereo_pad",
+          "baseline": 0.026949313127900092,
+          "candidate": 0.04254621493142803
+        },
+        {
+          "group": "bell4k",
+          "probe": "formant_bus",
+          "baseline": 0.042597983012383385,
+          "candidate": 0.04857866635169742
+        }
+      ],
+      "reference_manifest_sha256": "769a0d1f0b18cd82c38df23a3c98527b96f2734f927cc8e692d861bb41e1ba99"
+    },
+    "musiclike-holdout-v2": {
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.07948279324744242,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.08134524364573494,
+          "identity_passes": 0
+        }
+      },
+      "groups": {
+        "soft24": {
+          "candidate": {
+            "mean_relative_rms": 0.06958328608652671,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.06958328608652671,
+            "identity_passes": 0
+          }
+        },
+        "hard24": {
+          "candidate": {
+            "mean_relative_rms": 0.06219301796972035,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.06219301796972035,
+            "identity_passes": 0
+          }
+        },
+        "soft36": {
+          "candidate": {
+            "mean_relative_rms": 0.12033624473203432,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.12033624473203432,
+            "identity_passes": 0
+          }
+        },
+        "slow400": {
+          "candidate": {
+            "mean_relative_rms": 0.045609856893066916,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.045609856893066916,
+            "identity_passes": 0
+          }
+        },
+        "tilt12": {
+          "candidate": {
+            "mean_relative_rms": 0.08990438524439323,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.08990438524439323,
+            "identity_passes": 0
+          }
+        },
+        "bell4k": {
+          "candidate": {
+            "mean_relative_rms": 0.08558344404149938,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.08662507274648316,
+            "identity_passes": 0
+          }
+        },
+        "coupled": {
+          "candidate": {
+            "mean_relative_rms": 0.06243963586609656,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.07629761034745278,
+            "identity_passes": 0
+          }
+        },
+        "parallel_auto": {
+          "candidate": {
+            "mean_relative_rms": 0.10021247514620202,
+            "identity_passes": 0
+          },
+          "baseline": {
+            "mean_relative_rms": 0.10021247514620202,
+            "identity_passes": 0
+          }
+        }
+      },
+      "regressions": [
+        {
+          "group": "bell4k",
+          "probe": "drum_loop",
+          "baseline": 0.08579585336675209,
+          "candidate": 0.10459743196628758
+        },
+        {
+          "group": "bell4k",
+          "probe": "formant_bus",
+          "baseline": 0.045477308713121625,
+          "candidate": 0.053353865072609453
+        }
+      ],
+      "reference_manifest_sha256": "9f5f9c436474e43246d8e6da3a79810d002a177b2deacd77f5d741808ca71d9e"
+    }
+  },
+  "invariants": {
+    "checks": 99,
+    "maximum_delta": 1.1920928955078125e-07,
+    "pass": true,
+    "results": [
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": -18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": 0,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "disabled_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "priority": 18,
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 250,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 1000,
+        "priority": 18,
+        "max_delta": 1.1920928955078125e-07
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 6,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 12,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": -6,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 8.940696716308594e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 0,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "invariant": "reciprocal_shelf",
+        "tilt": 6,
+        "frequency": 4000,
+        "priority": 18,
+        "max_delta": 1.1920928955078125e-07
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": -12,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 0,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 250,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 4000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Bell ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Lo-Shelf ",
+        "max_delta": 0.0
+      },
+      {
+        "invariant": "neutral_priority_preserves_tilt",
+        "tilt": 12,
+        "frequency": 20000,
+        "type": "Hi-Shelf ",
+        "max_delta": 0.0
+      }
+    ],
+    "idx_reciprocal_shelf_with_tilt_reference": [
+      {
+        "probe": "synthetic_bus",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "tone_1000",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "noise_steps",
+        "max_delta": 2.9802322387695312e-08
+      },
+      {
+        "probe": "tone_10000",
+        "max_delta": 1.4901161193847656e-08
+      },
+      {
+        "probe": "tone_4000",
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "probe": "tone_60",
+        "max_delta": 4.470348358154297e-08
+      },
+      {
+        "probe": "stereo_steps",
+        "max_delta": 5.960464477539063e-08
+      },
+      {
+        "probe": "tone_250",
+        "max_delta": 2.9802322387695312e-08
+      }
+    ],
+    "sha256": {
+      "render-biquad16": "84678132c0d7e8c1849fcc1a0d1c3dc18701d15acf384351cdb3c1b4d137c7d8",
+      "dynamics.hpp": "b405dde15f898a8703cf1694222f16edd983bf0e873c0e67604b91551f869b5f",
+      "peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "invariants.py": "c2015265f022f40fa07109aed6ff64a1549ee0a8a2902c37243d085d072c3917"
+    }
+  },
+  "findings": [
+    "A constant gain applied to a linear per-band detector is algebraically equivalent to a threshold shift; merely moving the same constant between them cannot fix steady-state errors.",
+    "New reference shelves overshoot their endpoint span by approximately1.2dB at\u00b112, which a logistic threshold curve cannot represent. The resonant shelf magnitude family captures this feature.",
+    "Reference Bell tails and shelf endpoint normalization are consistent with EQ magnitude shapes and an amplitude mean over a narrower16-band normalization range. This is an empirical model, not a claim about Waves internals.",
+    "No candidate coefficients were changed after any holdout validation.",
+    "Alternative-frequency Bell generalization is uneven: independentBell250 and original48k musicBell4k group averages regress; retained for further new training measurements."
+  ]
+}
