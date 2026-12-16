@@ -1,16 +1,16 @@
 #pragma once
-#include <array>
 #include <algorithm>
+#include <array>
 #include <cmath>
-#include <vector>
-#include "peak_limiter.hpp"
-#include "wet_mix.hpp"
-#include "synthesis_kernels.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include "live_analysis.hpp"
+#include "live_shelf.hpp"
 
+// PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
+// replace the delayed FFT path. Existing curve/envelope laws remain approximate.
 namespace focus {
 inline float quantizeThresholdDb(float db) noexcept {
     const float scaled=std::abs(10.f*std::clamp(db,-48.f,0.f));
@@ -41,166 +41,149 @@ struct Parameters {
     bool priority_on_off = true;
 };
 
-class Dynamics {
+class LiveDynamics {
 public:
     static constexpr std::size_t bands=16;
-    static int fftSizeForRate(float rate) noexcept {return rate<=12000?512:(rate<=24000?1024:(rate<=48000?2048:(rate<=96000?4096:8192)));}
-    static int latencyForSampleRate(float rate) noexcept {const int n=fftSizeForRate(rate);return 5*n/8-1+std::max(64,n/32);}
-    int latencySamples() const noexcept {return windowSize-1+limiter.latencySamples();}
-    void prepare(float sampleRate) {
-        sr=std::clamp(sampleRate,8000.f,192000.f);fftSize=fftSizeForRate(sr);
-        hop=fftSize/8;windowSize=5*fftSize/8;capacity=2*fftSize;convolutionSize=2*hop;mask=std::size_t(capacity-1);
-        partitions=(fftSize+hop)/hop;historyCursor=0;
-        for(int c=0;c<2;++c) {raw[c].assign(capacity,0.f);}
-        spectrum.assign(convolutionSize,{});scratch.assign(convolutionSize,{});
-        std::vector<Complex> basis(bands*std::size_t(partitions)*std::size_t(convolutionSize));
-        history.assign(std::size_t(partitions)*std::size_t(convolutionSize),{});
-        prepareTransform(convolutionSize,twiddles,reverse);
-        const auto analyticKernels=detail::makeSynthesisKernels(double(sr),fftSize);
+    static int latencyForSampleRate(float) noexcept {return 0;}
+    int latencySamples() const noexcept {return 0;}
+    void prepare(float sampleRate) noexcept {
+        sr=std::clamp(sampleRate,8000.f,192000.f);
         for(std::size_t b=0;b<bands;++b) {
             frequency[b]=float(801.8715932750625*std::pow(2.,(double(b)-7.)*.5760075835274948));
-            timeFactor[b]=true?std::max(1.f,std::sqrt(500.f/frequency[b])):1.f;
-            // Preserve all N+1 causal taps: h[0]=0 and h[1..N] are
-            // the same lags -N/2+1..+N/2 as the frozen full convolution.
-            // The ninth partition contains the positive support endpoint.
-            for(int part=0;part<partitions;++part) {
-                std::fill(scratch.begin(),scratch.end(),Complex{});
-                for(int j=0;j<hop;++j) {
-                    const int tap=part*hop+j;
-                    if(tap>0 && tap<=fftSize)scratch[j]={analyticKernels[b*std::size_t(fftSize)+std::size_t(tap-1)],0.f};
-                }
-                transform(scratch,false,convolutionSize,twiddles,reverse);
-                const auto base=(b*std::size_t(partitions)+std::size_t(part))*std::size_t(convolutionSize);
-                for(int k=0;k<convolutionSize;++k)basis[base+std::size_t(k)]=scratch[k];
+            timeFactor[b]=std::max(1.f,std::sqrt(500.f/frequency[b]));
+        }
+        for(std::size_t b=0;b+1<bands;++b)crossovers[b]=std::sqrt(double(frequency[b])*frequency[b+1]);
+        for(std::size_t b=0;b<bands;++b) {
+            analysis[b].prepare(b?crossovers[b-1]:0.,b+1<bands?crossovers[b]:double(sr)*.5,sr,b==0,b+1==bands);
+            for(std::size_t k=0;k<400;++k) {
+                const double ms=double(k+1);
+                attackTable[b][k]=float(1.-std::exp(-1./(double(sr)*ms*.001*double(timeFactor[b]))));
+                releaseTable[b][k]=float(1.-std::exp(-1./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
             }
         }
-        groups=(int(bands)+3)/4;
-        scratchFour.assign(convolutionSize,{});
-        basisFour.assign(std::size_t(groups)*std::size_t(partitions)*std::size_t(convolutionSize),{});
-        for(int group=0;group<groups;++group)for(int part=0;part<partitions;++part)for(int k=0;k<convolutionSize;++k) {
-            auto& h=basisFour[(std::size_t(group)*std::size_t(partitions)+std::size_t(part))*std::size_t(convolutionSize)+std::size_t(k)];
-            for(int lane=0;lane<4;++lane) {
-                const auto b=std::size_t(group*4+lane);if(b>=bands)continue;
-                const auto value=basis[(b*std::size_t(partitions)+std::size_t(part))*std::size_t(convolutionSize)+std::size_t(k)];
-                h.re[lane]=value.re;h.im[lane]=value.im;
-            }
-        }
-        bandFour.assign(std::size_t(groups)*std::size_t(hop),{});
-        amplitudeTable.resize(36001);
+        for(std::size_t b=0;b+1<bands;++b)shelves[b].prepare(crossovers[b],sr);
+        sixthRoot.prepare();
         for(std::size_t i=0;i<amplitudeTable.size();++i)amplitudeTable[i]=float(std::pow(10.,(-120.+.005*double(i))/20.));
-        thresholdSmoothing=1.-std::exp(-1./(double(sr)*.020));
-        kneeSmoothing=1.-std::exp(-1./(double(sr)*.020));
+        for(std::size_t i=0;i<logMantissa.size();++i)logMantissa[i]=float(std::log2(1.+double(i)/1024.));
+        constexpr double sigma=1.0758604549990405;
+        for(std::size_t i=0;i<bellTable.size();++i) {const double x=double(i)/512.;bellTable[i]=float(std::exp(-.5*x*x/(sigma*sigma)));}
+        controlSmoothing=1.-std::exp(-1./(double(sr)*.020));
+        bypassSmoothing=1.-std::exp(-1./(double(sr)*.010));
+        meterSmoothing=1.-std::exp(-1./(double(sr)*.3));
         reset();
     }
     void reset() noexcept {
-        for(int c=0;c<2;++c) {std::fill(raw[c].begin(),raw[c].end(),0.f);}
-        energy={};reduction={};inputPower=outputPower=0.f;cursor=0;untilFrame=hop;historyCursor=0;
-        std::fill(history.begin(),history.end(),Complex{});
-        std::fill(bandFour.begin(),bandFour.end(),ComplexFour{});
-        limiterUnmixed={};
-        controlsInitialized=false;controlClock=0;controlMask=std::uint32_t(2*std::max(64,fftSize/32)-1);bandPosition=0;
-        thresholdDrive=driveTarget=1.;thresholdAmplitude=amplitudeTarget=1.;kneeValue=kneeTarget=1.;curveAmplitude.fill(1.f);desiredSpeed=-1.f;pendingSpeed=10.f;
-        limiter.prepare(std::max(1,fftSize/2048));wetMix.prepare(sr,static_cast<std::uint32_t>(2*limiter.latencySamples()));
+        for(auto& filter:analysis)filter.reset();
+        for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+        energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+        inputPower=outputPower=0.;gain=blend=1.;
+        thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
     }
     void quickMatch(Parameters& p) const noexcept {
-        if(inputPower>1e-12f && outputPower>1e-12f) p.output=std::clamp(p.output+10.f*std::log10(inputPower/outputPower),-30.f,24.f);
+        if(inputPower>1e-12 && outputPower>1e-12)
+            p.output=std::clamp(p.output+10.f*log10Approx(float(inputPower/outputPower)),-30.f,24.f);
     }
     void process(float* left,float* right,std::size_t count,Parameters p) noexcept {
-        // IDX applies Threshold in tenths of a dB, including normalized automation.
-        p.threshold=quantizeThresholdDb(p.threshold);
-        const float mix=std::clamp(p.mix,0.f,100.f)/100.f;
-        const float threshold=std::clamp(p.threshold,-48.f,0.f);
+        if(!count)return;
+        p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
+        p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
+        p.speed=std::clamp(finite(p.speed,10.f),1.f,400.f);
+        p.mix=std::clamp(finite(p.mix,100.f),0.f,100.f);
+        p.priority=std::clamp(finite(p.priority,0.f),-18.f,18.f);
+        p.tilt=std::clamp(finite(p.tilt,0.f),-12.f,12.f);
+        p.priority_freq=std::clamp(finite(p.priority_freq,1000.f),20.f,20000.f);
         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
-            (-threshold-14.4f)/3.05f:(-threshold-2.4f)/4.14f):0.f;
-        const float out=std::pow(10.f,(std::clamp(p.output,-30.f,24.f)+makeup)/20.f);
-        const float meter=1.f-std::exp(-1.f/(sr*.3f));
-        const float desiredDrive=amplitudeFromDb(-threshold);
-        const float desiredAmplitude=amplitudeFromDb(threshold);
-        if(count && !controlsInitialized)initializeControls(p);
-        if(count)pendingSpeed=std::clamp(p.speed,1.f,400.f);
+            (-p.threshold-14.4f)/3.05f:(-p.threshold-2.4f)/4.14f):0.f;
+        const double gainTarget=amplitudeFromDb(p.output+makeup);
+        const double blendTarget=p.bypass?0.:double(p.mix)*.01;
+        const double driveTarget=amplitudeFromDb(-p.threshold);
+        const double amplitudeTarget=amplitudeFromDb(p.threshold);
+        const double kneeTarget=p.knee==Knee::Soft?1.:0.;
+        if(!initialized) {
+            // Live development hypothesis: keep neutral reset control states.
+            if(p.bypass)blend=0.;initialized=true;
+        }
+        setDesiredSpeed(p.speed);
+        if(!curveValid || p.priority!=curvePriority || p.tilt!=curveTilt || p.priority_freq!=curveFrequency ||
+           p.priority_type!=curveType || p.priority_on_off!=curveEnabled) {
+            updateCurve(p);curvePriority=p.priority;curveTilt=p.tilt;curveFrequency=p.priority_freq;
+            curveType=p.priority_type;curveEnabled=p.priority_on_off;curveValid=true;
+        }
         for(std::size_t i=0;i<count;++i) {
-            const float input[2]={left[i],right[i]};raw[0][cursor]=input[0];raw[1][cursor]=input[1];
-            if(--untilFrame==0) {renderFrame(p);untilFrame=hop;bandPosition=0;}
-            const auto dryIndex=(cursor-std::size_t(windowSize-1))&mask;
-            float wet[2]={raw[0][dryIndex],raw[1][dryIndex]};
-            // IDX bounds gain reduction with the eighth power of a separately
-            // smoothed forward Threshold amplitude, including the zero return.
-            const float amplitude=float(thresholdAmplitude);
-            const float squared=amplitude*amplitude;const float fourth=squared*squared;const float minimumGain=fourth*fourth;
-            for(int group=0;group<groups;++group) {
-                const auto& audio=bandFour[std::size_t(group)*std::size_t(hop)+std::size_t(bandPosition)];
-                for(int lane=0;lane<4;++lane) {
-                    const auto b=std::size_t(group*4+lane);if(b>=bands)continue;
-                    const float instantaneous=std::abs(.5f*(audio.re[lane]+audio.im[lane]))*float(detectorScale);
-                    const float e=energy[b];energy[b]=e+(instantaneous-e)*(instantaneous>e?attackCoeff[b]:releaseCoeff[b]);
-                    const float t=curveAmplitude[b]/float(thresholdDrive);
-                    float gain=1.f;
-                    {
-                        const float hard=std::min(1.f,t/std::max(energy[b],1e-30f));
-                        const float soft=t/(t+energy[b]);
-                        gain=std::max(minimumGain,kneeValue==0.?hard:(kneeValue==1.?soft:hard+float(kneeValue)*(soft-hard)));
-                    }
-                    wet[0]+=(gain-1.f)*audio.re[lane];wet[1]+=(gain-1.f)*audio.im[lane];
-                    if(bandPosition+1==hop)reduction[b]=-20.f*std::log10(std::max(gain,1e-30f));
-                }
+            const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
+            const double mid=.5*(input[0]+input[1]);
+            thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
+            thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
+            kneeValue+=(kneeTarget-kneeValue)*controlSmoothing;
+            const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
+            const double minimumGain=four*four;
+            for(std::size_t b=0;b<bands;++b) {
+                const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
+                const double old=energy[b];
+                energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
+                const double t=double(curveAmplitude[b])/thresholdDrive;
+                const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                const double soft=t/(t+energy[b]);
+                bandGain[b]=float(std::clamp(std::max(minimumGain,hard+kneeValue*(soft-hard)),1e-20,1.));
             }
-            float result[2]={wetMix.apply(raw[0][dryIndex],wet[0]),wetMix.apply(raw[1][dryIndex],wet[1])};
-            const auto limiterSlot=cursor&511;
-            limiterUnmixed[0][limiterSlot]=result[0];limiterUnmixed[1][limiterSlot]=result[1];
-            limiter.process(result[0],result[1]);
-            const auto limiterRead=(cursor-std::size_t(limiter.latencySamples()))&511;
-            const float finalBlend=wetMix.blendValue();
-            if(finalBlend!=1.f)for(int channel=0;channel<2;++channel) {
-                const float dry=limiterUnmixed[channel][limiterRead];
-                result[channel]=dry+finalBlend*(result[channel]-dry);
+            // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+            // The top-band attenuation follows the cascade (static telescope).
+            double wet[2]={input[0],input[1]};
+            for(std::size_t edge=0;edge+1<bands;++edge) {
+                const auto r=edge+1;
+                const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
+                shelves[edge].setPoleRatio(ratio);
+                wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
             }
-            if(p.bypass) {const auto index=(cursor-std::size_t(latencySamples()))&mask;result[0]=raw[0][index];result[1]=raw[1][index];}
-            left[i]=result[0];right[i]=result[1];
-            inputPower+=meter*(.5f*(input[0]*input[0]+input[1]*input[1])-inputPower);
-            outputPower+=meter*(.5f*(result[0]*result[0]+result[1]*result[1])-outputPower);
-            wetMix.advance(out,mix);
-            advanceControls(desiredDrive,p.knee==Knee::Soft?1.f:0.f,desiredAmplitude);
-            if(++bandPosition==hop)bandPosition=0;
-            cursor=(cursor+1)&mask;
+            wet[0]*=bandGain.back();wet[1]*=bandGain.back();
+            // Live measured response starts on the event sample. These smoothers
+            // update before audio and add no audio/control staging queue.
+            gain+=(gainTarget-gain)*controlSmoothing;
+            blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
+            double output[2];
+            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
+            left[i]=float(output[0]);right[i]=float(output[1]);
+            inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
+            outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);
+            if((clock++&63u)==63u)for(std::size_t b=0;b<bands;++b)reduction[b]=-20.f*log10Approx(bandGain[b]);
         }
     }
     const std::array<float,bands>& gainReductionDb() const noexcept {return reduction;}
+    const std::array<double,bands>& detectorEnvelopes() const noexcept {return energy;}
+    const std::array<float,bands>& currentBandGains() const noexcept {return bandGain;}
 private:
-    std::array<std::array<float,512>,2> limiterUnmixed{};
     static constexpr float detectorScale=1.00953175f;
-    struct Complex {float re=0.f,im=0.f;};
-    struct alignas(16) ComplexFour {float re[4]{},im[4]{};};
-    static void prepareTransform(int n,std::vector<Complex>& tw,std::vector<int>& rev) {
-        tw.resize(n/2);rev.resize(n);
-        for(int i=0;i<n/2;++i) {const double a=-6.2831853071795864769*double(i)/n;tw[i]={float(std::cos(a)),float(std::sin(a))};}
-        for(int i=0,j=0;i<n;++i) {rev[i]=j;int bit=n>>1;while(bit&&(j&bit)){j^=bit;bit>>=1;}if(bit)j^=bit;}
+    static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
+    float amplitudeFromDb(float db) const noexcept {
+        if(db==0.f)return 1.f;
+        const double position=(std::clamp(double(db),-120.,60.)+120.)*200.;
+        const auto index=std::size_t(position);if(index+1>=amplitudeTable.size())return amplitudeTable.back();
+        return float(double(amplitudeTable[index])+(position-double(index))*(double(amplitudeTable[index+1])-double(amplitudeTable[index])));
     }
-    static void transform(std::vector<Complex>& v,bool inverse,int n,const std::vector<Complex>& tw,const std::vector<int>& rev) noexcept {
-        for(int i=0;i<n;++i)if(rev[i]>i)std::swap(v[i],v[rev[i]]);
-        for(int width=2;width<=n;width*=2) {const int half=width/2,step=n/width;
-            for(int start=0;start<n;start+=width)for(int j=0;j<half;++j) {
-                const auto w=tw[j*step],b=v[start+j+half],a=v[start+j];const float wi=inverse?-w.im:w.im;
-                const float re=b.re*w.re-b.im*wi,im=b.re*wi+b.im*w.re;
-                v[start+j]={a.re+re,a.im+im};v[start+j+half]={a.re-re,a.im-im};
-            }
+    float power10(float value) const noexcept {return amplitudeFromDb(20.f*value);}
+    float fastLog2(float value) const noexcept {
+        value=std::clamp(value,1e-30f,1e30f);
+        std::uint32_t bits;std::memcpy(&bits,&value,sizeof(bits));
+        const auto fraction=bits&0x7fffffu,index=fraction>>13;
+        const float t=float(fraction&8191u)*(1.f/8192.f);
+        return float(int((bits>>23)&255u)-127)+logMantissa[index]+t*(logMantissa[index+1]-logMantissa[index]);
+    }
+    float log10Approx(float value) const noexcept {return fastLog2(value)*.3010299956639811952f;}
+    float bellWeight(float value) const noexcept {
+        const float position=std::min(16.f,std::abs(value))*512.f;
+        const auto index=std::size_t(position);if(index+1>=bellTable.size())return bellTable.back();
+        const float t=position-float(index);return bellTable[index]+t*(bellTable[index+1]-bellTable[index]);
+    }
+    void setDesiredSpeed(float value) noexcept {
+        if(value==desiredSpeed)return;desiredSpeed=value;
+        const float at=value-1.f;const auto index=std::size_t(at);const auto next=std::min(std::size_t(399),index+1);const float t=at-float(index);
+        for(std::size_t b=0;b<bands;++b) {
+            attackCoeff[b]=attackTable[b][index]+t*(attackTable[b][next]-attackTable[b][index]);
+            releaseCoeff[b]=releaseTable[b][index]+t*(releaseTable[b][next]-releaseTable[b][index]);
         }
-        if(inverse){const float scale=1.f/n;for(auto& x:v){x.re*=scale;x.im*=scale;}}
     }
-    static void transformFour(std::vector<ComplexFour>& v,int n,const std::vector<Complex>& tw,const std::vector<int>& rev) noexcept {
-        for(int i=0;i<n;++i)if(rev[i]>i)std::swap(v[i],v[rev[i]]);
-        for(int width=2;width<=n;width*=2) {const int half=width/2,step=n/width;
-            for(int start=0;start<n;start+=width)for(int j=0;j<half;++j) {
-                const auto w=tw[j*step];auto& av=v[start+j];auto& bv=v[start+j+half];const float wi=-w.im;
-                for(int lane=0;lane<4;++lane) {
-                    const float ar=av.re[lane],ai=av.im[lane],br=bv.re[lane],bi=bv.im[lane];
-                    const float re=br*w.re-bi*wi,im=br*wi+bi*w.re;
-                    av.re[lane]=ar+re;av.im[lane]=ai+im;bv.re[lane]=ar-re;bv.im[lane]=ai-im;
-                }
-            }
-        }
-        const float scale=1.f/n;for(auto& value:v)for(int lane=0;lane<4;++lane){value.re[lane]*=scale;value.im[lane]*=scale;}
-    }
-    void renderFrame(const Parameters& p) noexcept {
+    void updateCurve(const Parameters& p) noexcept {
         // Empirical control curves fitted through the reference public interface.
         // Tilt pivots at 1 kHz independently of the Priority frequency control.
         std::array<float,bands> curve{};
@@ -208,114 +191,61 @@ private:
         if(p.priority_type==PriorityType::Bell) {
             float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
             for(std::size_t b=0;b<bands;++b) {
-                const float octaves=std::log2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
-                const float tiltOctaves=std::log2(frequency[b]/1000.f);
+                const float octaves=fastLog2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
+                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
                 const float centered=octaves-(-0.618470812487771f);
-                float weight=std::exp(-.5f*centered*centered/((1.0758604549990405f)*(1.0758604549990405f)));
+                float weight=bellWeight(centered);
                 float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
-                tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
                 const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
                 curve[b]=shape+tiltCurve;
-                combinedEnergy+=std::pow(10.f,curve[b]/(22.235610575870407f));
-                tiltReferenceEnergy+=std::pow(10.f,tiltCurve/(22.235610575870407f));
+                combinedEnergy+=power10(curve[b]/(22.235610575870407f));
+                tiltReferenceEnergy+=power10(tiltCurve/(22.235610575870407f));
             }
-            normalize=(22.235610575870407f)*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
+            normalize=(22.235610575870407f)*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
         } else {
             float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
             const float priority=p.priority_on_off?std::clamp(p.priority,-18.f,18.f):0.f;
-            const float amplitude=std::pow(10.f,priority/40.f);
+            const float amplitude=power10(priority/40.f);
             const float center=std::clamp(p.priority_freq,20.f,20000.f)*0.7071067811865475f;
             for(std::size_t b=0;b<bands;++b) {
                 const float ratio=frequency[b]/center,ratio2=ratio*ratio;
                 // Measured resonant shelf magnitude, with Q=1.
                 const float numerator=(amplitude-ratio2)*(amplitude-ratio2)+amplitude*ratio2;
                 const float denominator=(1.f-amplitude*ratio2)*(1.f-amplitude*ratio2)+amplitude*ratio2;
-                float shape=priority*.5f+10.f*std::log10(numerator/denominator);
+                float shape=priority*.5f+10.f*log10Approx(numerator/denominator);
                 if(p.priority_type==PriorityType::HighShelf) shape=priority-shape;
-                const float tiltOctaves=std::log2(frequency[b]/1000.f);
-                tiltEnergy+=std::pow(10.f,std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
+                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
                 const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
                 curve[b]=shape+tiltCurve;
                 // Normalize over the sixteen processing bands.
-                {combinedEnergy+=std::pow(10.f,curve[b]/20.f);
-                    tiltReferenceEnergy+=std::pow(10.f,tiltCurve/20.f);}
+                {combinedEnergy+=power10(curve[b]/20.f);
+                    tiltReferenceEnergy+=power10(tiltCurve/20.f);}
             }
-            normalize=20.f*std::log10(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*std::log10(tiltEnergy/float(bands));
+            normalize=20.f*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
         }
 
         for(std::size_t b=0;b<bands;++b)curveAmplitude[b]=amplitudeFromDb(curve[b]-normalize);
-        for(int j=0;j<convolutionSize;++j) {const auto at=(cursor+1-std::size_t(convolutionSize)+std::size_t(j))&mask;spectrum[j]={raw[0][at],raw[1][at]};}
-        transform(spectrum,false,convolutionSize,twiddles,reverse);
-        std::copy(spectrum.begin(),spectrum.end(),history.begin()+std::size_t(historyCursor)*std::size_t(convolutionSize));
-        for(int group=0;group<groups;++group) {
-            std::fill(scratchFour.begin(),scratchFour.end(),ComplexFour{});
-            for(int part=0;part<partitions;++part) {
-                const int slot=historyCursor>=part?historyCursor-part:historyCursor-part+partitions;
-                const auto inputBase=std::size_t(slot)*std::size_t(convolutionSize);
-                const auto kernelBase=(std::size_t(group)*std::size_t(partitions)+std::size_t(part))*std::size_t(convolutionSize);
-                for(int k=0;k<convolutionSize;++k) {
-                    const auto a=history[inputBase+std::size_t(k)];const auto& h=basisFour[kernelBase+std::size_t(k)];auto& sum=scratchFour[k];
-                    for(int lane=0;lane<4;++lane) {
-                        sum.re[lane]+=a.re*h.re[lane]-a.im*h.im[lane];sum.im[lane]+=a.re*h.im[lane]+a.im*h.re[lane];
-                    }
-                }
-            }
-            transformFour(scratchFour,convolutionSize,twiddles,reverse);
-            for(int j=0;j<hop;++j)bandFour[std::size_t(group)*std::size_t(hop)+std::size_t(j)]=scratchFour[convolutionSize-hop+j];
-        }
-        if(++historyCursor==partitions)historyCursor=0;
     }
-    float amplitudeFromDb(float db) const noexcept {
-        if(db==0.f)return 1.f;
-        const double position=(std::clamp(double(db),-120.,60.)+120.)*200.;
-        const auto index=std::size_t(position);if(index+1>=amplitudeTable.size())return amplitudeTable.back();
-        return float(double(amplitudeTable[index])+(position-double(index))*(double(amplitudeTable[index+1])-double(amplitudeTable[index])));
-    }
-    void setDesiredSpeed(float value) noexcept {
-        const float speed=std::clamp(value,1.f,400.f);if(speed==desiredSpeed)return;desiredSpeed=speed;
-        for(std::size_t b=0;b<bands;++b) {
-            const float factor=timeFactor[b];
-            desiredAttack[b]=float(1.-std::exp(-1./(double(sr)*speed*.001*factor)));
-            desiredRelease[b]=float(1.-std::exp(-1./(double(sr)*std::max(10.f,2.f*speed)*.001*factor)));
-        }
-    }
-    void initializeControls(const Parameters& p) noexcept {
-        thresholdDrive=driveTarget=amplitudeFromDb(-std::clamp(p.threshold,-48.f,0.f));thresholdAmplitude=amplitudeTarget=amplitudeFromDb(std::clamp(p.threshold,-48.f,0.f));kneeValue=kneeTarget=p.knee==Knee::Soft?1.:0.;
-        pendingSpeed=std::clamp(p.speed,1.f,400.f);setDesiredSpeed(pendingSpeed);attackCoeff=desiredAttack;releaseCoeff=desiredRelease;controlsInitialized=true;
-    }
-    void advanceControls(float drive,float knee,float amplitude) noexcept {
-        if((controlClock&controlMask)==controlMask) {
-            driveTarget=drive;kneeTarget=knee;amplitudeTarget=amplitude;
-            // Expensive coefficients update only for the native-latched Speed.
-            setDesiredSpeed(pendingSpeed);attackCoeff=desiredAttack;releaseCoeff=desiredRelease;
-        }
-        thresholdDrive+=(driveTarget-thresholdDrive)*thresholdSmoothing;
-        thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*thresholdSmoothing;
-        kneeValue+=(kneeTarget-kneeValue)*kneeSmoothing;
-        if(std::abs(driveTarget-thresholdDrive)<1e-12)thresholdDrive=driveTarget;
-        if(std::abs(amplitudeTarget-thresholdAmplitude)<1e-12)thresholdAmplitude=amplitudeTarget;
-        if(std::abs(kneeTarget-kneeValue)<1e-12)kneeValue=kneeTarget;
-        ++controlClock;
-    }
-    bool controlsInitialized=false;
-    std::uint32_t controlClock=0,controlMask=127;
-    int bandPosition=0;
-    double thresholdAmplitude=1.,amplitudeTarget=1.;
-    double thresholdDrive=1.,driveTarget=1.,kneeValue=1.,kneeTarget=1.,thresholdSmoothing=0.,kneeSmoothing=0.;
-    float desiredSpeed=-1.f,pendingSpeed=10.f;
-    std::array<float,bands> curveAmplitude{},timeFactor{};
-    std::array<float,4*((bands+3)/4)> attackCoeff{},releaseCoeff{},desiredAttack{},desiredRelease{};
-    std::vector<float> amplitudeTable;
-    std::vector<ComplexFour> bandFour;
-    float sr=48000.f,inputPower=0.f,outputPower=0.f;
-    int fftSize=2048,windowSize=1280,hop=256,capacity=4096,convolutionSize=512,untilFrame=256,partitions=9,historyCursor=0,groups=4;
-    std::size_t cursor=0,mask=4095;
-    PeakLimiter limiter;WetMix wetMix;
-    std::array<std::vector<float>,2> raw;
-    std::vector<Complex> spectrum,scratch,history,twiddles;
-    std::vector<ComplexFour> scratchFour,basisFour;
-    std::vector<int> reverse;
-    std::array<float,bands> frequency{},reduction{};
-    alignas(16) std::array<float,4*((bands+3)/4)> energy{};
+
+    float sr=48000.f,desiredSpeed=-1.f;
+    bool initialized=false,curveValid=false,curveEnabled=false;
+    PriorityType curveType=PriorityType::Bell;
+    float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
+    std::uint64_t clock=0;
+    double gain=1.,blend=1.,inputPower=0.,outputPower=0.;
+    double thresholdDrive=1.,thresholdAmplitude=1.,kneeValue=1.;
+    double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+    std::array<live::AnalysisBand,bands> analysis{};
+    std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+    std::array<double,bands> energy{};
+    std::array<double,bands-1> crossovers{};
+    std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
+    std::array<std::array<float,400>,bands> attackTable{},releaseTable{};
+    std::array<float,36001> amplitudeTable{};
+    std::array<float,1025> logMantissa{};
+    std::array<float,8193> bellTable{};
 };
+using Dynamics=LiveDynamics;
 }

@@ -1,0 +1,489 @@
+{
+  "scope": "Measured causal filter phase/group delay under three steady carriers, distinct from fixed plugin I/O latency. Only opposite-side response is extracted at its KNOWN input frame; no fitted alignment or signal delay. Group delay can be negative due to spectral weighting; this does not imply noncausal output. 8192sampleIRwithtrailinghalfcosinewindow, no reference/modeltimeoffset. DoesnotmeasureMPCaudioI/Oroundtrip.",
+  "core_sha256": "171a5b988ca99ec1c0c9180456f58b702e9ce070e9dfbbaf33633f460a369dca",
+  "cases": [
+    {
+      "carrier_hz": 125,
+      "threshold_db": -30,
+      "rate": 48000,
+      "input_sha256": "d30778f2e6307beca034379b5dfec7d2fa4b92df3893440b59bf3e3330ce644c",
+      "reference_sha256": "c5022975df60eb2134820f0ff8d3de76023929b380fe757ea77fe844e4e07e5a",
+      "measurements": {
+        "IDX_LIVE": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": -0.9424551851121594,
+              "phase_degrees": -48.21409922065806,
+              "group_delay_samples": 244.2529580592837,
+              "group_delay_ms": 5.088603292901744
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": -13.223900757010036,
+              "phase_degrees": 24.801770930373046,
+              "group_delay_samples": -194.23852914527075,
+              "group_delay_ms": -4.046636023859808
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": -0.7947410142648865,
+              "phase_degrees": 39.48970133707061,
+              "group_delay_samples": 43.02456061557297,
+              "group_delay_ms": 0.896345012824437
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": 0.009766209988985676,
+              "phase_degrees": 12.988140212680555,
+              "group_delay_samples": 4.183091911097503,
+              "group_delay_ms": 0.08714774814786466
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": 0.0023377612966075014,
+              "phase_degrees": 6.0429839464763555,
+              "group_delay_samples": 0.8380820226356734,
+              "group_delay_ms": 0.017460042138243197
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": 0.0005550469558188825,
+              "phase_degrees": 2.9604395384694366,
+              "group_delay_samples": 0.20273362784891955,
+              "group_delay_ms": 0.0042236172468524905
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": 0.0001135788609553975,
+              "phase_degrees": 1.449080597898264,
+              "group_delay_samples": 0.05157141847513176,
+              "group_delay_ms": 0.001074404551565245
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": 6.385075385388243e-05,
+              "phase_degrees": 0.67175410188436,
+              "group_delay_samples": 0.03416465129265454,
+              "group_delay_ms": 0.0007117635685969696
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": -1.5521656326277397e-05,
+              "phase_degrees": 0.38792246949996934,
+              "group_delay_samples": 0.005731216079176368,
+              "group_delay_ms": 0.00011940033498284099
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": 1.1912838679783869e-05,
+              "phase_degrees": 0.22380950683141992,
+              "group_delay_samples": 0.010053318232299616,
+              "group_delay_ms": 0.00020944412983957533
+            }
+          ]
+        },
+        "FOCUS_live_v1": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": -0.8950965625964686,
+              "phase_degrees": -48.05574886938749,
+              "group_delay_samples": 244.91394969134458,
+              "group_delay_ms": 5.102373951903012
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": -13.384768387003874,
+              "phase_degrees": 18.231097181856683,
+              "group_delay_samples": -196.91583812460533,
+              "group_delay_ms": -4.102413294262611
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": -1.0558548075874752,
+              "phase_degrees": 42.71777868302085,
+              "group_delay_samples": 45.67962398631477,
+              "group_delay_ms": 0.9516588330482244
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": 0.002995611434056503,
+              "phase_degrees": 13.77993500288638,
+              "group_delay_samples": 4.477859860506086,
+              "group_delay_ms": 0.09328874709387679
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": 0.0003160329577183942,
+              "phase_degrees": 6.394001902145486,
+              "group_delay_samples": 0.8931648504325005,
+              "group_delay_ms": 0.018607601050677096
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": 7.869954543910306e-05,
+              "phase_degrees": 3.1311268154920064,
+              "group_delay_samples": 0.21924097588672262,
+              "group_delay_ms": 0.004567520330973388
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": 1.9494965261514534e-05,
+              "phase_degrees": 1.5323104585066851,
+              "group_delay_samples": 0.05214086035748857,
+              "group_delay_ms": 0.0010862679241143453
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": -6.638432828532542e-07,
+              "phase_degrees": 0.7104013877091501,
+              "group_delay_samples": 0.013032627042995796,
+              "group_delay_ms": 0.0002715130633957457
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": 5.470213469431769e-06,
+              "phase_degrees": 0.41003751836181745,
+              "group_delay_samples": 0.008115514715662875,
+              "group_delay_ms": 0.00016907322324297657
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": 3.686738499857757e-05,
+              "phase_degrees": 0.23678078112553919,
+              "group_delay_samples": 0.01612716183838926,
+              "group_delay_ms": 0.00033598253829977625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "carrier_hz": 4000,
+      "threshold_db": -30,
+      "rate": 48000,
+      "input_sha256": "847dfb6903c04e047862229d383455d4dc5663bb9487d73a857f534377592ad7",
+      "reference_sha256": "d35f8ecbd0e64ad02af2797dd3fbbbbc23c02827c05d053d098ef78b9626e084",
+      "measurements": {
+        "IDX_LIVE": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": 0.01872902309475154,
+              "phase_degrees": -0.6967449877416673,
+              "group_delay_samples": 1.5478717080596927,
+              "group_delay_ms": 0.0322473272512436
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": 0.018721167116101226,
+              "phase_degrees": -1.4529079529523858,
+              "group_delay_samples": 1.5533967133695377,
+              "group_delay_ms": 0.032362431528532035
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": 0.018708147192156778,
+              "phase_degrees": -2.9173032771534317,
+              "group_delay_samples": 1.5728234445752312,
+              "group_delay_ms": 0.032767155095317316
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": 0.01862970216027781,
+              "phase_degrees": -5.930581830795183,
+              "group_delay_samples": 1.6512481401682721,
+              "group_delay_ms": 0.034401002920172334
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": 0.018348239986756984,
+              "phase_degrees": -12.724978700382993,
+              "group_delay_samples": 2.0362338034179266,
+              "group_delay_ms": 0.042421537571206806
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": -0.4125817229144997,
+              "phase_degrees": -38.68879778586017,
+              "group_delay_samples": 6.0874568296872695,
+              "group_delay_ms": 0.12682201728515144
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": -14.480127159343834,
+              "phase_degrees": 7.344254509020699,
+              "group_delay_samples": -7.94230333675063,
+              "group_delay_ms": -0.16546465284897144
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": -0.103048050351907,
+              "phase_degrees": 29.530188067034835,
+              "group_delay_samples": 1.1830123108525898,
+              "group_delay_ms": 0.024646089809428954
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": -0.0007041083843371115,
+              "phase_degrees": 13.071996944939462,
+              "group_delay_samples": 0.27575687950249467,
+              "group_delay_ms": 0.005744934989635305
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": 5.1771223257283615e-05,
+              "phase_degrees": 7.068251842847041,
+              "group_delay_samples": 0.15135716183684675,
+              "group_delay_ms": 0.0031532742049343076
+            }
+          ]
+        },
+        "FOCUS_live_v1": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": 0.00022884408383379756,
+              "phase_degrees": -0.6953318333205003,
+              "group_delay_samples": 1.5461372323301297,
+              "group_delay_ms": 0.03221119234021103
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": 0.0002331345793837695,
+              "phase_degrees": -1.4501074407978818,
+              "group_delay_samples": 1.5509459571019,
+              "group_delay_ms": 0.032311374106289585
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": 0.0002422058663125168,
+              "phase_degrees": -2.9119728870987727,
+              "group_delay_samples": 1.569821166843229,
+              "group_delay_ms": 0.03270460764256727
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": 0.00026283957349182744,
+              "phase_degrees": -5.920079799341357,
+              "group_delay_samples": 1.6485698208443387,
+              "group_delay_ms": 0.034345204600923725
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": 0.00026400823143497804,
+              "phase_degrees": -12.705695250322929,
+              "group_delay_samples": 2.0342239325453093,
+              "group_delay_ms": 0.04237966526136061
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": -0.4318810300868896,
+              "phase_degrees": -38.664285390812026,
+              "group_delay_samples": 6.087773184803236,
+              "group_delay_ms": 0.1268286080167341
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": -14.470667467908964,
+              "phase_degrees": 7.502836177026266,
+              "group_delay_samples": -7.912011362607787,
+              "group_delay_ms": -0.16483357005432892
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": -0.10081954898496429,
+              "phase_degrees": 29.583905347286482,
+              "group_delay_samples": 1.185346765297889,
+              "group_delay_ms": 0.024694724277039354
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": 3.0449845596345436e-07,
+              "phase_degrees": 13.086232463904137,
+              "group_delay_samples": 0.2759867517193274,
+              "group_delay_ms": 0.005749723994152654
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": 0.00030548652029372666,
+              "phase_degrees": 7.076859551808987,
+              "group_delay_samples": 0.1514450320051719,
+              "group_delay_ms": 0.003155104833441081
+            }
+          ]
+        }
+      }
+    },
+    {
+      "carrier_hz": 10000,
+      "threshold_db": -30,
+      "rate": 48000,
+      "input_sha256": "559b9789af84c9a22db0dadfc4043e3d3dfc1a702b70e02268cfd1b45d85428e",
+      "reference_sha256": "0fc168a76a5e251e6a1aa6a256d5f5dd9dcb67d7f5a2916f08d1ae7f27cc0f63",
+      "measurements": {
+        "IDX_LIVE": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": 0.00016970835267466494,
+              "phase_degrees": -0.31226827267087226,
+              "group_delay_samples": 0.6935973965547376,
+              "group_delay_ms": 0.014449945761557035
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": 0.00012560045573564423,
+              "phase_degrees": -0.6503210533219823,
+              "group_delay_samples": 0.693475087833846,
+              "group_delay_ms": 0.014447397663205125
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": 0.00012816023964547192,
+              "phase_degrees": -1.3012102374048033,
+              "group_delay_samples": 0.6956068036838706,
+              "group_delay_ms": 0.014491808410080636
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": 0.00012240303133420974,
+              "phase_degrees": -2.611418556187239,
+              "group_delay_samples": 0.7028303383901827,
+              "group_delay_ms": 0.014642298716462141
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": 7.46870229300805e-05,
+              "phase_degrees": -5.295805183261793,
+              "group_delay_samples": 0.7324303677573755,
+              "group_delay_ms": 0.015258965994945323
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": -6.871357621018802e-05,
+              "phase_degrees": -11.238310121675406,
+              "group_delay_samples": 0.8741187081149105,
+              "group_delay_ms": 0.018210806419060636
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": -0.14941782889904417,
+              "phase_degrees": -31.513307654707294,
+              "group_delay_samples": 2.287156342487882,
+              "group_delay_ms": 0.04764909046849754
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": -14.298473892588158,
+              "phase_degrees": -0.6964119418901699,
+              "group_delay_samples": -4.451708709625194,
+              "group_delay_ms": -0.09274393145052488
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": -2.5163070326759622,
+              "phase_degrees": 50.96191314695722,
+              "group_delay_samples": 1.323367956181822,
+              "group_delay_ms": 0.027570165753787956
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": -0.009387682364861974,
+              "phase_degrees": 18.97076745344628,
+              "group_delay_samples": 0.5594585334388128,
+              "group_delay_ms": 0.011655386113308599
+            }
+          ]
+        },
+        "FOCUS_live_v1": {
+          "onset_samples": 0,
+          "peak_samples": 0,
+          "points": [
+            {
+              "frequency_hz": 60.0,
+              "magnitude_db": -0.0003185754781627033,
+              "phase_degrees": -0.33913291159481773,
+              "group_delay_samples": 0.7537173835613683,
+              "group_delay_ms": 0.01570244549086184
+            },
+            {
+              "frequency_hz": 125.0,
+              "magnitude_db": -0.0003212215665193242,
+              "phase_degrees": -0.7066661789230171,
+              "group_delay_samples": 0.754164452524162,
+              "group_delay_ms": 0.015711759427586708
+            },
+            {
+              "frequency_hz": 250.0,
+              "magnitude_db": -0.00032780923237370175,
+              "phase_degrees": -1.4144321235965065,
+              "group_delay_samples": 0.7559417998456304,
+              "group_delay_ms": 0.015748787496783965
+            },
+            {
+              "frequency_hz": 500.0,
+              "magnitude_db": -0.0003264126872445176,
+              "phase_degrees": -2.8379394740475328,
+              "group_delay_samples": 0.7633350702934053,
+              "group_delay_ms": 0.015902813964445945
+            },
+            {
+              "frequency_hz": 1000.0,
+              "magnitude_db": -0.0003258621867294119,
+              "phase_degrees": -5.751122411713206,
+              "group_delay_samples": 0.7940014358862627,
+              "group_delay_ms": 0.016541696580963806
+            },
+            {
+              "frequency_hz": 2000.0,
+              "magnitude_db": -0.00034232376065463017,
+              "phase_degrees": -12.16533884493723,
+              "group_delay_samples": 0.9390176544466317,
+              "group_delay_ms": 0.019562867800971495
+            },
+            {
+              "frequency_hz": 4000.0,
+              "magnitude_db": -0.14792979434371628,
+              "phase_degrees": -33.49654236295077,
+              "group_delay_samples": 2.363942056581052,
+              "group_delay_ms": 0.04924879284543858
+            },
+            {
+              "frequency_hz": 8000.0,
+              "magnitude_db": -14.332400188578776,
+              "phase_degrees": -7.955525238550586,
+              "group_delay_samples": -4.082350531265646,
+              "group_delay_ms": -0.08504896940136762
+            },
+            {
+              "frequency_hz": 12000.0,
+              "magnitude_db": -6.394475677039404,
+              "phase_degrees": 51.966810205517525,
+              "group_delay_samples": -0.7716137733480285,
+              "group_delay_ms": -0.016075286944750595
+            },
+            {
+              "frequency_hz": 16000.0,
+              "magnitude_db": -0.04896075003464378,
+              "phase_degrees": 25.815530552351795,
+              "group_delay_samples": 0.8974020953673494,
+              "group_delay_ms": 0.01869587698681978
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

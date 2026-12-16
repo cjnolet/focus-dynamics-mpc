@@ -1,40 +1,17 @@
-# FOCUS Dynamics MPC
+# FreqHeads FOCUS Dynamics
 
-FreqHeads FOCUS Dynamics is an experimental adaptive spectral dynamics effect intended for standalone MPC. Development uses an installed, licensed Waves IDX VST3 as a reference. FOCUS has an original DSP implementation and is not affiliated with Waves or Akai.
+Experimental spectral dynamics for standalone MPC, with an optional macOS VST3. Version **0.5.0** replaces the delayed FFT engine with causal filters and targets the installed **IDX LIVE Intelligent Dynamics Stereo** reference. It adds **zero samples of plugin signal latency**. No delay is inserted to align it with standard IDX.
 
-## Documentation
+Eight fresh active comparisons reduce mean relative waveform RMS error by **42.4%** versus 0.4.2 after removing only that old comparator's declared delay. Mean peak error falls **32.8%**. All eight active cases still fail strict sonic identity. Four fresh control/range cases pass strictly. These are finite sample-error results, not a perceptual similarity percentage.
 
-- [Controls and current capabilities](docs/USER_GUIDE.md)
-- [IDX behavior and workflow acceptance](docs/BEHAVIOR-ACCEPTANCE.md)
-- [Build and test](docs/BUILD.md)
-- [Installation and native deployment status](docs/INSTALL.md)
-- [IDX comparison and tuning](docs/COMPARISON.md)
-- [Initial measurements](docs/measurements/2026-12-15.json)
-- [Current limiter Mix routing correction](docs/LIMITER-MIX-0.4.2.md)
-- [0.4.1 window/grid correction](docs/WINDOW-GRID-0.4.1.md)
-- [0.4 structural engine baseline](docs/STRUCTURAL-ENGINE-0.4.0.md)
-- [0.3 gain-control baseline](docs/GAIN-CONTROLS-0.3.0.md)
-- [Spectral engine baseline](docs/SPECTRAL-ENGINE.md)
-- [0.2.1 waveform verification baseline](docs/WAVEFORM-VERIFICATION.md)
+FreqHeads branding, native UID `FQsg`, all parameter IDs/order, four native programs and version-2/239-byte state are preserved. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
-## Build and test
+- [Current engine, latency measurements and limits](docs/LOW-LATENCY-0.5.0.md)
+- [Independent fresh validation](docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md)
+- [Controls](docs/USER_GUIDE.md), [behavior acceptance](docs/BEHAVIOR-ACCEPTANCE.md), [build/test](docs/BUILD.md), [installation](docs/INSTALL.md)
 
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
+The causal core, actual native wrapper and signed VST3 have zero reported/measured fixed latency in the tested configurations. Frequency-dependent filter phase and dynamics attack/release remain measurable; they are separate from common signal delay. Audio-interface/MPC roundtrip latency and physical MPC CPU performance have not been measured. No hardware installation occurred.
 
-CMake builds `focus_test`, `focus_gain_clock_test`, `focus_measured_dynamics_test`, `focus_routing_observed_test` and `focus_render`. Optional targets build the desktop VST3 and verify the MPC adapter. The C++17 core uses a streaming sixteen-band analytic FIR bank, coherent-mid rectified detection, threshold-dependent compression, speed, knee, priority shaping, tilt, auto gain, parallel mix and a lookahead limiter. `process()` does not allocate memory. Call `prepare()` outside the audio thread and pass a parameter snapshot per block.
+Build the core with CMake and run CTest. Supply an external MPC Plugin SDK to build native/ARM32/ARM64, or JUCE 8 for VST3; see the build guide. Local package outputs are `mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.0-mpc.zip` and `dist/focus-dynamics-0.5.0-macos-vst3.zip`. Generated binaries and licensed reference captures are not committed.
 
-## Matching controls
-
-The core, native MPC adapter, desktop VST3 and renderer use IDX's audio control names, units, defaults and ranges. The same settings JSON drives both processors; no Amount-to-Threshold or normalized-Tilt mapping is needed. Quick Match is a core action that updates Output. [The captured VST3 inventory](tools/settings/idx-parameters.json) records the installed reference's controls.
-
-## Status
-
-Version 0.4.2 is an experimental DSP preview for ARM32/ARM64 MPC and optional macOS VST3. It corrects partial-Mix routing around the existing limiter, preserving the controls, IDs/order, UID FQsg, state and latency. All eight independent new routing cases improve in relative RMS and peak error; none yet passes the strict waveform gate.
-
-The original 248 comparison metrics and 96 procedural metrics remain unchanged from 0.4.1. There are 46 strict original passes and 202 failures. Tilt/Priority, limiter shape and Bypass transitions remain approximate; exact Quick Match GUI behavior is unverified. FOCUS is not sonically identical to IDX. See [the routing report](docs/LIMITER-MIX-0.4.2.md) and [workflow acceptance](docs/BEHAVIOR-ACCEPTANCE.md).
-
-Latency remains 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Native controls, four original starting programs, state persistence and VST3 are implemented. New DSP/latency has not been tested on MPC hardware; separate UI-only builds used older DSP. Spectrum/reduction graphs, a draggable Priority handle, live Quick Match feedback and recorded-music listening remain pending. No project source license has been selected.
+FOCUS contains an original analytic DSP implementation, not Waves binaries, reference audio or recovered impulse tables. The older Standard-IDX experiments and measurements remain historical records; their fixed-delay tests are archived and excluded from the Live engine's default suite. Hard transients, detector overlap, Priority/Tilt and exact Quick Match workflow remain matching work.

@@ -55,7 +55,7 @@ public:
     const juce::String getName() const override { return "FOCUS Dynamics"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 2. * dsp.latencySamples() / (getSampleRate()>0 ? getSampleRate() : 48000.); }
+    double getTailLengthSeconds() const override { return 1.; } // IIR decay, independent of fixed signal latency.
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }
     void setCurrentProgram(int) override {}

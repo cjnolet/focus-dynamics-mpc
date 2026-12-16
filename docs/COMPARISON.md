@@ -1,3 +1,9 @@
+# Current comparison target
+
+Version 0.5.0 targets **IDX LIVE Intelligent Dynamics Stereo** to satisfy the user's lower-latency priority. It does not reproduce standard IDX's fixed delay. See [the current report](LOW-LATENCY-0.5.0.md) and [independent fresh cases](LIVE-INDEPENDENT-VALIDATION-0.5.0.md). The old comparator removes only its declared latency for analysis; none is inserted into the new engine.
+
+The material below is the historical Standard-IDX research record. Its captures, delay constants and pass counts must not be presented as current Live validation.
+
 # Waves IDX comparison and tuning
 
 Use a licensed Waves IDX installation. Waves binaries, source and reference audio are not distributed. The comparison renders the compiled C++ core using the same audio settings as IDX. Internal detector coefficients may be fitted; user controls are never remapped.

@@ -1,4 +1,4 @@
-// Audit actual FOCUS 0.4.2 native Quick Match. Exit success guards controls and
+// Audit actual FOCUS native Quick Match. Exit success guards controls and
 // normal full-wet cases; partial-Mix/limiting goal failures are retained in JSON.
 #include "mpc_vst2_abi.h"
 #include <algorithm>
@@ -15,6 +15,7 @@
 
 namespace {
 double hostRate=48000.;
+int expectedVersion=500;
 int automateCalls=0,displayCalls=0;
 VstIntPtr host(AEffect*,VstInt32 op,VstInt32,VstIntPtr,void* ptr,float) {
     switch(op) {
@@ -77,7 +78,7 @@ struct Plugin {
     AEffect* e=nullptr;
     Plugin(Entry entry,int rate) {
         hostRate=rate;e=entry(&host);require(e&&e->magic==kEffectMagic&&e->processReplacing,"Bad actual AEffect");
-        require(e->uniqueID==0x46517367&&e->version==402,"Wrong native UID/version");
+        require(e->uniqueID==0x46517367&&e->version==expectedVersion,"Wrong native UID/version");
         require(e->numParams==13&&e->numPrograms==4&&e->numInputs==2&&e->numOutputs==2,"Native inventory changed");
         call(e,effSetSampleRate,0,0,nullptr,float(rate));call(e,effSetBlockSize,0,128);call(e,effOpen);
         call(e,effSetSampleRate,0,0,nullptr,float(rate));call(e,effSetBlockSize,0,128);call(e,effSetProgram,0,0);
@@ -87,14 +88,29 @@ struct Plugin {
     ~Plugin(){if(e){call(e,effStopProcess);call(e,effMainsChanged,0,0);call(e,effClose);}}
 };
 struct Meter {
-    float input=0.f,output=0.f,coefficient=0.f;
-    explicit Meter(int rate):coefficient(1.f-std::exp(-1.f/(float(rate)*.3f))){}
+    // 0.4.2 used float meter state; the zero-latency core uses double state.
+    // Trace each version from actual ABI audio, independently of core internals.
+    float input32=0.f,output32=0.f,coefficient32=0.f;
+    double input64=0.,output64=0.,coefficient64=0.;
+    bool legacy=expectedVersion<500;
+    explicit Meter(int rate):coefficient32(1.f-std::exp(-1.f/(float(rate)*.3f))),
+        coefficient64(1.-std::exp(-1./(double(rate)*.3))){}
     void update(float l,float r,float y,float z) {
-        input+=coefficient*(.5f*(l*l+r*r)-input);
-        output+=coefficient*(.5f*(y*y+z*z)-output);
+        if(legacy) {
+            input32+=coefficient32*(.5f*(l*l+r*r)-input32);
+            output32+=coefficient32*(.5f*(y*y+z*z)-output32);
+        } else {
+            input64+=coefficient64*(.5*(double(l)*l+double(r)*r)-input64);
+            output64+=coefficient64*(.5*(double(y)*y+double(z)*z)-output64);
+        }
     }
-    double outputMinusInputDb() const {return 10.*std::log10(double(output)/double(input));}
-    float expectedOutput(float previous) const {return input>1e-12f&&output>1e-12f?std::clamp(previous+10.f*std::log10(input/output),-30.f,24.f):previous;}
+    double input() const {return legacy?double(input32):input64;}
+    double output() const {return legacy?double(output32):output64;}
+    double outputMinusInputDb() const {return 10.*std::log10(output()/input());}
+    float expectedOutput(float previous) const {
+        const float ratio=legacy?input32/output32:float(input64/output64);
+        return input()>1e-12&&output()>1e-12?std::clamp(previous+10.f*std::log10(ratio),-30.f,24.f):previous;
+    }
 };
 struct Window {
     double input2=0.,output2=0.,inputPeak=0.,outputPeak=0.;long long frames=0;
@@ -148,7 +164,7 @@ void windowJson(const Window& value,long long endFrame,int rate,const Meter& met
     std::cout<<"{\"frames\":["<<endFrame-value.frames<<','<<endFrame<<"],\"window_seconds\":"<<double(value.frames)/rate
              <<",\"input_stereo_rms\":"<<std::sqrt(value.input2/value.frames)<<",\"output_stereo_rms\":"<<std::sqrt(value.output2/value.frames)
              <<",\"output_minus_input_rms_db\":"<<value.differenceDb()<<",\"input_peak\":"<<value.inputPeak<<",\"output_peak\":"<<value.outputPeak
-             <<",\"end_ewma_input_power\":"<<meter.input<<",\"end_ewma_output_power\":"<<meter.output<<",\"end_ewma_output_minus_input_db\":"<<meter.outputMinusInputDb()<<'}';
+             <<",\"end_ewma_input_power\":"<<meter.input()<<",\"end_ewma_output_power\":"<<meter.output()<<",\"end_ewma_output_minus_input_db\":"<<meter.outputMinusInputDb()<<'}';
 }
 int runCase(Entry entry,const Config& config,int rate) {
     Plugin plugin(entry,rate);auto* e=plugin.e;
@@ -199,12 +215,12 @@ int runCase(Entry entry,const Config& config,int rate) {
 }
 int main(int argc,char** argv) {
     try {
-        require(argc==2,"Usage: native_quickmatch_audit actual-native-plugin.dylib");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
+        require(argc==2||argc==3,"Usage: native_quickmatch_audit actual-native-plugin.dylib [native-version=500]");if(argc==3)expectedVersion=std::stoi(argv[2]);require(expectedVersion>0,"Invalid expected native version");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
         if(!library){const char* error=dlerror();throw std::runtime_error(error?error:"dlopen failed");}
         auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"VSTPluginMain not found");
-        std::cout<<std::setprecision(17)<<"{\"scope\":\"Own FOCUS0.4.2 QuickMatch functional audit; actual dlopen/processReplacing ABI; no source-included DSP adapter or IDX queries\",\"uid\":\"FQsg\",\"version\":402,\"programs\":4,\"parameters\":13,\"state_version\":2,\"parameter_ids\":[";
+        std::cout<<std::setprecision(17)<<"{\"scope\":\"Own FOCUS native QuickMatch functional audit; actual dlopen/processReplacing ABI; no source-included DSP adapter or IDX queries\",\"uid\":\"FQsg\",\"version\":"<<expectedVersion<<",\"programs\":4,\"parameters\":13,\"state_version\":2,\"parameter_ids\":[";
         for(int i=0;i<13;++i){if(i)std::cout<<',';std::cout<<quote(ids[i]);}
-        std::cout<<"],\"protocol\":{\"warmup_seconds\":3,\"settle_seconds_after_each_click\":2,\"RMS_window_seconds\":1,\"clicks_per_case\":3,\"process_block_frames\":128,\"meter\":\"Source-defined300ms exponential recent stereo power, independently traced from actual native audio; not an IDX window claim\",\"meter_prediction_tolerance_db\":0.002,\"fullwet_below_limiting_one_click_tolerance_db\":0.1,\"alignment_or_waveform_gain_fit\":false},\"cases\":[";
+        std::cout<<"],\"protocol\":{\"warmup_seconds\":3,\"settle_seconds_after_each_click\":2,\"RMS_window_seconds\":1,\"clicks_per_case\":3,\"process_block_frames\":128,\"meter\":\"Source-defined300ms exponential recent stereo power, independently traced from actual native audio; float state for402, double for500; not an IDX window claim\",\"meter_prediction_tolerance_db\":0.002,\"fullwet_below_limiting_one_click_tolerance_db\":0.1,\"alignment_or_waveform_gain_fit\":false},\"cases\":[";
         bool first=true;int failures=0;for(int rate:{48000,96000})for(const auto& config:configs){if(!first)std::cout<<',';first=false;failures+=runCase(entry,config,rate);}
         std::cout<<"],\"summary\":{\"cases\":24,\"clicks\":72,\"baseline_control_and_fullwet_check_failures\":"<<failures<<",\"baseline_control_and_fullwet_checks_pass\":"<<(failures?"false":"true")<<"}}\n";
         dlclose(library);return failures?1:0;

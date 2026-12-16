@@ -36,7 +36,7 @@ clang++ -std=c++17 -O2 \
   tools/verify_native_quickmatch.cpp -o /tmp/native_quickmatch_audit
 /tmp/native_quickmatch_audit \
   "/path/to/focus-dynamics-mpc/mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib" \
-  > /tmp/native-quickmatch-audit.json 2> /tmp/native-quickmatch-audit.log
+  402 > /tmp/native-quickmatch-audit.json 2> /tmp/native-quickmatch-audit.log
 ```
 
 The published host adds a scope comment and clarifies JSON guard names; its signal, audio processing and checks are unchanged. A zero exit status covers controls/state/range and the ten normal full-wet guards. It does not mean the partial-Mix/limiter level goal passes. Published host source SHA-256: `320437f5d43b2326d352b97937ebc22d5619e0b346002a0b104f6bf303520b61`. The original audited private host SHA-256 was `0c0b1cc090edb7e6ee77d9e79ab8b5da929789c6b73a6d224b71f21c1b24be6b`.
@@ -44,3 +44,5 @@ Original audited test-host executable SHA-256: `1f8ab94680e88cf7c8b44362d1caee26
 Compiler: Apple clang 21.0.0 (`clang-2100.3.34.2`). Exact local commands and the ABI-header hash are in the concise JSON.
 
 The published reproducer was compiled and rerun against that same frozen native artifact. After normalizing only the renamed JSON guard keys, every reported value equals the original audit exactly: 12/24 one-click and 16/24 three-click goals pass. The report records both executable and output hashes. DSP source and the native binary still match their audited hashes.
+
+The original reproducer is preserved at commit `647ddc4`. The current host additionally accepts an expected native-version argument; use `402` for this historical baseline and `500` for the zero-latency 0.5.0 build. This does not change the dated audit results or their source hashes.

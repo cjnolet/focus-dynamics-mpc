@@ -25,6 +25,28 @@ int main() {
             adapter.set(FOCUSDynamics::Mix,p.mix);adapter.set(FOCUSDynamics::PriorityFreq,p.priority_freq);
             adapter.set(FOCUSDynamics::PriorityType,static_cast<float>(p.priority_type));
             adapter.set(FOCUSDynamics::PriorityOn,p.priority_on_off?1:0);adapter.set(FOCUSDynamics::Bypass,p.bypass?1:0);
+            // SDK physical values round-trip through normalized float storage.
+            // Gate every public mapping before comparing DSP at the values the
+            // wrapper actually exposes. Keep reference/held-out waveform tests
+            // on requested physical controls; this split only tests SDK wiring.
+            const std::array<float,12> requested{{p.output,p.threshold,p.auto_gain?1.f:0.f,p.speed,
+                p.knee==focus::Knee::Soft?1.f:0.f,p.priority,p.tilt,p.mix,p.priority_freq,
+                static_cast<float>(p.priority_type),p.priority_on_off?1.f:0.f,p.bypass?1.f:0.f}};
+            // Bounds are in public physical units (dB, ms, %, Hz); choices exact.
+            constexpr std::array<float,12> tolerance{{3e-6f,5e-6f,0,1e-4f,0,3e-6f,2e-6f,1e-5f,1e-3f,0,0,0}};
+            std::array<float,12> exposed{};
+            for(std::size_t index=0;index<requested.size();++index) {
+                exposed[index]=adapter.get(int(index));
+                if(!std::isfinite(exposed[index]) || std::abs(exposed[index]-requested[index])>tolerance[index]) {
+                    std::cerr<<"MPC physical mapping mismatch at "<<rate<<" Hz, configuration "<<configuration
+                             <<", "<<adapter.param(int(index)).id<<": requested="<<requested[index]
+                             <<" exposed="<<exposed[index]<<" tolerance="<<tolerance[index]<<'\n';return 2;
+                }
+            }
+            p.output=exposed[0];p.threshold=exposed[1];p.auto_gain=exposed[2]==1;
+            p.speed=exposed[3];p.knee=exposed[4]==1?focus::Knee::Soft:focus::Knee::Hard;
+            p.priority=exposed[5];p.tilt=exposed[6];p.mix=exposed[7];p.priority_freq=exposed[8];
+            p.priority_type=static_cast<focus::PriorityType>(int(exposed[9]));p.priority_on_off=exposed[10]==1;p.bypass=exposed[11]==1;
             focus::Dynamics core;core.prepare(rate);
             for(int block=0;block<24;++block) {
                 const int frames=block%2?37:512;
@@ -38,11 +60,11 @@ int main() {
                 ctx.inputs=input;ctx.outputs=output;ctx.numInputs=ctx.numOutputs=2;ctx.numFrames=frames;ctx.sampleRate=rate;
                 adapter.process(ctx);core.process(expectedL.data(),expectedR.data(),static_cast<std::size_t>(frames),p);
                 for(int i=0;i<frames;++i)
-                    if(std::abs(actualL[i]-expectedL[i])>1e-5f || std::abs(actualR[i]-expectedR[i])>1e-5f) {
-                        std::cerr<<"MPC/core mismatch at "<<rate<<" Hz, configuration "<<configuration<<'\n';return 2;
+                    if(actualL[i]!=expectedL[i] || actualR[i]!=expectedR[i]) {
+                        std::cerr<<"MPC/core mismatch at "<<rate<<" Hz, configuration "<<configuration<<'\n';return 3;
                     }
             }
         }
     }
-    std::cout<<"MPC/core parity passed: 5 rates, 8 control configurations, variable blocks\n";
+    std::cout<<"MPC/core parity passed: 480 physical mapping checks, bit-exact DSP at exposed values; 5 rates, 8 configurations, variable blocks\n";
 }

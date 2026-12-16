@@ -21,7 +21,7 @@ Trailing spaces in enum strings come from IDX's VST3 interface and are intention
 
 Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Speed controls detector response; Knee selects the Hard or smooth Soft transfer curve. The priority band shifts the frequency-dependent threshold, with its overall profile normalized. Its frequency and gain correspond to dragging the graph handle; its three shapes correspond to the shape selector. Positive Tilt favors low-frequency attenuation. Priority On/Off disables the shaped priority band; Tilt remains active and pivots at 1 kHz independently of Priority Frequency. These are approximations of IDX's behavior, pending further characterization.
 
-Auto Gain uses separately measured makeup curves: `max(0, (-threshold - 2.4) / 4.14)` dB for Soft knee and `max(0, (-threshold - 14.4) / 3.05)` dB for Hard knee. Output and automatic makeup affect only the wet signal, before Mix blends it with dry audio. Combined wet gain and Mix each follow a measured 20 ms smoothing response. The stereo lookahead limiter has an approximately -0.1 dBFS ceiling fitted to the measured reference. Limiter matching is improved but not exact. Bypass returns dry audio with the reported plugin delay.
+Auto Gain uses separately measured makeup curves: `max(0, (-threshold - 2.4) / 4.14)` dB for Soft knee and `max(0, (-threshold - 14.4) / 3.05)` dB for Hard knee. Output and automatic makeup affect only the wet signal, before Mix blends it with dry audio. Combined wet gain and Mix each follow a measured 20 ms smoothing response. The Live engine's final sample guard clips to ±0.99 after Mix, including Mix 0 and Bypass. It has no lookahead. Bypass blends toward dry without adding signal buffering.
 
 `Dynamics::quickMatch(parameters)` adjusts Output using recent stereo input/output power. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
 
@@ -29,8 +29,8 @@ The previous Amount, Input and Delta controls have been removed from the public 
 
 See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
 
-The 0.4.2 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the routing report](LIMITER-MIX-0.4.2.md) for measured improvements and remaining differences.
+The 0.5.0 engine reports and measures zero added plugin latency. It targets IDX LIVE instead of copying standard IDX's delay. Filter phase and attack/release still affect timing; device/audio-interface roundtrip is separate. See [the current report](LOW-LATENCY-0.5.0.md).
 
-The structural detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix have measured smoothing; a near-zero gain-range limit returns Threshold smoothly to no attenuation. Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
+The causal detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix are smoothed; Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
 
-Mix uses the measured blend before and around the limiter. Partial Mix can exceed its nominal ceiling at high Output. The limiter shape and Bypass transitions remain approximate; see the routing report for the tested scope.
+Mix blends dry with the gain-adjusted wet path before the final guard. Partial Mix and strong limiting can prevent one-click Quick Match. All ten tested full-wet cases below limiting match within 0.00137 dB; exact IDX LIVE Quick Match behavior remains unverified.

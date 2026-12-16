@@ -1,27 +1,17 @@
-# FreqHeads FOCUS Dynamics 0.4.2
+# FreqHeads FOCUS Dynamics 0.5.0
 
-Experimental stereo spectral dynamics for standalone MPC, with an optional desktop VST3 sharing the original DSP. Its twelve audio controls use IDX's names, units, ranges and defaults. FOCUS is not sonically identical to IDX and is not affiliated with Waves or Akai. No Waves binaries, source, captured impulse tables or factory presets are included. No project source license has been selected; the external MPC SDK is MIT licensed.
+Experimental spectral dynamics for standalone MPC. This version uses a causal, zero-added-latency engine informed by IDX LIVE Intelligent Dynamics Stereo. It contains no Waves plugin, captured reference audio or impulse table and does not require Waves at runtime.
 
-## Install
+The MAIN and PRIORITY touchscreen pages and Q-Link mappings retain all existing controls. Threshold, Auto Gain, Output, Speed, Knee, Priority, Tilt, Mix, Priority Frequency, Priority Type, Priority On/Off, Bypass and momentary Quick Match preserve their IDs/order. UID FQsg, four programs and version-2/239-byte state remain unchanged.
 
-Requires MPC OS 3.10.1 or later. Enable Enable Enhancements and External Plugin Support under Preferences > Enhancements (Beta). Unzip and copy the entire FreqHeads - VST - FOCUS Dynamics folder into VST2 Plugins at the root of a drive. Both ARM32/ARM64 binaries are included. Test audio, controls, Q-Links, project save/reload, delay compensation and CPU in a disposable project. The 0.4 DSP has not been tested on hardware. A VST3 cannot run on standalone MPC.
+Eight fresh active tests reduce mean relative waveform error by 42.4% versus 0.4.2 with only the old comparator's declared delay removed. Mean peak error falls 32.8%. All eight still fail strict identity. Four control/range streams pass strict checks. Output/Mix smooth without a signal queue, and the final guard clips to ±0.99 even in Bypass/Mix 0, matching the measured Live range case.
 
-## Controls
+Quick Match changes Output for a level comparison. Ten full-wet tests below limiting match within 0.00137 dB after one click. Partial Mix and clipping remain limitations; exact IDX LIVE Quick Match action/window is unverified. Desktop spectrum graphs and Waves factory presets are not included.
 
-MAIN: Threshold (−48..0 dB, effective 0.1 dB), Speed (1..400 ms), Output (−30..+24 dB), Mix (0..100%), Knee (Hard/Soft), Auto Gain (Manual/Auto), Bypass and Quick Match.
+Native/ARM32/ARM64 build validation and local host tests pass. The plugin reports and measures zero added signal latency in local core/native/VST3 tests; natural filter phase and dynamics timing still exist. Desktop CPU tests do not establish physical MPC performance. No hardware installation occurred.
 
-PRIORITY: Priority Freq (20..20000 Hz), Priority (−18..+18 dB), Tilt (−12..+12 dB), Priority Type (Bell/Lo-Shelf/Hi-Shelf), and Priority On/Off. Threshold 0 means no attenuation. Output and automatic makeup affect the wet branch; Mix blends it with dry. Quick Match adjusts Output from recent input/output levels.
+MPC OS 3.10.1+ and Preferences→Enhancements (Beta)→Enable Enhancements and External Plugin Support are required. Copy `FreqHeads - VST - FOCUS Dynamics` to `VST2 Plugins` on the chosen drive. Test project save/reload and CPU on hardware before relying on it.
 
-All twelve audio controls are saved. Parameter 0 is Output; IDs/order and native UID FQsg are preserved. Four original programs are included: Full Reset, Gentle Control, Bus Focus and Fast Hard. These are not Waves presets.
+This effect can also run as MPC Sample Knob FX with firmware 1.4.0+, Custom Plug-In Support enabled in MIDI Config→Dev Enhancements (Beta), installed through microSD in SD Card Access mode. Its permanent three-knob/SHIFT mappings are in plugin.json.
 
-## MPC Sample
-
-Supports Knob FX format on MPC Sample firmware 1.4.0 or later. Enable MIDI Config > Dev Enhancements (Beta) > Custom Plug-In Support; install through microSD in SD Card Access mode. Knobs: Threshold, Speed, Tilt. SHIFT: Output, Mix, Auto Gain. Other controls use the reset program. Sample hardware behavior is untested.
-
-## Validation and limits
-
-Core, observed-reference regressions and sanitizers pass. ARM32/ARM64 package validation has zero errors/warnings; native simulator 20/20 passes with no warnings. Actual native/core audio is bit-identical across 96 automation cases. The signed VST3 matches the core across static and dynamic checks. Reported latency is 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Processing/reset allocate no memory. Native simulator average CPU is about 1.85% of one desktop core at 128 frames/44.1 kHz; MPC CPU is not measured.
-
-Version 0.4.2 corrects the two Mix stages around the existing limiter. Partial Mix at high Output can exceed the limiter ceiling, matching measured IDX behavior. All eight new routing holdouts improve in RMS and peak error, while all still fail strict identity. The original 248 metrics and 96 procedural metrics are unchanged: 46 original strict passes and 202 failures. Tilt/Priority, limiter shape and Bypass transitions still differ. No spectrum graph, Waves factory Bank presets or Live-component emulation is included.
-
-This DSP preview is separate from the UI-only 0.2.7 hardware build, which retained older DSP. No device installation or network restart is included.
+The DSP implementation is original; existing SDK graphics/notices are retained. See repository docs/LOW-LATENCY-0.5.0.md and LIVE-INDEPENDENT-VALIDATION-0.5.0.md for methods and remaining differences.

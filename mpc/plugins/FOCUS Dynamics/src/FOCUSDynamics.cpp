@@ -13,9 +13,9 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=402; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=500; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.latencySamples=focus::Dynamics::latencyForSampleRate(44100.f);
-        info.tailSamples=2*info.latencySamples;
+        info.tailSamples=44100; // One second of IIR decay; no fixed signal delay.
         return info;
     }
     FOCUSDynamics() : mpc::Plugin(makeInfo()) {
@@ -47,6 +47,7 @@ public:
     }
     void prepare(double sampleRate,int) override {
         rate=static_cast<float>(sampleRate); dsp.prepare(rate);
+        info_.tailSamples=static_cast<int>(rate);
         if(info().latencySamples!=dsp.latencySamples()) setLatency(dsp.latencySamples());
         matchCorrection.store(0.f,std::memory_order_relaxed);
     }
