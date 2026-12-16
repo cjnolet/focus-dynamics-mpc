@@ -44,7 +44,7 @@ The 22 deterministic probes cover frequencies, levels, stepped tones, multitone,
 
 The original Amount-based prototype was replaced with threshold-dependent dynamics and the direct IDX audio controls. At threshold -24 dB, speed 10 ms, Soft knee, Manual gain, full Mix and priority disabled, the initial revised detector had 3.86 dB held-out spectral RMSE. A provisional three-coefficient fit reduced this to 2.56 dB; it reached its 20-evaluation limit and its release parameter reached the lower bound. Those constants improved training errors at additional thresholds and Hard knee and became the current starting defaults. Soft-knee width was subsequently exposed for future offline fitting; the initial fit kept it at 6 dB.
 
-Auto Gain was measured independently at thresholds 0, -1, -2, -3, -6, -12, -24, -36 and -48 dB and follows `max(0, (-threshold - 2.4) / 4.14)` dB on the tested noise probe. See [the committed measurement summary](measurements/2026-12-15.json) for current results and capture details. WAV captures remain local under ignored `measurements/`.
+Soft-knee Auto Gain was measured independently at thresholds 0, -1, -2, -3, -6, -12, -24, -36 and -48 dB and follows `max(0, (-threshold - 2.4) / 4.14)` dB on the tested noise probe. See [the committed measurement summary](measurements/2026-12-15.json) for current results and capture details. WAV captures remain local under ignored `measurements/`.
 
 Next work includes broader speed/priority/tilt sweeps, reference limiter characterization, sample rates, explicit transient and harmonic measurements, level-matched music listening, MPC CPU/hardware validation and interactive desktop UI review. That initial causal 24-band model differed measurably from IDX, especially in knee, frequency response and transients; it was replaced in 0.2.2. Live IDX is a separate component and has not been tuned.
 
@@ -63,3 +63,7 @@ The [0.2.3 engine report](SPECTRAL-ENGINE-0.2.3.md) covers coherent-mid detectio
 ## Resonant Priority shelves 0.2.4
 
 The [current engine report](SPECTRAL-ENGINE.md) documents resonant shelf magnitudes and sixteen-band amplitude normalization, retaining every Bell output. With matched initialization, active mean relative error is 0.0477628 versus 0.0510755 in 0.2.3 and 0.131764 in 0.2.2. Original strict checks still fail 206/248. New unfitted shelf-setting comparisons improve 22.4% on average with six individual regressions. The grids can be recaptured with tools/capture_priority_grid.py and checked against the compiled renderer with tools/analyze_priority_grid.py; reference WAVs stay local.
+
+## Gain controls 0.3.0
+
+[The gain-control report](GAIN-CONTROLS-0.3.0.md) records wet-only routing, 20 ms gain/Mix smoothing, native target timing and the separate Hard-knee makeup curve. Dynamic captures use fresh `reset=False` streaming from the first call and a stable initial buffer; initial `reset=True` streaming can advance the target clock during latency flushing. Nine fresh low-level off-grid Hard gain-stage automation cases pass both strict gates. Procedural mixtures improve without individual regressions; the original static gate still rejects 206/248.

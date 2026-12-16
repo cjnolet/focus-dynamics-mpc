@@ -19,6 +19,9 @@ int main() {
     constexpr int frames=48000;
     auto render=[](focus::Parameters p,int block=512) {
         focus::Dynamics d;d.prepare(48000);const int delay=d.latencySamples();
+        // Static comparisons begin after the measured 20 ms gain/Mix ramps settle.
+        std::vector<float> settleL(24000),settleR(24000);
+        inAudioCallback=true;d.process(settleL.data(),settleR.data(),settleL.size(),p);inAudioCallback=false;
         std::vector<float> l(frames+delay),r(frames+delay);
         for(int i=0;i<frames;++i) l[i]=r[i]=.5f*std::sin(float(i)*.13f);
         for(int offset=0;offset<int(l.size());offset+=block) {inAudioCallback=true;d.process(l.data()+offset,r.data()+offset,std::min(block,int(l.size())-offset),p);inAudioCallback=false;}
@@ -40,6 +43,20 @@ int main() {
         if(difference(render(q),wet)<1e-5f) return 5;
     }
     auto q=p;q.mix=0;if(difference(render(q),dry)>1e-6f) return 6;
+    // Output and Auto Gain act on the wet branch only; settled Mix 0 is unity.
+    for(auto knee:{focus::Knee::Hard,focus::Knee::Soft}) {
+        q=p;q.mix=0;q.output=24;q.auto_gain=true;q.knee=knee;
+        if(difference(render(q),dry)>1e-6f) return 21;
+    }
+    // Measured steady Auto/Manual ratios at -24 dB; avoid the limiter ceiling.
+    for(auto knee:{focus::Knee::Hard,focus::Knee::Soft}) {
+        q=p;q.output=-18;q.knee=knee;
+        const auto manual=render(q);q.auto_gain=true;const auto automatic=render(q);
+        const double observed=knee==focus::Knee::Hard?1.43673622626:1.82334804506;
+        double power=0,cross=0;
+        for(int i=12000;i<frames;++i) {power+=double(manual[i])*manual[i];cross+=double(automatic[i])*manual[i];}
+        if(power<1e-8 || std::abs(cross/power-observed)>2e-5) return 22;
+    }
     q=p;q.bypass=true;q.output=24;if(difference(render(q),dry)>1e-6f) return 7;
     q=p;q.tilt=12;auto tilted=render(q);q.priority_on_off=false;if(difference(tilted,render(q))>1e-5f) return 8;
     if(difference(tilted,wet)<1e-5f) return 9;

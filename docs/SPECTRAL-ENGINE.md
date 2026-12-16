@@ -1,5 +1,7 @@
 # Spectral engine 0.2.4
 
+This spectral algorithm is retained in the [0.3.0 gain-control preview](GAIN-CONTROLS-0.3.0.md), which corrects wet gain, Mix and automation without replacing the filterbank.
+
 FOCUS remains an approximation of the installed Waves IDX Intelligent Dynamics Stereo. With identical silent initialization, mean relative waveform RMS error across the original 208 active clips is **0.04776**, down from **0.05108 in 0.2.3** and **0.13176 in 0.2.2**. This is **6.5% lower than 0.2.3 and 63.8% lower than 0.2.2**, not a perceptual similarity percentage. The strict gate still **fails 206 of 248 comparisons**; sonic identity is not established.
 
 ## Accepted change: Priority shelves

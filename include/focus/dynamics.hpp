@@ -4,6 +4,7 @@
 #include <cmath>
 #include <vector>
 #include "peak_limiter.hpp"
+#include "wet_mix.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -94,14 +95,16 @@ public:
         for(int c=0;c<2;++c) {std::fill(raw[c].begin(),raw[c].end(),0.f);std::fill(overlap[c].begin(),overlap[c].end(),0.f);}
         energy={};reduction={};inputPower=outputPower=0.f;cursor=0;untilFrame=hop;
         limiter.prepare(std::max(1,fftSize/2048));
+        wetMix.prepare(sr,static_cast<std::uint32_t>(2*limiter.latencySamples()));
     }
     void quickMatch(Parameters& p) const noexcept {
         if(inputPower>1e-12f && outputPower>1e-12f) p.output=std::clamp(p.output+10.f*std::log10(inputPower/outputPower),-30.f,24.f);
     }
     void process(float* left,float* right,std::size_t count,Parameters p) noexcept {
-        const float mix=std::clamp(p.mix,0.f,100.f)*.01f;
+        const float mix=std::clamp(p.mix,0.f,100.f)/100.f;
         const float threshold=std::clamp(p.threshold,-48.f,0.f);
-        const float makeup=p.auto_gain?std::max(0.f,(-threshold-2.4f)/4.14f):0.f;
+        const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
+            (-threshold-14.4f)/3.05f:(-threshold-2.4f)/4.14f):0.f;
         const float out=std::pow(10.f,(std::clamp(p.output,-30.f,24.f)+makeup)/20.f);
         const float meter=1.f-std::exp(-1.f/(sr*.3f));
         for(std::size_t i=0;i<count;++i) {
@@ -112,13 +115,14 @@ public:
             for(int c=0;c<2;++c) {
                 const float dry=raw[c][dryIndex];
                 const float wet=threshold==0.f?dry:overlap[c][cursor];
-                result[c]=out*(dry+mix*(wet-dry));overlap[c][cursor]=0.f;
+                result[c]=wetMix.apply(dry,wet);overlap[c][cursor]=0.f;
             }
             limiter.process(result[0],result[1]);
             if(p.bypass) {const auto index=(cursor-std::size_t(latencySamples()))&mask;result[0]=raw[0][index];result[1]=raw[1][index];}
             left[i]=result[0];right[i]=result[1];
             inputPower+=meter*(.5f*(input[0]*input[0]+input[1]*input[1])-inputPower);
             outputPower+=meter*(.5f*(result[0]*result[0]+result[1]*result[1])-outputPower);
+            wetMix.advance(out,mix);
             cursor=(cursor+1)&mask;
         }
     }
@@ -230,7 +234,7 @@ private:
     int analysisSize=2048,synthesisSize=512,synthesisStart=768;
     int fftSize=2048,windowSize=1280,hop=256,bins=1025,capacity=4096,untilFrame=256;
     std::size_t cursor=0,mask=4095;
-    Calibration calibration{};PeakLimiter limiter;
+    Calibration calibration{};PeakLimiter limiter;WetMix wetMix;
     std::array<std::vector<float>,2> raw,overlap;
     std::array<std::vector<Complex>,2> spectrum;
     std::vector<float> window,synthesisWindow,weights,analysisWeights,weightSum,power,field;

@@ -47,7 +47,7 @@ python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
 The SDK generates native, ARM32 and ARM64 builds and validates the skins and package identity. If a sandbox blocks Zig's normal cache, set `ZIG_GLOBAL_CACHE_DIR` and `ZIG_LOCAL_CACHE_DIR` to writable task directories. The adapter includes the shared core directly; keep the repository layout intact when building. The core/adapter parity test is optional:
 ```sh
 cmake -S . -B build -DFOCUS_MPC_SDK_DIR="$MPC_SDK_DIR"
-cmake --build build --target focus_test focus_mpc_test
+cmake --build build --target focus_test focus_gain_clock_test focus_mpc_test
 ctest --test-dir build --output-on-failure
 ```
 
@@ -60,3 +60,32 @@ cmake --build build --target FocusDynamics_VST3 --parallel
 ```
 
 On the development Mac, setting `CPLUS_INCLUDE_PATH` to the SDK's `usr/include/c++/v1` was also necessary for JUCE's helper sub-build. The VST3 uses the same audio control IDs, names, enum strings, units and defaults as the renderer. The UI uses a generic parameter panel and Quick Match button. Host save/restore uses the audio parameter state tree. Native MPC uses the lightweight SDK wrapper and generated touchscreen skins, not JUCE.
+
+On macOS, seal and verify the final bundle after JUCE's manifest helper finishes, before packaging or installing it:
+```sh
+codesign --force --deep --sign - 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
+codesign --verify --deep --strict 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
+```
+
+The 0.3.0 regression suite includes sparse observed IDX startup/clock ratios alongside steady routing, Auto Gain, variable-block, reset and allocation checks. See [the gain-control report](GAIN-CONTROLS-0.3.0.md) for the fresh-stream reference protocol; dynamic captures must not reuse the static capture helper's initial reset/latency flush.
+
+## Actual-wrapper automation
+
+The native ABI host is built on Unix when `FOCUS_MPC_SDK_DIR` is supplied. Build the native plugin with the SDK first, then run:
+```sh
+cmake --build build --target focus_native_automation
+build/focus_native_automation 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib'
+```
+
+For VST3 streaming replay, enable the small offline C API library and point the verifier at locally preserved gain reference datasets:
+```sh
+cmake -S . -B build -DFOCUS_BUILD_AUTOMATION_TOOLS=ON
+cmake --build build --target focus_automation_core
+python tools/verify_vst3_automation.py \
+  --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
+  --core-library build/libfocus_automation_core.dylib \
+  --measurements-root measurements \
+  --report build/vst3-automation.json
+```
+
+The datasets `gain-hard-offgrid-v024` and `gain-chain-holdout-v024` contain local NPY captures and manifests; licensed reference audio is not distributed. Linux uses the built `.so` core library. The verifier checks fresh streaming, reference/input hashes, parameter readbacks, latency, exact event boundaries, wrapper/core parity and buffers 37/512. It requires the nine below-onset Hard gain-stage gates to pass; Soft/limiter reference differences remain diagnostic and are reported separately. It never loads or modifies the installed IDX plugin.
