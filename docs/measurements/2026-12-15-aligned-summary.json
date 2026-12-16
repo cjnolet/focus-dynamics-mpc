@@ -1,0 +1,347 @@
+{
+  "interpretation": "Supersedes the numerical comparison initialization used by a00ee8a. Both frozen renderers receive the same silent prefix as the captured IDX. DSP and permanent plugin identity are unchanged. Historical reports retain their original numbers.",
+  "active_clips": 208,
+  "active_mean_relative_rms": {
+    "0.2.2": 0.1317636688014167,
+    "0.2.3": 0.051075461356947405
+  },
+  "relative_error_reduction_percent": 61.23706798577071,
+  "strict_identity_passes": 42,
+  "strict_identity_failures": 206,
+  "regressions_vs_0.2.2": 24,
+  "groups": [
+    {
+      "rate": 44100,
+      "name": "hard24",
+      "means": {
+        "0.2.2": 0.12925558606110873,
+        "0.2.3": 0.05956652283718924
+      }
+    },
+    {
+      "rate": 44100,
+      "name": "soft24",
+      "means": {
+        "0.2.2": 0.09446830777874302,
+        "0.2.3": 0.047954004500226605
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "auto24",
+      "means": {
+        "0.2.2": 0.08471951374383617,
+        "0.2.3": 0.03929247957038345
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "ceiling",
+      "means": {
+        "0.2.2": 0.0035440385621055832,
+        "0.2.3": 0.0035440385621055832
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "hard24",
+      "means": {
+        "0.2.2": 0.11621819211515222,
+        "0.2.3": 0.054731609942090885
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "mix50",
+      "means": {
+        "0.2.2": 0.023391427108034768,
+        "0.2.3": 0.00933675807738191
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "output6",
+      "means": {
+        "0.2.2": 0.08471951521436347,
+        "0.2.3": 0.039292466310461654
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_bell_-12",
+      "means": {
+        "0.2.2": 0.13347837973213664,
+        "0.2.3": 0.051349251930397175
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_bell_12",
+      "means": {
+        "0.2.2": 0.12893755147869382,
+        "0.2.3": 0.05948964179707038
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_freq250",
+      "means": {
+        "0.2.2": 0.15292312550622617,
+        "0.2.3": 0.05106629872341234
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_freq4000",
+      "means": {
+        "0.2.2": 0.12551085107341012,
+        "0.2.3": 0.05522417462046941
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_high_-12",
+      "means": {
+        "0.2.2": 0.19202723945354547,
+        "0.2.3": 0.06843387896241915
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_high_12",
+      "means": {
+        "0.2.2": 0.1616994802481331,
+        "0.2.3": 0.08467119031088309
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_low_-12",
+      "means": {
+        "0.2.2": 0.16169947664002116,
+        "0.2.3": 0.0846711990440068
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "priority_low_12",
+      "means": {
+        "0.2.2": 0.19202725287965589,
+        "0.2.3": 0.06843390544131119
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "soft12",
+      "means": {
+        "0.2.2": 0.050748306266409,
+        "0.2.3": 0.020061772775974714
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "soft24",
+      "means": {
+        "0.2.2": 0.08471951480883752,
+        "0.2.3": 0.03929248067035438
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "soft36",
+      "means": {
+        "0.2.2": 0.23886020022144025,
+        "0.2.3": 0.09807885982750311
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "speed1",
+      "means": {
+        "0.2.2": 0.12447068860770286,
+        "0.2.3": 0.03624362203531341
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "speed100",
+      "means": {
+        "0.2.2": 0.12519344100802132,
+        "0.2.3": 0.0281412869422675
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "speed400",
+      "means": {
+        "0.2.2": 0.14513550109774345,
+        "0.2.3": 0.02584449238909217
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "tilt_negative",
+      "means": {
+        "0.2.2": 0.20949710300191854,
+        "0.2.3": 0.07845997368536836
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "tilt_off",
+      "means": {
+        "0.2.2": 0.22032350997504463,
+        "0.2.3": 0.06379260775293122
+      }
+    },
+    {
+      "rate": 48000,
+      "name": "tilt_on",
+      "means": {
+        "0.2.2": 0.22032350997504463,
+        "0.2.3": 0.06379260775293122
+      }
+    },
+    {
+      "rate": 96000,
+      "name": "hard24",
+      "means": {
+        "0.2.2": 0.1352631193419445,
+        "0.2.3": 0.056967963158013245
+      }
+    },
+    {
+      "rate": 96000,
+      "name": "soft24",
+      "means": {
+        "0.2.2": 0.08670055693756175,
+        "0.2.3": 0.04022890766107441
+      }
+    }
+  ],
+  "controls": {
+    "independent108": {
+      "comparisons": 108,
+      "mean_relative_rms": 0.07283732778635639,
+      "identity_passes": 0,
+      "baseline_mean_relative_rms": 0.1723517802452996,
+      "regressions_vs_baseline": 13
+    },
+    "controls80": {
+      "comparisons": 80,
+      "mean_relative_rms": 0.06866572398052884,
+      "identity_passes": 1,
+      "baseline_mean_relative_rms": 0.20929058647402,
+      "regressions_vs_baseline": 15
+    },
+    "simultaneous32": {
+      "comparisons": 32,
+      "mean_relative_rms": 0.07762041408263981,
+      "identity_passes": 0,
+      "baseline_mean_relative_rms": 0.19824320232257991,
+      "regressions_vs_baseline": 5
+    }
+  },
+  "musiclike": {
+    "musiclike-holdout": {
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.06979777616392885,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.1738544525421028,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "soft24",
+          "probe": "drum_loop",
+          "baseline": 0.05281644891073751,
+          "candidate": 0.07555819456645377
+        },
+        {
+          "group": "soft36",
+          "probe": "drum_loop",
+          "baseline": 0.12606831330323823,
+          "candidate": 0.13975473511004452
+        },
+        {
+          "group": "coupled",
+          "probe": "drum_loop",
+          "baseline": 0.04187023831603959,
+          "candidate": 0.07656093481686933
+        }
+      ]
+    },
+    "musiclike-holdout-v2": {
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.08134524364573494,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.17778110275779724,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "soft24",
+          "probe": "drum_loop",
+          "baseline": 0.038388795964433876,
+          "candidate": 0.08268738392145174
+        },
+        {
+          "group": "soft24",
+          "probe": "bass_pluck",
+          "baseline": 0.12485856720106632,
+          "candidate": 0.13239259040485246
+        },
+        {
+          "group": "soft36",
+          "probe": "drum_loop",
+          "baseline": 0.1154723484300103,
+          "candidate": 0.14673247491749405
+        },
+        {
+          "group": "slow400",
+          "probe": "bass_pluck",
+          "baseline": 0.08275718718620853,
+          "candidate": 0.10582293157467149
+        },
+        {
+          "group": "bell4k",
+          "probe": "drum_loop",
+          "baseline": 0.06378176853508752,
+          "candidate": 0.08579585336675209
+        },
+        {
+          "group": "bell4k",
+          "probe": "bass_pluck",
+          "baseline": 0.16829466227141962,
+          "candidate": 0.18471337602093674
+        },
+        {
+          "group": "coupled",
+          "probe": "drum_loop",
+          "baseline": 0.05731232031354397,
+          "candidate": 0.07345194905728684
+        },
+        {
+          "group": "parallel_auto",
+          "probe": "bass_pluck",
+          "baseline": 0.1468194609827095,
+          "candidate": 0.16216341816525287
+        }
+      ]
+    }
+  },
+  "verification_tools_sha256": {
+    "tools/compare.py": "06c7f7b499789caf389ea04789ca8c121cc46a6b9f7de68f9166f3e7fe567309",
+    "tools/verify_reference.py": "dd2de81dff474acba288de3d72b6047d561bab08203810733725092a69ab333a",
+    "tools/verify_priority_controls.py": "728fca191e496f88280e6a5aa90756faec85289b77cb8346b6c739f4d306c3f4",
+    "tools/verify_musiclike.py": "e8f28755ab6fe7949b14458856d23340e951ec3968d7a8b104fcc117e04c7224"
+  }
+}

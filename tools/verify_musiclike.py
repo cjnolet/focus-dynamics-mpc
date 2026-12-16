@@ -118,6 +118,9 @@ def analyze(root, exe, baseline, output):
     if manifest.get('complete') is False:
         raise ValueError('Incomplete reference capture')
     rate = manifest['sample_rate']
+    # The first local capture script used the same half-second prefix, but did
+    # not record that field. New capture manifests record it explicitly.
+    prefix = manifest.get('silent_pre_roll_samples', rate // 2)
     executables = {'candidate': exe} | ({'baseline': baseline} if baseline else {})
     rows = []
     for name, case in manifest['cases'].items():
@@ -131,7 +134,7 @@ def analyze(root, exe, baseline, output):
             assert input_rate == ref_rate == rate
             row = {'group': name, 'probe': probe, 'settings': case['settings'], 'hashes': hashes, 'results': {}}
             for key, executable in executables.items():
-                y = candidate(executable, x, case['settings'], sample_rate=rate)
+                y = candidate(executable, x, case['settings'], sample_rate=rate, pre_roll_samples=prefix)
                 row['results'][key] = measure(x, ref, y, rate, probe)
             rows.append(row)
         print('Analyzed', name, flush=True)
@@ -142,7 +145,7 @@ def analyze(root, exe, baseline, output):
                       'identity_passes': sum(r['results'][key]['sample_identity_gate_pass'] for r in selected)}
                 for key in executables}
     report = {'interpretation': __doc__, 'sample_rate': rate, 'comparison_count': len(rows),
-              'summary': summarize(rows),
+              'candidate_silent_pre_roll_samples': prefix, 'summary': summarize(rows),
               'groups': {g: summarize([r for r in rows if r['group'] == g]) for g in manifest['cases']},
               'comparisons': rows, 'reference_manifest_sha256': digest(root / 'manifest.json'),
               'executables_sha256': {k: digest(Path(v).resolve()) for k, v in executables.items()},

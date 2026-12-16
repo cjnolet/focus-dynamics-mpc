@@ -170,7 +170,8 @@ def measure(x, reference, focus, rate, probe):
     return result
 
 
-def analyze(root, exe, report_path):
+def analyze(root, exe, report_path, source_root=None):
+    source_root = Path(source_root) if source_root else Path(__file__).resolve().parents[1]
     manifest = json.loads((root / 'manifest.json').read_text())
     if not manifest['complete']:
         raise ValueError('Capture did not complete')
@@ -184,6 +185,7 @@ def analyze(root, exe, report_path):
                   'reported_latency_samples': case['reported_latency_samples'],
                   'fresh_instance_per_probe': case.get('fresh_instance_per_probe', False),
                   'silent_pre_roll_samples': case.get('silent_pre_roll_samples', 0),
+                  'candidate_silent_pre_roll_samples': case.get('silent_pre_roll_samples', 0),
                   'reference_repeat_relative_db': case['repeat_error_relative_db'], 'probes': {}}
         for probe, expected_hash in case['reference_sha256'].items():
             input_path = root / str(rate) / 'input' / (probe + '.wav')
@@ -194,7 +196,8 @@ def analyze(root, exe, report_path):
             ref_rate, ref = wavfile.read(reference_path)
             if input_rate != rate or ref_rate != rate:
                 raise ValueError('Sample rate mismatch')
-            y = candidate(exe, x, case['settings'], sample_rate=rate)
+            y = candidate(exe, x, case['settings'], sample_rate=rate,
+                          pre_roll_samples=case.get('silent_pre_roll_samples', 0))
             output['probes'][probe] = measure(x, ref, y, rate, probe)
         output['all_probes_pass'] = all(p['sample_identity_gate_pass'] for p in output['probes'].values())
         report['captures'].append(output)
@@ -204,8 +207,8 @@ def analyze(root, exe, report_path):
                          'sample_identity_passes': sum(p['sample_identity_gate_pass'] for p in probes),
                          'sample_identity_failures': sum(not p['sample_identity_gate_pass'] for p in probes),
                          'all_pass': all(p['sample_identity_gate_pass'] for p in probes)}
-    report['core_source_sha256'] = digest(Path('include/focus/dynamics.hpp'))
-    report['dsp_sources_sha256'] = {str(p): digest(p) for p in Path('include/focus').glob('*.hpp')}
+    report['core_source_sha256'] = digest(source_root / 'include/focus/dynamics.hpp')
+    report['dsp_sources_sha256'] = {str(p.relative_to(source_root)): digest(p) for p in (source_root / 'include/focus').glob('*.hpp')}
     report['renderer_sha256'] = digest(Path(exe).resolve())
     report['verification_script_sha256'] = digest(Path(__file__))
     report['reference_manifest_sha256'] = digest(root / 'manifest.json')
@@ -222,9 +225,11 @@ if __name__ == '__main__':
     parser.add_argument('--rates', type=int, nargs='+', default=[44100, 48000, 96000])
     parser.add_argument('--cases', nargs='+', choices=sorted(configurations()), help='Capture only these settings')
     parser.add_argument('--exe', default='build/focus_render')
+    parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[1],
+                        help='Source tree corresponding to --exe; required when analyzing an older renderer')
     parser.add_argument('--report', type=Path, default=Path('docs/measurements/2026-12-15-waveform-verification.json'))
     args = parser.parse_args()
     if args.command == 'capture':
         capture(args.root, args.rates, args.cases)
     else:
-        raise SystemExit(0 if analyze(args.root, args.exe, args.report) else 1)
+        raise SystemExit(0 if analyze(args.root, args.exe, args.report, args.source_root) else 1)

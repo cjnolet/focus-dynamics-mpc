@@ -71,18 +71,22 @@ def settings(path):
     return DEFAULTS | supplied
 
 
-def candidate(exe, x, controls, calibration=None, sample_rate=SR):
+def candidate(exe, x, controls, calibration=None, sample_rate=SR, pre_roll_samples=0):
+    if int(pre_roll_samples) != pre_roll_samples or pre_roll_samples < 0:
+        raise ValueError('Pre-roll must be a nonnegative integer sample count')
+    prefix = int(pre_roll_samples)
+    source = np.pad(x, ((prefix, 0), (0, 0))) if prefix else x
     args = [str(Path(exe).resolve()), '--sample-rate', str(sample_rate)]
     for key, value in controls.items():
         args.extend(['--' + key, str(value).lower() if isinstance(value, bool) else str(value)])
     if calibration is not None:
         for key, value in zip(['ratio', 'threshold-offset', 'release-multiplier', 'knee-width'], calibration):
             args.extend(['--calibration-' + key, str(value)])
-    raw = subprocess.run(args, input=x.astype('<f4').tobytes(), stdout=subprocess.PIPE, check=True).stdout
+    raw = subprocess.run(args, input=source.astype('<f4').tobytes(), stdout=subprocess.PIPE, check=True).stdout
     y = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
-    if y.shape != x.shape or not np.isfinite(y).all():
+    if y.shape != source.shape or not np.isfinite(y).all():
         raise ValueError('Invalid candidate output')
-    return y
+    return y[prefix:]
 
 
 def rms(x):

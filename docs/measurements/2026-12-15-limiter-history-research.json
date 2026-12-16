@@ -1,0 +1,1780 @@
+{
+  "date": "2026-12-15",
+  "status": "history_model_rejected_defer_limiter",
+  "production_source_changed": false,
+  "installed_reference_modified": false,
+  "reference": {
+    "shell": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3",
+    "component": "IDX Intelligent Dynamics Stereo",
+    "interface": "ordinary public plugin API via pedalboard",
+    "settings": {
+      "threshold_db": 0,
+      "auto_gain": "Manual",
+      "output_db": 24
+    },
+    "fresh_instance_per_probe": true,
+    "silent_pre_roll_seconds": 0.5
+  },
+  "prototype_distinction": {
+    "older_isolated_release_prototype": {
+      "local_directory": "limiter-research-20261215",
+      "model": "One fitted gain-only Markov release after the recovered peak hold; no history state.",
+      "status": "Previously deferred, not integrated.",
+      "original_47_summary": {
+        "limiter-isolation": {
+          "old": {
+            "mean_relative_rms_error": 0.0005107219418315355,
+            "maximum_absolute_sample_error": 0.01718050241470337,
+            "strict_gate_passes": 0,
+            "comparisons": 5
+          },
+          "proposed": {
+            "mean_relative_rms_error": 2.3047748252570482e-06,
+            "maximum_absolute_sample_error": 3.968179225921631e-05,
+            "strict_gate_passes": 5,
+            "comparisons": 5
+          }
+        },
+        "limiter-amplitudes": {
+          "old": {
+            "mean_relative_rms_error": 0.00027176361259432087,
+            "maximum_absolute_sample_error": 0.003324955701828003,
+            "strict_gate_passes": 0,
+            "comparisons": 3
+          },
+          "proposed": {
+            "mean_relative_rms_error": 6.447979206969562e-07,
+            "maximum_absolute_sample_error": 7.294118404388428e-06,
+            "strict_gate_passes": 3,
+            "comparisons": 3
+          }
+        },
+        "limiter-rates": {
+          "old": {
+            "mean_relative_rms_error": 0.0003549706142751892,
+            "maximum_absolute_sample_error": 0.007286690175533295,
+            "strict_gate_passes": 0,
+            "comparisons": 4
+          },
+          "proposed": {
+            "mean_relative_rms_error": 2.2579070535199873e-07,
+            "maximum_absolute_sample_error": 3.4570693969726562e-06,
+            "strict_gate_passes": 4,
+            "comparisons": 4
+          }
+        },
+        "plateaus": {
+          "old": {
+            "mean_relative_rms_error": 0.0004904541430210547,
+            "maximum_absolute_sample_error": 0.02905753254890442,
+            "strict_gate_passes": 0,
+            "comparisons": 12
+          },
+          "proposed": {
+            "mean_relative_rms_error": 0.00020292971975000433,
+            "maximum_absolute_sample_error": 0.02823188155889511,
+            "strict_gate_passes": 8,
+            "comparisons": 12
+          }
+        },
+        "reference": {
+          "old": {
+            "mean_relative_rms_error": 0.00044698439806719665,
+            "maximum_absolute_sample_error": 0.008594147861003876,
+            "strict_gate_passes": 0,
+            "comparisons": 15
+          },
+          "proposed": {
+            "mean_relative_rms_error": 2.614231133393517e-07,
+            "maximum_absolute_sample_error": 8.404254913330078e-06,
+            "strict_gate_passes": 15,
+            "comparisons": 15
+          }
+        },
+        "ceiling": {
+          "old": {
+            "mean_relative_rms_error": 0.0035440385621055832,
+            "maximum_absolute_sample_error": 0.33604222536087036,
+            "strict_gate_passes": 0,
+            "comparisons": 8
+          },
+          "proposed": {
+            "mean_relative_rms_error": 0.0013527037718921071,
+            "maximum_absolute_sample_error": 0.34373587369918823,
+            "strict_gate_passes": 0,
+            "comparisons": 8
+          }
+        }
+      },
+      "reason": "It matches isolated probes but does not model sustained history; existing ceiling mean improves while worst sample error regresses."
+    },
+    "new_two_envelope_history_model": {
+      "local_directory": "limiter-history-20261215",
+      "model": "Product of fast gain and slow gain; slow gain moves toward requested gain during overload and releases exponentially; fitted initial slow split and per-rate fast gain map.",
+      "status": "Rejected after broad compiled validation, not integrated.",
+      "fitting_parameters": [
+        0.12076703073367974,
+        0.8423656579753727,
+        0.2507076149745277,
+        0.3347404799278116,
+        0.4135621917753711,
+        0.08830977678669209,
+        0.14060959597664038,
+        0.3712273849311558,
+        0.4539249097845355,
+        0.0011459255817272062,
+        0.16732031584491824,
+        0.5677267324468066,
+        0.6743595038350152,
+        -0.2842252889336842,
+        0.02185915165054424
+      ],
+      "fitting_parameter_order": [
+        "initial_split_c",
+        "initial_split_power",
+        "slow_attack_seconds",
+        "44100_fast_c0",
+        "44100_fast_c1",
+        "44100_fast_c2",
+        "44100_fast_c3",
+        "48000_fast_c0",
+        "48000_fast_c1",
+        "48000_fast_c2",
+        "48000_fast_c3",
+        "96000_fast_c0",
+        "96000_fast_c1",
+        "96000_fast_c2",
+        "96000_fast_c3"
+      ],
+      "slow_release_seconds": 0.001,
+      "initial_slow_gain": "max(requestedGain, 1-c*(1-requestedGain)^power)",
+      "fast_gain_map": "min(1, g/(c0+c1*g+c2*g^2+c3*g^3))",
+      "slow_attack_seconds_fitted": 0.2507076149745277,
+      "note": "Analytical plateau fitting estimates a shared history law; compiled online validation governs the recommendation. No per-duration lookup table is used."
+    }
+  },
+  "new_capture_count": 13,
+  "comparison_count": 60,
+  "comparison_count_explanation": "The original 47 comparisons already include the eight ceiling cases; 13 additional amplitude/rate/history cases bring the total to 60.",
+  "strict_gate": {
+    "maximum_relative_rms_error": 0.0001,
+    "maximum_absolute_sample_error": 0.0001
+  },
+  "new_model_summary": {
+    "old": {
+      "comparisons": 60,
+      "mean_relative_rms_error": 0.0009770484037588463,
+      "maximum_absolute_sample_error": 0.33604222536087036,
+      "strict_gate_passes": 0
+    },
+    "proposed": {
+      "comparisons": 60,
+      "mean_relative_rms_error": 0.002241510175562219,
+      "maximum_absolute_sample_error": 0.402147114276886,
+      "strict_gate_passes": 30
+    }
+  },
+  "new_model_groups": {
+    "limiter-isolation": {
+      "old": {
+        "mean_relative_rms_error": 0.0005107219418315355,
+        "maximum_absolute_sample_error": 0.01718050241470337,
+        "strict_gate_passes": 0,
+        "comparisons": 5
+      },
+      "proposed": {
+        "mean_relative_rms_error": 1.1436322241984155e-05,
+        "maximum_absolute_sample_error": 0.000138893723487854,
+        "strict_gate_passes": 3,
+        "comparisons": 5
+      }
+    },
+    "limiter-amplitudes": {
+      "old": {
+        "mean_relative_rms_error": 0.00027176361259432087,
+        "maximum_absolute_sample_error": 0.003324955701828003,
+        "strict_gate_passes": 0,
+        "comparisons": 3
+      },
+      "proposed": {
+        "mean_relative_rms_error": 6.702817019556154e-06,
+        "maximum_absolute_sample_error": 0.00012893229722976685,
+        "strict_gate_passes": 2,
+        "comparisons": 3
+      }
+    },
+    "limiter-rates": {
+      "old": {
+        "mean_relative_rms_error": 0.0003549706142751892,
+        "maximum_absolute_sample_error": 0.007286690175533295,
+        "strict_gate_passes": 0,
+        "comparisons": 4
+      },
+      "proposed": {
+        "mean_relative_rms_error": 8.56047725955025e-06,
+        "maximum_absolute_sample_error": 0.00021407753229141235,
+        "strict_gate_passes": 3,
+        "comparisons": 4
+      }
+    },
+    "plateaus": {
+      "old": {
+        "mean_relative_rms_error": 0.0004904541430210547,
+        "maximum_absolute_sample_error": 0.02905753254890442,
+        "strict_gate_passes": 0,
+        "comparisons": 12
+      },
+      "proposed": {
+        "mean_relative_rms_error": 0.00011572127280785401,
+        "maximum_absolute_sample_error": 0.002635270357131958,
+        "strict_gate_passes": 6,
+        "comparisons": 12
+      }
+    },
+    "reference": {
+      "old": {
+        "mean_relative_rms_error": 0.00044698439806719665,
+        "maximum_absolute_sample_error": 0.008594147861003876,
+        "strict_gate_passes": 0,
+        "comparisons": 15
+      },
+      "proposed": {
+        "mean_relative_rms_error": 1.7840569162775855e-05,
+        "maximum_absolute_sample_error": 0.00035431981086730957,
+        "strict_gate_passes": 10,
+        "comparisons": 15
+      }
+    },
+    "ceiling": {
+      "old": {
+        "mean_relative_rms_error": 0.0035440385621055832,
+        "maximum_absolute_sample_error": 0.33604222536087036,
+        "strict_gate_passes": 0,
+        "comparisons": 8
+      },
+      "proposed": {
+        "mean_relative_rms_error": 0.016510492725671337,
+        "maximum_absolute_sample_error": 0.402147114276886,
+        "strict_gate_passes": 1,
+        "comparisons": 8
+      }
+    },
+    "new-history": {
+      "old": {
+        "mean_relative_rms_error": 0.000991661310568008,
+        "maximum_absolute_sample_error": 0.036426909267902374,
+        "strict_gate_passes": 0,
+        "comparisons": 13
+      },
+      "proposed": {
+        "mean_relative_rms_error": 4.9144072763058114e-05,
+        "maximum_absolute_sample_error": 0.002088882029056549,
+        "strict_gate_passes": 5,
+        "comparisons": 13
+      }
+    }
+  },
+  "new_model_comparisons": [
+    {
+      "name": "limiter-isolation/paired_96-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000345890209075858,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.121086895340504e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576736450195,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-isolation/paired_32-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00036863983186073045,
+        "peak_absolute_error": 0.01718050241470337,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.3983494024139907e-05,
+        "peak_absolute_error": 0.0001305416226387024,
+        "maximum_absolute_output": 0.9891771674156189,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "limiter-isolation/dc_spike-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00023935434881237633,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4902078388686221e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576736450195,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-isolation/spike_only-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0013335054664466034,
+        "peak_absolute_error": 0.0013200044631958008,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.468788519222165e-05,
+        "peak_absolute_error": 2.4437904357910156e-05,
+        "maximum_absolute_output": 0.9898511171340942,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-isolation/paired_64-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00026621985296210903,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.489893725935009e-05,
+        "peak_absolute_error": 0.000138893723487854,
+        "maximum_absolute_output": 0.989656388759613,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "limiter-amplitudes/0.1-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00023225140180617768,
+        "peak_absolute_error": 0.0024290457367897034,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4133613463516212e-05,
+        "peak_absolute_error": 0.00012893229722976685,
+        "maximum_absolute_output": 0.9890326857566833,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "limiter-amplitudes/0.3-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0002456978260643303,
+        "peak_absolute_error": 0.0027748197317123413,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.50797593900054e-06,
+        "peak_absolute_error": 1.6547739505767822e-05,
+        "maximum_absolute_output": 0.9896628856658936,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-amplitudes/0.9-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003373416099124547,
+        "peak_absolute_error": 0.003324955701828003,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 4.466861656151712e-06,
+        "peak_absolute_error": 4.774332046508789e-05,
+        "maximum_absolute_output": 0.9900116920471191,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-rates/96000-speed10-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0006799584845620556,
+        "peak_absolute_error": 0.007286690175533295,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.3096838150470876e-05,
+        "peak_absolute_error": 0.00021407753229141235,
+        "maximum_absolute_output": 0.9886878728866577,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "limiter-rates/44100-speed10-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.00026121527491394857,
+        "peak_absolute_error": 0.0030488893389701843,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 8.164655209992887e-06,
+        "peak_absolute_error": 7.702410221099854e-05,
+        "maximum_absolute_output": 0.9900949597358704,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-rates/48000-speed1-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00023935434881237633,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4902078388686221e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576736450195,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "limiter-rates/48000-speed400-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00023935434881237633,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4902078388686221e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576736450195,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/8192-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.002205470982235486,
+        "peak_absolute_error": 0.02905753254890442,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.00010210327191521292,
+        "peak_absolute_error": 0.0013118386268615723,
+        "maximum_absolute_output": 0.9896309971809387,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "plateaus/512-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000321876503238135,
+        "peak_absolute_error": 0.0030489638447761536,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.020618600119239e-05,
+        "peak_absolute_error": 0.00014650076627731323,
+        "maximum_absolute_output": 0.989845335483551,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "plateaus/32-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003368670443338352,
+        "peak_absolute_error": 0.003048911690711975,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.1649301570058416e-06,
+        "peak_absolute_error": 2.4139881134033203e-05,
+        "maximum_absolute_output": 0.9898568987846375,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/16-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000337753507174937,
+        "peak_absolute_error": 0.003048911690711975,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.5566800293021736e-06,
+        "peak_absolute_error": 2.4139881134033203e-05,
+        "maximum_absolute_output": 0.9898573160171509,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/4-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003384285834188901,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.0004101742401771213,
+        "peak_absolute_error": 0.002635270357131958,
+        "maximum_absolute_output": 0.9919425249099731,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "plateaus/1024-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003353809672234977,
+        "peak_absolute_error": 0.0030488893389701843,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 3.827526217366995e-05,
+        "peak_absolute_error": 0.0002954751253128052,
+        "maximum_absolute_output": 0.9898326992988586,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "plateaus/256-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003271174901175439,
+        "peak_absolute_error": 0.0030488893389701843,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 9.805597599975785e-06,
+        "peak_absolute_error": 7.005780935287476e-05,
+        "maximum_absolute_output": 0.9898515343666077,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/64-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00033513331935495285,
+        "peak_absolute_error": 0.003048919141292572,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.5709556446932851e-06,
+        "peak_absolute_error": 2.396106719970703e-05,
+        "maximum_absolute_output": 0.9898561835289001,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/2-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00033854183339026206,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.068103807055351e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576140403748,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/128-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000332078031609647,
+        "peak_absolute_error": 0.003048919141292572,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.00039010937387050636,
+        "peak_absolute_error": 0.002567701041698456,
+        "maximum_absolute_output": 0.9919266700744629,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "plateaus/1-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00033859869016605133,
+        "peak_absolute_error": 0.003048904240131378,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.108116045342558e-06,
+        "peak_absolute_error": 2.4199485778808594e-05,
+        "maximum_absolute_output": 0.9898576736450195,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "plateaus/8-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003382027639894185,
+        "peak_absolute_error": 0.0030488893389701843,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.00040951255627317016,
+        "peak_absolute_error": 0.002633117139339447,
+        "maximum_absolute_output": 0.9919419884681702,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/48000-0.08-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00025728515431229775,
+        "peak_absolute_error": 0.0019015371799468994,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.6401458913420534e-05,
+        "peak_absolute_error": 0.00010564923286437988,
+        "maximum_absolute_output": 0.9888767600059509,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/96000-0.15-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0003495801057148936,
+        "peak_absolute_error": 0.0028572380542755127,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 4.625000858326053e-05,
+        "peak_absolute_error": 0.0003020763397216797,
+        "maximum_absolute_output": 0.988618016242981,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/44100-0.08-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.0002924760556214897,
+        "peak_absolute_error": 0.002066567540168762,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.941793357014263e-05,
+        "peak_absolute_error": 0.00012010335922241211,
+        "maximum_absolute_output": 0.9889315962791443,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/48000-0.4-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00033085153813326083,
+        "peak_absolute_error": 0.002945259213447571,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.3207522643366472e-06,
+        "peak_absolute_error": 1.7799437046051025e-05,
+        "maximum_absolute_output": 0.9897801280021667,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/44100-0.15-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.0004593817533050049,
+        "peak_absolute_error": 0.0032514408230781555,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.54710926270679e-05,
+        "peak_absolute_error": 9.781867265701294e-05,
+        "maximum_absolute_output": 0.9894266128540039,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/48000-0.7-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00039758320034350515,
+        "peak_absolute_error": 0.003168545663356781,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.653637328373415e-06,
+        "peak_absolute_error": 4.3451786041259766e-05,
+        "maximum_absolute_output": 0.9899539351463318,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/48000-0.15-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00038375200419286666,
+        "peak_absolute_error": 0.002808593213558197,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.29364665811214e-05,
+        "peak_absolute_error": 8.531659841537476e-05,
+        "maximum_absolute_output": 0.9892967343330383,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/96000-0.08-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.00010325355371933183,
+        "peak_absolute_error": 0.0008327066898345947,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.2902224989962207e-06,
+        "peak_absolute_error": 9.998679161071777e-06,
+        "maximum_absolute_output": 0.9885807037353516,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/44100-0.7-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.0003671181214570073,
+        "peak_absolute_error": 0.003168553113937378,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4482163806530822e-05,
+        "peak_absolute_error": 9.417533874511719e-05,
+        "maximum_absolute_output": 0.9902072548866272,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/96000-0.23-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0005508952884412658,
+        "peak_absolute_error": 0.004370786249637604,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 5.4262359373472126e-05,
+        "peak_absolute_error": 0.00035431981086730957,
+        "maximum_absolute_output": 0.9886453747749329,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/44100-0.4-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.00039163160500791966,
+        "peak_absolute_error": 0.002945259213447571,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.3648917553382016e-05,
+        "peak_absolute_error": 8.935481309890747e-05,
+        "maximum_absolute_output": 0.9900038242340088,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/96000-0.4-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0008396017709044063,
+        "peak_absolute_error": 0.0064353346824646,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 4.2413483162345875e-05,
+        "peak_absolute_error": 0.0002773851156234741,
+        "maximum_absolute_output": 0.9886770844459534,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "reference/48000-0.23-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003711533624091538,
+        "peak_absolute_error": 0.0025709867477416992,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 5.510581385803379e-06,
+        "peak_absolute_error": 3.937631845474243e-05,
+        "maximum_absolute_output": 0.9895363450050354,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/96000-0.7-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0011524793479792024,
+        "peak_absolute_error": 0.008594147861003876,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4062683936865662e-05,
+        "peak_absolute_error": 9.534507989883423e-05,
+        "maximum_absolute_output": 0.9887017011642456,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "reference/44100-0.23-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.00045772310946634484,
+        "peak_absolute_error": 0.003183528780937195,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 6.486775856518695e-06,
+        "peak_absolute_error": 5.131959915161133e-05,
+        "maximum_absolute_output": 0.9897139072418213,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "ceiling/tone_60",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0065178147328642,
+        "peak_absolute_error": 0.013073980808258057,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.07099576328121569,
+        "peak_absolute_error": 0.20101985335350037,
+        "maximum_absolute_output": 0.9885556101799011,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/tone_250",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0015408090153083561,
+        "peak_absolute_error": 0.01157502830028534,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.004306223222718721,
+        "peak_absolute_error": 0.03571256995201111,
+        "maximum_absolute_output": 0.9885560870170593,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/tone_1000",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 2.557958478180963e-05,
+        "peak_absolute_error": 0.0028039216995239258,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.4417400675706761e-05,
+        "peak_absolute_error": 0.0014732182025909424,
+        "maximum_absolute_output": 0.9885578751564026,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/tone_4000",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 3.3437049436769048e-06,
+        "peak_absolute_error": 0.0005197823047637939,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 5.381893731065024e-07,
+        "peak_absolute_error": 9.122490882873535e-05,
+        "maximum_absolute_output": 0.9885576367378235,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "ceiling/tone_10000",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 1.2535522720461472e-06,
+        "peak_absolute_error": 0.0001761913299560547,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 3.0480156025271488e-06,
+        "peak_absolute_error": 0.0005794763565063477,
+        "maximum_absolute_output": 0.9885575771331787,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/noise_steps",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.010124390404269962,
+        "peak_absolute_error": 0.33604222536087036,
+        "maximum_absolute_output": 0.9885556101799011,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.016466913052421484,
+        "peak_absolute_error": 0.402147114276886,
+        "maximum_absolute_output": 0.9893338084220886,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/stereo_steps",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.005244306259313623,
+        "peak_absolute_error": 0.015342511236667633,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.039223458078846585,
+        "peak_absolute_error": 0.1911320686340332,
+        "maximum_absolute_output": 0.9885556101799011,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "ceiling/synthetic_bus",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.004894811243090993,
+        "peak_absolute_error": 0.024368226528167725,
+        "maximum_absolute_output": 0.9885556101799011,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.001073580564516883,
+        "peak_absolute_error": 0.034283578395843506,
+        "maximum_absolute_output": 0.9891362190246582,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/48000-0.1-256-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000307346798863646,
+        "peak_absolute_error": 0.002381831407546997,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.3869078767195393e-05,
+        "peak_absolute_error": 9.474903345108032e-05,
+        "maximum_absolute_output": 0.9890259504318237,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "new-history/48000-0.1-1024-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0002438886044367967,
+        "peak_absolute_error": 0.0021210312843322754,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 8.140814392522693e-06,
+        "peak_absolute_error": 6.52894377708435e-05,
+        "maximum_absolute_output": 0.9890057444572449,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "new-history/48000-0.1-8192-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0003430065031225699,
+        "peak_absolute_error": 0.004990622401237488,
+        "maximum_absolute_output": 0.9885554909706116,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.913336589447084e-05,
+        "peak_absolute_error": 0.0002554357051849365,
+        "maximum_absolute_output": 0.9888473749160767,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/48000-0.3-256-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.00032122918182686,
+        "peak_absolute_error": 0.0027748122811317444,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 8.676630852073074e-06,
+        "peak_absolute_error": 6.435811519622803e-05,
+        "maximum_absolute_output": 0.9896551370620728,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "new-history/48000-0.3-1024-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0002612475437332042,
+        "peak_absolute_error": 0.0027748122811317444,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 3.158279613415595e-05,
+        "peak_absolute_error": 0.0002464279532432556,
+        "maximum_absolute_output": 0.9896315336227417,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/48000-0.3-8192-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.001684019660756822,
+        "peak_absolute_error": 0.022614948451519012,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 6.371990058231592e-05,
+        "peak_absolute_error": 0.0008534938097000122,
+        "maximum_absolute_output": 0.9900845885276794,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/48000-0.9-256-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.000476378591176589,
+        "peak_absolute_error": 0.0035325288772583008,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.5392643297272926e-06,
+        "peak_absolute_error": 4.7326087951660156e-05,
+        "maximum_absolute_output": 0.9900074601173401,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "new-history/48000-0.9-1024-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0005288998861652933,
+        "peak_absolute_error": 0.004586070775985718,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 2.4355512506577877e-05,
+        "peak_absolute_error": 0.00018724799156188965,
+        "maximum_absolute_output": 0.9899945855140686,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/48000-0.9-8192-reference",
+      "rate": 48000,
+      "old": {
+        "relative_rms_error": 0.0026224402453346373,
+        "peak_absolute_error": 0.03411813825368881,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.0001196434976029902,
+        "peak_absolute_error": 0.0015216022729873657,
+        "maximum_absolute_output": 0.9898457527160645,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/44100-0.5-470-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.00032555458971005014,
+        "peak_absolute_error": 0.0030489638447761536,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 1.7034452479181757e-05,
+        "peak_absolute_error": 0.00012592971324920654,
+        "maximum_absolute_output": 0.9900805354118347,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/44100-0.5-7526-reference",
+      "rate": 44100,
+      "old": {
+        "relative_rms_error": 0.002012252443646604,
+        "peak_absolute_error": 0.02577883005142212,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.00016829748556446082,
+        "peak_absolute_error": 0.002088882029056549,
+        "maximum_absolute_output": 0.9898269772529602,
+        "strict_gate_pass": false
+      }
+    },
+    {
+      "name": "new-history/96000-0.5-1024-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0009755285159046487,
+        "peak_absolute_error": 0.007993750274181366,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 5.675656095840975e-06,
+        "peak_absolute_error": 4.156678915023804e-05,
+        "maximum_absolute_output": 0.9886860847473145,
+        "strict_gate_pass": true
+      }
+    },
+    {
+      "name": "new-history/96000-0.5-16384-reference",
+      "rate": 96000,
+      "old": {
+        "relative_rms_error": 0.0027898044727063835,
+        "peak_absolute_error": 0.036426909267902374,
+        "maximum_absolute_output": 0.9885555505752563,
+        "strict_gate_pass": false
+      },
+      "proposed": {
+        "relative_rms_error": 0.00015620449071824264,
+        "peak_absolute_error": 0.002034790813922882,
+        "maximum_absolute_output": 0.9886571168899536,
+        "strict_gate_pass": false
+      }
+    }
+  ],
+  "observed_slow_tail": {
+    "candidate_law": "gain[n+1]/gain[n] = exp(1/(sampleRate * 0.001))",
+    "interpretation": "Measured plateau tails are consistent with a 1 ms exponential gain release within deconvolution floating-point error; this does not establish the rest of IDX history behavior.",
+    "theoretical_ratios": {
+      "44100": 1.0229347858205013,
+      "48000": 1.0210518621451075,
+      "96000": 1.0104711090105978
+    },
+    "measured_new_probes": [
+      {
+        "name": "48000-0.1-256",
+        "sample_rate": 48000,
+        "amplitude": 0.1,
+        "duration_samples": 256,
+        "min": 0.5670318621434164,
+        "release": [
+          0.8220839543743491,
+          0.9554461016926187,
+          0.9999644604536918,
+          1.0000609249364514,
+          0.9999644604536918,
+          1.0000609249364514,
+          0.9999644604538057,
+          0.9999162282123689,
+          1.0000609249364514,
+          1.0000609249364514,
+          0.9999162282123689,
+          1.0000126926951287,
+          1.0000126926950146,
+          1.0000126926951287,
+          0.9999644604538057,
+          1.0000609249363377,
+          0.9999162282124828,
+          1.0000609249363377,
+          1.0000126926951287,
+          0.9999162282124828
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.1-1024",
+        "sample_rate": 48000,
+        "amplitude": 0.1,
+        "duration_samples": 1024,
+        "min": 0.5670318621434164,
+        "release": [
+          0.8104117519689705,
+          0.9340309865354605,
+          0.975028391678482,
+          0.9952859330433214,
+          1.0001091571778882,
+          0.9999644604535779,
+          0.9999644604539196,
+          1.000012692694901,
+          1.0000126926952424,
+          1.0000126926950146,
+          1.0000126926951287,
+          0.9999644604538057,
+          1.0000126926950146,
+          1.0000609249364514,
+          0.9999644604536918,
+          0.9999644604538057,
+          1.0000126926950146,
+          0.9999644604539196,
+          1.000012692694901,
+          1.0000609249365655
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.1-8192",
+        "sample_rate": 48000,
+        "amplitude": 0.1,
+        "duration_samples": 8192,
+        "min": 0.5670318621434164,
+        "release": [
+          0.7206997830677343,
+          0.782437051988938,
+          0.8006206069760958,
+          0.817357194722428,
+          0.8347690338481918,
+          0.8521326407320632,
+          0.8701232667537017,
+          0.888547982947474,
+          0.9071656281064239,
+          0.9262173634376215,
+          0.9458478856650355,
+          0.9656231046161904,
+          0.986121807187872,
+          0.999867995971046,
+          1.0000609249364514,
+          1.0000609249364514,
+          0.9999644604536918,
+          0.9999162282124828,
+          1.0001091571777745,
+          0.9999644604536918
+        ],
+        "tail_ratio": 1.0210508459250587
+      },
+      {
+        "name": "48000-0.3-256",
+        "sample_rate": 48000,
+        "amplitude": 0.3,
+        "duration_samples": 256,
+        "min": 0.20120526071782927,
+        "release": [
+          0.430477219950003,
+          0.7102001036288411,
+          0.9005245279750989,
+          0.9766832370584526,
+          0.9989424164390747,
+          1.0000035257486053,
+          1.0000276418693521,
+          0.9999552935072539,
+          1.0000276418693237,
+          0.9999794096279723,
+          1.0000035257486053,
+          1.000051757989985,
+          0.9999311773866494,
+          1.0000276418693237,
+          0.9999794096279438,
+          1.0000517579899282,
+          0.9999552935073394,
+          0.9999794096280008,
+          1.0000517579899282,
+          0.9999794096279438
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.3-1024",
+        "sample_rate": 48000,
+        "amplitude": 0.3,
+        "duration_samples": 1024,
+        "min": 0.20120526071782927,
+        "release": [
+          0.42493051219536493,
+          0.6892914270058865,
+          0.8629757280882301,
+          0.930717911056924,
+          0.9503484332842526,
+          0.9703406973216168,
+          0.9907911676517761,
+          0.9999552935073109,
+          1.000027641869295,
+          1.0000035257486337,
+          1.0000035257486621,
+          1.0000035257486053,
+          1.0000035257486337,
+          0.9999794096280293,
+          1.0000035257485482,
+          1.0000035257486621,
+          1.0000035257486621,
+          1.0000035257486621,
+          0.9999794096278869,
+          1.0000276418693805
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.3-8192",
+        "sample_rate": 48000,
+        "amplitude": 0.3,
+        "duration_samples": 8192,
+        "min": 0.20120526071782927,
+        "release": [
+          0.3710309824926331,
+          0.5177293445426329,
+          0.5886548554400897,
+          0.6115410539581655,
+          0.6244431785178473,
+          0.637538232042963,
+          0.6509950273781712,
+          0.6646929839200223,
+          0.6786803339100101,
+          0.6929811934687391,
+          0.7075232142341964,
+          0.7224993251717021,
+          0.7376201328332618,
+          0.7532232629083352,
+          0.7690193219486717,
+          0.785249471161256,
+          0.8017690138217205,
+          0.8186502982924769,
+          0.8358692084524936,
+          0.8534980926640395
+        ],
+        "tail_ratio": 1.0210353045169303
+      },
+      {
+        "name": "48000-0.9-256",
+        "sample_rate": 48000,
+        "amplitude": 0.9,
+        "duration_samples": 256,
+        "min": 0.06854248089913924,
+        "release": [
+          0.17517190845201014,
+          0.38704408661909245,
+          0.6673156120431494,
+          0.8765350169363053,
+          0.966325363229677,
+          0.993516289287757,
+          0.9999974967184674,
+          1.000003525748647,
+          0.999991467688302,
+          1.0000095547787982,
+          0.999991467688302,
+          1.0000155838089635,
+          0.999991467688302,
+          0.9999914676883163,
+          1.0000035257486328,
+          0.9999914676882735,
+          1.0000276418693226,
+          0.9999914676883306,
+          0.9999914676882593,
+          0.9999794096279571
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.9-1024",
+        "sample_rate": 48000,
+        "amplitude": 0.9,
+        "duration_samples": 1024,
+        "min": 0.06854248089913924,
+        "release": [
+          0.1741107991424225,
+          0.38002026647327175,
+          0.6439712072323068,
+          0.834018296190901,
+          0.9132940138711416,
+          0.93697001534125,
+          0.9566849439908793,
+          0.9768339628126711,
+          0.9974050137461946,
+          0.9999914676882878,
+          1.0000095547788124,
+          0.999991467688302,
+          0.9999914676882878,
+          1.0000276418693084,
+          0.9999794096279713,
+          1.000015583808992,
+          0.9999673515676122,
+          1.0000276418692942,
+          1.0000155838090061,
+          0.999943235446908
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "48000-0.9-8192",
+        "sample_rate": 48000,
+        "amplitude": 0.9,
+        "duration_samples": 8192,
+        "min": 0.06854248089913924,
+        "release": [
+          0.1619321582028831,
+          0.3094685554462524,
+          0.4474007076318447,
+          0.5190617602098031,
+          0.5431115615503062,
+          0.5545305446886685,
+          0.5662148051544489,
+          0.5781281687665843,
+          0.5903068097061238,
+          0.6027205828222404,
+          0.6154177203562288,
+          0.6283741061874699,
+          0.6416017983762521,
+          0.6551128549829628,
+          0.6688891889170205,
+          0.682985061450056,
+          0.6973462113104101,
+          0.712057044920583,
+          0.7270210977978007,
+          0.7423227763643782
+        ],
+        "tail_ratio": 1.021049327273261
+      },
+      {
+        "name": "44100-0.5-470",
+        "sample_rate": 44100,
+        "amplitude": 0.5,
+        "duration_samples": 470,
+        "min": 0.12230109818138124,
+        "release": [
+          0.3138192705009927,
+          0.6226744279519687,
+          0.8751099210899956,
+          0.9648339480515056,
+          0.9869243145874264,
+          1.0000193681125278,
+          0.9999952519918094,
+          0.9999952519918663,
+          1.00000731005214,
+          0.9999831939315071,
+          1.0000193681125278,
+          0.9999831939314787,
+          1.0000193681125278,
+          0.9999952519918094,
+          0.9999711358711765,
+          1.0000434842331893,
+          0.9999831939315071,
+          0.9999831939314787,
+          1.0000314261728585,
+          0.9999590778108457
+        ],
+        "tail_ratio": 0
+      },
+      {
+        "name": "44100-0.5-7526",
+        "sample_rate": 44100,
+        "amplitude": 0.5,
+        "duration_samples": 7526,
+        "min": 0.12230109818138124,
+        "release": [
+          0.2781515280265565,
+          0.4580095560010631,
+          0.5518815557182494,
+          0.5742371995815172,
+          0.5874166595290049,
+          0.6008975709848319,
+          0.6146799339491119,
+          0.6287758064820762,
+          0.6431972466441693,
+          0.6579321963750036,
+          0.6730409459762041,
+          0.6884752632065336,
+          0.7042592641865963,
+          0.72040500697678,
+          0.7369366076976323,
+          0.7538540663493524,
+          0.7711212087507204,
+          0.7887983252035893,
+          0.8069215898888371,
+          0.8254065963842631
+        ],
+        "tail_ratio": 1.0229354246856162
+      },
+      {
+        "name": "96000-0.5-1024",
+        "sample_rate": 96000,
+        "amplitude": 0.5,
+        "duration_samples": 1024,
+        "min": 0.12230109792763057,
+        "release": [
+          0.18455877320109926,
+          0.26533191917886934,
+          0.361383898308799,
+          0.4642899334319824,
+          0.565149271279369,
+          0.6566794773580072,
+          0.7345967666719871,
+          0.7980443822220257,
+          0.8480694714516099,
+          0.8862427555261673,
+          0.9152297006647779,
+          0.9368390160885319,
+          0.9526414229622383,
+          0.9643980328953038,
+          0.9744887264412051,
+          0.984579419986994,
+          0.9950032968103507,
+          1.0000010459721802,
+          1.0000486435832454,
+          0.9999534483611151
+        ],
+        "tail_ratio": 1.0236108109341928
+      },
+      {
+        "name": "96000-0.5-16384",
+        "sample_rate": 96000,
+        "amplitude": 0.5,
+        "duration_samples": 16384,
+        "min": 0.12230109792763057,
+        "release": [
+          0.1730401513233028,
+          0.23120443204500923,
+          0.29189138615344395,
+          0.3498652764308902,
+          0.40127069638152923,
+          0.4443465343956173,
+          0.4790927904732667,
+          0.5060330383363054,
+          0.52669040153859,
+          0.5423024179679801,
+          0.55377344223488,
+          0.5621506217822713,
+          0.5684335064428568,
+          0.5744308054371646,
+          0.5803329092092299,
+          0.5866157938699278,
+          0.5925178976418807,
+          0.5988483799137561,
+          0.6050360693519867,
+          0.6115093444571698
+        ],
+        "tail_ratio": 1.0105433240070385
+      }
+    ]
+  },
+  "model_selection": {
+    "music_holdouts_used_for_fitting": false,
+    "used_for_fitting": "Isolated and held-peak calibration data only.",
+    "broad_ceiling_validation_used_for_fitting": false,
+    "recommendation": "Defer the limiter change and retain the unchanged production 0.2.3 limiter.",
+    "reasons": [
+      "The new two-envelope model improves held-peak comparisons but ceiling-suite mean error worsens from 0.003544 to 0.016510.",
+      "Worst ceiling sample error worsens from 0.33604 to 0.40215.",
+      "The new model regresses the older prototype isolated-probe accuracy.",
+      "A shared slow release of about 1 ms is now constrained, but the slow-history attack/splitting and its interaction with continuous peaks remain unresolved.",
+      "Finite passing checks do not establish general waveform or sonic identity."
+    ]
+  },
+  "preservation": {
+    "ignored_local_directory_under_measurements": "limiter-history-20261215",
+    "reproduction": "Run build_and_compare.py with the project Python environment. analyze_history.py recovers local release curves. Source and source-only archive are saved; licensed audio stays local.",
+    "reproduction_verified": true,
+    "new_audio_files": [
+      {
+        "relative_path": "reference/44100-0.5-470-input.wav",
+        "sha256": "a614b914a23bcbce194ab6151925a5f020776c6e1a6763340243833b931f41ad"
+      },
+      {
+        "relative_path": "reference/44100-0.5-470-reference.wav",
+        "sha256": "c18dae0d6b43bcf6c45395c5267d3cfe3fe71a2656a255f526dc4f8f702a5c3f"
+      },
+      {
+        "relative_path": "reference/44100-0.5-7526-input.wav",
+        "sha256": "cdecf4eab4a687b9ae78f641759f66d62158662a5ab50b53c6c76197c0ff1571"
+      },
+      {
+        "relative_path": "reference/44100-0.5-7526-reference.wav",
+        "sha256": "3dfd87255fdbd4beab98cfc3763c488143732aa870b0c5bf088ed5c0171c6a93"
+      },
+      {
+        "relative_path": "reference/48000-0.1-1024-input.wav",
+        "sha256": "48283218079e8cf60da6db877e73483a52391cfc3a309b5c68a20bdae8a3d1b8"
+      },
+      {
+        "relative_path": "reference/48000-0.1-1024-reference.wav",
+        "sha256": "75015360489454a19a755d67ebecf63ccb3a77effcdc156e3e8eae9a82901755"
+      },
+      {
+        "relative_path": "reference/48000-0.1-256-input.wav",
+        "sha256": "dbc7d983a7d4fb280805c59977e1c98fbac8b5d8d1f5686d8822bef50fe7a5a3"
+      },
+      {
+        "relative_path": "reference/48000-0.1-256-reference.wav",
+        "sha256": "8767199f18c1ce27386796a887961a6d69173ce693ef2b4a700687df859f3e5c"
+      },
+      {
+        "relative_path": "reference/48000-0.1-8192-input.wav",
+        "sha256": "303593b58099e4ff0525781165063633b43938d24f186fd8d8297be89b959362"
+      },
+      {
+        "relative_path": "reference/48000-0.1-8192-reference.wav",
+        "sha256": "6347d773c53ff4f2af1c9cfd0ab6a3271d89de90d5de69d02f1316eb81046582"
+      },
+      {
+        "relative_path": "reference/48000-0.3-1024-input.wav",
+        "sha256": "e3f86c12b9aaa07d75da555be8fb6205590f8f143d84d870460e0bb8a10f37cc"
+      },
+      {
+        "relative_path": "reference/48000-0.3-1024-reference.wav",
+        "sha256": "c2a4a012597a25bc44df0b94702458fdbf1671ae82a1421c76af68e21bfb7ac1"
+      },
+      {
+        "relative_path": "reference/48000-0.3-256-input.wav",
+        "sha256": "3a8b6c5be25a1cf4fc647bdb0fe633630849b5d587f9195a53019b832994b7d1"
+      },
+      {
+        "relative_path": "reference/48000-0.3-256-reference.wav",
+        "sha256": "a762a53f4b9921fdb01d47070e4776325895b3609d2db24441426ab99e88dedd"
+      },
+      {
+        "relative_path": "reference/48000-0.3-8192-input.wav",
+        "sha256": "59d293917afb79027da6fd883bdf60d3e9129ade5c4abae7c1c630ab11bda7c2"
+      },
+      {
+        "relative_path": "reference/48000-0.3-8192-reference.wav",
+        "sha256": "3ca321f1210d7f42b88804cf91e08cdf49014f9f447ca031501fff31a49c06f2"
+      },
+      {
+        "relative_path": "reference/48000-0.9-1024-input.wav",
+        "sha256": "1a0a9f45b705516ab457a67b4af7be1e8165bc9567656ddd685719a59d061ec7"
+      },
+      {
+        "relative_path": "reference/48000-0.9-1024-reference.wav",
+        "sha256": "9dcb8661e3a74c634a7cd1a444e99fbbe9eeaa471d18ac36963ae6a58ac9c7a5"
+      },
+      {
+        "relative_path": "reference/48000-0.9-256-input.wav",
+        "sha256": "a8cfd6ef26a5ea513b6b5a084681ab54886b08e9585f18e7b678168afeea4dc2"
+      },
+      {
+        "relative_path": "reference/48000-0.9-256-reference.wav",
+        "sha256": "18f1c107b51f00be09217eff7c3d7c2200abfc3c68326b29f97e719fbd6fa552"
+      },
+      {
+        "relative_path": "reference/48000-0.9-8192-input.wav",
+        "sha256": "623f9d9103a0e43cec17067a062bdddfba9096a20c566ccc5e76027338b97c97"
+      },
+      {
+        "relative_path": "reference/48000-0.9-8192-reference.wav",
+        "sha256": "808d3c93369f1a482062d5247fa89fff8c8c65474cb3350862bc968471536891"
+      },
+      {
+        "relative_path": "reference/96000-0.5-1024-input.wav",
+        "sha256": "aa3700ee708a9dca655a4f863f422aac44388ba95f69bee476d21662d0caaea7"
+      },
+      {
+        "relative_path": "reference/96000-0.5-1024-reference.wav",
+        "sha256": "7dd410a2588fd9c8b454487412e9db14bdeae65d73291ebe5972a6ba99355c33"
+      },
+      {
+        "relative_path": "reference/96000-0.5-16384-input.wav",
+        "sha256": "6860e1532ec156f50644bb6c645584ddd72c56df12ff4f6f3318e0ee11958c4e"
+      },
+      {
+        "relative_path": "reference/96000-0.5-16384-reference.wav",
+        "sha256": "b6e1c2bb6ed9d5635b324d978246591d4580f0fc9150950e9832aebd1e9991f5"
+      }
+    ],
+    "source_sha256": {
+      "render.cpp": "ce32a498dbaee511d52d26fb2ba63660de42007c4cd0c55a0d5459ac89195668",
+      "fit_product.py": "1a5947942e27836700e79ec0019eb94fdfcff4f51be60c904055762dd6b0fe74",
+      "fit_double.py": "63244c6572d03bced522420bae2c8cced7ca0f614b1db94f622e2f961c2513d6",
+      "analyze_history_old.py": "48fbd6a340ac6ea4b40844c5872ae97edf54b93f5b394cf10be5ba3371ad1d80",
+      "capture_history.py": "4ba538b739ce9eaebb335cc40cc75a3cf04c4260e3d89992bf49971b78806f7e",
+      "build_and_compare.py": "cb939cd15a308827487de256633b0c4d04c049c44c849f6ab61272e571d626df",
+      "analyze_history.py": "7d786216f7badb8d992e20a156bbe8e3188e05b3723f9e6c55aab6161675cd8f",
+      "fit_all.py": "3a139f85186e3da52149a6d86aa8df7feebbbf8d2a15934275b895072eb904a0",
+      "compare_all.py": "3b32b55ff31d5ffe48fe20272d975c571c9a8013390f7fac798ce360a2719f34",
+      "support/compare.py": "d899c77b3eea5a1afebf0dbaaf7db5f1d386a3cae4e06d36fb3ccda387cea340",
+      "old/include/focus/dynamics.hpp": "b252566787e4cd6382ea5de8af832672a0eb59d0d757b9b091234b1dcb47afd5",
+      "old/include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "include/focus/dynamics.hpp": "4010bf1ac830b1c951a28e6c2cbbfd37e2ee9a0fc76b5587a50150e062f06f01",
+      "include/focus/peak_limiter.hpp": "2cd0d48ac722a65ebcc207f29e9c9d2f086709b0b591d3f244ffa5f7e1115047"
+    }
+  }
+}

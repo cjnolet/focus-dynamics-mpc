@@ -123,13 +123,16 @@ def analyze(root, exe, source_root, report_path, baseline=None):
             ref_rate, ref = wavfile.read(ref_path)
             if input_rate != rate or ref_rate != rate or x.dtype != np.float32 or ref.dtype != np.float32:
                 raise ValueError('Invalid reference audio format')
-            y = candidate(exe, x, c['settings'], sample_rate=rate)
+            y = candidate(exe, x, c['settings'], sample_rate=rate,
+                          pre_roll_samples=c.get('silent_pre_roll_samples', 0))
             result = measure(x, ref, y, rate, probe)
             result['relative_rms'] = rms(y - ref) / max(rms(ref), 1e-15)
             row = {'rate': rate, 'group': group, 'probe': probe, 'settings': c['settings'], 'result': result,
-                   'reference_sha256': expected, 'input_sha256': c['input_sha256'][probe]}
+                   'reference_sha256': expected, 'input_sha256': c['input_sha256'][probe],
+                   'candidate_silent_pre_roll_samples': c.get('silent_pre_roll_samples', 0)}
             if baseline:
-                before = candidate(baseline, x, c['settings'], sample_rate=rate)
+                before = candidate(baseline, x, c['settings'], sample_rate=rate,
+                                   pre_roll_samples=c.get('silent_pre_roll_samples', 0))
                 row['baseline_relative_rms'] = rms(before - ref) / max(rms(ref), 1e-15)
             rows.append(row)
         print(f'Analyzed {manifest.get("suite", "priority controls")}: {group}', flush=True)
