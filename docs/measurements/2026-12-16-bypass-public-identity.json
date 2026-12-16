@@ -1,0 +1,1116 @@
+{
+  "complete": true,
+  "scope": "Bounded public bypass identity only; not a DSP correction and outside 0.4.2",
+  "conclusion": "Both separately toggled public bypass IDs produce bit-identical raw streams in all four fixtures. Each exactly reproduces the saved Pedalboard Mix75 reference at 48/96 kHz including the 14.1 transient peaks, so the waveform itself cannot distinguish which ID Pedalboard used.",
+  "metadata_identity": "JUCE getBypassParameter reports 10000001. Pedalboard public parameters[bypass] repr toggles Off/On, matching 10000001 endpoint labels; ID 8 endpoint labels are Active/Bypass. This identifies the exposed Pedalboard name by public display vocabulary; Pedalboard does not directly expose its stable hosted ID in public parameter metadata.",
+  "preset_exchange": "Installed Pedalboard has no save_preset method, but public preset_data is explicitly documented as .vstpreset bytes. Exported after Bypass False/True, then loaded successfully with JUCE public VST3Client::setPreset. Both postload public bypass values are 0, so this preset exchange is inconclusive for bypass identity. No private state parsed.",
+  "method": "Fresh instance per case; normal public JUCE processBlock, block size 128; segmented blocks end exactly at declared events; explicit normalized 0/1 toggle with both IDs read back at each event; no compensation/alignment/gain fit; no editor/device/capture.",
+  "controls": "Threshold 0, Manual, Output 24, Hard Knee, Speed 10, Priority 0/Off, Tilt 0; requested signed DC [1.25,-1], Mix 100 plus exact saved positive DC [1.25,1.0], Mix 75 fixtures",
+  "public_bypass_parameter_inventory": [
+    {
+      "index": 0,
+      "name": "Bypass",
+      "public_id": "10000001",
+      "label": "",
+      "is_automatable": true,
+      "is_meta": false,
+      "is_discrete": true,
+      "is_boolean": false,
+      "category": 0,
+      "steps": 2,
+      "default": 0.0,
+      "normalized": 0.0,
+      "display": "Off",
+      "minimum_display": "Off",
+      "maximum_display": "On"
+    },
+    {
+      "index": 10,
+      "name": "Bypass",
+      "public_id": "8",
+      "label": "",
+      "is_automatable": true,
+      "is_meta": false,
+      "is_discrete": true,
+      "is_boolean": false,
+      "category": 0,
+      "steps": 2,
+      "default": 0.0,
+      "normalized": 0.0,
+      "display": "Active ",
+      "minimum_display": "Active ",
+      "maximum_display": "Bypass "
+    }
+  ],
+  "pedalboard_public_labels": [
+    {
+      "requested": false,
+      "readback": false,
+      "public_parameter_repr": "<pedalboard.AudioProcessorParameter name=\"Bypass\" discrete raw_value=0 value=Off boolean (\"False\" and \"True\")>"
+    },
+    {
+      "requested": true,
+      "readback": true,
+      "public_parameter_repr": "<pedalboard.AudioProcessorParameter name=\"Bypass\" discrete raw_value=1 value=On boolean (\"False\" and \"True\")>"
+    },
+    {
+      "requested": false,
+      "readback": false,
+      "public_parameter_repr": "<pedalboard.AudioProcessorParameter name=\"Bypass\" discrete raw_value=0 value=Off boolean (\"False\" and \"True\")>"
+    }
+  ],
+  "pair_comparisons": [
+    {
+      "case": "signed-mix100-r48000",
+      "id8_vs_id10000001": {
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "case": "saved-mix75-r48000",
+      "id8_vs_id10000001": {
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "case": "signed-mix100-r96000",
+      "id8_vs_id10000001": {
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "case": "saved-mix75-r96000",
+      "id8_vs_id10000001": {
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "preset-false",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": true,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": null
+    },
+    {
+      "name": "preset-true",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": true,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": null
+    },
+    {
+      "name": "signed-mix100-r48000-id8",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 180711,
+      "raw_peak": 18.245468139648438,
+      "first_output_gt_1e_minus_8": 493,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 0.9885683059692383,
+          "raw_peak_frame_200ms": 9411,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 36013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 18.245468139648438,
+          "raw_peak_frame_200ms": 36240,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 72142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.425992012023926,
+          "raw_peak_frame_200ms": 72959,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 50
+        },
+        {
+          "event_frame": 108473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 17.9874267578125,
+          "raw_peak_frame_200ms": 108702,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 144464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.425992012023926,
+          "raw_peak_frame_200ms": 145279,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ]
+    },
+    {
+      "name": "signed-mix100-r48000-id10000001",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 180711,
+      "raw_peak": 18.245468139648438,
+      "first_output_gt_1e_minus_8": 493,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 0.9885683059692383,
+          "raw_peak_frame_200ms": 9411,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 36013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 18.245468139648438,
+          "raw_peak_frame_200ms": 36240,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 72142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.425992012023926,
+          "raw_peak_frame_200ms": 72959,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 50
+        },
+        {
+          "event_frame": 108473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 17.9874267578125,
+          "raw_peak_frame_200ms": 108702,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 144464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.425992012023926,
+          "raw_peak_frame_200ms": 145279,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ]
+    },
+    {
+      "name": "saved-mix75-r48000-id8",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 180711,
+      "raw_peak": 14.100279808044434,
+      "first_output_gt_1e_minus_8": 519,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 4.533932685852051,
+          "raw_peak_frame_200ms": 9598,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 36013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 14.100279808044434,
+          "raw_peak_frame_200ms": 36231,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 72142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597826957702637,
+          "raw_peak_frame_200ms": 73343,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 50
+        },
+        {
+          "event_frame": 108473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 13.910414695739746,
+          "raw_peak_frame_200ms": 108694,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 144464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597826957702637,
+          "raw_peak_frame_200ms": 145663,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ],
+      "saved_reference": {
+        "path": "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/measurements/routing-stage-20261216/fresh/automation-r48000-bypass-reference.npy",
+        "sha256": "c121808a1adfeb40a611e914da9ce071454c181b5cfad27107d973451aea8880",
+        "raw_peak": 14.100279808044434,
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "name": "saved-mix75-r48000-id10000001",
+      "rate": 48000.0,
+      "block": 128,
+      "reported_latency_samples": 1343,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 180711,
+      "raw_peak": 14.100279808044434,
+      "first_output_gt_1e_minus_8": 519,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 4.533932685852051,
+          "raw_peak_frame_200ms": 9598,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 36013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 14.100279808044434,
+          "raw_peak_frame_200ms": 36231,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 72142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597826957702637,
+          "raw_peak_frame_200ms": 73343,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 50
+        },
+        {
+          "event_frame": 108473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 13.910414695739746,
+          "raw_peak_frame_200ms": 108694,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 63
+        },
+        {
+          "event_frame": 144464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597826957702637,
+          "raw_peak_frame_200ms": 145663,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ],
+      "saved_reference": {
+        "path": "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/measurements/routing-stage-20261216/fresh/automation-r48000-bypass-reference.npy",
+        "sha256": "c121808a1adfeb40a611e914da9ce071454c181b5cfad27107d973451aea8880",
+        "raw_peak": 14.100279808044434,
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "name": "signed-mix100-r96000-id8",
+      "rate": 96000.0,
+      "block": 128,
+      "reported_latency_samples": 2687,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 360711,
+      "raw_peak": 18.317781448364258,
+      "first_output_gt_1e_minus_8": 988,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 0.9885834455490112,
+          "raw_peak_frame_200ms": 18552,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 72013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 18.317781448364258,
+          "raw_peak_frame_200ms": 72472,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 127
+        },
+        {
+          "event_frame": 144142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.426081657409668,
+          "raw_peak_frame_200ms": 145919,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 242
+        },
+        {
+          "event_frame": 216473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 17.615617752075195,
+          "raw_peak_frame_200ms": 216937,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 103
+        },
+        {
+          "event_frame": 288464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.426081657409668,
+          "raw_peak_frame_200ms": 290047,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ]
+    },
+    {
+      "name": "signed-mix100-r96000-id10000001",
+      "rate": 96000.0,
+      "block": 128,
+      "reported_latency_samples": 2687,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 360711,
+      "raw_peak": 18.317781448364258,
+      "first_output_gt_1e_minus_8": 988,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 0.9885834455490112,
+          "raw_peak_frame_200ms": 18552,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 72013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 18.317781448364258,
+          "raw_peak_frame_200ms": 72472,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 127
+        },
+        {
+          "event_frame": 144142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.426081657409668,
+          "raw_peak_frame_200ms": 145919,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 242
+        },
+        {
+          "event_frame": 216473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 17.615617752075195,
+          "raw_peak_frame_200ms": 216937,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 103
+        },
+        {
+          "event_frame": 288464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.426081657409668,
+          "raw_peak_frame_200ms": 290047,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ]
+    },
+    {
+      "name": "saved-mix75-r96000-id8",
+      "rate": 96000.0,
+      "block": 128,
+      "reported_latency_samples": 2687,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 360711,
+      "raw_peak": 14.154885292053223,
+      "first_output_gt_1e_minus_8": 989,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 4.534149646759033,
+          "raw_peak_frame_200ms": 19072,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 72013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 14.154885292053223,
+          "raw_peak_frame_200ms": 72455,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 127
+        },
+        {
+          "event_frame": 144142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597879886627197,
+          "raw_peak_frame_200ms": 146687,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 242
+        },
+        {
+          "event_frame": 216473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 1.0,
+              "text": "Bypass "
+            }
+          },
+          "peak_200ms": 13.629084587097168,
+          "raw_peak_frame_200ms": 216919,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 103
+        },
+        {
+          "event_frame": 288464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597879886627197,
+          "raw_peak_frame_200ms": 290815,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ],
+      "saved_reference": {
+        "path": "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/measurements/routing-stage-20261216/fresh/automation-r96000-bypass-reference.npy",
+        "sha256": "7a398e5951695e1575f8698cab260c5fb1998d70897b10fea0b84336dce0dd2c",
+        "raw_peak": 14.154885292053223,
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "name": "saved-mix75-r96000-id10000001",
+      "rate": 96000.0,
+      "block": 128,
+      "reported_latency_samples": 2687,
+      "official_host_bypass_id": "10000001",
+      "public_vst3preset_loaded": null,
+      "initial_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "final_bypass_values": {
+        "10000001": {
+          "normalized": 0.0,
+          "text": "Off"
+        },
+        "8": {
+          "normalized": 0.0,
+          "text": "Active "
+        }
+      },
+      "frames": 360711,
+      "raw_peak": 14.154885292053223,
+      "first_output_gt_1e_minus_8": 989,
+      "events": [
+        {
+          "event_frame": 0,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 4.534149646759033,
+          "raw_peak_frame_200ms": 19072,
+          "peak_channel_200ms": 0
+        },
+        {
+          "event_frame": 72013,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 14.154885292053223,
+          "raw_peak_frame_200ms": 72455,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 127
+        },
+        {
+          "event_frame": 144142,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597879886627197,
+          "raw_peak_frame_200ms": 146687,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 242
+        },
+        {
+          "event_frame": 216473,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 1.0,
+              "text": "On"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 13.629084587097168,
+          "raw_peak_frame_200ms": 216919,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 103
+        },
+        {
+          "event_frame": 288464,
+          "bypass_values": {
+            "10000001": {
+              "normalized": 0.0,
+              "text": "Off"
+            },
+            "8": {
+              "normalized": 0.0,
+              "text": "Active "
+            }
+          },
+          "peak_200ms": 5.597879886627197,
+          "raw_peak_frame_200ms": 290815,
+          "peak_channel_200ms": 0,
+          "first_change_from_previous_sample_gt_1e_minus_5_offset": 48
+        }
+      ],
+      "saved_reference": {
+        "path": "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/measurements/routing-stage-20261216/fresh/automation-r96000-bypass-reference.npy",
+        "sha256": "7a398e5951695e1575f8698cab260c5fb1998d70897b10fea0b84336dce0dd2c",
+        "raw_peak": 14.154885292053223,
+        "bit_identical": true,
+        "relative_rms": 0.0,
+        "peak_error": 0.0
+      }
+    }
+  ],
+  "attempt1": "Retained under attempt1. Invalid enum word conversion mapped both Bypass/On to 0; excluded from final conclusions. Final attempt uses normalized 0/1 and asserts readback for selected and unselected IDs.",
+  "boundaries": "All source, captures, presets and reports remain local under /tmp. No production source/bundle changes, private plugin API or binary inspection, editor window, capture, device/session/system setting/permission changes.",
+  "hashes": {
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/plan.json": "18ef29f470127fab5352237920b0542f6a4e5253119763db441d085d99ca07c7",
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/juce-host-report.json": "ad171c265d152fe1c86842e9f3070d48bf925c90ccc881e457446355b675753f",
+    "/tmp/focus-quickmatch-gui-20261216/Bypass.cpp": "0558028b43805e62eac3cb61b6e30e5b4410ab56702055c3412b3809cb630f01",
+    "/tmp/focus-quickmatch-gui-20261216/CMakeLists.txt": "ab34d09fbaed8df3fd3f1f7b18fc09166276c826a404f49a29e83d2f6f8b20c9",
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/pedalboard-bypass-labels.json": "f6ceaff555d7c9aaa4fdd2131398de66bb3f0cdffc65e21f3aeacca13a570072",
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/pedalboard-public-metadata.json": "772b6c115e6ce3c63fb042f481fad1e62813c0ca6559f8ad65e2f81a8a0dd530",
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/pedalboard-bypass-true.vstpreset": "18419ced0ee1902fcf96928f78067f8ecd78243059da197bfedcad8140ca0d7a",
+    "/tmp/focus-quickmatch-gui-20261216/bypass-identity/pedalboard-bypass-false.vstpreset": "8851806ca72060cf830308f3c81ea86422858dd1db08891adf8f0bfdb117347f"
+  }
+}

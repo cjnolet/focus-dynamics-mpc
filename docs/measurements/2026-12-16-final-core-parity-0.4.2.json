@@ -1,0 +1,100 @@
+{
+  "scope": "Offline parity check of the parent's final production CAPI build.",
+  "final_capi_path": "/Users/cnolet/.codex/worktrees/idx-waveform-verification/focus-dynamics-mpc/build/libfocus_automation_core.dylib",
+  "final_capi_sha256": "086f5e1c3dccd043b15e469d5df7e5bac8afcac9837d1afc4cefe5d8bec002f9",
+  "frozen_prediction_manifest_sha256": "b8b7500f93cff4efc57b6dd8e39d3f7cdaa0dd739a6361046378dc1419f0da4b",
+  "all_source_header_hashes_match_frozen_candidate": true,
+  "protocol": "Same proven128sample renderer: one-shot fixed declared latency compensated; streaming native event bounds retained, no fit/alignment.",
+  "all8_streams_bit_identical_and_npy_hash_identical": true,
+  "cases": [
+    {
+      "name": "holdout-r48000-mix",
+      "rate": 48000,
+      "frames": 151705,
+      "channels": 2,
+      "declared_latency_samples": 1343,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "8a732dbc91150a4561b9837c4579c161a93b0ffbdfac4986b2ed24f0817d8832",
+      "frozen_prediction_sha256": "8a732dbc91150a4561b9837c4579c161a93b0ffbdfac4986b2ed24f0817d8832"
+    },
+    {
+      "name": "holdout-r48000-output",
+      "rate": 48000,
+      "frames": 151705,
+      "channels": 2,
+      "declared_latency_samples": 1343,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "1b7a05c0f9e6c928bcbbef2c153a707cb64570c34261b29034dbe4e67dc334df",
+      "frozen_prediction_sha256": "1b7a05c0f9e6c928bcbbef2c153a707cb64570c34261b29034dbe4e67dc334df"
+    },
+    {
+      "name": "holdout-r48000-static",
+      "rate": 48000,
+      "frames": 96000,
+      "channels": 2,
+      "declared_latency_samples": 1343,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "f70b78403cf5c5f9d6fc8cfa08213008aac165150b9e06404af654b123c9a7e9",
+      "frozen_prediction_sha256": "f70b78403cf5c5f9d6fc8cfa08213008aac165150b9e06404af654b123c9a7e9"
+    },
+    {
+      "name": "holdout-r48000-active",
+      "rate": 48000,
+      "frames": 324000,
+      "channels": 2,
+      "declared_latency_samples": 1343,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "f55ce8902ba35a7707edd7fe7dd5cf7d54665f0506ab2528b16585d834c3cc1c",
+      "frozen_prediction_sha256": "f55ce8902ba35a7707edd7fe7dd5cf7d54665f0506ab2528b16585d834c3cc1c"
+    },
+    {
+      "name": "holdout-r96000-mix",
+      "rate": 96000,
+      "frames": 302905,
+      "channels": 2,
+      "declared_latency_samples": 2687,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "86527cd1290a804b22258c4bd647d714ccae67dba99620b432e73d3635ad7f7b",
+      "frozen_prediction_sha256": "86527cd1290a804b22258c4bd647d714ccae67dba99620b432e73d3635ad7f7b"
+    },
+    {
+      "name": "holdout-r96000-output",
+      "rate": 96000,
+      "frames": 302905,
+      "channels": 2,
+      "declared_latency_samples": 2687,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "8453316325fa71aad873e268612a972ebc21a1484d1d19f75a9a3ba6257319c2",
+      "frozen_prediction_sha256": "8453316325fa71aad873e268612a972ebc21a1484d1d19f75a9a3ba6257319c2"
+    },
+    {
+      "name": "holdout-r96000-static",
+      "rate": 96000,
+      "frames": 192000,
+      "channels": 2,
+      "declared_latency_samples": 2687,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "0a33bb495170df2f21271ffb6514cb4a82ce632cc7083d448eb2ed57725e8cc6",
+      "frozen_prediction_sha256": "0a33bb495170df2f21271ffb6514cb4a82ce632cc7083d448eb2ed57725e8cc6"
+    },
+    {
+      "name": "holdout-r96000-active",
+      "rate": 96000,
+      "frames": 648000,
+      "channels": 2,
+      "declared_latency_samples": 2687,
+      "bit_identical_to_frozen_candidate": true,
+      "maximum_absolute_difference": 0.0,
+      "npy_encoded_output_sha256": "ecd8a4046954c14cb39aff83f41818202d34fe497ea6e4d99abaef4a26a2a119",
+      "frozen_prediction_sha256": "ecd8a4046954c14cb39aff83f41818202d34fe497ea6e4d99abaef4a26a2a119"
+    }
+  ],
+  "no_worktree_writes_reference_queries_or_device_actions": true
+}

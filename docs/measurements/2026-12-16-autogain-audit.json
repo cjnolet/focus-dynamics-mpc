@@ -1,0 +1,74 @@
+{
+  "interpretation": "Collect sanitized Auto Gain audit metrics and verify frozen production source.",
+  "outcome": "Current scalar law passes; no formula patch justified. No exact-loudness or sonic-identity guarantee. Quick Match remains a separate action.",
+  "production_commit_at_capture_start": "99081ba11155b18f1367ddbda464612942abc2c8",
+  "git_head_at_finalization": "3caad2c1feacb057af956b3f868779dd067ba257",
+  "production_source_hashes_unchanged": true,
+  "production_header_sha256": {
+    "dynamics.hpp": "78bcb88dcf0b8a6a00c0eebea44644211b27ffd31d97e881e0799034e755b00b",
+    "peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+    "synthesis_geometry.hpp": "c1c77e677e71073231426fca8acdc71dbfe3f4c505f53147fb93caa732690734",
+    "synthesis_kernels.hpp": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2",
+    "wet_mix.hpp": "d0c28708c1537efe8a80887f1c309a13d210e5f220a94de0d478fc6acd9723b5"
+  },
+  "no_fitting": true,
+  "reference_audio_private": true,
+  "total_new_pairs": 46,
+  "total_new_reference_captures": 92,
+  "sets": {
+    "development18": {
+      "pairs": 18,
+      "maximum_abs_law_gain_error_db": 3.3316406122807507e-07,
+      "maximum_best_scalar_relative_residual": 5.277962012702611e-08,
+      "maximum_existing_law_relative_residual": 6.377801906847338e-08,
+      "maximum_existing_law_peak_absolute_error": 1.6869923843282342e-09,
+      "maximum_abs_window_drift_db": 2.0626212331701866e-09,
+      "maximum_channel_gain_spread_db": 1.3919688952176217e-08
+    },
+    "frozen_holdout24": {
+      "pairs": 24,
+      "passes": 24,
+      "all_pass": true,
+      "maximum_abs_law_gain_error_db": 4.531211326014306e-07,
+      "maximum_best_scalar_relative_residual": 5.720346086740511e-08,
+      "maximum_existing_law_relative_residual": 6.561371844907469e-08,
+      "maximum_existing_law_peak_absolute_error": 2.4321096692148103e-08,
+      "maximum_reference_auto_peak": 0.23406967520713806,
+      "maximum_abs_window_drift_db": 8.92977648305957e-09,
+      "maximum_channel_gain_spread_db": 1.8625868711744843e-07
+    },
+    "frozen_hard_active4": {
+      "pairs": 4,
+      "passes": 4,
+      "all_pass": true,
+      "maximum_abs_law_gain_error_db": 4.17664329788181e-07,
+      "maximum_best_scalar_relative_residual": 5.7026747097443643e-08,
+      "maximum_existing_law_relative_residual": 6.450976495446043e-08,
+      "maximum_existing_law_peak_absolute_error": 4.641030160179582e-08,
+      "maximum_reference_auto_peak": 0.4695549011230469,
+      "maximum_abs_window_drift_db": 7.068882914086566e-09,
+      "maximum_channel_gain_spread_db": 4.772842362827707e-10
+    }
+  },
+  "excluded_unexecuted_plan": "hard-active-gate/frozen-predictions.json was prepared but never captured; no result or pass is inferred.",
+  "files_sha256": {
+    "REVIEW.md": "a32b1810610897d354d4cd56ecaf2eb6c794d4b621ff633293b3e561e7440db3",
+    "capture_grid.py": "a0519802edf04cd4a8d621d91554597939c490da85ff15b126f0357973593f1c",
+    "analyze_grid.py": "fcd95dcb420ac0c15d9ca9b7289d17de787c2d750775b94c0f4866dfcea1d43c",
+    "prepare_holdout.py": "87d2edfe62f69bd22261827e3d563317bc8b60567442de0cf796e1a7d09d40fc",
+    "capture_holdout.py": "6d1e49d95b8c1d36ab525f6ac26f985b80221830204286e576ed37b9b1274342",
+    "analyze_holdout.py": "9a2030c2a53e584990382b37656469a93f855daa72f8aea38533913851aa04b8",
+    "prepare_hard_active_confirmation.py": "dab8f378dd6976eda1eb3fce761b8446c4e51f53741fc623399e310b00913573",
+    "capture_hard_active_confirmation.py": "7cffad33d49a6eee90033724f7cb7b4fada97893d76dfa5b5a4ac072b4a5d07b",
+    "analyze_hard_active_confirmation.py": "b40c96fd252b53cdbc519489c5c36390a7ee422b434fdcbfb2c57fc213c7f9ae",
+    "finalize_audit.py": "6bd47049ce4bae6500e88b5001719b4d29ffa7559c1fd83f6ca9b5a57d6ba554",
+    "development-grid/manifest.json": "4b70dae5e3cd3b29aa1b0148fb1e29a32b2e9eabde57e0cfed5bda4eb8f4b1d7",
+    "independent-gate/frozen-predictions.json": "a3a66fc098556d083b0e34ac30dccae6688e27af60843eea6517b02214bdcb4c",
+    "independent-gate/manifest.json": "71726c806513a4a80494637df79fd8e255fd9a4a61177008c7cc4e2a439c7f1c",
+    "hard-active-confirmation/frozen-predictions.json": "5aed727c5e383bd60cce9d2b5958e193b8ac70b6c9e1482f2f71eb98805cd879",
+    "hard-active-confirmation/manifest.json": "c30e8744001c6e943f31f13a517b569126f81b7be48c09bca739f7c34e678cae",
+    "sanitized-development-grid-summary.json": "25911a0af747ea5b7e984ff663f81494e51b267d42d0f836f395c8b327ad0e9b",
+    "sanitized-independent-gate-summary.json": "768a790e487bb456825000e67b5f827752b1b60dd793896949acf97b7dfaaf0c",
+    "sanitized-hard-active-confirmation-summary.json": "5221a8069ebe52ad47f0816fe04dfb68d734e82ad213fd90a4f8bbd0351ccba9"
+  }
+}

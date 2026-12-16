@@ -1,4 +1,4 @@
-# FreqHeads FOCUS Dynamics 0.4.1
+# FreqHeads FOCUS Dynamics 0.4.2
 
 Experimental stereo spectral dynamics for standalone MPC, with an optional desktop VST3 sharing the original DSP. Its twelve audio controls use IDX's names, units, ranges and defaults. FOCUS is not sonically identical to IDX and is not affiliated with Waves or Akai. No Waves binaries, source, captured impulse tables or factory presets are included. No project source license has been selected; the external MPC SDK is MIT licensed.
 
@@ -20,8 +20,8 @@ Supports Knob FX format on MPC Sample firmware 1.4.0 or later. Enable MIDI Confi
 
 ## Validation and limits
 
-Core, observed-reference regressions and sanitizers pass. ARM32/ARM64 package validation has zero errors/warnings; native simulator 20/20 passes with no warnings. Actual native/core audio is bit-identical across 96 automation cases. The signed VST3 matches the core across static and dynamic checks. Reported latency is 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Processing/reset allocate no memory. Native simulator average CPU is about 1.79% of one desktop core at 128 frames/44.1 kHz; MPC CPU is not measured.
+Core, observed-reference regressions and sanitizers pass. ARM32/ARM64 package validation has zero errors/warnings; native simulator 20/20 passes with no warnings. Actual native/core audio is bit-identical across 96 automation cases. The signed VST3 matches the core across static and dynamic checks. Reported latency is 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Processing/reset allocate no memory. Native simulator average CPU is about 1.85% of one desktop core at 128 frames/44.1 kHz; MPC CPU is not measured.
 
-Version 0.4.1 corrects the analytic synthesis grid and Kaiser window. All 24 fresh cases improve, with mean waveform error 94.5% below 0.4. Original 248 mean error falls from 0.0127758 to 0.0091132, but 41 individual comparisons regress; procedural music/shelf cases also regress. Strict original checks pass 46/248; 202 still fail. Negative Tilt, selected Bell settings, stereo envelopes and limiting remain different. No spectrum graph, Waves factory Bank presets or Live-component emulation is included.
+Version 0.4.2 corrects the two Mix stages around the existing limiter. Partial Mix at high Output can exceed the limiter ceiling, matching measured IDX behavior. All eight new routing holdouts improve in RMS and peak error, while all still fail strict identity. The original 248 metrics and 96 procedural metrics are unchanged: 46 original strict passes and 202 failures. Tilt/Priority, limiter shape and Bypass transitions still differ. No spectrum graph, Waves factory Bank presets or Live-component emulation is included.
 
 This DSP preview is separate from the UI-only 0.2.7 hardware build, which retained older DSP. No device installation or network restart is included.

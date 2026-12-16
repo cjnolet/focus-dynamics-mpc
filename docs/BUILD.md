@@ -47,7 +47,7 @@ python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
 The SDK generates native, ARM32 and ARM64 builds and validates the skins and package identity. If a sandbox blocks Zig's normal cache, set `ZIG_GLOBAL_CACHE_DIR` and `ZIG_LOCAL_CACHE_DIR` to writable task directories. The adapter includes the shared core directly; keep the repository layout intact when building. The core/adapter parity test is optional:
 ```sh
 cmake -S . -B build -DFOCUS_MPC_SDK_DIR="$MPC_SDK_DIR"
-cmake --build build --target focus_test focus_gain_clock_test focus_measured_dynamics_test focus_mpc_test
+cmake --build build --target focus_test focus_gain_clock_test focus_measured_dynamics_test focus_routing_observed_test focus_mpc_test
 ctest --test-dir build --output-on-failure
 ```
 
@@ -104,3 +104,16 @@ python tools/verify_vst3_active_automation.py \
 ```
 
 Run `--help` for capture layout options and optional binary-hash pinning. This verifier retains captured event boundaries and latency, checks wrapper/core parity, and reports the remaining IDX residuals. It does not load IDX. The 0.4 measured-dynamics test uses sparse observed anchors with tolerances for remaining filter error; passing these regression guards does not establish sonic identity.
+
+
+The routing-specific actual-wrapper replay also accepts locally retained references and frozen predictions:
+```sh
+python tools/verify_vst3_routing.py \
+  --capture-root /path/to/external/routing-stage-20261216/holdout \
+  --source-root . \
+  --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
+  --core-library build/libfocus_automation_core.dylib \
+  --report build/vst3-routing.json
+```
+
+Use `--help` for optional binary, helper and manifest hash pins. It checks all eight routing holdouts and their segments using original requested physical controls, captured buffer/event boundaries, correct static/streaming latency handling, readbacks, signature and before/after file hashes. Reference arrays remain external and are never written into the report.

@@ -97,6 +97,7 @@ public:
         energy={};reduction={};inputPower=outputPower=0.f;cursor=0;untilFrame=hop;historyCursor=0;
         std::fill(history.begin(),history.end(),Complex{});
         std::fill(bandFour.begin(),bandFour.end(),ComplexFour{});
+        limiterUnmixed={};
         controlsInitialized=false;controlClock=0;controlMask=std::uint32_t(2*std::max(64,fftSize/32)-1);bandPosition=0;
         thresholdDrive=driveTarget=1.;thresholdAmplitude=amplitudeTarget=1.;kneeValue=kneeTarget=1.;curveAmplitude.fill(1.f);desiredSpeed=-1.f;pendingSpeed=10.f;
         limiter.prepare(std::max(1,fftSize/2048));wetMix.prepare(sr,static_cast<std::uint32_t>(2*limiter.latencySamples()));
@@ -144,7 +145,15 @@ public:
                 }
             }
             float result[2]={wetMix.apply(raw[0][dryIndex],wet[0]),wetMix.apply(raw[1][dryIndex],wet[1])};
+            const auto limiterSlot=cursor&511;
+            limiterUnmixed[0][limiterSlot]=result[0];limiterUnmixed[1][limiterSlot]=result[1];
             limiter.process(result[0],result[1]);
+            const auto limiterRead=(cursor-std::size_t(limiter.latencySamples()))&511;
+            const float finalBlend=wetMix.blendValue();
+            if(finalBlend!=1.f)for(int channel=0;channel<2;++channel) {
+                const float dry=limiterUnmixed[channel][limiterRead];
+                result[channel]=dry+finalBlend*(result[channel]-dry);
+            }
             if(p.bypass) {const auto index=(cursor-std::size_t(latencySamples()))&mask;result[0]=raw[0][index];result[1]=raw[1][index];}
             left[i]=result[0];right[i]=result[1];
             inputPower+=meter*(.5f*(input[0]*input[0]+input[1]*input[1])-inputPower);
@@ -157,6 +166,7 @@ public:
     }
     const std::array<float,bands>& gainReductionDb() const noexcept {return reduction;}
 private:
+    std::array<std::array<float,512>,2> limiterUnmixed{};
     static constexpr float detectorScale=1.00953175f;
     struct Complex {float re=0.f,im=0.f;};
     struct alignas(16) ComplexFour {float re[4]{},im[4]{};};
