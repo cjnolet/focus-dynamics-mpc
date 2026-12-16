@@ -29,6 +29,6 @@ The previous Amount, Input and Delta controls have been removed from the public 
 
 See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
 
-The 0.4.0 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the structural report](STRUCTURAL-ENGINE-0.4.0.md) for measured improvements and remaining differences.
+The 0.4.1 engine reports 1343 samples of latency at 44.1/48 kHz and 2687 at 96 kHz. Dry Mix and bypass preserve that timing. See [the structural report](STRUCTURAL-ENGINE-0.4.1.md) for measured improvements and remaining differences.
 
 The structural detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix have measured smoothing; a near-zero gain-range limit returns Threshold smoothly to no attenuation. Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.

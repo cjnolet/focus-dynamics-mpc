@@ -1,5 +1,6 @@
 #include <focus/dynamics.hpp>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
@@ -7,7 +8,8 @@
 
 // Sparse whole-audio observations measured from installed IDX through its public
 // VST3 interface. Inputs are procedural; expected values contain no audio/IRs.
-// Provenance and measurement windows: measured-reference-observations.json and sparse-zero-observations.json.
+// Provenance: docs/measurements/2026-12-15-measured-dynamics-observations.json,
+// 2026-12-15-measured-neutral-observations.json and 2026-12-16-lowband-observations.json.
 // These tolerances protect the observed dynamics structure while allowing the
 // documented residual filter-shape error. Passing is not a sonic-identity claim.
 namespace {
@@ -122,6 +124,52 @@ void softCheck() {
     }
     measured("1000 Soft Speed400 steady MID gain",std::hypot(yr,yi)/std::hypot(xr,xi),.405926727,.0035);
 }
+void lowBandChecks() {
+    // Independent IDX level-ladder observations at three rates. The 30 Hz
+    // gain slope agrees with 0.4, while its filter response misses these means.
+    struct Observation {int sampleRate;double gain;};
+    constexpr std::array<Observation,3> observations{{
+        {44100,.161162938798326}, {48000,.1539474622142749},
+        {96000,.1539269490338722}
+    }};
+    for(const auto& observation:observations) {
+        const int sampleRate=observation.sampleRate, pre=sampleRate/2;
+        const int frames=3*sampleRate/2;
+        std::array<Stereo,2> output;
+        for(int quadrature=0;quadrature<2;++quadrature) {
+            focus::Dynamics dsp;dsp.prepare(float(sampleRate));
+            focus::Parameters p;p.threshold=-24.f;p.auto_gain=false;
+            p.speed=10.f;p.knee=focus::Knee::Hard;p.priority_on_off=false;
+            const int delay=dsp.latencySamples();
+            Stereo audio{std::vector<float>(pre+frames+delay),std::vector<float>(pre+frames+delay)};
+            for(int i=0;i<frames;++i) {
+                const double angle=2*pi*30.*double(i)/sampleRate;
+                const double pump=.5*std::sin(angle);
+                const double probe=.03125*std::sin(angle+(quadrature?pi/2:0.));
+                audio.left[std::size_t(pre+i)]=float(pump+probe);
+                audio.right[std::size_t(pre+i)]=float(pump-probe);
+            }
+            for(std::size_t at=0;at<audio.left.size();) {
+                const auto count=std::min<std::size_t>(37,audio.left.size()-at);
+                dsp.process(audio.left.data()+at,audio.right.data()+at,count,p);at+=count;
+            }
+            output[std::size_t(quadrature)]={std::vector<float>(frames),std::vector<float>(frames)};
+            for(int i=0;i<frames;++i) {
+                output[std::size_t(quadrature)].left[std::size_t(i)]=audio.left[std::size_t(pre+delay+i)];
+                output[std::size_t(quadrature)].right[std::size_t(i)]=audio.right[std::size_t(pre+delay+i)];
+            }
+        }
+        double sum=0.;
+        for(int i=sampleRate;i<sampleRate+sampleRate/4;++i) {
+            const double angle=2*pi*30.*double(i)/sampleRate;
+            const double ys=.5*(double(output[0].left[std::size_t(i)])-double(output[0].right[std::size_t(i)]));
+            const double yc=.5*(double(output[1].left[std::size_t(i)])-double(output[1].right[std::size_t(i)]));
+            sum+=(ys*std::sin(angle)+yc*std::cos(angle))/.03125;
+        }
+        char label[80];std::snprintf(label,sizeof(label),"30 Hz Hard Speed10 observed gain at %d Hz",sampleRate);
+        measured(label,sum/double(sampleRate/4),observation.gain,.00025);
+    }
+}
 void neutralReturnCheck() {
     // A separately captured raw Threshold -24 -> 0 -> -24 sequence.
     // No prefix/flush; event samples and only declared latency are preserved.
@@ -163,7 +211,7 @@ void neutralReturnCheck() {
 }
 }
 int main() {
-    hardChecks();softCheck();neutralReturnCheck();
+    hardChecks();softCheck();neutralReturnCheck();lowBandChecks();
     if(failures){std::fprintf(stderr,"%d / %d measured IDX observations failed\n",failures,checks);return 1;}
     std::printf("All %d sparse measured IDX dynamics observations passed\n",checks);return 0;
 }

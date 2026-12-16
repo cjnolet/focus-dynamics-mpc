@@ -4,18 +4,19 @@
 #include <cmath>
 #include <cstddef>
 
-// Original analytic synthesis profiles fitted to public-interface measurements.
+// Original analytic synthesis profiles: exact N grid and standard Kaiser(N,3).
+// Shared profile validated on new signals after fitting disclosed observations.
 // Contains no measured taps or reference samples. Shape remains approximate.
 namespace focus::detail {
 class SynthesisGeometry {
 public:
     static constexpr std::size_t bands = 18;
-    static constexpr std::size_t denseMultiplier = 32;
-    static constexpr double anchorBand9Hz = 802.6512476368179;
-    static constexpr double spacingOctaves = 0.5756502318469995;
-    static constexpr double sinhWidth = 0.24510889404192926;
+    static constexpr std::size_t denseMultiplier = 1;
+    static constexpr double anchorBand9Hz = 802.6752321584006;
+    static constexpr double spacingOctaves = 0.5756409933408964;
+    static constexpr double sinhWidth = 0.2443307242587091;
     static constexpr double profilePower = 4.0;
-    static constexpr double denominatorExponent = 1.6661001324296527;
+    static constexpr double denominatorExponent = 1.660564354626398;
     static constexpr double kaiserBeta = 3.0;
 
     SynthesisGeometry() noexcept {
@@ -26,7 +27,7 @@ public:
 
     const std::array<double, bands>& centersHz() const noexcept { return centers_; }
 
-    // PREPARATION ONLY. Call for bins k=0..M/2 inclusive, M=32*N.
+    // PREPARATION ONLY. Call for bins k=0..M/2 inclusive, M=N.
     // Mirror the real weights to construct a real length-M inverse FFT.
     std::array<double, bands> normalizedWeightsForBin(
         std::size_t k, double sampleRate, std::size_t denseSize) const noexcept {
@@ -53,7 +54,7 @@ public:
     // The N-tap output is ordered by increasing physical lag.
     // No additional normalization, taper, shift, or gain fit is permitted.
     static double cropWindowForLag(int lag, int physicalSize) noexcept {
-        const double x = 2.0 * double(lag) / double(physicalSize);
+        const double x = (2.0 * double(lag) - 1.0) / double(physicalSize - 1);
         return besselI0(kaiserBeta * std::sqrt(std::max(0.0, 1.0 - x * x))) /
                besselI0(kaiserBeta);
     }

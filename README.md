@@ -9,7 +9,8 @@ FreqHeads FOCUS Dynamics is an experimental adaptive spectral dynamics effect in
 - [Installation and native deployment status](docs/INSTALL.md)
 - [IDX comparison and tuning](docs/COMPARISON.md)
 - [Initial measurements](docs/measurements/2026-12-15.json)
-- [Current structural engine and matching progress](docs/STRUCTURAL-ENGINE-0.4.0.md)
+- [Current window/grid correction and matching progress](docs/WINDOW-GRID-0.4.1.md)
+- [0.4 structural engine baseline](docs/STRUCTURAL-ENGINE-0.4.0.md)
 - [0.3 gain-control baseline](docs/GAIN-CONTROLS-0.3.0.md)
 - [Spectral engine baseline](docs/SPECTRAL-ENGINE.md)
 - [0.2.1 waveform verification baseline](docs/WAVEFORM-VERIFICATION.md)
@@ -30,8 +31,8 @@ The core, native MPC adapter, desktop VST3 and renderer use IDX's audio control 
 
 ## Status
 
-Version 0.4.0 is an offline-validated structural DSP preview for ARM32/ARM64 MPC and optional macOS VST3. It uses an original analytic FIR bank and continuously updated rectified dynamics. Audio control names/ranges/defaults, IDs/order, native UID FQsg and latency are preserved. Core/adapter tests, sanitizers, MPC builds and native/desktop wrapper checks pass. See [installation](docs/INSTALL.md).
+Version 0.4.1 is an offline DSP preview for ARM32/ARM64 MPC and optional macOS VST3. It corrects the analytic synthesis grid and Kaiser window, preserving audio controls, IDs/order, native UID FQsg and latency. The fresh 24-case comparison improves every case, with mean waveform error 94.5% below 0.4. An additional disclosed 24 cases improve or remain unchanged.
 
-Mean relative waveform error is 68.1% lower than 0.3 across the original 208 active comparisons. Both procedural music sets improve every clip, with mean error about 75% lower; the shelf set improves in aggregate with two regressions. Strict original checks pass 43/248, leaving 205 failures. Negative Tilt, selected Bell settings, stereo envelopes and limiting still differ. FOCUS is not sonically identical to IDX.
+The original 248-case mean improves from 0.0127758 to 0.0091132; 46 pass the strict gate and 202 still fail. Forty-one individual original comparisons regress, along with some procedural music/shelf clips. Tilt, selected Priority settings, stereo envelopes and limiting still differ. FOCUS is not sonically identical to IDX. See [the window/grid report](docs/WINDOW-GRID-0.4.1.md) for all regressions and validation scope.
 
-Latency remains 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Native controls, four original starting programs, state persistence and VST3 are implemented. New DSP/latency has not been tested on MPC hardware; separate UI-only builds used older DSP. Spectrum graphs, Waves factory presets, generic MIDI and recorded-music listening remain pending. No project source license has been selected. See [the structural report](docs/STRUCTURAL-ENGINE-0.4.0.md) for methods, regressions and validation scope.
+Latency remains 1343 samples at 44.1/48 kHz and 2687 at 96 kHz. Native controls, four original starting programs, state persistence and VST3 are implemented. New DSP/latency has not been tested on MPC hardware; separate UI-only builds used older DSP. Spectrum graphs, Waves factory presets, generic MIDI and recorded-music listening remain pending. No project source license has been selected.
