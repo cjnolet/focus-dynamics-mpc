@@ -7,6 +7,7 @@ The original 0.5.0 validation found that eight fresh active comparisons reduced 
 FreqHeads branding, native UID `FQsg`, all parameter IDs/order, four native programs and version-2/239-byte state are preserved. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
 - [0.5.1 endpoint calibration and independent validation](docs/LIVE-ENDPOINT-CALIBRATION-0.5.1.md)
+- [Parameter-combination audit and rejected candidates](docs/LIVE-COMBINATION-AUDIT-2026-12-16.md)
 - [Engine architecture, latency measurements and limits](docs/LOW-LATENCY-0.5.0.md)
 - [Independent fresh validation](docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md)
 - [Extended parameter audit and rejected candidates](docs/LIVE-PARAMETER-AUDIT-2026-12-16.md)
