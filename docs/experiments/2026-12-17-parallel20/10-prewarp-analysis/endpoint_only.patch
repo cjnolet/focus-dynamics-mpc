@@ -1,0 +1,11 @@
+--- a/include/focus/live_analysis.hpp
++++ b/include/focus/live_analysis.hpp
+@@ -20,7 +20,7 @@
+         if(first || last || upperHz>=safe) {
+             mode=first?Mode::low:Mode::high;
+             const double f=std::clamp(first?upperHz:lowerHz,1.,safe);
+-#ifdef FOCUS_LIVE_ANALYSIS_ANALOG
++#if defined(FOCUS_LIVE_ANALYSIS_ANALOG) || 1
+             const double g=pi*f/sampleRate;
+ #else
+             const double g=std::tan(pi*f/sampleRate);
