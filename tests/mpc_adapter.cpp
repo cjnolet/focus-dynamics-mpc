@@ -4,7 +4,7 @@
 
 int main() {
     FOCUSDynamics adapter;
-    if(adapter.numParams()!=13 || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
+    if(adapter.numParams()!=FOCUSDynamics::Count || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
     std::array<float,512> inputL{},inputR{},actualL{},actualR{},expectedL{},expectedR{};
     for(float rate : {8000.f,44100.f,48000.f,96000.f,192000.f}) {
         for(int configuration=0;configuration<8;++configuration) {
@@ -18,6 +18,7 @@ int main() {
             if(configuration==6) p.bypass=true;
             if(configuration==7) p.priority_on_off=false;
             adapter.prepare(rate,512);
+            adapter.set(FOCUSDynamics::SpectrumMode,float(configuration%3));
             adapter.set(FOCUSDynamics::Output,p.output);adapter.set(FOCUSDynamics::Threshold,p.threshold);
             adapter.set(FOCUSDynamics::AutoGain,p.auto_gain?1:0);adapter.set(FOCUSDynamics::Speed,p.speed);
             adapter.set(FOCUSDynamics::Knee,p.knee==focus::Knee::Soft?1:0);

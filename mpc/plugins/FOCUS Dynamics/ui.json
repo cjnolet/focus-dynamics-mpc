@@ -3,7 +3,7 @@
   "qlinkGroups": "rows",
   "pages": [
     {
-      "name": "MAIN",
+      "name": "FOCUS",
       "controls": [
         {
           "param": "Threshold",
@@ -14,12 +14,12 @@
           "widget": "knob"
         },
         {
-          "param": "Output",
+          "param": "Tilt",
           "widget": "fader"
         },
         {
           "param": "Mix",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Knee",
@@ -30,32 +30,6 @@
           "widget": "switch"
         },
         {
-          "param": "Bypass",
-          "widget": "switch"
-        },
-        {
-          "param": "Quick Match",
-          "widget": "switch"
-        }
-      ]
-    },
-    {
-      "name": "PRIORITY",
-      "controls": [
-        {
-          "param": "Priority Freq",
-          "widget": "knob"
-        },
-        {
-          "param": "Priority",
-          "widget": "knob"
-        },
-        {
-          "param": "Tilt",
-          "widget": "knob"
-        },
-        "empty",
-        {
           "param": "Priority Type",
           "widget": "switch"
         },
@@ -63,8 +37,22 @@
           "param": "Priority On/Off",
           "widget": "switch"
         },
-        "empty",
-        "empty"
+        {
+          "param": "Input",
+          "widget": "fader"
+        },
+        {
+          "param": "Output",
+          "widget": "fader"
+        },
+        {
+          "param": "Quick Match",
+          "widget": "switch"
+        },
+        {
+          "param": "Bypass",
+          "widget": "switch"
+        }
       ]
     }
   ]

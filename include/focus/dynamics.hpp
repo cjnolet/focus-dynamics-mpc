@@ -125,7 +125,11 @@ public:
                 const double t=double(curveAmplitude[b])/thresholdDrive;
                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
                 const double soft=t/(t+energy[b]);
-                bandGain[b]=float(std::clamp(std::max(minimumGain,hard+kneeValue*(soft-hard)),1e-20,1.));
+                const double oldGain=hard+kneeValue*(soft-hard);
+                const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
+                const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
+                    oldGain+0.0625*(reciprocalGain-oldGain);
+                bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
             }
             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
             // The top-band attenuation follows the cascade (static telescope).
