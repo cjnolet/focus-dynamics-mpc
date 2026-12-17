@@ -1,0 +1,28 @@
+--- a/include/focus/live_analysis.hpp
++++ b/include/focus/live_analysis.hpp
+@@ -8,7 +8,7 @@
+ namespace focus::live {
+ // PRIVATE RESEARCH: causal unit-peak Butterworth analysis. Interior bands are
+ // the sixth-order band-pass transform of a third-order prototype. Cutoff edges
+-// are prewarped separately; audio shelf zeros use the separate analog grid.
++// use center prewarp and analog relative bandwidth; audio shelf grid is unchanged.
+ class AnalysisBand {
+ public:
+     void prepare(double lowerHz,double upperHz,double sampleRate,bool first,bool last) noexcept {
+@@ -29,12 +29,10 @@
+             return;
+         }
+         mode=Mode::band;
+-#ifdef FOCUS_LIVE_ANALYSIS_ANALOG
+-        const double lo=pi*lowerHz/sampleRate,hi=pi*upperHz/sampleRate;
+-#else
+-        const double lo=std::tan(pi*lowerHz/sampleRate),hi=std::tan(pi*upperHz/sampleRate);
+-#endif
+-        const double width=hi-lo,center2=lo*hi;
++        const double centerHz=std::sqrt(lowerHz*upperHz);
++        const double g0=std::tan(pi*centerHz/sampleRate);
++        const double relativeWidth=(upperHz-lowerHz)/centerHz;
++        const double width=g0*relativeWidth,center2=g0*g0;
+         std::array<std::complex<double>,3> poles{};std::size_t count=0;
+         for(int k=0;k<3;++k) {
+             const double angle=pi*.5+pi*double(2*k+1)/6.;

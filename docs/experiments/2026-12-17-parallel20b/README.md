@@ -1,0 +1,15 @@
+# FOCUS / IDX Live: another twenty experiments
+
+All 20 new experiment workers completed in parallel batches of three. Read [RESULTS.md](RESULTS.md) and [RESULTS.json](RESULTS.json) for outcomes and exact coverage. No candidate qualified for production. This archive publishes reports, scalar evidence, rejected patches and follow-up reviews; it changes no production DSP, UI, version or installed plugin.
+
+The unchanged code baseline is main `1d4bb919ea1718348757089239276a955eeb93b6`. The canonical baseline has 224 previously seen full cases and 4,259 named windows. Two serialized oracle workers added 80 mechanism probes only after reproducing six cached reference streams exactly. New probes are research evidence, not a fresh candidate-acceptance claim. Signal onsets and reported latency remain zero in tested cases; detector/filter timing and device buffering are distinct. No audio delay or waveform alignment was fitted.
+
+The one-second Quick Match prototype passed the original repeating-signal benchmark. Independent review then blocked it: the original has a signed-zero root bug and allocation-failure behavior; correctedv3 passes those engineering checks but misses one attainable fresh stationary case after repeated clicks by about10.95dB, and a separate feasible Mix0 state changes Output unexpectedly. All failures remain visible. Native compatibility and bit-exact unused audio do not waive them. Existing missing Output/trigger host callbacks also remain explicitly reported. There was no source promotion, hardware installation or audible-identity certification.
+
+The root integrity audit distinguishes authoritative final seals from superseded ones. All final authoritative pins pass; two old append discrepancies remain, with exact prefixes independently verified. Standalone static preflight failures and separately authorized diagnostics, reporting-only corrections, runner setup errors and all original gate failures remain recorded. Passing a later study never relabels an earlier failure.
+
+The original lane01 report’s unsupported categorical detector-entry sentence is corrected in the public copy, with an explicit note. Lane15 receives an explicit follow-up blocker note while retaining its original development result. Root h0 strict uses relative RMS plus peak; oracle01’s additional absolute-only firsttap gate is distinct. No unique vendor release law or Quick Match algorithm is claimed.
+
+Reference audio, dense arrays, binaries, raw state chunks, vendor SDK code and private media/keys are excluded. PRIVATE-RESEARCH, PRIVATE-WORKSPACE, PRIVATE-WORKTREES, PRIVATE-TMP and hashed PRIVATE-PATH strings identify omitted local artifacts. The manifest records original and sanitized hashes. Paths, whitespace, missing links and the two stated editorial notes are transformed for publication; numerical JSON values are retained. Public reports cannot reconstruct the licensed reference recordings. Every source patch is a research artifact, including corrected Quick Match versions.
+
+[Prior twenty-agent archive](../2026-12-17-parallel20/README.md) · [earlier ten-agent archive](../2026-12-17-parallel10/README.md)

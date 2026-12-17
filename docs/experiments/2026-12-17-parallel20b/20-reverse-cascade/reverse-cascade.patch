@@ -1,0 +1,15 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -131,10 +131,10 @@
+                     oldGain+0.0625*(reciprocalGain-oldGain);
+                 bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+             }
+-            // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
++            // Descending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+             double wet[2]={input[0],input[1]};
+-            for(std::size_t edge=0;edge+1<bands;++edge) {
++            for(std::size_t edge=bands-1;edge-- > 0;) {
+                 const auto r=edge+1;
+                 const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
+                 shelves[edge].setPoleRatio(ratio);

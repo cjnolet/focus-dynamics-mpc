@@ -1,0 +1,11 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -47,7 +47,7 @@
+ class Shelf {
+ public:
+     void prepare(double analogCrossoverHz,double sampleRate) noexcept {
+-        constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
++        constexpr std::array<double,3> qs={1.9318516525781365735,.7071067811865475244,.5176380902050415247};
+         for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
+     }
+     void reset() noexcept {for(auto& section:sections)section.reset();}
