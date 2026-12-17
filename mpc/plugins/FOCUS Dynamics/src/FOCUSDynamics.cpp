@@ -13,7 +13,7 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=501; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=502; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.latencySamples=focus::Dynamics::latencyForSampleRate(44100.f);
         info.tailSamples=44100; // One second of IIR decay; no fixed signal delay.
         return info;

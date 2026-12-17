@@ -15,7 +15,7 @@
 
 namespace {
 double hostRate=48000.;
-int expectedVersion=501;
+int expectedVersion=502;
 int automateCalls=0,displayCalls=0;
 VstIntPtr host(AEffect*,VstInt32 op,VstInt32,VstIntPtr,void* ptr,float) {
     switch(op) {
@@ -215,7 +215,7 @@ int runCase(Entry entry,const Config& config,int rate) {
 }
 int main(int argc,char** argv) {
     try {
-        require(argc==2||argc==3,"Usage: native_quickmatch_audit actual-native-plugin.dylib [native-version=501]");if(argc==3)expectedVersion=std::stoi(argv[2]);require(expectedVersion>0,"Invalid expected native version");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
+        require(argc==2||argc==3,"Usage: native_quickmatch_audit actual-native-plugin.dylib [native-version=502]");if(argc==3)expectedVersion=std::stoi(argv[2]);require(expectedVersion>0,"Invalid expected native version");void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);
         if(!library){const char* error=dlerror();throw std::runtime_error(error?error:"dlopen failed");}
         auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"VSTPluginMain not found");
         std::cout<<std::setprecision(17)<<"{\"scope\":\"Own FOCUS native QuickMatch functional audit; actual dlopen/processReplacing ABI; no source-included DSP adapter or IDX queries\",\"uid\":\"FQsg\",\"version\":"<<expectedVersion<<",\"programs\":4,\"parameters\":13,\"state_version\":2,\"parameter_ids\":[";

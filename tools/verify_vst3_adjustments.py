@@ -2,7 +2,7 @@
 
 Retains original physical requests, event frames and reset=False timestamps.
 No reference plugin/device is opened and no offset or gain is fitted. Reports
-all planned cases/windows, including cold/late and SIDE/MID probe windows and
+all planned cases/windows, including canonical named/target, cold/late and SIDE/MID probe windows and
 incomplete failures. SIDE uses only the original declared impulse amplitude.
 """
 import sys
@@ -29,6 +29,40 @@ def load_module(path, name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+WINDOW_CATEGORIES = {
+    'segment': 'segments', 'event': 'events', 'cold': 'cold_windows',
+    'late': 'late_windows', 'side': 'side_windows', 'probe': 'probe_windows',
+    'target': 'target_windows',
+}
+
+
+def declared_windows(case, field, allowed_kinds):
+    """Validate named original-frame stereo scopes without translating bounds."""
+    collection = case.get(field, [])
+    require(isinstance(collection, list), field + ' must be a list')
+    windows, labels = [], set()
+    for item in collection:
+        require(isinstance(item, dict), field + ' entries must be objects')
+        kind, label, bounds = item.get('kind'), item.get('label'), item.get('bounds')
+        require(isinstance(kind, str) and kind in allowed_kinds,
+                field + ' has an invalid kind')
+        require(isinstance(label, str) and bool(label.strip()),
+                field + ' label must be nonempty')
+        require(isinstance(bounds, list) and len(bounds) == 2
+                and all(type(v) is int for v in bounds), field + ' has invalid bounds')
+        start, end = bounds
+        require(0 <= start < end <= case['bounds'][-1], field + ' bounds out of range')
+        require((kind, label) not in labels, field + ' has a duplicate named window')
+        labels.add((kind, label))
+        require('frame' not in item or type(item['frame']) is int and item['frame'] == start,
+                field + ' frame must equal the original bounds start')
+        require(item.get('quantity', 'stereo') == 'stereo', field + ' quantity must be stereo')
+        require('material_guard' not in item or type(item['material_guard']) is bool,
+                field + ' material_guard must be boolean')
+        windows.append((kind, start, label, bounds))
+    return windows
 
 
 def extra_windows(case):
@@ -59,6 +93,7 @@ def extra_windows(case):
     for field in ['steady_mid_measurement_window', 'pre_side_mid_window']:
         if field in case:
             windows.append(('probe', 0, field, case[field]))
+    windows += declared_windows(case, 'target_windows', {'target'})
     return windows
 
 
@@ -76,7 +111,13 @@ def planned_windows(case):
             and all(b > a for a, b in zip(bounds, bounds[1:])), 'Invalid segment bounds')
     if 'frames' in case:
         require(bounds[-1] == case['frames'], 'Bounds/frame count mismatch')
-    windows = [('segment', a, 'segment', [a, b]) for a, b in zip(bounds, bounds[1:])]
+    if 'windows' in case:
+        windows = declared_windows(case, 'windows', {'segment', 'event', 'cold', 'late'})
+        segments = [window for kind, _, _, window in windows if kind == 'segment']
+        require(segments == [[a, b] for a, b in zip(bounds, bounds[1:])],
+                'Canonical segment windows must exactly cover the original segment bounds')
+    else:
+        windows = [('segment', a, 'segment', [a, b]) for a, b in zip(bounds, bounds[1:])]
     windows += extra_windows(case)
     seen, result = set(), []
     for kind, frame, label, window in windows:
@@ -93,6 +134,10 @@ def planned_windows(case):
         item = {'kind': kind, 'frame': frame, 'label': label,
                 'bounds': list(window), 'status': 'pending',
                 'quantity': {'side': 'normalized_side', 'probe': 'mid'}.get(kind, 'stereo')}
+        for declared in case.get('windows', []) + case.get('target_windows', []):
+            if (declared['kind'], declared['label'], declared['bounds']) == (kind, label, list(window)):
+                if 'material_guard' in declared:
+                    item['material_guard'] = declared['material_guard']
         if kind == 'side':
             amplitude = case.get('side_amplitude')
             require(type(amplitude) in [int, float] and np.isfinite(amplitude)
@@ -245,12 +290,9 @@ def main():
         for case in plan['cases']:
             windows = planned_windows(case)
             row = {'name': case['name'], 'rate': case['rate'], 'status': 'pending',
-                   'segments': [], 'events': [], 'cold_windows': [], 'late_windows': [],
-                   'side_windows': [], 'probe_windows': []}
+                   **{category: [] for category in WINDOW_CATEGORIES.values()}}
             for window in windows:
-                row[{'segment': 'segments', 'event': 'events', 'cold': 'cold_windows',
-                     'late': 'late_windows', 'side': 'side_windows',
-                     'probe': 'probe_windows'}[window['kind']]].append(window)
+                row[WINDOW_CATEGORIES[window['kind']]].append(window)
             report['cases'].append(row)
         before = verify.snapshot(args)
         report['artifact_snapshot_before'] = before
@@ -313,7 +355,7 @@ def main():
                 gate(name, 'full core/frozen', row['core_frozen_candidate'])
                 if not row['core_frozen_candidate_bit_exact']:
                     report['failures'].append({'case': name, 'kind': 'core_frozen_not_bit_exact'})
-            for category in ['segments', 'events', 'cold_windows', 'late_windows', 'side_windows', 'probe_windows']:
+            for category in WINDOW_CATEGORIES.values():
                 for item in row[category]:
                     start, end = item['bounds']
                     item.update({'wrapper_core': window_metrics(actual, expected, item, verify),
@@ -371,7 +413,7 @@ def main():
         count = lambda category, status=None: sum(
             1 for case in report['cases'] for item in case[category]
             if status is None or item['status'] == status)
-        categories = ['segments', 'events', 'cold_windows', 'late_windows', 'side_windows', 'probe_windows']
+        categories = WINDOW_CATEGORIES.values()
         planned = {key: count(key) for key in categories}
         completed = {key: count(key, 'complete') for key in categories}
         report['summary'] = {'planned_cases': len(report['cases']),
@@ -385,6 +427,26 @@ def main():
                 item['status'] == 'complete' and item.get(key, {}).get('strict_identity_gate_pass') is True
                 for case in report['cases'] for item in case['side_windows'])
                 for key in ['wrapper_reference', 'core_reference']}}
+        report['summary']['completed_reference_strict_windows'] = {
+            category: {key: sum(
+                item['status'] == 'complete' and item.get(key, {}).get('strict_identity_gate_pass') is True
+                for case in report['cases'] for item in case[category])
+                for key in ['wrapper_reference', 'core_reference']}
+            for category in categories}
+        # Reference identity remains report-only. Preserve every category in
+        # the format-parity strict-pass inventory for external frozen gates.
+        report['summary']['reference_strict_preservation'] = {
+            category: {
+                'core_strict_passes': sum(
+                    item['status'] == 'complete'
+                    and item.get('core_reference', {}).get('strict_identity_gate_pass') is True
+                    for case in report['cases'] for item in case[category]),
+                'core_passes_preserved_by_wrapper': sum(
+                    item['status'] == 'complete'
+                    and item.get('core_reference', {}).get('strict_identity_gate_pass') is True
+                    and item.get('wrapper_reference', {}).get('strict_identity_gate_pass') is True
+                    for case in report['cases'] for item in case[category]),
+            } for category in categories}
         invariants = [report['artifacts_sources_and_signature_unchanged'],
                       report['all_plan_run_helpers_and_data_pins_unchanged'], report['verifier_files_unchanged']]
         if not all(invariants):

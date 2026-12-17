@@ -1,0 +1,504 @@
+{
+  "version": "0.5.2",
+  "base_commit": "edb16293455f6dfca25b7b526267dc09d4ee1bae",
+  "branch": "codex/idx-waveform-verification",
+  "manufacturer": "FreqHeads",
+  "reference_component": "IDX LIVE Intelligent Dynamics Stereo",
+  "reference_shell": "WaveShell1-VST3 15.5.vst3",
+  "native_uid": "FQsg",
+  "native_version": 502,
+  "change": "Global1/16 Knee-transition correction only in DSP; VST3 preserves existing conversion/snap ordinal then canonicalizes declared decimal steps. No analysis/filter/state/root/curve/preload/queue changes. Native continuous parameter behavior preserved.",
+  "parameter_contract": {
+    "native_parameters": 13,
+    "native_programs": 4,
+    "desktop_audio_parameters": 12,
+    "state_version": 2,
+    "state_bytes": 239,
+    "IDs_order_ranges_defaults_preserved": true
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "4485562018567c84ad188960680a6db7e0d182a4269ebe163f15836aaf2b0237",
+    "include/focus/dynamics.hpp": "b37e0c310731f58d782969b2b5e5a7190ff663b70fe1e9b1d4380d20000ca326",
+    "include/focus/live_analysis.hpp": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+    "include/focus/live_shelf.hpp": "a40e189cfb756147eeb4cefcaa972ba545a2551bcfe3e68bdf6be528505ace81",
+    "plugin/processor.cpp": "f81e4da2497d51f609673e2774cb7e33c68a67274744abd022af6fbdcf5b8c22",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "0df97c14c5c5d6f81ee92bea1f2cbe4bbc55e81fd8b0d88ecb7475433cc1a264",
+    "mpc/plugins/FOCUS Dynamics/plugin.json": "d81490b11af57e7183ab2ce45c0cd98deb05afa7af3506af096e78ffad6fe306",
+    "mpc/plugins/FOCUS Dynamics/ui.json": "89a2103954709f0308f1e0337175c24761c81d62a32842e3e1c9f47be4b52b03",
+    "tests/live_knee_transition_observed.cpp": "cf915d28f296addbb6f420147663cce546f042ee278d5e7c9e1e4c6735de3788",
+    "tools/verify_vst3_adjustments.py": "1d292b1de287802fabf1362c02b421ccad48a1fdff54f64511adcfb75b26895e",
+    "tools/verify_native_automation.cpp": "721b8ba8ee5101acda1a88780d6a72c9cf013a02ce6c805da738896a78fc344f",
+    "tools/verify_native_quickmatch.cpp": "f60f8762654d496bfa227eb411c30c538c9b914aaa754ac0ec46a7f0b61b9dd0"
+  },
+  "artifacts_sha256": {
+    "build/libfocus_automation_core.dylib": "3d8316ca8cc9b30eac5de22ae3146ce71e1608c0989635f52ac60cf90cb34e01",
+    "mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib": "10e080aa60e21eb4d568d03e8d030e9dbaefbdf79d38b5c564714730733ecc70",
+    "build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3/Contents/MacOS/FOCUS Dynamics": "2a70bb417bf85ab8233fce20afc5253ac653736188029f6bebbd4143c223d014",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm32.so": "4db02bd9db8209201702124d656d7dd87f2dfeba912ccc4f539dce0149392709",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm64.so": "0300d002d21fb68469217d6dc237a2030ee7b20107079448934cf1f381aa98e3",
+    "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.2-mpc.zip": "8dbc10f9685a736701572f2e3821d8afa56f3aba224fddf8ac1bd51498a38916",
+    "dist/focus-dynamics-0.5.2-macos-vst3.zip": "7d98316944313dbee2c837749b24450b0eed03562470adaf2a1bba13e706667a"
+  },
+  "validation": {
+    "release_ctest": {
+      "passed": 5,
+      "failed": 0
+    },
+    "asan_ubsan": {
+      "passed": 5,
+      "failed": 0,
+      "optimization": "-O1 -g",
+      "leak_sanitizer": "Disabled; unsupported on this macOS platform"
+    },
+    "initial_build_report_sha256": "f0ed5703f095ea96eead52c797e20186bea4be2f1fcd9c0943764d8ca3412791",
+    "final_VST_only_build_report_sha256": "d7f7864653cc868740ff07c2dbfff7a4bfa857327dbc0adee9b4287463ea655f",
+    "inherited_core_native_ARM_test_validity": "Exact core/native/ARM binaries and their compiling sources unchanged after initial tests; only the VST3 wrapper was subsequently rebuilt and independently replayed.",
+    "sdk_native_ARM32_ARM64": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "native_host_sim": {
+      "passed": 20,
+      "warnings": 0,
+      "failures": 0,
+      "desktop_average_CPU_percent": 1.7,
+      "desktop_worst_block_CPU_percent": 2.27,
+      "MPC_CPU_measured": false
+    },
+    "native_actual_ABI": {
+      "comparisons": 96,
+      "failures": 0,
+      "maximum_absolute_error": 0,
+      "maximum_relative_rms_error": 0,
+      "io_changed_callbacks": 0,
+      "all_pass": true
+    },
+    "native_actual_metadata": [
+      {
+        "rate": 44100,
+        "uid": "FQsg",
+        "version": 502,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      },
+      {
+        "rate": 48000,
+        "uid": "FQsg",
+        "version": 502,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      },
+      {
+        "rate": 96000,
+        "uid": "FQsg",
+        "version": 502,
+        "vendor": "FreqHeads",
+        "product": "FOCUS Dynamics",
+        "parameters": 13,
+        "programs": 4,
+        "latency_reported": 0,
+        "latency_measured": 0,
+        "chunk_bytes": 239,
+        "chunk_version": 2,
+        "state_byte_identical": true,
+        "all13_ids_order_verified": true,
+        "defaults_max_plain_error": 1.430511474609375e-06,
+        "endpoint_curve_max_plain_error": 0,
+        "quick_match_nonautomatable": true
+      }
+    ],
+    "native_QuickMatch": {
+      "cases": 24,
+      "clicks": 72,
+      "baseline_control_and_fullwet_check_failures": 0,
+      "baseline_control_and_fullwet_checks_pass": true
+    },
+    "signal_timing": {
+      "measurements": 96,
+      "rates": [
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "blocks": [
+        1,
+        37,
+        128,
+        512
+      ],
+      "reported_and_measured_fixed_latency_samples": 0,
+      "all_partitions_bit_exact": true,
+      "alignment_or_gain_fit": false,
+      "hardware_roundtrip_measured": false,
+      "report_sha256": "d264ebae7a25819fe2d7205e5a50b8c0de800b4e5f262f420bf40416a45da845"
+    },
+    "static_VST3": {
+      "contracts": 63,
+      "status": "PASS",
+      "all_exposed_and_original_requested_audio_bit_exact": true,
+      "nominal_request_exceptions": 0,
+      "reference_controls_modified": false,
+      "physical_state_roundtrip_tolerance_retained": true,
+      "default_readback_note": "APVTS may retain tiny normalized-conversion residue in default physical state; no claim that every serialized float equals the decimal request exactly.",
+      "report_sha256": "a1fab869da9a3ffd55ef1cf36267b525bc3870cf59782e2c7b3d1650e99ccf42"
+    },
+    "signed_VST3_replay": {
+      "completed_cases": 77,
+      "completed_named_windows": 1655,
+      "completed_full_plus_named": 1732,
+      "archived_cases": 67,
+      "archived_named_windows": 1459,
+      "fresh_cases": 10,
+      "fresh_named_windows": 196,
+      "fresh_target_windows": 10,
+      "fresh_scalar_records": 206,
+      "fresh_material_records": 44,
+      "missing_window_count": 0,
+      "all77_wrapper_core_bitexact_cases": 77,
+      "fresh_core_selected_frozen_bitexact_cases": 10,
+      "all_original1e_minus5_format_gates_pass": true,
+      "all7_original_baseline_CORE_to_wrapper_scalar_gates_pass": true,
+      "all_scalar_gates": {
+        "all_baseline_strict_records_preserved": true,
+        "no_full_or_post200_material_regression": true,
+        "target_mean_relative_rms_at_least_1percent_lower": true,
+        "target_mean_relative_rms_absolute_improvement_at_least_1e_minus6": true,
+        "target_mean_peak_nonincrease": true,
+        "overall_mean_relative_rms_nonincrease": true,
+        "overall_mean_peak_nonincrease": true
+      },
+      "strict_losses": 0,
+      "material_regressions": 0,
+      "target_means": {
+        "baseline": {
+          "relative_rms": 0.09946741175992815,
+          "peak_error": 0.01908108894713223
+        },
+        "selected": {
+          "relative_rms": 0.09829797540611128,
+          "peak_error": 0.01895199059508741
+        }
+      },
+      "overall_full_stream_means": {
+        "baseline": {
+          "relative_rms": 0.12829975538894647,
+          "peak_error": 0.32582349702715874
+        },
+        "selected": {
+          "relative_rms": 0.12825097322412768,
+          "peak_error": 0.325816641189158
+        }
+      },
+      "target_fractional_relative_rms_reduction": 0.011756979830131645,
+      "positive_delta_record_count": 56,
+      "zero_reported_latency_all77": true,
+      "signatures_sources_and_artifacts_stable_all77": true,
+      "aggregate_sha256": "930242a4449ab5436a41a5c27cdb69e0f8cd633833fa53b1ad2d63e3ee873b5a",
+      "scalar_rounding_transparency": {
+        "original_core_positive_delta_records": 46,
+        "actual_wrapper_positive_delta_records": 56,
+        "extra_records": 10,
+        "extra_RMS_delta_min": 1.734723475976807e-18,
+        "extra_RMS_delta_max": 4.440892098500626e-16,
+        "extra_peak_deltas": 0,
+        "all_original_positive_records_retained": true,
+        "all_core206_scalars_exact_to_original": true,
+        "waveforms_still_bit_exact": true,
+        "scope": "Numerical scalar-reduction roundoff; no re-scoring or gate changes. Exact low-level reduction schedule was not recorded.",
+        "private_ledger_sha256": "f1fb2b87f631b0f3f4c50af11ea35865434bab70ee230bab2cc6c611a791831e"
+      }
+    },
+    "native_fresh_format": {
+      "scope": "Actual old/new native with original physical requests and unchanged references. Existing native ABI consistency uses actual exposed continuous values; nominal-core discrepancies remain separately reported, not waived or fixed by quantization.",
+      "native_vs_exposed_bitexact_20of20": true,
+      "nominal_core_vs_frozen_bitexact_20of20": true,
+      "scalar_scopes": {
+        "actual_old_native_vs_actual_new_native": {
+          "baseline": "old_native",
+          "selected": "new_native",
+          "records": 206,
+          "material_records": 44,
+          "targets": 10,
+          "gates": {
+            "all_baseline_strict_records_preserved": true,
+            "no_full_or_post200_material_regression": true,
+            "target_mean_relative_rms_at_least_1percent_lower": true,
+            "target_mean_relative_rms_absolute_improvement_at_least_1e_minus6": true,
+            "target_mean_peak_nonincrease": true,
+            "overall_mean_relative_rms_nonincrease": true,
+            "overall_mean_peak_nonincrease": true
+          },
+          "all_seven_pass": true,
+          "strict_counts": {
+            "baseline_full": 1,
+            "selected_full": 1,
+            "baseline_windows": 28,
+            "selected_windows": 28
+          },
+          "target_means": {
+            "baseline": {
+              "relative_rms": 0.09946742281198548,
+              "peak_error": 0.01908109341748059
+            },
+            "selected": {
+              "relative_rms": 0.09829799351463434,
+              "peak_error": 0.018951996834948658
+            }
+          },
+          "target_absolute_relative_rms_improvement": 0.0011694292973511433,
+          "target_fractional_relative_rms_reduction": 0.011756907581305416,
+          "overall_full_stream_means": {
+            "baseline": {
+              "relative_rms": 0.12654607295866532,
+              "peak_error": 0.3258234990760684
+            },
+            "selected": {
+              "relative_rms": 0.12649728994202178,
+              "peak_error": 0.32581664379686115
+            }
+          },
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "positive_delta_records": 44
+        },
+        "original_baseline_nominal_core_vs_actual_new_native": {
+          "baseline": "old_nominal_core",
+          "selected": "new_native",
+          "records": 206,
+          "material_records": 44,
+          "targets": 10,
+          "gates": {
+            "all_baseline_strict_records_preserved": true,
+            "no_full_or_post200_material_regression": true,
+            "target_mean_relative_rms_at_least_1percent_lower": true,
+            "target_mean_relative_rms_absolute_improvement_at_least_1e_minus6": true,
+            "target_mean_peak_nonincrease": true,
+            "overall_mean_relative_rms_nonincrease": true,
+            "overall_mean_peak_nonincrease": true
+          },
+          "all_seven_pass": true,
+          "strict_counts": {
+            "baseline_full": 1,
+            "selected_full": 1,
+            "baseline_windows": 28,
+            "selected_windows": 28
+          },
+          "target_means": {
+            "baseline": {
+              "relative_rms": 0.09946741175992815,
+              "peak_error": 0.01908108894713223
+            },
+            "selected": {
+              "relative_rms": 0.09829799351463434,
+              "peak_error": 0.018951996834948658
+            }
+          },
+          "target_absolute_relative_rms_improvement": 0.0011694182452938184,
+          "target_fractional_relative_rms_reduction": 0.011756797775298452,
+          "overall_full_stream_means": {
+            "baseline": {
+              "relative_rms": 0.12829975538894647,
+              "peak_error": 0.32582349702715874
+            },
+            "selected": {
+              "relative_rms": 0.12649728994202178,
+              "peak_error": 0.32581664379686115
+            }
+          },
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "positive_delta_records": 86
+        }
+      },
+      "nominal_parity_failures": {
+        "old": {
+          "native_vs_exposed_core_bitexact_all10": true,
+          "nominal_core_vs_frozen_core_bitexact_all10": true,
+          "native_vs_nominal_failed_full_cases": [
+            {
+              "case": "fresh-knee03-settled-two-knees-r88200",
+              "kind": "full",
+              "label": "full",
+              "bounds": [
+                0,
+                261337
+              ],
+              "material_guard": true,
+              "relative_rms": 2.6350739992347143e-05,
+              "peak_error": 1.5012919902801514e-05,
+              "absolute_rms": 5.679976931549194e-07,
+              "reference_norm": 15.583650681676884,
+              "reference_zero_energy": false,
+              "strict": true,
+              "bitexact": false,
+              "parity_gate_1e-5": false
+            },
+            {
+              "case": "fresh-knee07-fully-soft-control-guard-r88200",
+              "kind": "full",
+              "label": "full",
+              "bounds": [
+                0,
+                277213
+              ],
+              "material_guard": true,
+              "relative_rms": 0.10904912493170103,
+              "peak_error": 0.30300556123256683,
+              "absolute_rms": 0.005622808768815051,
+              "reference_norm": 38.39307725372191,
+              "reference_zero_energy": false,
+              "strict": false,
+              "bitexact": false,
+              "parity_gate_1e-5": false
+            }
+          ],
+          "native_vs_nominal_failed_window_records": 11
+        },
+        "new": {
+          "native_vs_exposed_core_bitexact_all10": true,
+          "nominal_core_vs_frozen_core_bitexact_all10": true,
+          "native_vs_nominal_failed_full_cases": [
+            {
+              "case": "fresh-knee03-settled-two-knees-r88200",
+              "kind": "full",
+              "label": "full",
+              "bounds": [
+                0,
+                261337
+              ],
+              "material_guard": true,
+              "relative_rms": 2.6349389933348212e-05,
+              "peak_error": 1.5012919902801514e-05,
+              "absolute_rms": 5.679994707617533e-07,
+              "reference_norm": 15.584497911537676,
+              "reference_zero_energy": false,
+              "strict": true,
+              "bitexact": false,
+              "parity_gate_1e-5": false
+            },
+            {
+              "case": "fresh-knee07-fully-soft-control-guard-r88200",
+              "kind": "full",
+              "label": "full",
+              "bounds": [
+                0,
+                277213
+              ],
+              "material_guard": true,
+              "relative_rms": 0.10904912493170103,
+              "peak_error": 0.30300556123256683,
+              "absolute_rms": 0.005622808768815051,
+              "reference_norm": 38.39307725372191,
+              "reference_zero_energy": false,
+              "strict": false,
+              "bitexact": false,
+              "parity_gate_1e-5": false
+            },
+            {
+              "case": "fresh-knee09-limiting-mixed-guard-r96000",
+              "kind": "full",
+              "label": "full",
+              "bounds": [
+                0,
+                281376
+              ],
+              "material_guard": true,
+              "relative_rms": 5.21740875899902e-07,
+              "peak_error": 1.093745231628418e-05,
+              "absolute_rms": 2.677510327378225e-07,
+              "reference_norm": 384.9770278082007,
+              "reference_zero_energy": false,
+              "strict": true,
+              "bitexact": false,
+              "parity_gate_1e-5": false
+            }
+          ],
+          "native_vs_nominal_failed_window_records": 13
+        }
+      },
+      "all_pins_stable": true,
+      "source_aggregate_sha256": "2aaa4a0e0983aa4d910eb142b7432eeabaa83eb797e2c600182f67592d5a46c2",
+      "sanitized_scalar_addendum": "2026-12-16-native-format-acceptance.json"
+    },
+    "sparse_incremental_regression": {
+      "checks": 61451,
+      "old_baseline_negative_controls_fail_only_incremental_bound": true,
+      "scope": "Sparse observed training regression, not fresh acceptance or full identity."
+    },
+    "verifier_host_free": {
+      "prior_fixtures": 20,
+      "invalid_schema_cases": 25,
+      "new_mock_modes": 8,
+      "fresh_synthetic_windows": 196,
+      "independent_review_sha256": "e619208e5f1a01fcaaa6895e4167c43c7b3aff6cae2e2768f02fbdfbd49847a0"
+    }
+  },
+  "original_core_acceptance": "2026-12-16-knee-tuning-acceptance.json",
+  "original_core_acceptance_sha256": "41d3c40513c9f1bf456ef9b46b5fa0d9eb45d8ea565ae5ca275e58abf62f65f1",
+  "fresh_two_independent_checkers_exact_parity_sha256": "473d2a708ce1be1563e03a284eca7cbcf7fec8072c24ecb32e67d5ab3a802970",
+  "retained_failures": {
+    "initial_old_and_new_VST_failed_wrapper_records_per_version": 11,
+    "initial_VST_peak_error": 0.31021248549222946,
+    "initial_reports_and_binaries_preserved": true,
+    "final_VST_format_failure_resolved": true,
+    "native_nominal_parity_failures_remain_unwaived": true,
+    "Soft_reference_peak": 0.2933003306388855,
+    "Soft_FOCUS_peak": 0.9900000095367432,
+    "underlying_filter_sensitivity_unresolved": true
+  },
+  "full_sonic_identity": false,
+  "hardware_installation": false,
+  "desktop_installation": false,
+  "physical_MPC_CPU_and_project_recall_tested": false,
+  "reference_audio": "Local ignored reference captures only; no PCM/dense arrays/coefficient response tables in source or packages.",
+  "package_audit": {
+    "integrity_and_provenance_pass": true,
+    "native_nominal_parity_pass": false,
+    "native_failures_explicitly_retained": true,
+    "mpc_payload_files": 18,
+    "VST3_payload_files": 7,
+    "total_payload_files": 25,
+    "all_CRC_and_payload_hashes_match": true,
+    "original_and_extracted_VST3_codesign_deep_strict_pass": true,
+    "ARM32_and_ARM64_architectures_and_755_modes_pass": true,
+    "all16_frozen051_artifacts_and_shared_old_archives_preserved": true,
+    "shared_checkout_copies_identical": true,
+    "UI_and_notice_payloads_unchanged_from_051": 12,
+    "no_reference_media_or_extra_payloads": true,
+    "audit_sha256": "6c1376e15a9daa1bc796cdbad86435cb82ecd44bd7485b3fba9b86ff0d733f14",
+    "source_provenance_audit_sha256": "4d0b8b16609c075e9cec43513b9e2053ce956cb0e692b187a509d918d4193ac2",
+    "native_nominal_failure_counts": {
+      "old_full": 2,
+      "old_named": 9,
+      "old_full_plus_named": 11,
+      "new_full": 3,
+      "new_named": 10,
+      "new_full_plus_named": 13
+    },
+    "count_label_note": "The original private audit field named native_nominal_failed_named_windows reports the full-plus-named total13; the corrected split is explicit here. Original audit and sonic data are retained.",
+    "metadata_count_correction_sha256": "5fcaddb1807aa66537fc72c8a028803bad80d5a8a6d7b37afeef35369eaa7187"
+  }
+}

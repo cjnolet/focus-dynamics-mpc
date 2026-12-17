@@ -1,0 +1,1797 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "version": "0.5.2",
+  "title": "FOCUS Dynamics bounded Knee tuning: training and new reference acceptance",
+  "outcome": {
+    "selected_internal_weight": 0.0625,
+    "training_rule_passed": true,
+    "new_reference_acceptance_passed": true,
+    "full_sonic_identity_achieved": false,
+    "perceptual_identity_percentage_claimed": false,
+    "MPC_hardware_audio_test_or_install_performed": false,
+    "release_integration_verification": "Tracked separately in the integrating agent build record after actual source and compiled-format checks; no pending build is certified by this report."
+  },
+  "change": {
+    "description": "Apply a single globally fixed1/16 step from the existing Knee gain interpolation toward reciprocal-space interpolation only during0<smoothedKnee<1.",
+    "location": "The internal gain calculation before the existing minimumGain/clamps and float gain storage.",
+    "exact_endpoints": "At exactly0or1 use the original gain expression/arithmetic.",
+    "parameter_inventory_changed": false,
+    "audio_graph_state_root_curves_preload_or_staging_changed": false,
+    "new_algorithm_identification_claimed": false,
+    "empirical_scope": "This is bounded global empirical tuning selected on known training/regression data, not proof of the vendor mechanism."
+  },
+  "reference": {
+    "component": "IDX LIVE Intelligent Dynamics Stereo",
+    "new_acceptance_streams": 10,
+    "sample_rates_hz": [
+      44100,
+      48000,
+      88200,
+      96000
+    ],
+    "control_segments": 34,
+    "before_after_reported_latency_metadata_readings": 68,
+    "all_reported_latency_metadata_samples": 0,
+    "new_fixed_signal_delay_measurement": false,
+    "raw_original_sample_frames_retained": true,
+    "per_case_gain_time_phase_fit": false,
+    "recaptures_or_alternative_weights_queried": false
+  },
+  "chronology": [
+    "Four global weights and all training gates were frozen before scoring all163knownreferences.",
+    "The1percentand1e-6new-referenceimprovement gates were fixed before training results. The ten-stream design file was sealed AFTERtrainingselection notifications and BEFOREanynewprediction/referencecapture. It does not claim pre-training-result design blindness.",
+    "Exactlyoneindependentlyverifiedwinner and all ten new procedural inputs/twenty predictions were frozen before capture.",
+    "Alltenstreams were captured once at originalframes. Scorer implementation freezes preceded reference-array/metric inspection; the gate/design freezes preceded capture.",
+    "Two independent implementations subsequently agreed exactly on all206comparison metrics and every acceptance gate."
+  ],
+  "training": {
+    "scope": "All163existingreferences are explicitly TRAINING/regression data, never freshacceptance.",
+    "cases": 163,
+    "named_windows": 2143,
+    "fixed_weights": [
+      0.25,
+      0.125,
+      0.0625,
+      0.03125
+    ],
+    "verdicts": {
+      "quarter": {
+        "status": "REJECTED",
+        "weight": 0.25,
+        "strict_counts": {
+          "baseline_full": 20,
+          "candidate_full": 21,
+          "baseline_windows": 435,
+          "candidate_windows": 435
+        },
+        "strict_losses": 0,
+        "material_records": 5,
+        "material_cases": 3,
+        "material_kinds": {
+          "event": 3,
+          "segment": 1,
+          "cold": 1
+        },
+        "aggregate_nonincrease_gates": {
+          "all163": {
+            "relative_rms": true,
+            "peak_error": true
+          },
+          "excluding_old_outlier162": {
+            "relative_rms": true,
+            "peak_error": true
+          }
+        }
+      },
+      "eighth": {
+        "status": "REJECTED",
+        "weight": 0.125,
+        "strict_counts": {
+          "baseline_full": 20,
+          "candidate_full": 21,
+          "baseline_windows": 435,
+          "candidate_windows": 435
+        },
+        "strict_losses": 0,
+        "material_records": 2,
+        "material_cases": 2,
+        "material_kinds": {
+          "segment": 1,
+          "event": 1
+        },
+        "aggregate_nonincrease_gates": {
+          "all163": {
+            "relative_rms": true,
+            "peak_error": true
+          },
+          "excluding_old_outlier162": {
+            "relative_rms": true,
+            "peak_error": true
+          }
+        }
+      },
+      "sixteenth": {
+        "status": "ELIGIBLE_ON_TRAINING_ONLY",
+        "weight": 0.0625,
+        "strict_counts": {
+          "baseline_full": 20,
+          "candidate_full": 21,
+          "baseline_windows": 435,
+          "candidate_windows": 435
+        },
+        "strict_losses": 0,
+        "material_records": 0,
+        "material_cases": 0,
+        "material_kinds": {},
+        "aggregate_nonincrease_gates": {
+          "all163": {
+            "relative_rms": true,
+            "peak_error": true
+          },
+          "excluding_old_outlier162": {
+            "relative_rms": true,
+            "peak_error": true
+          }
+        }
+      },
+      "thirtysecond": {
+        "status": "ELIGIBLE_ON_TRAINING_ONLY",
+        "weight": 0.03125,
+        "strict_counts": {
+          "baseline_full": 20,
+          "candidate_full": 21,
+          "baseline_windows": 435,
+          "candidate_windows": 435
+        },
+        "strict_losses": 0,
+        "material_records": 0,
+        "material_cases": 0,
+        "material_kinds": {},
+        "aggregate_nonincrease_gates": {
+          "all163": {
+            "relative_rms": true,
+            "peak_error": true
+          },
+          "excluding_old_outlier162": {
+            "relative_rms": true,
+            "peak_error": true
+          }
+        }
+      }
+    },
+    "full_stream_means_all163": {
+      "baseline-0.5.1": {
+        "relative_rms": 0.19663100462784178,
+        "peak_error": 0.09216038352578546
+      },
+      "quarter": {
+        "relative_rms": 0.19543819254496236,
+        "peak_error": 0.0909821938650487
+      },
+      "eighth": {
+        "relative_rms": 0.19602048613381118,
+        "peak_error": 0.09155723154387807
+      },
+      "sixteenth": {
+        "relative_rms": 0.1963229922564212,
+        "peak_error": 0.09185434166596378
+      },
+      "thirtysecond": {
+        "relative_rms": 0.1964748645995733,
+        "peak_error": 0.09200547328233202
+      }
+    },
+    "full_stream_means162_excluding_old_unchangedSoft_outlier": {
+      "baseline-0.5.1": {
+        "relative_rms": 0.18564500940411882,
+        "peak_error": 0.08565792855361211
+      },
+      "quarter": {
+        "relative_rms": 0.18444483428369074,
+        "peak_error": 0.0844724661171918
+      },
+      "eighth": {
+        "relative_rms": 0.18503072227740902,
+        "peak_error": 0.08505105341132257
+      },
+      "sixteenth": {
+        "relative_rms": 0.18533509572176352,
+        "peak_error": 0.08534999754650757
+      },
+      "thirtysecond": {
+        "relative_rms": 0.18548790554851532,
+        "peak_error": 0.08550206207408798
+      }
+    },
+    "eligible_weights": [
+      0.0625,
+      0.03125
+    ],
+    "selection": "LowestmeanfullrelativeRMSacross162excludingtheoldunchangedSoftoutlier, thenlowestmeanfullpeakacrossall163; complete tieunresolved. Mandatorystrict, individual andall+162mean gates first.",
+    "selected_weight": 0.0625,
+    "fullySoft_streams_bit_exact_to_baseline_for_all_four_weights": 37,
+    "old_excluded_outlier_bit_exact_for_all_weights": true,
+    "baseline_full_strict_passes": 20,
+    "selected_full_strict_passes": 21,
+    "baseline_and_selected_named_window_strict_passes": 435,
+    "selected_strict_losses": 0,
+    "selected_material_regressions": 0
+  },
+  "new_reference_acceptance": {
+    "scope": "Ten newly captured procedural signals, distinct seeds/frequencies/controls/onsets, with six targetstreams and four guards.",
+    "streams": 10,
+    "ordinary_windows": 186,
+    "target_windows": 10,
+    "total_named_windows": 196,
+    "full_plus_named_comparisons": 206,
+    "material_guard_comparisons": 44,
+    "target_window_weights": "Exactlytenpredeclaredwindows,equalweight.",
+    "full_stream_weights": "Alltenfullstreams,equalweight.",
+    "frozen_gates": {
+      "strict": "Everybaselinefull/segment/event/cold/late/targetpass requiresrelativeRMS<=1e-4ANDpeak<=1e-4afterchange.",
+      "individual": "Everyfulland everyonset/controlpost200mswindow: delta<=max(.001,.05*baseline)+numericSlack;RMS1e-10,peak1e-8.",
+      "target": "MeantargetrelativeRMSatleast1percentlowerANDabsolute reduction>=1e-6;targetmeanpeaknotincrease beyond1e-8.",
+      "overall": "MeanfullrelativeRMSnotincreasebeyond1e-10andmeanfullpeaknotincreasebeyond1e-8.",
+      "failure": "Rejectselectedmodel;noalternativelambda,case/window/weightchanges,outputgainfit,timealignmentorretuneusingthesenewreferences."
+    },
+    "all_gates": {
+      "all_arrays_finite": true,
+      "raw_reference_arrays_equal_unaligned_host_f32": true,
+      "all_68_reference_latency_metadata_zero": true,
+      "fullySoft07_and_bypass08_preflight_preserved": true,
+      "all_baseline_strict_records_preserved": true,
+      "no_full_or_post200_material_regression": true,
+      "target_mean_relative_rms_at_least_1percent_lower": true,
+      "target_mean_relative_rms_absolute_improvement_at_least_1e_minus6": true,
+      "target_mean_peak_nonincrease": true,
+      "overall_mean_relative_rms_nonincrease": true,
+      "overall_mean_peak_nonincrease": true
+    },
+    "target_means": {
+      "baseline": {
+        "relative_rms": 0.09946741175992815,
+        "peak_error": 0.01908108894713223
+      },
+      "selected": {
+        "relative_rms": 0.09829797540611128,
+        "peak_error": 0.01895199059508741
+      }
+    },
+    "target_absolute_relative_RMS_error_reduction": 0.0011694363538168745,
+    "target_relative_reduction_in_mean_relative_RMS_error": 0.011756979830131645,
+    "target_relative_reduction_percent": 1.1756979830131644,
+    "overall_full_stream_means": {
+      "baseline": {
+        "relative_rms": 0.12829975538894647,
+        "peak_error": 0.32582349702715874
+      },
+      "selected": {
+        "relative_rms": 0.12825097322412754,
+        "peak_error": 0.325816641189158
+      }
+    },
+    "overall_relative_reduction_in_mean_relative_RMS_error": 0.00038022024805151164,
+    "overall_relative_reduction_percent": 0.03802202480515116,
+    "strict_counts": {
+      "baseline_full": 1,
+      "selected_full": 1,
+      "baseline_windows": 28,
+      "selected_windows": 28
+    },
+    "strict_losses": 0,
+    "material_regressions": 0,
+    "fullySoft07_baseline_selected_bit_exact": true,
+    "fullyBypassed08_baseline_selected_bit_exact_and_equal_input": true,
+    "full_stream_metrics": [
+      {
+        "case": "fresh-knee01-cold-weak-hard-r44100",
+        "rate": 44100,
+        "reference_peak": 0.038206797093153,
+        "baseline": {
+          "relative_rms": 0.001158661793442045,
+          "peak_error": 0.00015324167907238007,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.0010860774260992208,
+          "peak_error": 0.00014364346861839294,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "rate": 48000,
+        "reference_peak": 0.1187475323677063,
+        "baseline": {
+          "relative_rms": 0.1697036881330186,
+          "peak_error": 0.03814574331045151,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.16971380077858061,
+          "peak_error": 0.0380980484187603,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee03-settled-two-knees-r88200",
+        "rate": 88200,
+        "reference_peak": 0.12901031970977783,
+        "baseline": {
+          "relative_rms": 0.05099381455714923,
+          "peak_error": 0.01384984701871872,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.05085263070713229,
+          "peak_error": 0.01384984701871872,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "rate": 96000,
+        "reference_peak": 0.21173825860023499,
+        "baseline": {
+          "relative_rms": 0.12731645062231198,
+          "peak_error": 0.054199375212192535,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.1272534416009099,
+          "peak_error": 0.05421523004770279,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "rate": 44100,
+        "reference_peak": 0.2944582402706146,
+        "baseline": {
+          "relative_rms": 0.17495874120517138,
+          "peak_error": 0.11094751954078674,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.17497887268718526,
+          "peak_error": 0.11092039942741394,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "rate": 48000,
+        "reference_peak": 0.17056408524513245,
+        "baseline": {
+          "relative_rms": 0.047612957072915,
+          "peak_error": 0.00972883403301239,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.04754109035383906,
+          "peak_error": 0.00972883403301239,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee07-fully-soft-control-guard-r88200",
+        "rate": 88200,
+        "reference_peak": 0.2933003306388855,
+        "baseline": {
+          "relative_rms": 0.3905920260596276,
+          "peak_error": 1.0118980426341295,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.3905920260596276,
+          "peak_error": 1.0118980426341295,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee08-fully-bypassed-guard-r48000",
+        "rate": 48000,
+        "reference_peak": 0.30442187190055847,
+        "baseline": {
+          "relative_rms": 2.6847582330031497e-07,
+          "peak_error": 5.364418029785156e-07,
+          "strict": true
+        },
+        "selected": {
+          "relative_rms": 2.6847582330031497e-07,
+          "peak_error": 5.364418029785156e-07,
+          "strict": true
+        }
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "rate": 96000,
+        "reference_peak": 0.9900000095367432,
+        "baseline": {
+          "relative_rms": 0.26058577477336126,
+          "peak_error": 1.9800000190734863,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.2605713187715205,
+          "peak_error": 1.9800000190734863,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "rate": 44100,
+        "reference_peak": 0.378616064786911,
+        "baseline": {
+          "relative_rms": 0.06007517119664419,
+          "peak_error": 0.039311811327934265,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.05992020538055757,
+          "peak_error": 0.039311811327934265,
+          "strict": false
+        }
+      }
+    ],
+    "target_window_metrics": [
+      {
+        "case": "fresh-knee01-cold-weak-hard-r44100",
+        "label": "cold-Hard120ms",
+        "bounds": [
+          311,
+          5603
+        ],
+        "baseline": {
+          "relative_rms": 0.003788037235111953,
+          "peak_error": 0.00015324167907238007,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.003550734509775713,
+          "peak_error": 0.00014364346861839294,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "label": "cold-Hard160ms",
+        "bounds": [
+          83,
+          7763
+        ],
+        "baseline": {
+          "relative_rms": 0.2565348269403753,
+          "peak_error": 0.03814574331045151,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.25660276719336594,
+          "peak_error": 0.0380980484187603,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee03-settled-two-knees-r88200",
+        "label": "Soft-to-Hard100ms",
+        "bounds": [
+          100283,
+          109103
+        ],
+        "baseline": {
+          "relative_rms": 0.05010930049989336,
+          "peak_error": 0.005120374262332916,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.04770577104178665,
+          "peak_error": 0.005029488354921341,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee03-settled-two-knees-r88200",
+        "label": "Hard-to-Soft100ms",
+        "bounds": [
+          182662,
+          191482
+        ],
+        "baseline": {
+          "relative_rms": 0.05166635190937393,
+          "peak_error": 0.002764945849776268,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.049235340947410076,
+          "peak_error": 0.0025856532156467438,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "label": "Hard-to-Soft160ms",
+        "bounds": [
+          94368,
+          109728
+        ],
+        "baseline": {
+          "relative_rms": 0.16365569544381575,
+          "peak_error": 0.016668524593114853,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.16301368726789986,
+          "peak_error": 0.016096360981464386,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "label": "Soft-to-Hard160ms",
+        "bounds": [
+          177312,
+          192672
+        ],
+        "baseline": {
+          "relative_rms": 0.029327649738462275,
+          "peak_error": 0.004811011720448732,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.028216403690341604,
+          "peak_error": 0.004655263852328062,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "label": "cold-auto-Hard120ms",
+        "bounds": [
+          909,
+          6201
+        ],
+        "baseline": {
+          "relative_rms": 0.32339519677294004,
+          "peak_error": 0.11094751954078674,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.3234795434186091,
+          "peak_error": 0.11092039942741394,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "label": "early-Soft-to-Hard100ms",
+        "bounds": [
+          4097,
+          8897
+        ],
+        "baseline": {
+          "relative_rms": 0.041197906673573495,
+          "peak_error": 0.0049097612500190735,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.038785627375156395,
+          "peak_error": 0.004780236631631851,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "label": "early-Hard-to-Soft100ms",
+        "bounds": [
+          17423,
+          22223
+        ],
+        "baseline": {
+          "relative_rms": 0.042122742775886825,
+          "peak_error": 0.003997378051280975,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.04114875603409036,
+          "peak_error": 0.0039980486035346985,
+          "strict": false
+        }
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "label": "later-Soft-to-Hard100ms",
+        "bounds": [
+          65071,
+          69871
+        ],
+        "baseline": {
+          "relative_rms": 0.03287640960984868,
+          "peak_error": 0.003292389214038849,
+          "strict": false
+        },
+        "selected": {
+          "relative_rms": 0.031241122582677135,
+          "peak_error": 0.0032127629965543747,
+          "strict": false
+        }
+      }
+    ]
+  },
+  "allowed_metric_increases": {
+    "note": "Passing the bounded gates does not imply everycase/metric improves. Every positive delta, including tiny ones, is retained.",
+    "positive_delta_records": 46,
+    "total_records": 206,
+    "full_stream_records_with_any_positive_delta": 3,
+    "positive_delta_kinds": {
+      "full": 3,
+      "segment": 11,
+      "cold": 11,
+      "target": 3,
+      "late": 2,
+      "event": 16
+    },
+    "all_fullstream_positive_delta_records": [
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          134256
+        ],
+        "baseline": {
+          "relative_rms": 0.1697036881330186,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.16971380077858061,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 1.0112645562027067e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          262944
+        ],
+        "baseline": {
+          "relative_rms": 0.12731645062231198,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.1272534416009099,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -6.300902140207731e-05,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          133050
+        ],
+        "baseline": {
+          "relative_rms": 0.17495874120517138,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.17497887268718526,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 2.013148201387982e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": true
+      }
+    ],
+    "maximum_local_relative_RMS_increase": 0.0006042617930513694,
+    "maximum_local_peak_error_increase": 0.000131992157548666,
+    "all_positive_delta_records": [
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          134256
+        ],
+        "baseline": {
+          "relative_rms": 0.1697036881330186,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.16971380077858061,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 1.0112645562027067e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "segment",
+        "label": "segment-0",
+        "bounds": [
+          0,
+          134256
+        ],
+        "baseline": {
+          "relative_rms": 0.1697036881330186,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.16971380077858061,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 1.0112645562027067e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "cold",
+        "label": "onset-post200ms",
+        "bounds": [
+          83,
+          9683
+        ],
+        "baseline": {
+          "relative_rms": 0.2505797408013478,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.25064556455119846,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 6.582374985064643e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "cold",
+        "label": "frame0-first100ms",
+        "bounds": [
+          0,
+          4800
+        ],
+        "baseline": {
+          "relative_rms": 0.26331582798675635,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.2633870258836435,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 7.119789688714295e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "cold",
+        "label": "frame0-first200ms",
+        "bounds": [
+          0,
+          9600
+        ],
+        "baseline": {
+          "relative_rms": 0.2510282901373942,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.25109423850648765,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 6.594836909346036e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee02-cold-active-hard-r48000",
+        "kind": "target",
+        "label": "cold-Hard160ms",
+        "bounds": [
+          83,
+          7763
+        ],
+        "baseline": {
+          "relative_rms": 0.2565348269403753,
+          "peak_error": 0.03814574331045151
+        },
+        "selected": {
+          "relative_rms": 0.25660276719336594,
+          "peak_error": 0.0380980484187603
+        },
+        "deltas": {
+          "relative_rms": 6.794025299061701e-05,
+          "peak_error": -4.7694891691207886e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee03-settled-two-knees-r88200",
+        "kind": "late",
+        "label": "last250ms",
+        "bounds": [
+          239287,
+          261337
+        ],
+        "baseline": {
+          "relative_rms": 0.037627251427654065,
+          "peak_error": 0.002933170646429062
+        },
+        "selected": {
+          "relative_rms": 0.03762725142780511,
+          "peak_error": 0.002933170646429062
+        },
+        "deltas": {
+          "relative_rms": 1.5104584250025255e-13,
+          "peak_error": 0.0
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          262944
+        ],
+        "baseline": {
+          "relative_rms": 0.12731645062231198,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.1272534416009099,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -6.300902140207731e-05,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "segment",
+        "label": "segment-0",
+        "bounds": [
+          0,
+          94368
+        ],
+        "baseline": {
+          "relative_rms": 0.1413250759554091,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.14131776307160573,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -7.312883803373138e-06,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "segment",
+        "label": "segment-2",
+        "bounds": [
+          177312,
+          262944
+        ],
+        "baseline": {
+          "relative_rms": 0.0948355359331135,
+          "peak_error": 0.019162941724061966
+        },
+        "selected": {
+          "relative_rms": 0.09481400835776603,
+          "peak_error": 0.019162986427545547
+        },
+        "deltas": {
+          "relative_rms": -2.1527575347471406e-05,
+          "peak_error": 4.470348358154297e-08
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "cold",
+        "label": "onset-post200ms",
+        "bounds": [
+          1241,
+          20441
+        ],
+        "baseline": {
+          "relative_rms": 0.19452449211431097,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.1945109563755403,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -1.3535738770664718e-05,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "event",
+        "label": "control-1-post5ms",
+        "bounds": [
+          177312,
+          177792
+        ],
+        "baseline": {
+          "relative_rms": 0.08869334556204712,
+          "peak_error": 0.004140175879001617
+        },
+        "selected": {
+          "relative_rms": 0.0892976073550985,
+          "peak_error": 0.004272168036550283
+        },
+        "deltas": {
+          "relative_rms": 0.0006042617930513694,
+          "peak_error": 0.000131992157548666
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "cold",
+        "label": "frame0-first100ms",
+        "bounds": [
+          0,
+          9600
+        ],
+        "baseline": {
+          "relative_rms": 0.21679409325496293,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.21678027227351404,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -1.38209814488921e-05,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee04-fast-knees-r96000",
+        "kind": "cold",
+        "label": "frame0-first200ms",
+        "bounds": [
+          0,
+          19200
+        ],
+        "baseline": {
+          "relative_rms": 0.19501771796178985,
+          "peak_error": 0.054199375212192535
+        },
+        "selected": {
+          "relative_rms": 0.19500401641694154,
+          "peak_error": 0.05421523004770279
+        },
+        "deltas": {
+          "relative_rms": -1.370154484831021e-05,
+          "peak_error": 1.5854835510253906e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "full",
+        "label": "full",
+        "bounds": [
+          0,
+          133050
+        ],
+        "baseline": {
+          "relative_rms": 0.17495874120517138,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.17497887268718526,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 2.013148201387982e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "segment",
+        "label": "segment-0",
+        "bounds": [
+          0,
+          57727
+        ],
+        "baseline": {
+          "relative_rms": 0.21225577406616603,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.21228529107692667,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 2.9517010760649054e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "segment",
+        "label": "segment-1",
+        "bounds": [
+          57727,
+          98387
+        ],
+        "baseline": {
+          "relative_rms": 0.11970274563519497,
+          "peak_error": 0.022444680333137512
+        },
+        "selected": {
+          "relative_rms": 0.11971429533265146,
+          "peak_error": 0.022377364337444305
+        },
+        "deltas": {
+          "relative_rms": 1.1549697456494923e-05,
+          "peak_error": -6.731599569320679e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "cold",
+        "label": "onset-post200ms",
+        "bounds": [
+          909,
+          9729
+        ],
+        "baseline": {
+          "relative_rms": 0.311684981422341,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.31176590397221154,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 8.092254987052128e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "event",
+        "label": "control-0-post20ms",
+        "bounds": [
+          57727,
+          58609
+        ],
+        "baseline": {
+          "relative_rms": 0.058682824946167084,
+          "peak_error": 0.010659195482730865
+        },
+        "selected": {
+          "relative_rms": 0.058048449346729494,
+          "peak_error": 0.010709859430789948
+        },
+        "deltas": {
+          "relative_rms": -0.0006343755994375894,
+          "peak_error": 5.066394805908203e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "event",
+        "label": "control-0-post200ms",
+        "bounds": [
+          57727,
+          66547
+        ],
+        "baseline": {
+          "relative_rms": 0.12214605948772242,
+          "peak_error": 0.022444680333137512
+        },
+        "selected": {
+          "relative_rms": 0.12219205238950666,
+          "peak_error": 0.022377364337444305
+        },
+        "deltas": {
+          "relative_rms": 4.5992901784239204e-05,
+          "peak_error": -6.731599569320679e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "cold",
+        "label": "frame0-first100ms",
+        "bounds": [
+          0,
+          4410
+        ],
+        "baseline": {
+          "relative_rms": 0.33449220815525005,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.3345798457060347,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 8.76375507846694e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "cold",
+        "label": "frame0-first200ms",
+        "bounds": [
+          0,
+          8820
+        ],
+        "baseline": {
+          "relative_rms": 0.3140555682735584,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.3141372575366782,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 8.168926311979963e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "late",
+        "label": "last250ms",
+        "bounds": [
+          122025,
+          133050
+        ],
+        "baseline": {
+          "relative_rms": 0.1277346622471171,
+          "peak_error": 0.026483818888664246
+        },
+        "selected": {
+          "relative_rms": 0.12773466224712476,
+          "peak_error": 0.026483818888664246
+        },
+        "deltas": {
+          "relative_rms": 7.66053886991358e-15,
+          "peak_error": 0.0
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee05-cold-auto-bell-r44100",
+        "kind": "target",
+        "label": "cold-auto-Hard120ms",
+        "bounds": [
+          909,
+          6201
+        ],
+        "baseline": {
+          "relative_rms": 0.32339519677294004,
+          "peak_error": 0.11094751954078674
+        },
+        "selected": {
+          "relative_rms": 0.3234795434186091,
+          "peak_error": 0.11092039942741394
+        },
+        "deltas": {
+          "relative_rms": 8.434664566903116e-05,
+          "peak_error": -2.7120113372802734e-05
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "segment",
+        "label": "segment-1",
+        "bounds": [
+          4097,
+          17423
+        ],
+        "baseline": {
+          "relative_rms": 0.0562090594949529,
+          "peak_error": 0.009195774793624878
+        },
+        "selected": {
+          "relative_rms": 0.05596954812003648,
+          "peak_error": 0.009196192026138306
+        },
+        "deltas": {
+          "relative_rms": -0.00023951137491641517,
+          "peak_error": 4.172325134277344e-07
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "segment",
+        "label": "segment-2",
+        "bounds": [
+          17423,
+          65071
+        ],
+        "baseline": {
+          "relative_rms": 0.036353039835770644,
+          "peak_error": 0.004271857440471649
+        },
+        "selected": {
+          "relative_rms": 0.03624211387436665,
+          "peak_error": 0.004273854196071625
+        },
+        "deltas": {
+          "relative_rms": -0.00011092596140399591,
+          "peak_error": 1.996755599975586e-06
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "event",
+        "label": "control-0-post200ms",
+        "bounds": [
+          4097,
+          13697
+        ],
+        "baseline": {
+          "relative_rms": 0.059291231013597435,
+          "peak_error": 0.009195774793624878
+        },
+        "selected": {
+          "relative_rms": 0.05902609797976396,
+          "peak_error": 0.009196192026138306
+        },
+        "deltas": {
+          "relative_rms": -0.0002651330338334784,
+          "peak_error": 4.172325134277344e-07
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "event",
+        "label": "control-1-post200ms",
+        "bounds": [
+          17423,
+          27023
+        ],
+        "baseline": {
+          "relative_rms": 0.0408306688303262,
+          "peak_error": 0.004271857440471649
+        },
+        "selected": {
+          "relative_rms": 0.040366111496489145,
+          "peak_error": 0.004273854196071625
+        },
+        "deltas": {
+          "relative_rms": -0.0004645573338370526,
+          "peak_error": 1.996755599975586e-06
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "event",
+        "label": "control-2-post200ms",
+        "bounds": [
+          65071,
+          74671
+        ],
+        "baseline": {
+          "relative_rms": 0.04675830326693405,
+          "peak_error": 0.006031259894371033
+        },
+        "selected": {
+          "relative_rms": 0.04657961266361737,
+          "peak_error": 0.006031528115272522
+        },
+        "deltas": {
+          "relative_rms": -0.00017869060331668352,
+          "peak_error": 2.682209014892578e-07
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee06-early-repeated-knees-r48000",
+        "kind": "target",
+        "label": "early-Hard-to-Soft100ms",
+        "bounds": [
+          17423,
+          22223
+        ],
+        "baseline": {
+          "relative_rms": 0.042122742775886825,
+          "peak_error": 0.003997378051280975
+        },
+        "selected": {
+          "relative_rms": 0.04114875603409036,
+          "peak_error": 0.0039980486035346985
+        },
+        "deltas": {
+          "relative_rms": -0.0009739867417964676,
+          "peak_error": 6.705522537231445e-07
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "segment",
+        "label": "segment-1",
+        "bounds": [
+          16608,
+          69024
+        ],
+        "baseline": {
+          "relative_rms": 0.23468112539045466,
+          "peak_error": 1.2451646327972412
+        },
+        "selected": {
+          "relative_rms": 0.23468113604087434,
+          "peak_error": 1.2451646327972412
+        },
+        "deltas": {
+          "relative_rms": 1.0650419685065415e-08,
+          "peak_error": 0.0
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "segment",
+        "label": "segment-4",
+        "bounds": [
+          184992,
+          231648
+        ],
+        "baseline": {
+          "relative_rms": 0.25867551828390895,
+          "peak_error": 0.891542062163353
+        },
+        "selected": {
+          "relative_rms": 0.25871060780567406,
+          "peak_error": 0.8915420472621918
+        },
+        "deltas": {
+          "relative_rms": 3.508952176511926e-05,
+          "peak_error": -1.4901161193847656e-08
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "cold",
+        "label": "onset-post200ms",
+        "bounds": [
+          0,
+          19200
+        ],
+        "baseline": {
+          "relative_rms": 0.19414781120253757,
+          "peak_error": 0.8421057984232903
+        },
+        "selected": {
+          "relative_rms": 0.19414273934024662,
+          "peak_error": 0.8421061560511589
+        },
+        "deltas": {
+          "relative_rms": -5.071862290956242e-06,
+          "peak_error": 3.5762786865234375e-07
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "event",
+        "label": "control-0-post5ms",
+        "bounds": [
+          16608,
+          17088
+        ],
+        "baseline": {
+          "relative_rms": 0.023569651999862246,
+          "peak_error": 0.12909281253814697
+        },
+        "selected": {
+          "relative_rms": 0.023569846122333395,
+          "peak_error": 0.12909328937530518
+        },
+        "deltas": {
+          "relative_rms": 1.9412247114977688e-07,
+          "peak_error": 4.76837158203125e-07
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "event",
+        "label": "control-0-post20ms",
+        "bounds": [
+          16608,
+          18528
+        ],
+        "baseline": {
+          "relative_rms": 0.2929153635118563,
+          "peak_error": 0.8421057984232903
+        },
+        "selected": {
+          "relative_rms": 0.2929154192771763,
+          "peak_error": 0.8421061560511589
+        },
+        "deltas": {
+          "relative_rms": 5.5765319972866934e-08,
+          "peak_error": 3.5762786865234375e-07
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "event",
+        "label": "control-0-post200ms",
+        "bounds": [
+          16608,
+          35808
+        ],
+        "baseline": {
+          "relative_rms": 0.23243926979185425,
+          "peak_error": 1.2256892621517181
+        },
+        "selected": {
+          "relative_rms": 0.23243929840806984,
+          "peak_error": 1.2256895303726196
+        },
+        "deltas": {
+          "relative_rms": 2.861621559158145e-08,
+          "peak_error": 2.682209014892578e-07
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "event",
+        "label": "control-3-post20ms",
+        "bounds": [
+          184992,
+          186912
+        ],
+        "baseline": {
+          "relative_rms": 0.31598172114778766,
+          "peak_error": 0.46948614716529846
+        },
+        "selected": {
+          "relative_rms": 0.3162314591099302,
+          "peak_error": 0.4693203270435333
+        },
+        "deltas": {
+          "relative_rms": 0.00024973796214255994,
+          "peak_error": -0.00016582012176513672
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "event",
+        "label": "control-3-post200ms",
+        "bounds": [
+          184992,
+          204192
+        ],
+        "baseline": {
+          "relative_rms": 0.26233314092735593,
+          "peak_error": 0.8871276676654816
+        },
+        "selected": {
+          "relative_rms": 0.2624089014168749,
+          "peak_error": 0.8871198371052742
+        },
+        "deltas": {
+          "relative_rms": 7.57604895189612e-05,
+          "peak_error": -7.830560207366943e-06
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "kind": "cold",
+        "label": "frame0-first200ms",
+        "bounds": [
+          0,
+          19200
+        ],
+        "baseline": {
+          "relative_rms": 0.19414781120253757,
+          "peak_error": 0.8421057984232903
+        },
+        "selected": {
+          "relative_rms": 0.19414273934024662,
+          "peak_error": 0.8421061560511589
+        },
+        "deltas": {
+          "relative_rms": -5.071862290956242e-06,
+          "peak_error": 3.5762786865234375e-07
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "segment",
+        "label": "segment-1",
+        "bounds": [
+          32369,
+          62137
+        ],
+        "baseline": {
+          "relative_rms": 0.10087220324256332,
+          "peak_error": 0.035148561000823975
+        },
+        "selected": {
+          "relative_rms": 0.1008536776144652,
+          "peak_error": 0.03514963388442993
+        },
+        "deltas": {
+          "relative_rms": -1.8525628098120528e-05,
+          "peak_error": 1.0728836059570312e-06
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "segment",
+        "label": "segment-3",
+        "bounds": [
+          80130,
+          97858
+        ],
+        "baseline": {
+          "relative_rms": 0.007590257260209534,
+          "peak_error": 0.006292115896940231
+        },
+        "selected": {
+          "relative_rms": 0.007632309515190942,
+          "peak_error": 0.00629202276468277
+        },
+        "deltas": {
+          "relative_rms": 4.205225498140827e-05,
+          "peak_error": -9.313225746154785e-08
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "event",
+        "label": "control-0-post200ms",
+        "bounds": [
+          32369,
+          41189
+        ],
+        "baseline": {
+          "relative_rms": 0.09906033414928608,
+          "peak_error": 0.026566937565803528
+        },
+        "selected": {
+          "relative_rms": 0.09899084505494736,
+          "peak_error": 0.02658134698867798
+        },
+        "deltas": {
+          "relative_rms": -6.94890943387233e-05,
+          "peak_error": 1.4409422874450684e-05
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "event",
+        "label": "control-2-post5ms",
+        "bounds": [
+          80130,
+          80350
+        ],
+        "baseline": {
+          "relative_rms": 0.06160264633285905,
+          "peak_error": 0.006292115896940231
+        },
+        "selected": {
+          "relative_rms": 0.06167440945777915,
+          "peak_error": 0.00629202276468277
+        },
+        "deltas": {
+          "relative_rms": 7.176312492009757e-05,
+          "peak_error": -9.313225746154785e-08
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "event",
+        "label": "control-2-post20ms",
+        "bounds": [
+          80130,
+          81012
+        ],
+        "baseline": {
+          "relative_rms": 0.07501377548597121,
+          "peak_error": 0.006292115896940231
+        },
+        "selected": {
+          "relative_rms": 0.07548227191195515,
+          "peak_error": 0.00629202276468277
+        },
+        "deltas": {
+          "relative_rms": 0.00046849642598394137,
+          "peak_error": -9.313225746154785e-08
+        },
+        "material_guard": false
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "event",
+        "label": "control-2-post200ms",
+        "bounds": [
+          80130,
+          88950
+        ],
+        "baseline": {
+          "relative_rms": 0.023447668591690726,
+          "peak_error": 0.006292115896940231
+        },
+        "selected": {
+          "relative_rms": 0.023577575563817534,
+          "peak_error": 0.00629202276468277
+        },
+        "deltas": {
+          "relative_rms": 0.00012990697212680868,
+          "peak_error": -9.313225746154785e-08
+        },
+        "material_guard": true
+      },
+      {
+        "case": "fresh-knee10-silent-preroll-mixed-guard-r44100",
+        "kind": "event",
+        "label": "control-3-post5ms",
+        "bounds": [
+          97858,
+          98078
+        ],
+        "baseline": {
+          "relative_rms": 0.07102350035986715,
+          "peak_error": 0.02398662269115448
+        },
+        "selected": {
+          "relative_rms": 0.07102350055054295,
+          "peak_error": 0.02398662269115448
+        },
+        "deltas": {
+          "relative_rms": 1.9067579459797201e-10,
+          "peak_error": 0.0
+        },
+        "material_guard": false
+      }
+    ]
+  },
+  "remaining_mismatches": {
+    "fullySoft07": {
+      "description": "The selected and baseline outputs arebitidentical, but retain a large existing discrepancy againstIDX. No rescaling/exclusion was applied.",
+      "baseline_and_selected_output_peak": 0.9900000095367432,
+      "reference_output_peak": 0.2933003306388855,
+      "baseline_full_metrics": {
+        "relative_rms": 0.3905920260596276,
+        "peak_error": 1.0118980426341295,
+        "absolute_rms": 0.01897268758684592,
+        "reference_norm": 36.1682317497137,
+        "reference_zero_energy": false,
+        "strict": false
+      },
+      "selected_full_metrics": {
+        "relative_rms": 0.3905920260596276,
+        "peak_error": 1.0118980426341295,
+        "absolute_rms": 0.01897268758684592,
+        "reference_norm": 36.1682317497137,
+        "reference_zero_energy": false,
+        "strict": false
+      }
+    },
+    "limiting09": {
+      "intentional_limiting_retained": true,
+      "reference_sample_values_at_or_beyond_point989999": 90573
+    },
+    "interpretation": "Residual measurements quantify waveform errors on specifiedsignals. The1.1757percenttargetimprovement is a reduction of measured residual, not a percentage of perceptual similarity or overallalgorithmidentity."
+  },
+  "rejected_hypotheses_retained": {
+    "initial_Hard_preload": {
+      "material_records": 72,
+      "cases": 27
+    },
+    "full_denominator_Knee_law": {
+      "material_records": 55,
+      "cases": 21
+    },
+    "canonical_bank_base_pre": {
+      "material_records": 627,
+      "cases": 84
+    },
+    "canonical_bank_base_post": {
+      "material_records": 600,
+      "cases": 82
+    },
+    "bounded_weight_quarter": {
+      "material_records": 5,
+      "cases": 3
+    },
+    "bounded_weight_eighth": {
+      "material_records": 2,
+      "cases": 2
+    },
+    "earlier_rejected_models": "Earlier exact-unity/residual, Speed, independentPriority/Tilt and endpointTilt failures remain documented and rejected. Narrowendpoint/firstSIDE/kernel agreements never override fullregressionfailures."
+  },
+  "engineering_scope": {
+    "private_sparse_training_regression": "Sixfixedreferenceanchors withproceduralNyquistinput pass afrozen3percentraw-errornormreduction. SelectedRelease+ASan/UBSanpass; originalnegativecontrols failonlythatimprovementcontract. This is TRAININGregression, separatefromnewacceptance.",
+    "source_and_compiled_format_verification": "Separatebuildrecord to be appended after actual integratingchecks.",
+    "MPC_device_audio_CPU_and_saved_project_validation": "Not performed by this referenceacceptance; no hardwareinstallation is claimed."
+  },
+  "privacy": "No referencePCM,waveformarrays,denseimpulseresponses,vendorbinariesor localfilesystempaths areincluded. Originalprivateevidence isretained locally.",
+  "evidence_report_sha256": {
+    "training_grid": "e599da1721d71809c239d3d19f313f1aaca66de03b10b953c0912853252e8cfb",
+    "training_independent_review": "e84e00ceb7bb17f4afb4d46c721b7b0243c70e2fc58fd23b623c5b2633f9f649",
+    "selected_model": "5da79d33d5a5e49b93842601a403c4284757cd76c2ad978cb5c4114c350a4ec9",
+    "acceptance_design": "596e5faa04cc08936f04f2f502bf0244964f2527646a8872af5f693e4a9c5204",
+    "acceptance_preflight": "381763e3c6fce70439c96bedc008dc0c63510ba0fd0dfe1324769d23c9eb5d98",
+    "fixture_prediction_freeze": "dcf298e5f498b233a601b33616f528d3af16b044efb41ce3822f08850817c100",
+    "capture_freeze": "aae6f2c6b82238d6ccfbca698d538df68e070f5fd5322b31ecfc2b0ab3d941eb",
+    "capture_run": "99883b786e38fd2cba18ea8ea2287bf437749f43ec14a561b7cc5a08fcfc8a5b",
+    "host_report": "36c804723229d1ecda99f537ff6225557ad0fb1d57c8c8d9f3e6c06ab053606f",
+    "independent_scorer_freeze": "6d2f70b3c9b11f6cc91e17fe71645b7832e72f5e4903fb96ab8f651adadebc6a",
+    "independent_acceptance_score": "ea7ab2caf0c5723d0b05d81c848480a76f22640e2412496b95aba15675d00305",
+    "all_positive_deltas": "a82cc040dae0574ae8e7d1dda0c21041a10c33538e8f62e2064648fba818139d",
+    "second_independent_checker": "3bf3b1d0b38e59fd9043ab7aef4cb4fcbb8a10beb3c2605e884b7f3ba873ea8f",
+    "two_checker_exact_parity": "473d2a708ce1be1563e03a284eca7cbcf7fec8072c24ecb32e67d5ab3a802970",
+    "sparse_regression_independent_review": "dbb3cf6ed797d2e1c9c124225923e9c63467d3fd6ebb2c7fa3aad679e8453ee7"
+  }
+}

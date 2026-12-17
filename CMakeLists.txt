@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 0.5.1 LANGUAGES CXX)
+project(focus_dynamics VERSION 0.5.2 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
@@ -16,6 +16,9 @@ add_test(NAME focus_live_controls_test COMMAND focus_live_controls_test)
 add_executable(focus_live_audio_endpoints_test tests/live_audio_endpoints_observed.cpp)
 target_link_libraries(focus_live_audio_endpoints_test PRIVATE focus)
 add_test(NAME focus_live_audio_endpoints_test COMMAND focus_live_audio_endpoints_test)
+add_executable(focus_live_knee_transition_test tests/live_knee_transition_observed.cpp)
+target_link_libraries(focus_live_knee_transition_test PRIVATE focus)
+add_test(NAME focus_live_knee_transition_test COMMAND focus_live_knee_transition_test)
 
 # The archived Standard goldens encode a different engine and latency model.
 # Opt in only with a separately frozen Standard include directory; never bind

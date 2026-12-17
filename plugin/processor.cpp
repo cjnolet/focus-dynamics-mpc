@@ -10,6 +10,27 @@ State::ParameterLayout layout() {
                           float step, float initial, const char* unit, float centre = 0.f) {
         juce::NormalisableRange<float> range(low, high, step);
         if (centre > low && centre < high) range.setSkewForCentre(centre);
+        if (step > 0.f) {
+            // Keep JUCE's conversion and snap ordinal, then represent each
+            // advertised decimal step by its nearest binary32 value.
+            const auto originalRange = range;
+            const double decimalScale = step == .01f ? 100. : (step == .1f ? 10. : 1.);
+            range = juce::NormalisableRange<float>(
+                low, high,
+                [originalRange](float, float, float normalised) {
+                    return originalRange.convertFrom0to1(normalised);
+                },
+                [originalRange](float, float, float plain) {
+                    return originalRange.convertTo0to1(plain);
+                },
+                [originalRange, decimalScale](float, float, float plain) {
+                    const float snapped = originalRange.snapToLegalValue(plain);
+                    return float(std::round(double(snapped) * decimalScale) / decimalScale);
+                });
+            range.interval = originalRange.interval;
+            range.skew = originalRange.skew;
+            range.symmetricSkew = originalRange.symmetricSkew;
+        }
         result.add(std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID{id, 1}, name, range, initial,
             juce::AudioParameterFloatAttributes()
