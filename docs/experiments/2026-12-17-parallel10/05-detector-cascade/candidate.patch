@@ -1,0 +1,43 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -57,8 +57,8 @@
+             analysis[b].prepare(b?crossovers[b-1]:0.,b+1<bands?crossovers[b]:double(sr)*.5,sr,b==0,b+1==bands);
+             for(std::size_t k=0;k<400;++k) {
+                 const double ms=double(k+1);
+-                attackTable[b][k]=float(1.-std::exp(-1./(double(sr)*ms*.001*double(timeFactor[b]))));
+-                releaseTable[b][k]=float(1.-std::exp(-1./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
++                attackTable[b][k]=float(1.-std::exp(-2./(double(sr)*ms*.001*double(timeFactor[b]))));
++                releaseTable[b][k]=float(1.-std::exp(-2./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
+             }
+         }
+         for(std::size_t b=0;b+1<bands;++b)shelves[b].prepare(crossovers[b],sr);
+@@ -75,7 +75,7 @@
+     void reset() noexcept {
+         for(auto& filter:analysis)filter.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+-        energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
++        energyStage1={};energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+@@ -120,8 +120,10 @@
+             const double minimumGain=four*four;
+             for(std::size_t b=0;b<bands;++b) {
+                 const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
++                const double oldStage1=energyStage1[b];
++                energyStage1[b]=oldStage1+(instantaneous-oldStage1)*double(instantaneous>oldStage1?attackCoeff[b]:releaseCoeff[b]);
+                 const double old=energy[b];
+-                energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
++                energy[b]=old+(energyStage1[b]-old)*double(energyStage1[b]>old?attackCoeff[b]:releaseCoeff[b]);
+                 const double t=double(curveAmplitude[b])/thresholdDrive;
+                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                 const double soft=t/(t+energy[b]);
+@@ -243,7 +245,7 @@
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
+     std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+-    std::array<double,bands> energy{};
++    std::array<double,bands> energyStage1{},energy{};
+     std::array<double,bands-1> crossovers{};
+     std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
+     std::array<std::array<float,400>,bands> attackTable{},releaseTable{};
