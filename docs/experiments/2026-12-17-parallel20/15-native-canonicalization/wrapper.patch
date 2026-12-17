@@ -1,0 +1,31 @@
+--- a/mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp
++++ b/mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp
+@@ -7,6 +7,15 @@
+ #include <atomic>
+ #include <chrono>
+ #include <thread>
++
++// Research-only native boundary canonicalization. Stored/UI values stay intact.
++// Snap only values within four binary32 epsilon times the physical range.
++static float nearDisplayedPhysical(float plain, double step, double range) noexcept {
++    if (!std::isfinite(plain)) return plain;
++    const double nearest = std::round(double(plain) / step) * step;
++    const double tolerance = 4. * double(std::numeric_limits<float>::epsilon()) * range;
++    return std::abs(double(plain) - nearest) <= tolerance ? float(nearest) : plain;
++}
+ 
+ class FOCUSDynamics final : public mpc::Plugin {
+ public:
+@@ -118,9 +127,9 @@
+             inputPeaks[1]=std::max(inputPeaks[1],std::abs(right[i]));
+         }
+         focus::Parameters p;
+-        p.output=get(Output);p.threshold=get(Threshold);p.auto_gain=getInt(AutoGain)==1;
+-        p.speed=get(Speed);p.knee=getInt(Knee)==1?focus::Knee::Soft:focus::Knee::Hard;
+-        p.priority=get(Priority);p.tilt=get(Tilt);p.mix=get(Mix);p.priority_freq=get(PriorityFreq);
++        p.output=nearDisplayedPhysical(get(Output),.1,54.);p.threshold=nearDisplayedPhysical(get(Threshold),.1,48.);p.auto_gain=getInt(AutoGain)==1;
++        p.speed=nearDisplayedPhysical(get(Speed),.1,399.);p.knee=getInt(Knee)==1?focus::Knee::Soft:focus::Knee::Hard;
++        p.priority=nearDisplayedPhysical(get(Priority),.1,36.);p.tilt=nearDisplayedPhysical(get(Tilt),.1,24.);p.mix=nearDisplayedPhysical(get(Mix),1.,100.);p.priority_freq=nearDisplayedPhysical(get(PriorityFreq),1.,19980.);
+         p.priority_type=static_cast<focus::PriorityType>(getInt(PriorityType));
+         p.priority_on_off=getInt(PriorityOn)==1;p.bypass=getBool(Bypass);
+         const bool capture=getInt(SpectrumMode)==1 && spectrum.beginInput(left,right,static_cast<std::size_t>(ctx.numFrames));

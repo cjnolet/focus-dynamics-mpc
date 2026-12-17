@@ -1,0 +1,13 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -126,9 +126,8 @@
+                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                 const double soft=t/(t+energy[b]);
+                 const double oldGain=hard+kneeValue*(soft-hard);
+-                const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
+                 const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
+-                    oldGain+0.0625*(reciprocalGain-oldGain);
++                    std::exp((1.-kneeValue)*std::log(hard)+kneeValue*std::log(soft));
+                 bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+             }
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.

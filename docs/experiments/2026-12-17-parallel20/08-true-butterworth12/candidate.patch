@@ -1,0 +1,44 @@
+--- a/include/focus/live_analysis.hpp
++++ b/include/focus/live_analysis.hpp
+@@ -12,7 +12,7 @@
+ class AnalysisBand {
+ public:
+     void prepare(double lowerHz,double upperHz,double sampleRate,bool first,bool last) noexcept {
+-        reset();disabled=false;scale=1.;
++        reset();disabled=false;scale=1.;sectionCount=3;
+         constexpr double pi=3.1415926535897932384626433832795;
+         constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
+         const double safe=.499*sampleRate;
+@@ -25,7 +25,14 @@
+ #else
+             const double g=std::tan(pi*f/sampleRate);
+ #endif
+-            for(std::size_t j=0;j<3;++j)sections[j].prepare(g,1./qs[j]);
++            if(last) {
++                // True twelfth-order Butterworth top-band detector only.
++                sectionCount=6;
++                for(std::size_t j=0;j<sectionCount;++j) {
++                    const double q=1./(2.*std::cos(double(2*j+1)*pi/24.));
++                    sections[j].prepare(g,1./q);
++                }
++            } else for(std::size_t j=0;j<3;++j)sections[j].prepare(g,1./qs[j]);
+             return;
+         }
+         mode=Mode::band;
+@@ -54,7 +61,7 @@
+     void reset() noexcept {for(auto& section:sections)section.reset();}
+     double process(double x) noexcept {
+         if(disabled)return 0.;
+-        for(auto& section:sections)x=section.process(x,mode);
++        for(std::size_t j=0;j<sectionCount;++j)x=sections[j].process(x,mode);
+         return x*scale;
+     }
+ private:
+@@ -73,6 +80,6 @@
+         }
+         double k=1.,a1=1.,a2=0.,a3=0.,s1=0.,s2=0.;
+     };
+-    std::array<Section,3> sections{};Mode mode=Mode::band;double scale=1.;bool disabled=false;
++    std::array<Section,6> sections{};std::size_t sectionCount=3;Mode mode=Mode::band;double scale=1.;bool disabled=false;
+ };
+ }
