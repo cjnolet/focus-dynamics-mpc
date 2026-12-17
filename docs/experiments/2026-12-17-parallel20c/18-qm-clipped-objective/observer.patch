@@ -1,0 +1,18 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -13,6 +13,7 @@
+
+ // PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
+ // replace the delayed FFT path. Existing curve/envelope laws remain approximate.
++void lane18_observe(const double*,const double*,double,double) noexcept;
+ namespace focus {
+ inline float quantizeThresholdDb(float db) noexcept {
+     const float scaled=std::abs(10.f*std::clamp(db,-48.f,0.f));
+@@ -173,6 +174,7 @@
+             // update before audio and add no audio/control staging queue.
+             gain+=(gainTarget-gain)*controlSmoothing;
+             blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
++            lane18_observe(input,wet,blend,gain);
+             double output[2];
+             for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
+             left[i]=float(output[0]);right[i]=float(output[1]);

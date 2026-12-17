@@ -1,0 +1,7 @@
+# Reporting clarification
+
+The report phrase “existing v3 differences remain reported” refers to the separately documented feasible static requested-Mix0 counterexample from the prior study. It does not describe this lane’s periodic Mix0 cases. This lane’s scalar audit is precise: v3, v4 and candidate preserve Output in all 24 periodic Mix0 cases, while current main changes Output in all 24. Passing those periodic v3 cases does not erase the earlier static counterexample. The candidate independently passes 20 feasible requested-Mix0/Bypass no-op states in the fixed engineering test.
+
+The introductory phrase “improves the running-sum engineering design” describes the compensated arithmetic strategy. This lane quantitatively verifies the candidate against the declared ring oracles; it does not contain a stress-oracle comparison proving a numerical error reduction over v4. Its observed audio/control outputs are bit exact to v4 on every fixed workflow stream. The evidence supports passing numerical engineering checks and rejection of the functional target, without a measured numerical improvement claim on those audio streams.
+
+Original REPORT.md, RESULT.json and FINAL-PINS.json remain unchanged. This additive clarification changes no source, model, gates, data, labels, waveform results or original seal. FINAL-PINS-v2.json is the final authoritative superset seal after this clarification was written and all writers closed.

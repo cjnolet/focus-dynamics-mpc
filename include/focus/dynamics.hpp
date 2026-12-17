@@ -81,6 +81,8 @@ public:
         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
     }
     void quickMatch(Parameters& p) const noexcept {
+        // Requested dry/bypass modes have no Output matching authority.
+        if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f)return;
         if(inputPower>1e-12 && outputPower>1e-12)
             p.output=std::clamp(p.output+10.f*log10Approx(float(inputPower/outputPower)),-30.f,24.f);
     }

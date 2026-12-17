@@ -1,0 +1,11 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -95,7 +95,7 @@
+         p.priority_freq=std::clamp(finite(p.priority_freq,1000.f),20.f,20000.f);
+         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
+             (-p.threshold-14.4f)/3.05f:(-p.threshold-2.4f)/4.14f):0.f;
+-        const double gainTarget=amplitudeFromDb(p.output+makeup);
++        const double gainTarget=std::pow(10.,double(p.output+makeup)/20.);
+         const double blendTarget=p.bypass?0.:double(p.mix)*.01;
+         const double driveTarget=amplitudeFromDb(-p.threshold);
+         const double amplitudeTarget=amplitudeFromDb(p.threshold);
