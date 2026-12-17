@@ -1,0 +1,591 @@
+{
+  "reference": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3",
+  "component": "IDX Intelligent Dynamics Stereo",
+  "sample_identity_gate": {
+    "maximum_relative_residual_db": -80,
+    "maximum_absolute_sample_error": 0.0001
+  },
+  "interpretation": "A failure disproves sample identity; a finite pass does not prove universal/perceptual identity.",
+  "captures": [
+    {
+      "rate": 48000,
+      "name": "tilt_negative",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": -12.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "reported_latency_samples": 1343,
+      "fresh_instance_per_probe": true,
+      "silent_pre_roll_samples": 24000,
+      "candidate_silent_pre_roll_samples": 24000,
+      "reference_repeat_relative_db": -300.0,
+      "probes": {
+        "tone_60": {
+          "null_relative_db": -30.810075371384748,
+          "peak_absolute_error": 0.06231237202882767,
+          "rms_gain_difference_db": -0.19364913578797882,
+          "spectral_rmse_db": 3.26154881385553,
+          "envelope_rmse_db": 0.2223348128495786,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -6.8187448633206795,
+            "phase_degrees": 0.28807172894652544,
+            "thd_db": -46.85989081506196
+          },
+          "focus_transfer": {
+            "gain_db": -7.015897745875652,
+            "phase_degrees": -0.024260956134604873,
+            "thd_db": -59.344097731176504
+          }
+        },
+        "tone_250": {
+          "null_relative_db": -22.35098322986341,
+          "peak_absolute_error": 0.07660990953445435,
+          "rms_gain_difference_db": -0.6621969266832026,
+          "spectral_rmse_db": 9.923670223225715,
+          "envelope_rmse_db": 0.6483460344181748,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -11.503566498321462,
+            "phase_degrees": 0.16964903781608603,
+            "thd_db": -51.93378493442371
+          },
+          "focus_transfer": {
+            "gain_db": -12.135175583077551,
+            "phase_degrees": 0.01328861764960092,
+            "thd_db": -63.13489550177904
+          }
+        },
+        "tone_1000": {
+          "null_relative_db": -24.484265876029824,
+          "peak_absolute_error": 0.13055536150932312,
+          "rms_gain_difference_db": 0.32537873817417967,
+          "spectral_rmse_db": 9.480909789766105,
+          "envelope_rmse_db": 0.40295540117547507,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -14.32094775505929,
+            "phase_degrees": 0.05718866116802349,
+            "thd_db": -58.8184078005597
+          },
+          "focus_transfer": {
+            "gain_db": -13.94424457942969,
+            "phase_degrees": -0.00925599540353767,
+            "thd_db": -72.43291636509764
+          }
+        },
+        "tone_4000": {
+          "null_relative_db": -17.415782186836147,
+          "peak_absolute_error": 0.25607001781463623,
+          "rms_gain_difference_db": -0.775243839984176,
+          "spectral_rmse_db": 1.1337231365002038,
+          "envelope_rmse_db": 0.7594849918460987,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -19.877225482507434,
+            "phase_degrees": 0.015681233920760443,
+            "thd_db": -71.1452461605585
+          },
+          "focus_transfer": {
+            "gain_db": -20.507884357113113,
+            "phase_degrees": 0.0006724964465729324,
+            "thd_db": -76.16449882636515
+          }
+        },
+        "tone_10000": {
+          "null_relative_db": -15.142924098688384,
+          "peak_absolute_error": 0.33088308572769165,
+          "rms_gain_difference_db": -1.1315995089851234,
+          "spectral_rmse_db": 1.5980708971940327,
+          "envelope_rmse_db": 1.061339787932086,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -20.933855710407755,
+            "phase_degrees": 0.005271327253010369,
+            "thd_db": -79.81862124210946
+          },
+          "focus_transfer": {
+            "gain_db": -21.87269225295215,
+            "phase_degrees": 0.002776538283275259,
+            "thd_db": -79.74205780216083
+          }
+        },
+        "noise_steps": {
+          "null_relative_db": -20.237507213560043,
+          "peak_absolute_error": 0.08718724548816681,
+          "rms_gain_difference_db": -0.5430291302322081,
+          "spectral_rmse_db": 0.6260064042590827,
+          "envelope_rmse_db": 0.5092907465660151,
+          "sample_identity_gate_pass": false,
+          "reference_input_correlation_lag_samples": 0
+        },
+        "stereo_steps": {
+          "null_relative_db": -32.1504778310377,
+          "peak_absolute_error": 0.1084228903055191,
+          "rms_gain_difference_db": 0.14279679693126235,
+          "spectral_rmse_db": 1.1335088016754917,
+          "envelope_rmse_db": 0.17633803650385457,
+          "sample_identity_gate_pass": false
+        },
+        "synthetic_bus": {
+          "null_relative_db": -30.076806338210346,
+          "peak_absolute_error": 0.03341188281774521,
+          "rms_gain_difference_db": -0.13837641755459532,
+          "spectral_rmse_db": 0.4690128970931012,
+          "envelope_rmse_db": 0.12829625190120894,
+          "sample_identity_gate_pass": false
+        }
+      },
+      "all_probes_pass": false
+    },
+    {
+      "rate": 48000,
+      "name": "priority_freq250",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 250.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "reported_latency_samples": 1343,
+      "fresh_instance_per_probe": true,
+      "silent_pre_roll_samples": 24000,
+      "candidate_silent_pre_roll_samples": 24000,
+      "reference_repeat_relative_db": -300.0,
+      "probes": {
+        "tone_60": {
+          "null_relative_db": -30.84844190285791,
+          "peak_absolute_error": 0.05278879776597023,
+          "rms_gain_difference_db": 0.1410948418765027,
+          "spectral_rmse_db": 6.435641243140865,
+          "envelope_rmse_db": 0.16659141320033466,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -11.133221968346572,
+            "phase_degrees": 0.4494386423358399,
+            "thd_db": -43.895398630907046
+          },
+          "focus_transfer": {
+            "gain_db": -10.97774029550816,
+            "phase_degrees": 0.03338953659393489,
+            "thd_db": -52.81660563677338
+          }
+        },
+        "tone_250": {
+          "null_relative_db": -28.600981228133797,
+          "peak_absolute_error": 0.05737459659576416,
+          "rms_gain_difference_db": 0.2522977220848934,
+          "spectral_rmse_db": 9.514574876185225,
+          "envelope_rmse_db": 0.28914972427131364,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -10.246225001248542,
+            "phase_degrees": 0.16069500145187068,
+            "thd_db": -52.14542256089996
+          },
+          "focus_transfer": {
+            "gain_db": -9.964104320363866,
+            "phase_degrees": 0.008404136098599871,
+            "thd_db": -66.15861741034021
+          }
+        },
+        "tone_1000": {
+          "null_relative_db": -26.87751239269932,
+          "peak_absolute_error": 0.13872283697128296,
+          "rms_gain_difference_db": -0.1365506182727764,
+          "spectral_rmse_db": 9.594583432281876,
+          "envelope_rmse_db": 0.19955875170521478,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -14.086031781299685,
+            "phase_degrees": 0.05922955857089828,
+            "thd_db": -58.83629884899924
+          },
+          "focus_transfer": {
+            "gain_db": -14.174049277106795,
+            "phase_degrees": -0.007872857195351664,
+            "thd_db": -72.19180181832243
+          }
+        },
+        "tone_4000": {
+          "null_relative_db": -20.87857017125873,
+          "peak_absolute_error": 0.2517552077770233,
+          "rms_gain_difference_db": -0.03921878227267461,
+          "spectral_rmse_db": 0.7978385300058718,
+          "envelope_rmse_db": 0.32907042198973246,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -17.43013047809647,
+            "phase_degrees": 0.015496338599669103,
+            "thd_db": -71.48886600236926
+          },
+          "focus_transfer": {
+            "gain_db": -17.355340322910052,
+            "phase_degrees": 0.0005216388999911365,
+            "thd_db": -80.01832388332154
+          }
+        },
+        "tone_10000": {
+          "null_relative_db": -19.917688411841567,
+          "peak_absolute_error": 0.2884291708469391,
+          "rms_gain_difference_db": 0.4554922004461085,
+          "spectral_rmse_db": 1.1699667586731666,
+          "envelope_rmse_db": 0.6130832272262758,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -15.896689104296646,
+            "phase_degrees": 0.004554842458904649,
+            "thd_db": -86.29731256935031
+          },
+          "focus_transfer": {
+            "gain_db": -15.338362237931317,
+            "phase_degrees": 0.0018996679115230479,
+            "thd_db": -87.31159535220522
+          }
+        },
+        "noise_steps": {
+          "null_relative_db": -32.634230221140484,
+          "peak_absolute_error": 0.047798991203308105,
+          "rms_gain_difference_db": 0.10782292503994408,
+          "spectral_rmse_db": 0.12076098444686137,
+          "envelope_rmse_db": 0.15905640859611142,
+          "sample_identity_gate_pass": false,
+          "reference_input_correlation_lag_samples": 0
+        },
+        "stereo_steps": {
+          "null_relative_db": -25.639628711753026,
+          "peak_absolute_error": 0.08659245073795319,
+          "rms_gain_difference_db": 0.4100200754354308,
+          "spectral_rmse_db": 4.090585613323838,
+          "envelope_rmse_db": 0.33390399295701073,
+          "sample_identity_gate_pass": false
+        },
+        "synthetic_bus": {
+          "null_relative_db": -30.32126784679725,
+          "peak_absolute_error": 0.01930984854698181,
+          "rms_gain_difference_db": -0.05169436443394997,
+          "spectral_rmse_db": 0.17847299377797746,
+          "envelope_rmse_db": 0.12156769624632312,
+          "sample_identity_gate_pass": false
+        }
+      },
+      "all_probes_pass": false
+    },
+    {
+      "rate": 48000,
+      "name": "priority_freq4000",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 4000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "reported_latency_samples": 1343,
+      "fresh_instance_per_probe": true,
+      "silent_pre_roll_samples": 24000,
+      "candidate_silent_pre_roll_samples": 24000,
+      "reference_repeat_relative_db": -300.0,
+      "probes": {
+        "tone_60": {
+          "null_relative_db": -19.224031873034505,
+          "peak_absolute_error": 0.06750433892011642,
+          "rms_gain_difference_db": 0.8385210206096655,
+          "spectral_rmse_db": 2.579594412682165,
+          "envelope_rmse_db": 0.8542981934049124,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -15.0845464900828,
+            "phase_degrees": 0.4817673542800976,
+            "thd_db": -42.65858626645752
+          },
+          "focus_transfer": {
+            "gain_db": -14.212345233220386,
+            "phase_degrees": -0.02232654355079368,
+            "thd_db": -51.34608839762905
+          }
+        },
+        "tone_250": {
+          "null_relative_db": -28.174175007772043,
+          "peak_absolute_error": 0.06583310663700104,
+          "rms_gain_difference_db": 0.03347796679668042,
+          "spectral_rmse_db": 10.586224168894587,
+          "envelope_rmse_db": 0.15732542171925226,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -16.476113039934482,
+            "phase_degrees": 0.19873360979200516,
+            "thd_db": -51.42710880425609
+          },
+          "focus_transfer": {
+            "gain_db": -16.386392267137907,
+            "phase_degrees": 0.02556101438698643,
+            "thd_db": -58.3969682073011
+          }
+        },
+        "tone_1000": {
+          "null_relative_db": -23.12128536981917,
+          "peak_absolute_error": 0.11971235275268555,
+          "rms_gain_difference_db": 0.5148698063622807,
+          "spectral_rmse_db": 10.730249048696425,
+          "envelope_rmse_db": 0.556037403555401,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -11.333426885648075,
+            "phase_degrees": 0.06253575409744824,
+            "thd_db": -59.49355530741354
+          },
+          "focus_transfer": {
+            "gain_db": -10.783694569659367,
+            "phase_degrees": 0.0006464641296529107,
+            "thd_db": -76.92499551513197
+          }
+        },
+        "tone_4000": {
+          "null_relative_db": -25.980156503213834,
+          "peak_absolute_error": 0.20143643021583557,
+          "rms_gain_difference_db": 0.21383546726005728,
+          "spectral_rmse_db": 0.5563312236699894,
+          "envelope_rmse_db": 0.3104109360395122,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -10.869834617614291,
+            "phase_degrees": 0.013997518789160165,
+            "thd_db": -72.02461536864634
+          },
+          "focus_transfer": {
+            "gain_db": -10.607863823434249,
+            "phase_degrees": 0.00014680070223341157,
+            "thd_db": -87.94154824168713
+          }
+        },
+        "tone_10000": {
+          "null_relative_db": -23.874740856552602,
+          "peak_absolute_error": 0.27195075154304504,
+          "rms_gain_difference_db": -0.1510566125398775,
+          "spectral_rmse_db": 0.9324109904034914,
+          "envelope_rmse_db": 0.27014528437432994,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": -13.419279993648436,
+            "phase_degrees": 0.003909072936912961,
+            "thd_db": -89.39533485441508
+          },
+          "focus_transfer": {
+            "gain_db": -13.497309239547224,
+            "phase_degrees": 0.001462500853650161,
+            "thd_db": -89.32168447691046
+          }
+        },
+        "noise_steps": {
+          "null_relative_db": -33.543195707530735,
+          "peak_absolute_error": 0.04758511483669281,
+          "rms_gain_difference_db": -0.04391540784373263,
+          "spectral_rmse_db": 0.11691092213007423,
+          "envelope_rmse_db": 0.09419351600551303,
+          "sample_identity_gate_pass": false,
+          "reference_input_correlation_lag_samples": 0
+        },
+        "stereo_steps": {
+          "null_relative_db": -29.605093570244737,
+          "peak_absolute_error": 0.03369876742362976,
+          "rms_gain_difference_db": 0.2500053982801622,
+          "spectral_rmse_db": 3.1123094125065043,
+          "envelope_rmse_db": 0.27934213984709155,
+          "sample_identity_gate_pass": false
+        },
+        "synthetic_bus": {
+          "null_relative_db": -25.153993766892917,
+          "peak_absolute_error": 0.027106471359729767,
+          "rms_gain_difference_db": -0.05347410044560231,
+          "spectral_rmse_db": 0.24973942659424858,
+          "envelope_rmse_db": 0.19326452784357076,
+          "sample_identity_gate_pass": false
+        }
+      },
+      "all_probes_pass": false
+    },
+    {
+      "rate": 48000,
+      "name": "ceiling",
+      "settings": {
+        "bypass": false,
+        "threshold": 0.0,
+        "auto_gain": "Manual ",
+        "output": 24.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "reported_latency_samples": 1343,
+      "fresh_instance_per_probe": true,
+      "silent_pre_roll_samples": 24000,
+      "candidate_silent_pre_roll_samples": 24000,
+      "reference_repeat_relative_db": -300.0,
+      "probes": {
+        "tone_60": {
+          "null_relative_db": -43.71795832605355,
+          "peak_absolute_error": 0.013073921203613281,
+          "rms_gain_difference_db": -0.017692043527329473,
+          "spectral_rmse_db": 0.8742154470461267,
+          "envelope_rmse_db": 0.019231860721461567,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": 6.79828768709828,
+            "phase_degrees": -0.3088756987978764,
+            "thd_db": -14.527076968057386
+          },
+          "focus_transfer": {
+            "gain_db": 6.784420227172498,
+            "phase_degrees": -0.0013788092153928615,
+            "thd_db": -14.640771553147324
+          }
+        },
+        "tone_250": {
+          "null_relative_db": -56.245031051063144,
+          "peak_absolute_error": 0.01157502830028534,
+          "rms_gain_difference_db": -0.005832687430673051,
+          "spectral_rmse_db": 1.5279680455319489,
+          "envelope_rmse_db": 0.005833377070091616,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": 5.978583753411564,
+            "phase_degrees": -0.04322809923316232,
+            "thd_db": -40.33098958894783
+          },
+          "focus_transfer": {
+            "gain_db": 5.972827960807951,
+            "phase_degrees": -0.001201343407828323,
+            "thd_db": -41.297052793518965
+          }
+        },
+        "tone_1000": {
+          "null_relative_db": -91.84214533946158,
+          "peak_absolute_error": 0.0028039216995239258,
+          "rms_gain_difference_db": 1.2480909056425055e-06,
+          "spectral_rmse_db": 0.03469952583393126,
+          "envelope_rmse_db": 1.1047715364871287e-05,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": 5.920623295710241,
+            "phase_degrees": -1.7668883225020414e-05,
+            "thd_db": -126.19628372336238
+          },
+          "focus_transfer": {
+            "gain_db": 5.920624475107933,
+            "phase_degrees": -3.985395296664318e-05,
+            "thd_db": -118.10534162201017
+          }
+        },
+        "tone_4000": {
+          "null_relative_db": -109.5154410540058,
+          "peak_absolute_error": 0.0005197823047637939,
+          "rms_gain_difference_db": 1.1615436311820706e-07,
+          "spectral_rmse_db": 0.0025192354235954017,
+          "envelope_rmse_db": 1.1569553604393612e-06,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": 5.920621563710316,
+            "phase_degrees": -3.389225710177621e-07,
+            "thd_db": -158.73303103979464
+          },
+          "focus_transfer": {
+            "gain_db": 5.920621660835922,
+            "phase_degrees": -1.3898612474072456e-06,
+            "thd_db": -145.32057746786185
+          }
+        },
+        "tone_10000": {
+          "null_relative_db": -118.03797573733232,
+          "peak_absolute_error": 0.0001761913299560547,
+          "rms_gain_difference_db": 2.021350771589618e-07,
+          "spectral_rmse_db": 0.0006994626805526299,
+          "envelope_rmse_db": 1.1001329221097586e-06,
+          "sample_identity_gate_pass": false,
+          "reference_transfer": {
+            "gain_db": 5.9206218395580335,
+            "phase_degrees": -4.411355240424535e-07,
+            "thd_db": -155.95316954873414
+          },
+          "focus_transfer": {
+            "gain_db": 5.92062193454664,
+            "phase_degrees": -1.0595483226755809e-07,
+            "thd_db": -158.71493896664157
+          }
+        },
+        "noise_steps": {
+          "null_relative_db": -39.8926214903438,
+          "peak_absolute_error": 0.33604222536087036,
+          "rms_gain_difference_db": -0.010774339363627506,
+          "spectral_rmse_db": 0.028252881271485727,
+          "envelope_rmse_db": 0.024535703325340674,
+          "sample_identity_gate_pass": false,
+          "reference_input_correlation_lag_samples": 0
+        },
+        "stereo_steps": {
+          "null_relative_db": -45.60624078756442,
+          "peak_absolute_error": 0.015342511236667633,
+          "rms_gain_difference_db": -0.01172881627057375,
+          "spectral_rmse_db": 0.613839064112343,
+          "envelope_rmse_db": 0.02641188991699934,
+          "sample_identity_gate_pass": false
+        },
+        "synthetic_bus": {
+          "null_relative_db": -46.20528185741833,
+          "peak_absolute_error": 0.024368226528167725,
+          "rms_gain_difference_db": -0.012514279140855374,
+          "spectral_rmse_db": 0.3300932480026242,
+          "envelope_rmse_db": 0.016683379153128747,
+          "sample_identity_gate_pass": false
+        }
+      },
+      "all_probes_pass": false
+    }
+  ],
+  "summary": {
+    "captures": 4,
+    "probe_comparisons": 32,
+    "sample_identity_passes": 0,
+    "sample_identity_failures": 32,
+    "all_pass": false
+  },
+  "core_source_sha256": "e59ea3fbf85f0dfd1b19fed7a3c330a93281a27859ae131e8ceda8100d98141c",
+  "dsp_sources_sha256": {
+    "include/focus/dynamics.hpp": "e59ea3fbf85f0dfd1b19fed7a3c330a93281a27859ae131e8ceda8100d98141c",
+    "include/focus/wet_mix.hpp": "d0c28708c1537efe8a80887f1c309a13d210e5f220a94de0d478fc6acd9723b5",
+    "include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126"
+  },
+  "renderer_sha256": "3802df3ad18074ac7fe45e4944f23028460160d25730e809ce43d659b5d19ffa",
+  "verification_script_sha256": "dd2de81dff474acba288de3d72b6047d561bab08203810733725092a69ab333a",
+  "reference_manifest_sha256": "7c7f2083982b97cf67749957e105a5c4e6d1372d38964f5add6cbaa6510e44db"
+}

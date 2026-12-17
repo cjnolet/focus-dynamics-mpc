@@ -1,21 +1,19 @@
-# FOCUS Dynamics MPC
+# FreqHeads FOCUS Dynamics
 
-FOCUS Dynamics is an experimental adaptive spectral dynamics effect intended for standalone MPC. It aims to reduce dominant spectral energy and masking while preserving musical dynamics, using an original implementation inspired by the workflow of IDX. Not affiliated with Waves or Akai.
+Experimental spectral dynamics for standalone MPC, with an optional macOS VST3. Engine version **0.5.0** replaces the delayed FFT engine with causal filters and targets the installed **IDX LIVE Intelligent Dynamics Stereo** reference. It adds **zero samples of plugin signal latency**. No delay is inserted to align it with standard IDX.
 
-## Documentation
-- [User guide: what it does, controls and mixing examples](docs/USER_GUIDE.md)
-- [Build and test instructions](docs/BUILD.md)
-- [Installation and native deployment status](docs/INSTALL.md)
-- [Waves IDX comparison and tuning](docs/COMPARISON.md)
+Eight fresh active comparisons reduce mean relative waveform RMS error by **42.4%** versus 0.4.2 after removing only that old comparator's declared delay. Mean peak error falls **32.8%**. All eight active cases still fail strict sonic identity. Four fresh control/range cases pass strictly. These are finite sample-error results, not a perceptual similarity percentage.
 
-## Build and test on a desktop
-```sh
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
+The **0.5.5 MPC UI** enlarges labels, units, scales and gain readouts for the MPC screen, with heavier text and brighter secondary labels. It uses larger Threshold, Speed and Mix knobs with values on their faces, a single touchscreen page, integrated blue/purple input/output meter handles, compact switches and a Tilt wheel with filter-curve icons. The knob faces, values and unit labels all support vertical drag. [Layout and validation details](docs/UI-ONEPAGE.md). The desktop editor is unchanged. Version 0.5.5 adds the independently reviewed fractional-Knee transition correction while retaining the installed 0.5.0 audio shelf endpoints. [Regression and compatibility results](docs/SONIC-UI-0.5.5.md).
 
-The C++17 core uses a complementary causal filter bank, stereo-linked band envelopes, relative spectral thresholds, smoothed attenuation, tilt, parallel mix and delta monitoring. No heap allocation in process(). Call prepare() outside the audio thread and pass a parameter snapshot per block. No lookahead or explicit sample delay; phase response is not linear.
+FreqHeads branding, native UID `FQsg`, original parameter IDs/order, four native programs and state version 2 are preserved. Display parameters and Input gain are appended; the current native adapter exposes 387 parameters and 8944-byte state chunks. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
-## Status
-Version 0.1.0 is a DSP-only prototype, not an installable MPC plugin. Open MPC ABI adapter, skin, Q-Link mapping, presets, state persistence, auto gain, HQ FFT mode, cross compilation and hardware validation remain to be implemented. Build and reference comparison have not been verified in this environment. The spectral heuristic is experimental and not a reproduction of proprietary IDX algorithms. No license has been selected yet.
+- [Current engine, latency measurements and limits](docs/LOW-LATENCY-0.5.0.md)
+- [Independent fresh validation](docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md)
+- [Controls](docs/USER_GUIDE.md), [behavior acceptance](docs/BEHAVIOR-ACCEPTANCE.md), [build/test](docs/BUILD.md), [installation](docs/INSTALL.md)
+
+The causal core and current native wrapper have zero reported/measured fixed latency in local checks. The earlier signed 0.5.0 VST3 was also verified with zero fixed latency; the current desktop build has not been revalidated. Frequency-dependent filter phase and dynamics attack/release remain measurable. Audio-interface/MPC roundtrip latency and physical MPC CPU performance have not been measured. UI 0.5.4 was installed and its knob gestures confirmed; the 0.5.5 DSP update has not been installed.
+
+Build the core with CMake and run CTest. Supply an external MPC Plugin SDK to build native/ARM32/ARM64, or JUCE 8 for VST3; see the build guide. The SDK assembles the MPC plugin under `mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/`. Generated binaries and licensed reference captures are not committed.
+
+FOCUS contains an original analytic DSP implementation, not Waves binaries, reference audio or recovered impulse tables. The older Standard-IDX experiments and measurements remain historical records; their fixed-delay tests are archived and excluded from the Live engine's default suite. Hard transients, detector overlap, Priority/Tilt and exact Quick Match workflow remain matching work.

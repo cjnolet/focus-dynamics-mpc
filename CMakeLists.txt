@@ -1,9 +1,96 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 0.1.0 LANGUAGES CXX)
+project(focus_dynamics VERSION 0.5.5 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
 enable_testing()
-add_executable(focus_test tests/dynamics.cpp)
+add_executable(focus_render tools/render.cpp)
+target_link_libraries(focus_render PRIVATE focus)
+# Live contracts and sparse observed control anchors are the default suite.
+add_executable(focus_test tests/live_dynamics.cpp)
 target_link_libraries(focus_test PRIVATE focus)
 add_test(NAME focus_test COMMAND focus_test)
+add_executable(focus_live_controls_test tests/live_controls_observed.cpp)
+target_link_libraries(focus_live_controls_test PRIVATE focus)
+add_test(NAME focus_live_controls_test COMMAND focus_live_controls_test)
+
+# The archived Standard goldens encode a different engine and latency model.
+# Opt in only with a separately frozen Standard include directory; never bind
+# them to Live headers through the default focus interface target.
+set(FOCUS_STANDARD_TEST_INCLUDE_DIR "" CACHE PATH "Frozen Standard 0.4.2 include directory for archived tests")
+if(FOCUS_STANDARD_TEST_INCLUDE_DIR)
+  if(NOT EXISTS "${FOCUS_STANDARD_TEST_INCLUDE_DIR}/focus/dynamics.hpp")
+    message(FATAL_ERROR "FOCUS_STANDARD_TEST_INCLUDE_DIR must contain focus/dynamics.hpp")
+  endif()
+  foreach(standard_case IN ITEMS dynamics gain_clock_observed measured_reference_dynamics routing_observed)
+    add_executable(focus_standard_${standard_case}_test "tests/archive/standard-0.4.2/${standard_case}.cpp")
+    target_include_directories(focus_standard_${standard_case}_test PRIVATE "${FOCUS_STANDARD_TEST_INCLUDE_DIR}")
+    target_compile_features(focus_standard_${standard_case}_test PRIVATE cxx_std_17)
+    add_test(NAME focus_standard_${standard_case}_test COMMAND focus_standard_${standard_case}_test)
+  endforeach()
+endif()
+
+set(FOCUS_MPC_SDK_DIR "" CACHE PATH "Optional MPC Plugin SDK checkout for adapter parity tests")
+if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_mpc_test tests/mpc_adapter.cpp)
+  target_include_directories(focus_mpc_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_mpc_test PRIVATE focus ${CMAKE_DL_LIBS})
+  add_test(NAME focus_mpc_test COMMAND focus_mpc_test)
+  if(UNIX)
+    add_executable(focus_native_automation tools/verify_native_automation.cpp)
+    target_include_directories(focus_native_automation PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+    target_link_libraries(focus_native_automation PRIVATE focus ${CMAKE_DL_LIBS})
+  endif()
+endif()
+
+option(FOCUS_BUILD_AUTOMATION_TOOLS "Build the core library for offline wrapper automation verification" OFF)
+if(FOCUS_BUILD_AUTOMATION_TOOLS)
+  add_library(focus_automation_core SHARED tools/core_stream.cpp)
+  target_link_libraries(focus_automation_core PRIVATE focus)
+endif()
+
+option(FOCUS_BUILD_PLUGIN "Build the desktop VST3 with IDX-compatible audio controls" OFF)
+set(FOCUS_JUCE_SOURCE_DIR "" CACHE PATH "Path to a JUCE 8 checkout")
+if(FOCUS_BUILD_PLUGIN)
+  enable_language(C)
+  if(NOT FOCUS_JUCE_SOURCE_DIR)
+    message(FATAL_ERROR "Set FOCUS_JUCE_SOURCE_DIR to a JUCE 8 checkout")
+  endif()
+  add_subdirectory("${FOCUS_JUCE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
+  juce_add_plugin(FocusDynamics
+    COMPANY_NAME "FreqHeads"
+    BUNDLE_ID "audio.freqheads.focusdynamics"
+    PLUGIN_MANUFACTURER_CODE Freq
+    PLUGIN_CODE Fdyn
+    FORMATS VST3
+    PRODUCT_NAME "FOCUS Dynamics"
+    COPY_PLUGIN_AFTER_BUILD FALSE)
+  target_sources(FocusDynamics PRIVATE plugin/processor.cpp)
+  target_compile_definitions(FocusDynamics PUBLIC
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+  target_link_libraries(FocusDynamics PRIVATE focus juce::juce_audio_utils
+    PUBLIC juce::juce_recommended_config_flags)
+endif()
+
+find_package(Threads REQUIRED)
+if(TARGET focus_mpc_test)
+  target_link_libraries(focus_mpc_test PRIVATE Threads::Threads)
+endif()
+option(FOCUS_BUILD_SKIN_PREVIEW "Build the native skin renderer" OFF)
+if(FOCUS_BUILD_PLUGIN AND FOCUS_BUILD_SKIN_PREVIEW)
+  juce_add_console_app(FocusSkinPreview PRODUCT_NAME "FocusSkinPreview")
+  target_sources(FocusSkinPreview PRIVATE tools/preview_mpc_skin.cpp)
+  target_compile_definitions(FocusSkinPreview PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+  target_link_libraries(FocusSkinPreview PRIVATE juce::juce_gui_basics)
+endif()
+
+if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_onepage_test tests/onepage_adapter.cpp)
+  target_include_directories(focus_onepage_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_onepage_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  add_test(NAME focus_onepage_test COMMAND focus_onepage_test)
+endif()
+
+add_executable(focus_live_knee_transition_test tests/live_knee_transition_observed.cpp)
+target_link_libraries(focus_live_knee_transition_test PRIVATE focus)
+add_test(NAME focus_live_knee_transition_test COMMAND focus_live_knee_transition_test)

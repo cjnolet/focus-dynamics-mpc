@@ -1,11 +1,11 @@
-# Installation
+# Install the local preview
 
-## Current version (0.1.0)
+FOCUS 0.5.0 is an experimental zero-added-latency build targeting IDX LIVE behavior. Local tests pass; no MPC hardware installation or roundtrip/CPU validation has occurred.
 
-There is no installable MPC package, VST3 or AU binary. Do not copy the desktop renderer to the MPC plugin directory or modify system files. For desktop evaluation, clone the repository and follow [BUILD.md](BUILD.md). The renderer runs directly from the checkout; no system installation is required.
+For standalone MPC, use `mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.0-mpc.zip`. It contains ARM32/ARM64 and the existing touchscreen/Q-Link mappings. MPC OS **3.10.1 or later** is required. Enable **Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support**, and copy `FreqHeads - VST - FOCUS Dynamics` into `VST2 Plugins` on the chosen drive. Keep the folder name intact. When testing on hardware, save/reload a project and verify every control and CPU load.
 
-## Future native installation checklist
+This effect also supports **MPC Sample Knob FX**, firmware **1.4.0 or later**. Enable **MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support**, and install through its microSD card in **SD Card Access** mode. Only the three normal knobs and their three SHIFT mappings are available there.
 
-Once a native release exists and has been validated, confirm the exact MPC model, firmware version, CPU architecture, supported Open MPC loader and package format in the release notes. Back up projects and existing plugin configurations. Use the documented loader/USB installation method for that release, then verify plugin discovery, stereo audio, bypass, parameter changes, project save/reload and CPU usage in a disposable project. Remove only the installed package using the loader's documented uninstall procedure if problems occur.
+The optional macOS package is `dist/focus-dynamics-0.5.0-macos-vst3.zip`. Its signed `FOCUS Dynamics.vst3` can be copied to the user's VST3 directory when a desktop installation is desired. Local verification loads the build directly and does not require installation.
 
-No exact USB directory, firmware compatibility, network deployment command or installer is currently verified. This guide deliberately does not invent those instructions. Native installation steps will be added alongside a real package.
+Both builds preserve parameter IDs and saved values. The new causal DSP and zero latency intentionally differ from older FOCUS renders. Bypass/Mix 0 retain Live's final ±0.99 guard. Remaining transient/Priority/Tilt/Quick Match limitations are in the [current report](LOW-LATENCY-0.5.0.md).

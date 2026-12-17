@@ -1,0 +1,271 @@
+{
+  "original248": {
+    "baseline_mean": 0.012775780698634527,
+    "candidate_mean": 0.009113198203210585,
+    "improved": 157,
+    "regressed": 41,
+    "unchanged": 50,
+    "strict_passes": 46,
+    "strict_passes_lost": []
+  },
+  "largest_regressions": [
+    {
+      "case": [
+        48000,
+        "tilt_off",
+        "tone_60"
+      ],
+      "baseline": 0.06985398446440273,
+      "candidate": 0.0822336413908973
+    },
+    {
+      "case": [
+        48000,
+        "tilt_on",
+        "tone_60"
+      ],
+      "baseline": 0.06985398446440273,
+      "candidate": 0.0822336413908973
+    },
+    {
+      "case": [
+        48000,
+        "tilt_off",
+        "tone_250"
+      ],
+      "baseline": 0.04353085426570258,
+      "candidate": 0.04891026792518514
+    },
+    {
+      "case": [
+        48000,
+        "tilt_on",
+        "tone_250"
+      ],
+      "baseline": 0.04353085426570258,
+      "candidate": 0.04891026792518514
+    },
+    {
+      "case": [
+        48000,
+        "priority_bell_12",
+        "stereo_steps"
+      ],
+      "baseline": 0.022345961916173496,
+      "candidate": 0.027699594099837417
+    },
+    {
+      "case": [
+        48000,
+        "priority_bell_12",
+        "tone_250"
+      ],
+      "baseline": 0.011601724178520931,
+      "candidate": 0.016660515904346335
+    },
+    {
+      "case": [
+        48000,
+        "priority_high_12",
+        "tone_250"
+      ],
+      "baseline": 0.005173500491836361,
+      "candidate": 0.010073503195931038
+    },
+    {
+      "case": [
+        48000,
+        "priority_low_-12",
+        "tone_250"
+      ],
+      "baseline": 0.0051734496102605705,
+      "candidate": 0.010073437828505756
+    },
+    {
+      "case": [
+        48000,
+        "priority_freq250",
+        "tone_250"
+      ],
+      "baseline": 0.013668136236171777,
+      "candidate": 0.018319624085295385
+    },
+    {
+      "case": [
+        48000,
+        "tilt_off",
+        "stereo_steps"
+      ],
+      "baseline": 0.014126571516778007,
+      "candidate": 0.017926117521190377
+    },
+    {
+      "case": [
+        48000,
+        "tilt_on",
+        "stereo_steps"
+      ],
+      "baseline": 0.014126571516778007,
+      "candidate": 0.017926117521190377
+    },
+    {
+      "case": [
+        48000,
+        "priority_low_12",
+        "tone_60"
+      ],
+      "baseline": 0.004011859368416967,
+      "candidate": 0.006282141498481855
+    }
+  ],
+  "musiclike-holdout": {
+    "means": {
+      "candidate": {
+        "mean_relative_rms": 0.008748253222519818,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.015687764965684674,
+        "identity_passes": 0
+      }
+    },
+    "regressions": [
+      {
+        "group": "tilt12",
+        "probe": "drum_loop",
+        "baseline": 0.03493300966525534,
+        "candidate": 0.03550146916867105
+      },
+      {
+        "group": "bell4k",
+        "probe": "formant_bus",
+        "baseline": 0.01974133096174153,
+        "candidate": 0.0198474549983966
+      },
+      {
+        "group": "coupled",
+        "probe": "stereo_pad",
+        "baseline": 0.0050342449516111,
+        "candidate": 0.005345004159161266
+      }
+    ]
+  },
+  "musiclike-holdout-v2": {
+    "means": {
+      "candidate": {
+        "mean_relative_rms": 0.0091948706614817,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.017949449957714563,
+        "identity_passes": 0
+      }
+    },
+    "regressions": [
+      {
+        "group": "bell4k",
+        "probe": "formant_bus",
+        "baseline": 0.01928609880826857,
+        "candidate": 0.019532142909883494
+      },
+      {
+        "group": "coupled",
+        "probe": "bass_pluck",
+        "baseline": 0.025862269987026135,
+        "candidate": 0.02699038313172595
+      },
+      {
+        "group": "coupled",
+        "probe": "stereo_pad",
+        "baseline": 0.008125981746759731,
+        "candidate": 0.009052934214127577
+      }
+    ]
+  },
+  "shelf-mixtures-holdout-20261215": {
+    "means": {
+      "candidate": {
+        "mean_relative_rms": 0.01259630843635556,
+        "identity_passes": 2
+      },
+      "baseline": {
+        "mean_relative_rms": 0.015926408253882734,
+        "identity_passes": 2
+      }
+    },
+    "regressions": [
+      {
+        "group": "LowNeg9_250Slow",
+        "probe": "stereo_pad",
+        "baseline": 0.013690476780323443,
+        "candidate": 0.014810043827805519
+      },
+      {
+        "group": "High15_4k",
+        "probe": "formant_bus",
+        "baseline": 0.022566634979418927,
+        "candidate": 0.022652593069749025
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "stereo_pad",
+        "baseline": 0.01012324820478254,
+        "candidate": 0.010143037320258475
+      },
+      {
+        "group": "HighNeg15_4kSlow",
+        "probe": "formant_bus",
+        "baseline": 0.00941447824719935,
+        "candidate": 0.009624785985809703
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "stereo_pad",
+        "baseline": 0.0028901445502242866,
+        "candidate": 0.0033025111292156683
+      },
+      {
+        "group": "HardLow9_4k",
+        "probe": "formant_bus",
+        "baseline": 0.003639068637680118,
+        "candidate": 0.004067304340492737
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "drum_loop",
+        "baseline": 0.035784585236706745,
+        "candidate": 0.039203672089717076
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "stereo_pad",
+        "baseline": 0.043319379468170195,
+        "candidate": 0.04418222024311882
+      },
+      {
+        "group": "HardLowNeg15_250",
+        "probe": "formant_bus",
+        "baseline": 0.01715184775662079,
+        "candidate": 0.017365969423221782
+      },
+      {
+        "group": "HardHigh9_250Slow",
+        "probe": "stereo_pad",
+        "baseline": 0.008654784226927479,
+        "candidate": 0.010162211362362847
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "stereo_pad",
+        "baseline": 0.002890132649168423,
+        "candidate": 0.003302499229052501
+      },
+      {
+        "group": "HardHighNeg9_4k",
+        "probe": "formant_bus",
+        "baseline": 0.003639064816999616,
+        "candidate": 0.004067301348657046
+      }
+    ]
+  }
+}

@@ -1,40 +1,36 @@
-# FOCUS Dynamics — user guide
+# FOCUS Dynamics controls
 
-FOCUS Dynamics is an experimental stereo adaptive spectral dynamics processor intended for MPC standalone. The current release is a desktop-testable DSP prototype, not an installable MPC effect.
+FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. The control contract follows the installed IDX Intelligent Dynamics Stereo VST3. The MPC has MAIN and PRIORITY touchscreen pages with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
 
-## What it does and why it is useful
-
-Ordinary broadband compression changes the gain of the entire signal. FOCUS divides audio into 24 overlapping, complementary frequency bands, estimates their energy relative to neighboring bands, and applies smoothed attenuation where energy is excessive. This can help control dominant resonances, reduce masking and improve perceived separation without turning down the entire signal. It is not a static EQ, limiter, mastering loudness target or guaranteed replacement for Waves IDX. Results depend on the source.
-
-## Controls
-
-| Control | Range | Behavior |
+| IDX control / JSON key | Range / choices | Default |
 |---|---|---|
-| Amount (Focus) | 0–100% | Scales adaptive attenuation; zero disables attenuation |
-| Tilt | -1 to +1 | Negative favors low-frequency attenuation; positive favors high-frequency attenuation |
-| Hard / Soft | toggle | Hard uses faster attack/release (3/60 ms); Soft uses 15/180 ms |
-| Input | -24 to +24 dB | Gain before analysis and processing |
-| Output | -24 to +24 dB | Gain after mixing |
-| Mix | 0–100% | Blend processed and input-gain-adjusted dry audio |
-| Delta | toggle | Monitor the difference between dry and processed audio, scaled by Mix |
- 
-Stereo linking is always enabled in the current core. Gain reduction is limited to 12 dB per band. There is no explicit lookahead delay, but filters alter phase. Auto gain, HQ mode, touchscreen controls, Q-Link mapping and factory presets are planned, not available.
+| Bypass / `bypass` | false, true | false |
+| Threshold / `threshold` | -48 to 0 dB, effective 0.1 dB ticks | 0 dB |
+| Auto Gain / `auto_gain` | `Manual `, `Auto ` | `Auto ` |
+| Output / `output` | -30 to +24 dB | 0 dB |
+| Speed / `speed` | 1 to 400 ms | 10 ms |
+| Knee / `knee` | `Hard `, `Soft ` | `Soft ` |
+| Priority / `priority` | -18 to +18 dB | 0 dB |
+| Tilt / `tilt` | -12 to +12 dB | 0 dB |
+| Mix / `mix` | 0 to 100 percent | 100 percent |
+| Priority Freq / `priority_freq` | 20 to 20000 Hz | 1000 Hz |
+| Priority Type / `priority_type` | `Bell `, `Lo-Shelf `, `Hi-Shelf ` | `Bell ` |
+| Priority On/Off / `priority_on_off` | `Off `, `On ` | `On ` |
 
-## Suggested starting points
+Trailing spaces in enum strings come from IDX's VST3 interface and are intentionally preserved in settings files. Frequency and speed use physical units; they are not normalized values. Knob movement curves and display quantization are framework-specific; the control contract shares the same physical values and ranges.
 
-These are manual starting settings, not validated presets. Keep input/output at 0 dB initially and level-match by ear.
+Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Speed controls detector response; Knee selects the Hard or smooth Soft transfer curve. The priority band shifts the frequency-dependent threshold, with its overall profile normalized. Its frequency and gain correspond to dragging the graph handle; its three shapes correspond to the shape selector. Positive Tilt favors low-frequency attenuation. Priority On/Off disables the shaped priority band; Tilt remains active and pivots at 1 kHz independently of Priority Frequency. These are approximations of IDX's behavior, pending further characterization.
 
-| Source | Focus | Mode | Tilt | Mix |
-|---|---:|---|---:|---:|
-| Kick | 25% | Hard | -0.2 | 70% |
-| Bass | 30% | Soft | -0.3 | 80% |
-| Vocal | 25% | Soft | +0.2 | 80% |
-| Synth chords | 35% | Soft | 0 | 80% |
-| Drum bus | 20% | Hard | 0 | 60% |
-| Mix bus | 10% | Soft | 0 | 50% |
+Auto Gain uses separately measured makeup curves: `max(0, (-threshold - 2.4) / 4.14)` dB for Soft knee and `max(0, (-threshold - 14.4) / 3.05)` dB for Hard knee. Output and automatic makeup affect only the wet signal, before Mix blends it with dry audio. Combined wet gain and Mix each follow a measured 20 ms smoothing response. The Live engine's final sample guard clips to ±0.99 after Mix, including Mix 0 and Bypass. It has no lookahead. Bypass blends toward dry without adding signal buffering.
 
-Start with low Focus, increase until the problem is controlled, then reduce if transients or tone suffer. Use Delta to hear what is being removed once a host exposes it. Match loudness before judging improvement. Avoid clipping downstream: this is not a limiter. On dense house drops, try subtle processing on the synth or drum bus before applying it to the master.
+`Dynamics::quickMatch(parameters)` adjusts Output using recent stereo input/output power. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
 
-## Current usage
+The previous Amount, Input and Delta controls have been removed from the public parameter contract. IDX factory Bank presets, MIDI controls and visual meters remain unavailable. Four original FOCUS starting presets are included on MPC. Saved settings from the previous prototype require updating to the new parameter names and units.
 
-The command-line renderer processes raw interleaved stereo float32 samples; it is not a DAW plugin. See [build instructions](BUILD.md) and [comparison instructions](COMPARISON.md) for WAV-based use. No native MPC UI or installable package exists yet.
+See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
+
+The 0.5.0 engine reports and measures zero added plugin latency. It targets IDX LIVE instead of copying standard IDX's delay. Filter phase and attack/release still affect timing; device/audio-interface roundtrip is separate. See [the current report](LOW-LATENCY-0.5.0.md).
+
+The causal detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix are smoothed; Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
+
+Mix blends dry with the gain-adjusted wet path before the final guard. Partial Mix and strong limiting can prevent one-click Quick Match. All ten tested full-wet cases below limiting match within 0.00137 dB; exact IDX LIVE Quick Match behavior remains unverified.

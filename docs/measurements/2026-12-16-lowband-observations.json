@@ -1,0 +1,69 @@
+{
+  "method": "Sparse actual observed IDX means from independent sin/cos SIDE quadratures. No captured audio/IR samples.",
+  "observations": [
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 30,
+      "MID_peak": 0.5,
+      "SIDE_peak": 0.03125,
+      "threshold": -24,
+      "speed_ms": 10,
+      "knee": "Hard",
+      "observed_mean_gain": 0.161162938798326,
+      "safe_window_seconds_after_level_start": [
+        0.4,
+        0.65
+      ],
+      "gain_fit_rms": 9.069320004833177e-07
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 30,
+      "MID_peak": 0.5,
+      "SIDE_peak": 0.03125,
+      "threshold": -24,
+      "speed_ms": 10,
+      "knee": "Hard",
+      "observed_mean_gain": 0.1539474622142749,
+      "safe_window_seconds_after_level_start": [
+        0.4,
+        0.65
+      ],
+      "gain_fit_rms": 1.358943883917983e-06
+    },
+    {
+      "sample_rate": 96000,
+      "frequency_hz": 30,
+      "MID_peak": 0.5,
+      "SIDE_peak": 0.03125,
+      "threshold": -24,
+      "speed_ms": 10,
+      "knee": "Hard",
+      "observed_mean_gain": 0.1539269490338722,
+      "safe_window_seconds_after_level_start": [
+        0.4,
+        0.65
+      ],
+      "gain_fit_rms": 1.1330320689814576e-06
+    }
+  ],
+  "source_manifest_sha256": "7c8d920ff0f476882f2bc5ee16785265294eb8029cb24edcd911aec49eac9d5d",
+  "source_analysis_sha256": "3c565096d4f8dcd2184fca543c8be65500c28b101588ee343337788f3af1599f",
+  "controls": {
+    "threshold": -24,
+    "speed": 10,
+    "knee": "Hard ",
+    "auto_gain": "Manual ",
+    "output": 0,
+    "mix": 100,
+    "tilt": 0,
+    "priority_on_off": "Off "
+  },
+  "test_window": {
+    "active_seconds": [
+      1,
+      1.25
+    ],
+    "rationale": "Later steady constant .5 MID state, same15 cycles of gain ripple. Observed window drift <=6.37e-6 across shifted interior capture windows; regression tolerance .00025. These are disclosed observations, not the independent new24 holdout."
+  }
+}

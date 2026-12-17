@@ -1,0 +1,174 @@
+{
+  "version": "0.4.2",
+  "actual_signed_vst3": true,
+  "binary_sha256": "53de85f310ad11fda5e36a9fb1b45d50174edb12e6b14805debf6bfc283b2f11",
+  "core_library_sha256": "086f5e1c3dccd043b15e469d5df7e5bac8afcac9837d1afc4cefe5d8bec002f9",
+  "dynamics_sha256": "8fb5b02152472e9bbffad11a825da45d660f328babbdc31dcc427a0793930680",
+  "wet_mix_sha256": "2cc187c4af7c17699dd2638e5d79f0238b1d30ac1fccf72d5c9a0e125a915053",
+  "active_and_edge_cases": {
+    "wrapper_core_pass": true,
+    "wrapper_readbacks_pass": true,
+    "pass": true,
+    "automation_and_edge_cases": 31,
+    "maximum_wrapper_core_peak_error": 0.0,
+    "maximum_wrapper_core_relative_rms": 0.0,
+    "conditioned_idx_strict_passes": 24,
+    "idx_comparison_scope": "Named finite reference gates only; active compressor and automation sonic identity remain unproven.",
+    "conditioned_idx_by_dataset": {
+      "active_automation": {
+        "cases": 3,
+        "mean_relative_rms": 0.0012065287279275432,
+        "strict_reference_passes": 0
+      },
+      "fresh_control_holdouts": {
+        "cases": 3,
+        "mean_relative_rms": 0.008447605027349776,
+        "strict_reference_passes": 0
+      },
+      "threshold_zero_edge": {
+        "cases": 2,
+        "mean_relative_rms": 4.158609561521959e-05,
+        "strict_reference_passes": 1
+      },
+      "near_zero_static": {
+        "cases": 10,
+        "mean_relative_rms": 3.0330980522026128e-05,
+        "strict_reference_passes": 10
+      },
+      "neutral_discriminators": {
+        "cases": 6,
+        "mean_relative_rms": 2.03486315139753e-05,
+        "strict_reference_passes": 6
+      },
+      "threshold_precision": {
+        "cases": 7,
+        "mean_relative_rms": 1.624384360681162e-05,
+        "strict_reference_passes": 7
+      }
+    }
+  },
+  "gain_stage_cases": {
+    "pass": true,
+    "automation_replays": 21,
+    "wrapper_core_peak_max": 3.5762786865234375e-07,
+    "wrapper_core_relative_rms_max": 2.3849981124798803e-07,
+    "quiet_hard_gain_stage_reference_passes": 9,
+    "quiet_hard_gain_stage_reference_cases": 9,
+    "all_reference_diagnostic_passes": 18,
+    "buffer_checks": 3,
+    "buffer_checks_pass": true
+  },
+  "routing_holdout_cases": {
+    "cases": 8,
+    "wrapper_core_all8_pass": true,
+    "readbacks_all8_pass": true,
+    "core_all8_bit_identical_to_frozen": true,
+    "wrapper_bit_identical_case_count": 6,
+    "maximum_wrapper_core_relative_rms": 3.363263386311996e-08,
+    "maximum_wrapper_core_peak_error": 2.384185791015625e-07,
+    "wrapper_vs_idx_strict_identity_passes": 0
+  },
+  "buffer_comparisons": [
+    {
+      "rate": 44100,
+      "buffers": [
+        37,
+        512
+      ],
+      "bounds": [
+        0,
+        1061,
+        3279,
+        5501,
+        7723
+      ],
+      "reported_latency_samples": 1343,
+      "wrapper_buffer_comparison": {
+        "relative_rms": 0.0,
+        "null_db": -300.0,
+        "peak_error": 0.0,
+        "identity_gate_pass": true
+      },
+      "buffer37_wrapper_vs_core": {
+        "relative_rms": 1.3388775566050385e-07,
+        "null_db": -137.4651827677846,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      },
+      "buffer512_wrapper_vs_core": {
+        "relative_rms": 1.3388775566050385e-07,
+        "null_db": -137.4651827677846,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      }
+    },
+    {
+      "rate": 48000,
+      "buffers": [
+        37,
+        512
+      ],
+      "bounds": [
+        0,
+        1061,
+        3474,
+        5891,
+        8308
+      ],
+      "reported_latency_samples": 1343,
+      "wrapper_buffer_comparison": {
+        "relative_rms": 0.0,
+        "null_db": -300.0,
+        "peak_error": 0.0,
+        "identity_gate_pass": true
+      },
+      "buffer37_wrapper_vs_core": {
+        "relative_rms": 1.3214682752517878e-07,
+        "null_db": -137.5788651719995,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      },
+      "buffer512_wrapper_vs_core": {
+        "relative_rms": 1.3214682752517878e-07,
+        "null_db": -137.5788651719995,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      }
+    },
+    {
+      "rate": 96000,
+      "buffers": [
+        37,
+        512
+      ],
+      "bounds": [
+        0,
+        1061,
+        5874,
+        10691,
+        15508
+      ],
+      "reported_latency_samples": 2687,
+      "wrapper_buffer_comparison": {
+        "relative_rms": 0.0,
+        "null_db": -300.0,
+        "peak_error": 0.0,
+        "identity_gate_pass": true
+      },
+      "buffer37_wrapper_vs_core": {
+        "relative_rms": 1.3607286976025665e-07,
+        "null_db": -137.3245691179664,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      },
+      "buffer512_wrapper_vs_core": {
+        "relative_rms": 1.3607286976025665e-07,
+        "null_db": -137.3245691179664,
+        "peak_error": 1.7462298274040222e-10,
+        "identity_gate_pass": true
+      }
+    }
+  ],
+  "reference_replays": 60,
+  "qualification": "Finite named diagnostics only; original248 retains46passes/202failures. All8 newrouting wrapper/core gates pass but strictIDXidentity remains0/8. QuickMatch action and Bypass transitions are unverified/approximate."
+}

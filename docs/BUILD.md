@@ -1,40 +1,57 @@
 # Build and test
 
-## Supported development target
-
-The portable C++17 DSP core targets desktop Linux/macOS for initial development. Native MPC ARM32/ARM64 builds are planned but not implemented. A C++17 compiler, CMake 3.16+ and Git are required. On macOS install Xcode command line tools; on Linux install your distribution's compiler and CMake packages.
+The current engine is the zero-added-latency Live implementation. It needs C++17 and CMake 3.16+. No Waves installation or captured audio is required to build it or run the procedural CTests.
 
 ```sh
-git clone https://github.com/cjnolet/focus-dynamics-mpc.git
-cd focus-dynamics-mpc
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-c++ -O3 -std=c++17 -Iinclude tools/render.cpp -o focus_render
 ```
 
-The CMake build creates a smoke-test executable; the separate compiler command builds the raw PCM renderer. GitHub Actions is configured for Linux/macOS. Check actual CI results before relying on a build.
+The default suite covers Live contracts and sparse observed control anchors. Supplying `-DFOCUS_MPC_SDK_DIR=/path/to/mpc-plugin-builder-sdk` adds the native adapter test and `focus_native_automation`. Adapter tests separately gate physical parameter roundtrips, then require bit-exact DSP wiring at the exposed values. They do not alter IDX reference requests.
 
-## Render a WAV locally
+The four older Standard goldens are archived unchanged. To run them, explicitly provide `-DFOCUS_STANDARD_TEST_INCLUDE_DIR=/path/to/frozen-0.4.2/include`; see `tests/archive/standard-0.4.2/README.md`. They must not run against the new Live headers. Their delay constants are historical tests, not processing delays in the current product.
 
-Install Python 3 and the comparison dependencies (see COMPARISON.md). Generate probes using python tools/compare.py generate. The following example renders one stereo 48 kHz float32 probe using the compiled core:
-```python
-from scipy.io import wavfile
-import numpy as np
-import subprocess
-sr, x = wavfile.read("measurements/input/tone_1000_-12.wav")
-assert x.ndim == 2 and x.shape[1] == 2 and x.dtype == np.float32
-args = ["./focus_render", str(sr), "0.35", "0", "0", "0", "0", "1"]
-raw = subprocess.run(args, input=x.astype("<f4").tobytes(),
-                     stdout=subprocess.PIPE, check=True).stdout
-y = np.frombuffer(raw, dtype="<f4").reshape(-1, 2)
-assert y.shape == x.shape and np.isfinite(y).all()
-wavfile.write("focus-output.wav", sr, y)
+## MPC native and ARM builds
+
+Supply an external MPC Plugin SDK checkout:
+
+```sh
+export MPC_SDK_DIR=/path/to/mpc-plugin-builder-sdk
+python3 "$MPC_SDK_DIR/tools/build.py" 'mpc/plugins/FOCUS Dynamics'
+"$MPC_SDK_DIR/.sdk-tools/host_sim" 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib' test --seconds 3
+python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
 ```
-Renderer arguments: sample rate, amount (0–1), tilt (-1–1), hard (0/1), input dB, output dB, mix (0–1). Delta is available in the C++ API but not exposed by this renderer.
 
-## Native build roadmap
+This builds native, ARM32 and ARM64, validates skins/identity, and packages `FreqHeads - VST - FOCUS Dynamics`. UID, parameter IDs/order and Knob FX mappings must remain stable. Local simulator timing is desktop CPU, not a device deadline. Hardware save/reload and CPU testing remain separate from the chosen local matching workflow.
 
-A native adapter must be implemented against a verified MPC SDK/Open MPC host ABI, with parameter/state mapping, UI assets, synchronized meters and target-specific toolchains. Follow the SDK's validation and packaging requirements before publishing any binary. Do not treat the desktop executable as an MPC plugin.
+## Desktop VST3
 
-See [installation](INSTALL.md) for current restrictions.
+Supply JUCE 8; it is not downloaded or bundled:
+
+```sh
+cmake -S . -B build -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
+cmake --build build --target FocusDynamics_VST3 --parallel
+codesign --force --deep --sign - 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
+codesign --verify --deep --strict 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
+```
+
+On this Mac the compiler additionally needs `CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1` and the matching `-isystem` CMake flag. Other toolchains should use their normal configuration. A sanitizer build uses `-fsanitize=address,undefined -fno-omit-frame-pointer`, `-O1 -g` and, on this macOS platform, `ASAN_OPTIONS=detect_leaks=0`.
+
+## Signal timing and wrapper verification
+
+Enable `-DFOCUS_BUILD_AUTOMATION_TOOLS=ON` to build `focus_automation_core`. Measure raw onset/peak and reported latency without compensation or fitted offsets:
+
+```sh
+python tools/measure_latency.py --core build/libfocus_automation_core.dylib \
+  --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
+  --report build/latency.json
+```
+
+This generates its own impulses and conditioned side probes at several rates/buffer sizes. Active peak movement is reported separately from fixed I/O latency. It does not measure MPC/audio-interface roundtrip.
+
+Generate procedural wrapper inputs with `python tools/compare.py generate`, then run `tools/validate_vst3.py --plugin ... --exe build/focus_render`. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Quick Match has a separate host at `tools/verify_native_quickmatch.cpp`, taking a native library and optional expected version (`500`, or `402` for the archived baseline).
+
+`tools/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
+
+The renderer accepts the twelve named physical controls and emits interleaved stereo float32. It reports zero processing latency in the new engine; there is no latency-removal buffer in its Live path. See [the independent validation](LIVE-INDEPENDENT-VALIDATION-0.5.0.md) for the prospective reference protocol and retained failures.

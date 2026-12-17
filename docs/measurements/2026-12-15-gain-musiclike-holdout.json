@@ -1,0 +1,1392 @@
+{
+  "interpretation": "Capture or verify deterministic instrument mixtures through IDX's public VST3 interface.\n\nThese procedural signals are validation probes, not recorded music or a listening test.\nKeep a captured set out of fitting when reporting it as a holdout.\n",
+  "sample_rate": 48000,
+  "comparison_count": 32,
+  "candidate_silent_pre_roll_samples": 24000,
+  "summary": {
+    "candidate": {
+      "mean_relative_rms": 0.061666323055762,
+      "identity_passes": 0
+    },
+    "baseline": {
+      "mean_relative_rms": 0.06731619827442749,
+      "identity_passes": 0
+    }
+  },
+  "groups": {
+    "soft24": {
+      "candidate": {
+        "mean_relative_rms": 0.05629299518712976,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.05629299518712976,
+        "identity_passes": 0
+      }
+    },
+    "hard24": {
+      "candidate": {
+        "mean_relative_rms": 0.061971057358795226,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.061971057358795226,
+        "identity_passes": 0
+      }
+    },
+    "soft36": {
+      "candidate": {
+        "mean_relative_rms": 0.10601116213676784,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.10601116213676784,
+        "identity_passes": 0
+      }
+    },
+    "slow400": {
+      "candidate": {
+        "mean_relative_rms": 0.03672437381621093,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.03672437381621093,
+        "identity_passes": 0
+      }
+    },
+    "tilt12": {
+      "candidate": {
+        "mean_relative_rms": 0.08154269629192096,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.08154269629192096,
+        "identity_passes": 0
+      }
+    },
+    "bell4k": {
+      "candidate": {
+        "mean_relative_rms": 0.05900252354624004,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.05900252354624004,
+        "identity_passes": 0
+      }
+    },
+    "coupled": {
+      "candidate": {
+        "mean_relative_rms": 0.05417663424182661,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.05417663424182661,
+        "identity_passes": 0
+      }
+    },
+    "parallel_auto": {
+      "candidate": {
+        "mean_relative_rms": 0.03760914186720466,
+        "identity_passes": 0
+      },
+      "baseline": {
+        "mean_relative_rms": 0.08280814361652859,
+        "identity_passes": 0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "group": "soft24",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "959be2e9421066633e3c20e581ed41a74c4dfbfe4f784141fad8d335d0cbf255"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -22.434368558464712,
+          "peak_absolute_error": 0.05306077003479004,
+          "rms_gain_difference_db": -0.49888941697968947,
+          "spectral_rmse_db": 0.7152982644468063,
+          "envelope_rmse_db": 2.3661259560407615,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -22.434368558464712,
+          "peak_absolute_error": 0.05306077003479004,
+          "rms_gain_difference_db": -0.49888941697968947,
+          "spectral_rmse_db": 0.7152982644468063,
+          "envelope_rmse_db": 2.3661259560407615,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft24",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "2cef8f8cc4341404201befe06c78a2dbb603d26d2b4037b95b45e11f0128ea17"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -21.998315177941144,
+          "peak_absolute_error": 0.07608520984649658,
+          "rms_gain_difference_db": -0.3286712996873043,
+          "spectral_rmse_db": 0.7766475943673924,
+          "envelope_rmse_db": 0.5765017976713828,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -21.998315177941144,
+          "peak_absolute_error": 0.07608520984649658,
+          "rms_gain_difference_db": -0.3286712996873043,
+          "spectral_rmse_db": 0.7766475943673924,
+          "envelope_rmse_db": 0.5765017976713828,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft24",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "168a2c01a4f32ae5f37511564bef9e6c2793cf2fb258f41d7a2e0db66442832e"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -29.91010543960614,
+          "peak_absolute_error": 0.019457459449768066,
+          "rms_gain_difference_db": -0.20803294279295215,
+          "spectral_rmse_db": 6.272811954294736,
+          "envelope_rmse_db": 0.23558261376536746,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -29.91010543960614,
+          "peak_absolute_error": 0.019457459449768066,
+          "rms_gain_difference_db": -0.20803294279295215,
+          "spectral_rmse_db": 6.272811954294736,
+          "envelope_rmse_db": 0.23558261376536746,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft24",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "0746ef49bf1ee9bdf02f1942d239e16521297bf8ee731fc5cba160f93fea697c"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -28.3555960036271,
+          "peak_absolute_error": 0.07859387993812561,
+          "rms_gain_difference_db": -0.1367514697966549,
+          "spectral_rmse_db": 0.21657955562241074,
+          "envelope_rmse_db": 0.24372610364491332,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -28.3555960036271,
+          "peak_absolute_error": 0.07859387993812561,
+          "rms_gain_difference_db": -0.1367514697966549,
+          "spectral_rmse_db": 0.21657955562241074,
+          "envelope_rmse_db": 0.24372610364491332,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "hard24",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Hard ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "22312a05f800d0cf167103c2dc4e00761f138667b14e492820df453182ae409f"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -25.525722578365055,
+          "peak_absolute_error": 0.03181084990501404,
+          "rms_gain_difference_db": 0.04651747792761915,
+          "spectral_rmse_db": 0.5612906623101979,
+          "envelope_rmse_db": 0.19655082959556427,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -25.525722578365055,
+          "peak_absolute_error": 0.03181084990501404,
+          "rms_gain_difference_db": 0.04651747792761915,
+          "spectral_rmse_db": 0.5612906623101979,
+          "envelope_rmse_db": 0.19655082959556427,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "hard24",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Hard ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "7e60588ebc3fdd3b73184759820d20064ac79e0e11ccfa6be22ea6ac08ab9ccd"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -21.30226709686309,
+          "peak_absolute_error": 0.09502562880516052,
+          "rms_gain_difference_db": -0.30285787704518363,
+          "spectral_rmse_db": 0.34791545114784317,
+          "envelope_rmse_db": 0.6991844616165578,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -21.30226709686309,
+          "peak_absolute_error": 0.09502562880516052,
+          "rms_gain_difference_db": -0.30285787704518363,
+          "spectral_rmse_db": 0.34791545114784317,
+          "envelope_rmse_db": 0.6991844616165578,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "hard24",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Hard ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "b771abbcba5d8fd8d0ea8e73206b9876c6ee8089bb6fe9dac144eee2bcab6144"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -29.841086720641485,
+          "peak_absolute_error": 0.044709205627441406,
+          "rms_gain_difference_db": -0.1037390737717313,
+          "spectral_rmse_db": 7.654419406978837,
+          "envelope_rmse_db": 0.18300675545404935,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -29.841086720641485,
+          "peak_absolute_error": 0.044709205627441406,
+          "rms_gain_difference_db": -0.1037390737717313,
+          "spectral_rmse_db": 7.654419406978837,
+          "envelope_rmse_db": 0.18300675545404935,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "hard24",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Hard ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "a28fb6e6c33a296d674c1d6d18e4d9894b2de8c99d0980fc1ae77f6050a7d848"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -22.30758067631722,
+          "peak_absolute_error": 0.11180919408798218,
+          "rms_gain_difference_db": 0.29814571165068415,
+          "spectral_rmse_db": 0.21453561997970544,
+          "envelope_rmse_db": 0.3536708028587596,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -22.30758067631722,
+          "peak_absolute_error": 0.11180919408798218,
+          "rms_gain_difference_db": 0.29814571165068415,
+          "spectral_rmse_db": 0.21453561997970544,
+          "envelope_rmse_db": 0.3536708028587596,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft36",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -36.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "fbfd5d1f6777c0add562bdf8f23f6f0628d77cbc449efbd83a764852cbb32b6f"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -17.092669372254672,
+          "peak_absolute_error": 0.1129441112279892,
+          "rms_gain_difference_db": -0.6232567597539822,
+          "spectral_rmse_db": 1.26794820860994,
+          "envelope_rmse_db": 2.9889882750376917,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -17.092669372254672,
+          "peak_absolute_error": 0.1129441112279892,
+          "rms_gain_difference_db": -0.6232567597539822,
+          "spectral_rmse_db": 1.26794820860994,
+          "envelope_rmse_db": 2.9889882750376917,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft36",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -36.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "67f0e49697ef817aeb502d146b9a31466164064b0c3f390c6ac799c53a016d22"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -17.57125491834151,
+          "peak_absolute_error": 0.13392654061317444,
+          "rms_gain_difference_db": -0.31282843862891074,
+          "spectral_rmse_db": 1.2068768069929352,
+          "envelope_rmse_db": 0.9703744076737139,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -17.57125491834151,
+          "peak_absolute_error": 0.13392654061317444,
+          "rms_gain_difference_db": -0.31282843862891074,
+          "spectral_rmse_db": 1.2068768069929352,
+          "envelope_rmse_db": 0.9703744076737139,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft36",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -36.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "edda08302fb2451f7a519bae7af1cff48011040e89b3eefca1317dd5e9aa5703"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -24.055088220197298,
+          "peak_absolute_error": 0.020691335201263428,
+          "rms_gain_difference_db": -0.41157718389480175,
+          "spectral_rmse_db": 6.724773980899933,
+          "envelope_rmse_db": 0.43918274192026846,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -24.055088220197298,
+          "peak_absolute_error": 0.020691335201263428,
+          "rms_gain_difference_db": -0.41157718389480175,
+          "spectral_rmse_db": 6.724773980899933,
+          "envelope_rmse_db": 0.43918274192026846,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "soft36",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -36.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "402c25cbad65a04b0a98ca78a24dde8a5b95dcfeb6c0fa4aaa27b2f92036be2a"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -20.98001226927039,
+          "peak_absolute_error": 0.09411509335041046,
+          "rms_gain_difference_db": -0.32352951014029635,
+          "spectral_rmse_db": 0.5417776532140307,
+          "envelope_rmse_db": 0.4493547966072173,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -20.98001226927039,
+          "peak_absolute_error": 0.09411509335041046,
+          "rms_gain_difference_db": -0.32352951014029635,
+          "spectral_rmse_db": 0.5417776532140307,
+          "envelope_rmse_db": 0.4493547966072173,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "slow400",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 400.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "e171740402f4201624d32ccf57455ff9d9c8497bd601b7bc86a82709e445cbda"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -29.09611395731607,
+          "peak_absolute_error": 0.025749266147613525,
+          "rms_gain_difference_db": 0.23590468700550304,
+          "spectral_rmse_db": 0.6388702304120641,
+          "envelope_rmse_db": 2.1589882074310403,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -29.09611395731607,
+          "peak_absolute_error": 0.025749266147613525,
+          "rms_gain_difference_db": 0.23590468700550304,
+          "spectral_rmse_db": 0.6388702304120641,
+          "envelope_rmse_db": 2.1589882074310403,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "slow400",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 400.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "f5b4cbdc98c431bb67f06974188f1630bdfa718e0dccf29d6c6c96d6d5088233"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -26.304581617915318,
+          "peak_absolute_error": 0.044163987040519714,
+          "rms_gain_difference_db": -0.09193311859944728,
+          "spectral_rmse_db": 0.2308658692127466,
+          "envelope_rmse_db": 0.474628746661596,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -26.304581617915318,
+          "peak_absolute_error": 0.044163987040519714,
+          "rms_gain_difference_db": -0.09193311859944728,
+          "spectral_rmse_db": 0.2308658692127466,
+          "envelope_rmse_db": 0.474628746661596,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "slow400",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 400.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "22194ab80ec187ab5cf02e5827c47419548d5f7ba7156d0e268f33279c89b654"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -32.66896920982451,
+          "peak_absolute_error": 0.010280251502990723,
+          "rms_gain_difference_db": -0.008785560549933269,
+          "spectral_rmse_db": 0.2188763372393011,
+          "envelope_rmse_db": 0.13111449289498395,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -32.66896920982451,
+          "peak_absolute_error": 0.010280251502990723,
+          "rms_gain_difference_db": -0.008785560549933269,
+          "spectral_rmse_db": 0.2188763372393011,
+          "envelope_rmse_db": 0.13111449289498395,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "slow400",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 400.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "fef8425f69c1f570e3b64559ef6aa3d465324c0f4d6cdc0743a9f78f92addf23"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -27.924553586758147,
+          "peak_absolute_error": 0.01984041929244995,
+          "rms_gain_difference_db": 0.2726322550254225,
+          "spectral_rmse_db": 0.20137877279274563,
+          "envelope_rmse_db": 0.23368706082947918,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -27.924553586758147,
+          "peak_absolute_error": 0.01984041929244995,
+          "rms_gain_difference_db": 0.2726322550254225,
+          "spectral_rmse_db": 0.20137877279274563,
+          "envelope_rmse_db": 0.23368706082947918,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "tilt12",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 12.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "e372fdd86f03848df1b5ef0238d194bc213db27cbc2ddde26f27b3d1ac769a55"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -19.567940525770382,
+          "peak_absolute_error": 0.03185349702835083,
+          "rms_gain_difference_db": -0.4747606522195888,
+          "spectral_rmse_db": 1.1340019998953794,
+          "envelope_rmse_db": 2.0247223093253326,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -19.567940525770382,
+          "peak_absolute_error": 0.03185349702835083,
+          "rms_gain_difference_db": -0.4747606522195888,
+          "spectral_rmse_db": 1.1340019998953794,
+          "envelope_rmse_db": 2.0247223093253326,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "tilt12",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 12.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "5c20098e3dd92371e762b05232dd65af6b5e55bdca7352ca7f65046116a3422f"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -19.4930177250072,
+          "peak_absolute_error": 0.07820391654968262,
+          "rms_gain_difference_db": -0.33675736230053455,
+          "spectral_rmse_db": 1.099941721934476,
+          "envelope_rmse_db": 0.8618871661968261,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -19.4930177250072,
+          "peak_absolute_error": 0.07820391654968262,
+          "rms_gain_difference_db": -0.33675736230053455,
+          "spectral_rmse_db": 1.099941721934476,
+          "envelope_rmse_db": 0.8618871661968261,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "tilt12",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 12.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "ab5ee911b08e68a43c747644c9ddde5f8230bed83189beceb4a074ef1f8f2bac"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -25.50625685582289,
+          "peak_absolute_error": 0.0196843259036541,
+          "rms_gain_difference_db": -0.03223610162827531,
+          "spectral_rmse_db": 6.049114431861365,
+          "envelope_rmse_db": 0.21700588057245268,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -25.50625685582289,
+          "peak_absolute_error": 0.0196843259036541,
+          "rms_gain_difference_db": -0.03223610162827531,
+          "spectral_rmse_db": 6.049114431861365,
+          "envelope_rmse_db": 0.21700588057245268,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "tilt12",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 12.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "f316cef69594c18e5387be8d07f6ee4a45c0f720ec894abda67ccb9b30a86809"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -24.150772325329392,
+          "peak_absolute_error": 0.08601066470146179,
+          "rms_gain_difference_db": -0.046609009341988916,
+          "spectral_rmse_db": 0.36435372481982725,
+          "envelope_rmse_db": 0.31491033623092546,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -24.150772325329392,
+          "peak_absolute_error": 0.08601066470146179,
+          "rms_gain_difference_db": -0.046609009341988916,
+          "spectral_rmse_db": 0.36435372481982725,
+          "envelope_rmse_db": 0.31491033623092546,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "bell4k",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 4000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "7e94ac15cc403a883915004e10a636de310b9c37e8215973fe24aadf7b0262e1"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -22.460108217508576,
+          "peak_absolute_error": 0.06167033314704895,
+          "rms_gain_difference_db": -0.26414597772054704,
+          "spectral_rmse_db": 0.8241830228773815,
+          "envelope_rmse_db": 2.8234641304114882,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -22.460108217508576,
+          "peak_absolute_error": 0.06167033314704895,
+          "rms_gain_difference_db": -0.26414597772054704,
+          "spectral_rmse_db": 0.8241830228773815,
+          "envelope_rmse_db": 2.8234641304114882,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "bell4k",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 4000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "24733ff096f3e8fe9b79dad2e8a46b320d7d0b7ad12ea4982cb96920a4d98441"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -20.80694604038779,
+          "peak_absolute_error": 0.08204144239425659,
+          "rms_gain_difference_db": -0.017196144297578972,
+          "spectral_rmse_db": 0.8650722960043643,
+          "envelope_rmse_db": 0.7274380592915968,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -20.80694604038779,
+          "peak_absolute_error": 0.08204144239425659,
+          "rms_gain_difference_db": -0.017196144297578972,
+          "spectral_rmse_db": 0.8650722960043643,
+          "envelope_rmse_db": 0.7274380592915968,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "bell4k",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 4000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "6452d513b31c92e576a8e448c208e6f1df2dfea5d5ed2d0344e55ce3f426b6a2"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -31.38904598881332,
+          "peak_absolute_error": 0.012838095426559448,
+          "rms_gain_difference_db": -0.07041309056478195,
+          "spectral_rmse_db": 6.421726064424453,
+          "envelope_rmse_db": 0.13718300670180644,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -31.38904598881332,
+          "peak_absolute_error": 0.012838095426559448,
+          "rms_gain_difference_db": -0.07041309056478195,
+          "spectral_rmse_db": 6.421726064424453,
+          "envelope_rmse_db": 0.13718300670180644,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "bell4k",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 12.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 4000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "4f44c630db8bcb7554c0963812a2c69de24f40f641ff8d8965850e78572cdcd2"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -27.412219279602837,
+          "peak_absolute_error": 0.08062061667442322,
+          "rms_gain_difference_db": -0.07797373660933164,
+          "spectral_rmse_db": 0.23376467534541673,
+          "envelope_rmse_db": 0.27568379205966065,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -27.412219279602837,
+          "peak_absolute_error": 0.08062061667442322,
+          "rms_gain_difference_db": -0.07797373660933164,
+          "spectral_rmse_db": 0.23376467534541673,
+          "envelope_rmse_db": 0.27568379205966065,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "coupled",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 9.0,
+        "tilt": -8.0,
+        "mix": 100.0,
+        "priority_freq": 600.0,
+        "priority_type": "Lo-Shelf ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "1d8b3019e49e430128e6bed23b1560b622a748b095308fc7988a797df24fdf54"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -23.698607024003454,
+          "peak_absolute_error": 0.14020946621894836,
+          "rms_gain_difference_db": -0.40001890741237506,
+          "spectral_rmse_db": 1.0984731013851718,
+          "envelope_rmse_db": 1.4301561869064843,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -23.698607024003454,
+          "peak_absolute_error": 0.14020946621894836,
+          "rms_gain_difference_db": -0.40001890741237506,
+          "spectral_rmse_db": 1.0984731013851718,
+          "envelope_rmse_db": 1.4301561869064843,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "coupled",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 9.0,
+        "tilt": -8.0,
+        "mix": 100.0,
+        "priority_freq": 600.0,
+        "priority_type": "Lo-Shelf ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "cf15bdb5741967f080a2eda1ba053a56ccfcdb0b98bd0e086ffe2ae9debc1724"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -24.809011310913164,
+          "peak_absolute_error": 0.13056287169456482,
+          "rms_gain_difference_db": -0.26908017585503635,
+          "spectral_rmse_db": 1.280985733020461,
+          "envelope_rmse_db": 0.37887741244470213,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -24.809011310913164,
+          "peak_absolute_error": 0.13056287169456482,
+          "rms_gain_difference_db": -0.26908017585503635,
+          "spectral_rmse_db": 1.280985733020461,
+          "envelope_rmse_db": 0.37887741244470213,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "coupled",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 9.0,
+        "tilt": -8.0,
+        "mix": 100.0,
+        "priority_freq": 600.0,
+        "priority_type": "Lo-Shelf ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "413dd5b2f8fb93e6ce09f3865b9794e9d3350ebf49d178322f172c86ae3353cb"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -28.494293178007965,
+          "peak_absolute_error": 0.02724742889404297,
+          "rms_gain_difference_db": -0.2910113252811102,
+          "spectral_rmse_db": 6.173739996884715,
+          "envelope_rmse_db": 0.2991713500182111,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -28.494293178007965,
+          "peak_absolute_error": 0.02724742889404297,
+          "rms_gain_difference_db": -0.2910113252811102,
+          "spectral_rmse_db": 6.173739996884715,
+          "envelope_rmse_db": 0.2991713500182111,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "coupled",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 9.0,
+        "tilt": -8.0,
+        "mix": 100.0,
+        "priority_freq": 600.0,
+        "priority_type": "Lo-Shelf ",
+        "priority_on_off": "On "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "7d015ff3e2c3691bdab798a2dd1348c2c6897640ced2706edfa145cd8781fe13"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -24.991338026920722,
+          "peak_absolute_error": 0.09974697232246399,
+          "rms_gain_difference_db": -0.26269561219347703,
+          "spectral_rmse_db": 0.48844937661939314,
+          "envelope_rmse_db": 0.3333012528134047,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -24.991338026920722,
+          "peak_absolute_error": 0.09974697232246399,
+          "rms_gain_difference_db": -0.26269561219347703,
+          "spectral_rmse_db": 0.48844937661939314,
+          "envelope_rmse_db": 0.3333012528134047,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "parallel_auto",
+      "probe": "drum_loop",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Auto ",
+        "output": -3.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 75.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "ac33bcdac52f8dc43e7fcc6a1f17ba42f9178edeb8ef1585750798f80aa3d03f",
+        "reference_sha256": "3acf28f792995d6755366d21088668ccfab27331bc58b2fb7c4edbd2570cd577"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -25.666338306995673,
+          "peak_absolute_error": 0.051369428634643555,
+          "rms_gain_difference_db": -0.34578120052440353,
+          "spectral_rmse_db": 0.6889763819914306,
+          "envelope_rmse_db": 2.3382582682278694,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -24.13353580702084,
+          "peak_absolute_error": 0.03415471315383911,
+          "rms_gain_difference_db": 0.4382845479522056,
+          "spectral_rmse_db": 0.8848900818200345,
+          "envelope_rmse_db": 2.442977541460499,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "parallel_auto",
+      "probe": "bass_pluck",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Auto ",
+        "output": -3.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 75.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "77084fbc1c8c45a7c71323adaddf38511d40cefa7163c291441627e0181c735c",
+        "reference_sha256": "d79803c02b7ac5c44dbbf8da98255d71a79b5f6a520de237602045a065f9ce40"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -25.828534202164715,
+          "peak_absolute_error": 0.07365989685058594,
+          "rms_gain_difference_db": -0.21077137604858082,
+          "spectral_rmse_db": 0.6599736225132092,
+          "envelope_rmse_db": 0.35940961402386196,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -20.520568120642864,
+          "peak_absolute_error": 0.08439189195632935,
+          "rms_gain_difference_db": 0.6745500924061834,
+          "spectral_rmse_db": 0.8387322426562649,
+          "envelope_rmse_db": 0.7812676070911868,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "parallel_auto",
+      "probe": "stereo_pad",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Auto ",
+        "output": -3.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 75.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "3b26bc5cd9d78446ef977a9b55f83f7d5248551bf16603e7efd0739cc6a8fe36",
+        "reference_sha256": "8cc83f6b8af96512eece1edf44479e87e7792f72f8edf6d63fc6f098e2fced7b"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -33.288233764050574,
+          "peak_absolute_error": 0.01883721351623535,
+          "rms_gain_difference_db": -0.14058404216769818,
+          "spectral_rmse_db": 5.51245285309387,
+          "envelope_rmse_db": 0.15598792543455806,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -21.785203926611494,
+          "peak_absolute_error": 0.057112932205200195,
+          "rms_gain_difference_db": 0.6560978683477937,
+          "spectral_rmse_db": 5.323970193452276,
+          "envelope_rmse_db": 0.6459228031276119,
+          "sample_identity_gate_pass": false
+        }
+      }
+    },
+    {
+      "group": "parallel_auto",
+      "probe": "formant_bus",
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Auto ",
+        "output": -3.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 75.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "hashes": {
+        "input_sha256": "c12586a1a8fdd6f109e7b1ae4fd64baeba92a9c0ec067099da035af276640c92",
+        "reference_sha256": "422dbaf744559870e7059183fb292e4ec91726bf695abc286e376b3a89d7b5f3"
+      },
+      "results": {
+        "candidate": {
+          "null_relative_db": -31.841758435940758,
+          "peak_absolute_error": 0.07608860731124878,
+          "rms_gain_difference_db": -0.085905931560752,
+          "spectral_rmse_db": 0.16068083713885972,
+          "envelope_rmse_db": 0.18770627381622343,
+          "sample_identity_gate_pass": false
+        },
+        "baseline": {
+          "null_relative_db": -20.584230762344035,
+          "peak_absolute_error": 0.06327354907989502,
+          "rms_gain_difference_db": 0.7280490425677166,
+          "spectral_rmse_db": 0.5980296838485946,
+          "envelope_rmse_db": 0.7021673488506193,
+          "sample_identity_gate_pass": false
+        }
+      }
+    }
+  ],
+  "reference_manifest_sha256": "769a0d1f0b18cd82c38df23a3c98527b96f2734f927cc8e692d861bb41e1ba99",
+  "executables_sha256": {
+    "candidate": "3802df3ad18074ac7fe45e4944f23028460160d25730e809ce43d659b5d19ffa",
+    "baseline": "89552520046783117cad7179e8dfd72113f205e6eef20456d7abef591de7c462"
+  },
+  "dsp_sources_sha256": {
+    "include/focus/dynamics.hpp": "e59ea3fbf85f0dfd1b19fed7a3c330a93281a27859ae131e8ceda8100d98141c",
+    "include/focus/wet_mix.hpp": "d0c28708c1537efe8a80887f1c309a13d210e5f220a94de0d478fc6acd9723b5",
+    "include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126"
+  },
+  "verification_script_sha256": "e8f28755ab6fe7949b14458856d23340e951ec3968d7a8b104fcc117e04c7224",
+  "regressions": []
+}

@@ -1,0 +1,844 @@
+{
+  "status": "Independent fresh24 audit PASS; prior24 replay is disclosed diagnostic only.",
+  "scope": "Separate ctypes host replay; read-only audit of frozen source/library/capture chronology and full metrics. No new reference capture or production edits.",
+  "candidate_sha256": "6e2f7295e20049ac464016d993ce1da585aa30c30f3119a6b7c062b8574c16b5",
+  "libraries_sha256": {
+    "baseline": "597b7c7c37ba463fd942b3ddc7e1fa227310fd924039aa8c4db55c18744dc843",
+    "candidate": "5e02325eedd8803c5d7b8a2713da1af8a9d69d46a9c15c6d79ccf6dabc2448f7"
+  },
+  "fresh": {
+    "summary": {
+      "comparisons": 24,
+      "improved": 24,
+      "regressed": 0,
+      "unchanged": 0,
+      "mean_relative_rms": {
+        "baseline": 0.012113482892190025,
+        "candidate": 0.000664835398270943
+      },
+      "strict_passes": {
+        "baseline": 0,
+        "candidate": 0
+      },
+      "strict_passes_lost": 0,
+      "material_regressions": 0,
+      "all_group_means_improve": true,
+      "rate_means_improve": true,
+      "prospective_gates_pass": true
+    },
+    "groups": {
+      "sample_rate:44100": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.019384726732825135,
+          "candidate": 0.0008662313785041898
+        },
+        "improved": 8,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "sample_rate:48000": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.008467405549491316,
+          "candidate": 0.0005641769869359442
+        },
+        "improved": 8,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "sample_rate:96000": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.008488316394253625,
+          "candidate": 0.000564097829372695
+        },
+        "improved": 8,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:bassnoise": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.011294619271800458,
+          "candidate": 0.0006555407214895852
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:tone3950": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.0011662997245099006,
+          "candidate": 0.0004155221310831278
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:tone74": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.034858151035109204,
+          "candidate": 0.0012189540735239636
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:tone812": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.0011348615373405408,
+          "candidate": 0.00036932466698709536
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "label:hard21": {
+        "comparisons": 12,
+        "mean_relative_rms": {
+          "baseline": 0.01180964027868626,
+          "candidate": 0.00034748196949829373
+        },
+        "improved": 12,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "label:soft33": {
+        "comparisons": 12,
+        "mean_relative_rms": {
+          "baseline": 0.012417325505693794,
+          "candidate": 0.0009821888270435924
+        },
+        "improved": 12,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      }
+    },
+    "audit": {
+      "latency_samples_by_rate": {
+        "44100": 1343,
+        "48000": 1343,
+        "96000": 2687
+      },
+      "all48_audio_file_hashes_verified": true,
+      "parameter_readbacks_exact": true,
+      "maximum_root_metric_absolute_difference": 0.0,
+      "earliest_capture_audio_birth_utc": "2026-12-16T13:20:01.740677+00:00",
+      "latest_capture_audio_birth_utc": "2026-12-16T13:20:32.937320+00:00",
+      "fixed_latency_only_no_alignment": true,
+      "new_instance_per_model_per_case": true,
+      "no_gain_normalization": true
+    }
+  },
+  "prior_disclosed": {
+    "summary": {
+      "comparisons": 24,
+      "improved": 22,
+      "regressed": 0,
+      "unchanged": 2,
+      "mean_relative_rms": {
+        "baseline": 0.01652651320845289,
+        "candidate": 0.0006283846959330585
+      },
+      "strict_passes": {
+        "baseline": 2,
+        "candidate": 5
+      },
+      "strict_passes_lost": 0,
+      "material_regressions": 0,
+      "all_group_means_improve": true,
+      "rate_means_improve": true,
+      "prospective_gates_pass": true
+    },
+    "groups": {
+      "sample_rate:44100": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.01887460410303091,
+          "candidate": 0.0006711565215723223
+        },
+        "improved": 8,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "sample_rate:48000": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.015340755376288798,
+          "candidate": 0.0006062820265666617
+        },
+        "improved": 7,
+        "regressed": 0,
+        "unchanged": 1,
+        "mean_improves": true
+      },
+      "sample_rate:96000": {
+        "comparisons": 8,
+        "mean_relative_rms": {
+          "baseline": 0.015364180146038967,
+          "candidate": 0.0006077155396601915
+        },
+        "improved": 7,
+        "regressed": 0,
+        "unchanged": 1,
+        "mean_improves": true
+      },
+      "signal:bassnoise": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.006503717826737043,
+          "candidate": 0.0004993189572224015
+        },
+        "improved": 4,
+        "regressed": 0,
+        "unchanged": 2,
+        "mean_improves": true
+      },
+      "signal:tone173": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.009798902142231683,
+          "candidate": 0.0009326247031104124
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:tone43": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.04844853407213821,
+          "candidate": 0.0004990534744823836
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "signal:tone520": {
+        "comparisons": 6,
+        "mean_relative_rms": {
+          "baseline": 0.0013548987927046268,
+          "candidate": 0.0005825416489170365
+        },
+        "improved": 6,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      },
+      "label:hard18": {
+        "comparisons": 12,
+        "mean_relative_rms": {
+          "baseline": 0.012821244494872595,
+          "candidate": 0.00017960353568059206
+        },
+        "improved": 10,
+        "regressed": 0,
+        "unchanged": 2,
+        "mean_improves": true
+      },
+      "label:soft30": {
+        "comparisons": 12,
+        "mean_relative_rms": {
+          "baseline": 0.020231781922033187,
+          "candidate": 0.001077165856185525
+        },
+        "improved": 12,
+        "regressed": 0,
+        "unchanged": 0,
+        "mean_improves": true
+      }
+    },
+    "tone520_cases": [
+      {
+        "sample_rate": 44100,
+        "signal": "tone520",
+        "label": "hard18",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -18.0,
+          "knee": "Hard ",
+          "speed": 3.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.0007038044330089694,
+            "relative_rms_float64_denominator": 0.0007038044801932001,
+            "relative_db": -63.05096004057436,
+            "peak_error": 0.000295788049697876,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 3.159627820948523e-05,
+            "relative_rms_float64_denominator": 3.159628032775276e-05,
+            "relative_db": -90.00728141616129,
+            "peak_error": 8.691847324371338e-05,
+            "strict_pass": true
+          }
+        },
+        "relative_rms_delta": -0.0006722081547994842,
+        "proportional_error_change": -0.9551064518386139,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      },
+      {
+        "sample_rate": 44100,
+        "signal": "tone520",
+        "label": "soft30",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -30.0,
+          "knee": "Soft ",
+          "speed": 37.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.0023213211172014407,
+            "relative_rms_float64_denominator": 0.0023213213145293053,
+            "relative_db": -52.68529555553302,
+            "peak_error": 0.0004307553172111511,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 0.0011308882803663836,
+            "relative_rms_float64_denominator": 0.0011308883764994727,
+            "relative_db": -58.93160593185182,
+            "peak_error": 0.00037701427936553955,
+            "strict_pass": false
+          }
+        },
+        "relative_rms_delta": -0.0011904328368350571,
+        "proportional_error_change": -0.5128255750631476,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      },
+      {
+        "sample_rate": 48000,
+        "signal": "tone520",
+        "label": "hard18",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -18.0,
+          "knee": "Hard ",
+          "speed": 3.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.0006605704705875662,
+            "relative_rms_float64_denominator": 0.0006605703290240339,
+            "relative_db": -63.60161688862672,
+            "peak_error": 0.0002872347831726074,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 3.165048984563668e-05,
+            "relative_rms_float64_denominator": 3.1650483062779525e-05,
+            "relative_db": -89.99239128284674,
+            "peak_error": 8.650124073028564e-05,
+            "strict_pass": true
+          }
+        },
+        "relative_rms_delta": -0.0006289199807419295,
+        "proportional_error_change": -0.9520861266815573,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      },
+      {
+        "sample_rate": 48000,
+        "signal": "tone520",
+        "label": "soft30",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -30.0,
+          "knee": "Soft ",
+          "speed": 37.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.0018868047597511274,
+            "relative_rms_float64_denominator": 0.0018868046628640342,
+            "relative_db": -54.485460737025306,
+            "peak_error": 0.0005994737148284912,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 0.0011349401168123828,
+            "relative_rms_float64_denominator": 0.001134940058533407,
+            "relative_db": -58.90054105354113,
+            "peak_error": 0.0004239119589328766,
+            "strict_pass": false
+          }
+        },
+        "relative_rms_delta": -0.0007518646429387447,
+        "proportional_error_change": -0.3984856615678226,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      },
+      {
+        "sample_rate": 96000,
+        "signal": "tone520",
+        "label": "hard18",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -18.0,
+          "knee": "Hard ",
+          "speed": 3.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.0006642547538287725,
+            "relative_rms_float64_denominator": 0.0006642545229207284,
+            "relative_db": -63.55330657639009,
+            "peak_error": 0.0002890676259994507,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 3.160993478958315e-05,
+            "relative_rms_float64_denominator": 3.160992380134682e-05,
+            "relative_db": -90.00352800193882,
+            "peak_error": 8.665025234222412e-05,
+            "strict_pass": true
+          }
+        },
+        "relative_rms_delta": -0.0006326448190391894,
+        "proportional_error_change": -0.9524129340326387,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      },
+      {
+        "sample_rate": 96000,
+        "signal": "tone520",
+        "label": "soft30",
+        "settings": {
+          "bypass": false,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off ",
+          "threshold": -30.0,
+          "knee": "Soft ",
+          "speed": 37.0
+        },
+        "models": {
+          "baseline": {
+            "relative_rms": 0.001892637221849883,
+            "relative_rms_float64_denominator": 0.001892637134635335,
+            "relative_db": -54.458652460792905,
+            "peak_error": 0.0006005614995956421,
+            "strict_pass": false
+          },
+          "candidate": {
+            "relative_rms": 0.0011345647934787478,
+            "relative_rms_float64_denominator": 0.0011345647411969081,
+            "relative_db": -58.90341394186976,
+            "peak_error": 0.0004242993891239166,
+            "strict_pass": false
+          }
+        },
+        "relative_rms_delta": -0.0007580724283711353,
+        "proportional_error_change": -0.4005376305714772,
+        "improved": true,
+        "regressed": false,
+        "unchanged": false,
+        "strict_pass_lost": false,
+        "material_regression": false
+      }
+    ],
+    "independence": false
+  },
+  "preserved_failed_grid_only_trial": {
+    "scope": "Earlier32N\u2192N-only candidate remains failed under its original all-group gate.",
+    "summary": {
+      "comparisons": 24,
+      "improved": 17,
+      "regressed": 5,
+      "unchanged": 2,
+      "mean_relative_rms": {
+        "baseline": 0.01652651320845289,
+        "discrete": 0.0011217920346690531
+      },
+      "strict_passes": {
+        "baseline": 2,
+        "discrete": 2
+      },
+      "all_group_means_improve": false
+    }
+  },
+  "chronology_and_protocol": {
+    "candidate_sha256": "6e2f7295e20049ac464016d993ce1da585aa30c30f3119a6b7c062b8574c16b5",
+    "root_freeze_record_sha256": "e10cf918d2e1aea5ea380377a7cc6e89885cf6e073fc5c4431ee7ba3c3447942",
+    "candidate_and_gates_frozen_utc": "2026-12-16T13:19:28.598229+00:00",
+    "root_protocol_record_frozen_utc": "2026-12-16T13:19:55.795460+00:00",
+    "first_audio_file_birth_utc": "2026-12-16T13:20:01.740677+00:00",
+    "last_audio_file_birth_utc": "2026-12-16T13:20:32.937320+00:00",
+    "chronology_consistent": true,
+    "chronology_evidence": "Immutable SHA values recorded before capture, matching capture script/manifest/current files; UTC records and filesystem birth times agree. Full record came before first new audio file.",
+    "all_expected24_case_keys_present": true,
+    "all_control_values_match_prospective_plan": true,
+    "candidate_source_hashes_still_match": [
+      "include/focus/synthesis_kernels.hpp",
+      "include/focus/dynamics.hpp",
+      "include/focus/wet_mix.hpp",
+      "include/focus/synthesis_geometry.hpp",
+      "include/focus/peak_limiter.hpp",
+      "tools/core_host.py",
+      "tools/core_stream.cpp"
+    ]
+  },
+  "all48_saved_inputs_reconstructed_bit_identically": true,
+  "broad_saved_suites_root_report": {
+    "original248": {
+      "baseline_mean": 0.012775780698634527,
+      "candidate_mean": 0.009113198203210585,
+      "improved": 157,
+      "regressed": 41,
+      "unchanged": 50,
+      "strict_passes": 46,
+      "strict_passes_lost": []
+    },
+    "largest_regressions": [
+      {
+        "case": [
+          48000,
+          "tilt_off",
+          "tone_60"
+        ],
+        "baseline": 0.06985398446440273,
+        "candidate": 0.0822336413908973
+      },
+      {
+        "case": [
+          48000,
+          "tilt_on",
+          "tone_60"
+        ],
+        "baseline": 0.06985398446440273,
+        "candidate": 0.0822336413908973
+      },
+      {
+        "case": [
+          48000,
+          "tilt_off",
+          "tone_250"
+        ],
+        "baseline": 0.04353085426570258,
+        "candidate": 0.04891026792518514
+      },
+      {
+        "case": [
+          48000,
+          "tilt_on",
+          "tone_250"
+        ],
+        "baseline": 0.04353085426570258,
+        "candidate": 0.04891026792518514
+      },
+      {
+        "case": [
+          48000,
+          "priority_bell_12",
+          "stereo_steps"
+        ],
+        "baseline": 0.022345961916173496,
+        "candidate": 0.027699594099837417
+      },
+      {
+        "case": [
+          48000,
+          "priority_bell_12",
+          "tone_250"
+        ],
+        "baseline": 0.011601724178520931,
+        "candidate": 0.016660515904346335
+      },
+      {
+        "case": [
+          48000,
+          "priority_high_12",
+          "tone_250"
+        ],
+        "baseline": 0.005173500491836361,
+        "candidate": 0.010073503195931038
+      },
+      {
+        "case": [
+          48000,
+          "priority_low_-12",
+          "tone_250"
+        ],
+        "baseline": 0.0051734496102605705,
+        "candidate": 0.010073437828505756
+      },
+      {
+        "case": [
+          48000,
+          "priority_freq250",
+          "tone_250"
+        ],
+        "baseline": 0.013668136236171777,
+        "candidate": 0.018319624085295385
+      },
+      {
+        "case": [
+          48000,
+          "tilt_off",
+          "stereo_steps"
+        ],
+        "baseline": 0.014126571516778007,
+        "candidate": 0.017926117521190377
+      },
+      {
+        "case": [
+          48000,
+          "tilt_on",
+          "stereo_steps"
+        ],
+        "baseline": 0.014126571516778007,
+        "candidate": 0.017926117521190377
+      },
+      {
+        "case": [
+          48000,
+          "priority_low_12",
+          "tone_60"
+        ],
+        "baseline": 0.004011859368416967,
+        "candidate": 0.006282141498481855
+      }
+    ],
+    "musiclike-holdout": {
+      "means": {
+        "candidate": {
+          "mean_relative_rms": 0.008748253222519818,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.015687764965684674,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "tilt12",
+          "probe": "drum_loop",
+          "baseline": 0.03493300966525534,
+          "candidate": 0.03550146916867105
+        },
+        {
+          "group": "bell4k",
+          "probe": "formant_bus",
+          "baseline": 0.01974133096174153,
+          "candidate": 0.0198474549983966
+        },
+        {
+          "group": "coupled",
+          "probe": "stereo_pad",
+          "baseline": 0.0050342449516111,
+          "candidate": 0.005345004159161266
+        }
+      ]
+    },
+    "musiclike-holdout-v2": {
+      "means": {
+        "candidate": {
+          "mean_relative_rms": 0.0091948706614817,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.017949449957714563,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "bell4k",
+          "probe": "formant_bus",
+          "baseline": 0.01928609880826857,
+          "candidate": 0.019532142909883494
+        },
+        {
+          "group": "coupled",
+          "probe": "bass_pluck",
+          "baseline": 0.025862269987026135,
+          "candidate": 0.02699038313172595
+        },
+        {
+          "group": "coupled",
+          "probe": "stereo_pad",
+          "baseline": 0.008125981746759731,
+          "candidate": 0.009052934214127577
+        }
+      ]
+    },
+    "shelf-mixtures-holdout-20261215": {
+      "means": {
+        "candidate": {
+          "mean_relative_rms": 0.01259630843635556,
+          "identity_passes": 2
+        },
+        "baseline": {
+          "mean_relative_rms": 0.015926408253882734,
+          "identity_passes": 2
+        }
+      },
+      "regressions": [
+        {
+          "group": "LowNeg9_250Slow",
+          "probe": "stereo_pad",
+          "baseline": 0.013690476780323443,
+          "candidate": 0.014810043827805519
+        },
+        {
+          "group": "High15_4k",
+          "probe": "formant_bus",
+          "baseline": 0.022566634979418927,
+          "candidate": 0.022652593069749025
+        },
+        {
+          "group": "HighNeg15_4kSlow",
+          "probe": "stereo_pad",
+          "baseline": 0.01012324820478254,
+          "candidate": 0.010143037320258475
+        },
+        {
+          "group": "HighNeg15_4kSlow",
+          "probe": "formant_bus",
+          "baseline": 0.00941447824719935,
+          "candidate": 0.009624785985809703
+        },
+        {
+          "group": "HardLow9_4k",
+          "probe": "stereo_pad",
+          "baseline": 0.0028901445502242866,
+          "candidate": 0.0033025111292156683
+        },
+        {
+          "group": "HardLow9_4k",
+          "probe": "formant_bus",
+          "baseline": 0.003639068637680118,
+          "candidate": 0.004067304340492737
+        },
+        {
+          "group": "HardLowNeg15_250",
+          "probe": "drum_loop",
+          "baseline": 0.035784585236706745,
+          "candidate": 0.039203672089717076
+        },
+        {
+          "group": "HardLowNeg15_250",
+          "probe": "stereo_pad",
+          "baseline": 0.043319379468170195,
+          "candidate": 0.04418222024311882
+        },
+        {
+          "group": "HardLowNeg15_250",
+          "probe": "formant_bus",
+          "baseline": 0.01715184775662079,
+          "candidate": 0.017365969423221782
+        },
+        {
+          "group": "HardHigh9_250Slow",
+          "probe": "stereo_pad",
+          "baseline": 0.008654784226927479,
+          "candidate": 0.010162211362362847
+        },
+        {
+          "group": "HardHighNeg9_4k",
+          "probe": "stereo_pad",
+          "baseline": 0.002890132649168423,
+          "candidate": 0.003302499229052501
+        },
+        {
+          "group": "HardHighNeg9_4k",
+          "probe": "formant_bus",
+          "baseline": 0.003639064816999616,
+          "candidate": 0.004067301348657046
+        }
+      ]
+    }
+  },
+  "broad_scope": "Broad values are cited from the root-owned saved-suite replay summary; the independent host reran the fresh24 and prior disclosed24.",
+  "provenance": {
+    "fresh-independent-replay.json": "20ca98ce724c7ed835c4ddc6f1dee9c86a32825991304b4cc7fa8c236d52c014",
+    "disclosed-independent-replay.json": "e5af10ea4a782ef78010a58ed0c3316eab7056ed439de9578a64f9d82281dbdf",
+    "protocol-audit.json": "883fc64b4839aa6fdcf8c9b073342db48ff94e88562f9e0f49debb09fec1e6ea",
+    "standard-broad-summary.json": "b6a15f15ab9eb359a989ca4c3dab16fa14ee104827f022a5ab19de81adadfbc6",
+    "audit_holdouts.py": "900b15064442b8043536cd93351a62d8a8e700e123b0f1ed2bb13fc85896c8f5",
+    "audit_protocol.py": "cf6d1609ecbcd877e3715e6bf60ed734aad955c394d930472af47a3a7cf207b0",
+    "WINDOW-GRID-0.4.1.md": "a3db428f7ee378dbb23dc4072066b2067bde81a524b0c8157cb497fdef78b8a4"
+  }
+}

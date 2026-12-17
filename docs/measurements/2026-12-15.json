@@ -1,0 +1,878 @@
+{
+  "date": "2026-12-15",
+  "reference": {
+    "shell": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3",
+    "component": "IDX Intelligent Dynamics Stereo",
+    "sample_rate": 48000,
+    "reported_latency_samples": 1343,
+    "host": "pedalboard 0.9.26",
+    "host_compensates_latency": true,
+    "noise_cross_correlation_residual_delay_samples": 0
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "objective": "RMSE of log spectral band energy, target > -85 dB, two channels, 2048-point STFT, 512-sample hop",
+  "split": "Every fifth alphabetically sorted probe held out; 17 training and 5 held-out probes per setting",
+  "calibration": {
+    "ratio": 0.7984393,
+    "threshold_offset": 0.0643509,
+    "release_multiplier": 1.0,
+    "knee_width": 6.0
+  },
+  "captures": {
+    "soft12": {
+      "settings": {
+        "bypass": false,
+        "threshold": -12.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "training_db": 5.296239902703948,
+      "holdout_db": 2.1313806811255245,
+      "probes": {
+        "burst.wav": {
+          "spectral_rmse_db": 0.9547046005515599,
+          "steady_rms_gain_reference_db": -1.3913846825512994,
+          "steady_rms_gain_focus_db": -0.0008140200208162939
+        },
+        "multitone.wav": {
+          "spectral_rmse_db": 1.9349903999534586,
+          "steady_rms_gain_reference_db": -1.8233246661356022,
+          "steady_rms_gain_focus_db": 2.2354460732870706e-10
+        },
+        "noise.wav": {
+          "spectral_rmse_db": 0.6500229716514898,
+          "steady_rms_gain_reference_db": -0.9548015550415107,
+          "steady_rms_gain_focus_db": 2.7023734325789e-10
+        },
+        "step_3000.wav": {
+          "spectral_rmse_db": 1.8849477325016075,
+          "steady_rms_gain_reference_db": -7.028692946228368,
+          "steady_rms_gain_focus_db": -4.668271305081547
+        },
+        "step_500.wav": {
+          "spectral_rmse_db": 9.67245185035106,
+          "steady_rms_gain_reference_db": -7.833044161475161,
+          "steady_rms_gain_focus_db": -4.846812863895267
+        },
+        "step_80.wav": {
+          "spectral_rmse_db": 2.7620330667976383,
+          "steady_rms_gain_reference_db": -5.9066898705722295,
+          "steady_rms_gain_focus_db": -4.675222287233458
+        },
+        "stereo.wav": {
+          "spectral_rmse_db": 1.810818511957782,
+          "steady_rms_gain_reference_db": -3.957599911524963,
+          "steady_rms_gain_focus_db": -2.883733273221286
+        },
+        "tone_10000_-12.wav": {
+          "spectral_rmse_db": 2.9633071127184807,
+          "steady_rms_gain_reference_db": -3.369415798309625,
+          "steady_rms_gain_focus_db": -0.21069867628398337
+        },
+        "tone_10000_-3.wav": {
+          "spectral_rmse_db": 2.5860650798795546,
+          "steady_rms_gain_reference_db": -7.05331413241095,
+          "steady_rms_gain_focus_db": -4.401742494172817
+        },
+        "tone_10000_-30.wav": {
+          "spectral_rmse_db": 0.5062971758398062,
+          "steady_rms_gain_reference_db": -0.5262920476008272,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_1000_-12.wav": {
+          "spectral_rmse_db": 2.4579122654987793,
+          "steady_rms_gain_reference_db": -2.7679289962112352,
+          "steady_rms_gain_focus_db": -0.2313296485434582
+        },
+        "tone_1000_-3.wav": {
+          "spectral_rmse_db": 13.680765345552532,
+          "steady_rms_gain_reference_db": -6.217278413178628,
+          "steady_rms_gain_focus_db": -4.940388966810454
+        },
+        "tone_1000_-30.wav": {
+          "spectral_rmse_db": 0.3957497403931637,
+          "steady_rms_gain_reference_db": -0.40478670309048526,
+          "steady_rms_gain_focus_db": -1.3912362004353124e-09
+        },
+        "tone_250_-12.wav": {
+          "spectral_rmse_db": 6.582241555103107,
+          "steady_rms_gain_reference_db": -4.078671193841018,
+          "steady_rms_gain_focus_db": -0.23207133411976513
+        },
+        "tone_250_-3.wav": {
+          "spectral_rmse_db": 8.160582083488864,
+          "steady_rms_gain_reference_db": -8.218104395544803,
+          "steady_rms_gain_focus_db": -4.96900235426911
+        },
+        "tone_250_-30.wav": {
+          "spectral_rmse_db": 0.6433062106994578,
+          "steady_rms_gain_reference_db": -0.6556695864344457,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_4000_-12.wav": {
+          "spectral_rmse_db": 3.9140623279489204,
+          "steady_rms_gain_reference_db": -4.258363022082122,
+          "steady_rms_gain_focus_db": -0.22180691757769277
+        },
+        "tone_4000_-3.wav": {
+          "spectral_rmse_db": 3.8474888341669953,
+          "steady_rms_gain_reference_db": -8.597890204807854,
+          "steady_rms_gain_focus_db": -4.692014405863077
+        },
+        "tone_4000_-30.wav": {
+          "spectral_rmse_db": 0.665428835916218,
+          "steady_rms_gain_reference_db": -0.6839515011843345,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_60_-12.wav": {
+          "spectral_rmse_db": 3.1489295177055943,
+          "steady_rms_gain_reference_db": -2.653286449664561,
+          "steady_rms_gain_focus_db": -0.22863052389291147
+        },
+        "tone_60_-3.wav": {
+          "spectral_rmse_db": 2.4976752198390457,
+          "steady_rms_gain_reference_db": -6.02190250635089,
+          "steady_rms_gain_focus_db": -4.773135474183475
+        },
+        "tone_60_-30.wav": {
+          "spectral_rmse_db": 0.37576029908881575,
+          "steady_rms_gain_reference_db": -0.38339620940933616,
+          "steady_rms_gain_focus_db": -1.823133400270315e-09
+        }
+      },
+      "reference_wav_sha256": {
+        "burst.wav": "65b2adeda0c2a0dc236549570798e5210860a22bfd5d7d7411c2f2224926fd22",
+        "multitone.wav": "c2d2989aa52a19b0f77c4fd8264255b09e86fadbff319ff194bd5e22da58be49",
+        "noise.wav": "0ef527931c1d39b35fcc69d2d7f03643501a8fd2c06171ebf5829025c5021874",
+        "step_3000.wav": "0909e81550f72934231a1ee321d7d40307a4f181884751b0b753cb50e295bd14",
+        "step_500.wav": "62587a0e488e32783cbbacfbedcc5b87c197944b530f351af69aa2696932173e",
+        "step_80.wav": "38e7be2b76ae9be851e80ac8e73dbe92bc55813f8b03f6d8578c407a4a5a390e",
+        "stereo.wav": "c2d4defa96eada460cd186b870e84f4cf69d5083415345d9a4cb9162e6ac3bc1",
+        "tone_10000_-12.wav": "e85c9096945ad6635e5cc9ced0cce24cb80c6193093dd133e8422f3386bda4ae",
+        "tone_10000_-3.wav": "60591d216bfc76554765e23ffd370de7b84f8de154fa7d65d3914b66cc2fe37b",
+        "tone_10000_-30.wav": "ae6ea7f009313e204857b910cbe968373e03f79c869cefa95ab23ae6056be8b6",
+        "tone_1000_-12.wav": "0bfe12837bfd14b9ed8f96c0671233ae616f94016ad896b426e0d385dd9d3bec",
+        "tone_1000_-3.wav": "784512e5e33114bf0489dca7706a7a93e63c9a0fb965df6644a05c5f81a6122c",
+        "tone_1000_-30.wav": "61f512d9dd401251dede014e68aba088fdc43c945d2a949c05937048a643ed76",
+        "tone_250_-12.wav": "e04a230ef1313cc0611363b50303f13f2fc0ae70b4887c24452a22bd3f2a5cd0",
+        "tone_250_-3.wav": "6308afecfea59d1c47dc759704873d847cd27c410e1f3c30b25581684377bd7d",
+        "tone_250_-30.wav": "e2f70dd81637e2d39e26327b6839b783cec12a199c75b9d65a2b54c4b8ccbc26",
+        "tone_4000_-12.wav": "94cee7183d9cee5c238bd6502196aecd0d82a9ff0ffec6976b13b5b249aeb377",
+        "tone_4000_-3.wav": "bee473513dd7e8ed6a32eccab2a56263ef74294a1b23d21d7f949850710eb965",
+        "tone_4000_-30.wav": "d91f597240d28e25a9848777177c48078406637466ba3c74b3a03fe490047775",
+        "tone_60_-12.wav": "4da2742851dc23f59050fdc9daf7e6a87aa49e1585c48460df413397fdbf9cc4",
+        "tone_60_-3.wav": "b7d4943026ae1ca3d58365c5a007e7f9202f0e5bc4c52235a86920d43694842b",
+        "tone_60_-30.wav": "8f3056cc972bffef40263f5325d708114df80a7157206937a5307feafa0b2c96"
+      }
+    },
+    "soft24": {
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "training_db": 5.28290141294595,
+      "holdout_db": 2.561577527347769,
+      "probes": {
+        "burst.wav": {
+          "spectral_rmse_db": 0.7712390661418568,
+          "steady_rms_gain_reference_db": -4.17070373839484,
+          "steady_rms_gain_focus_db": -3.392156294971398
+        },
+        "multitone.wav": {
+          "spectral_rmse_db": 0.9529239284528616,
+          "steady_rms_gain_reference_db": -5.467541280225674,
+          "steady_rms_gain_focus_db": -5.133025238284166
+        },
+        "noise.wav": {
+          "spectral_rmse_db": 1.193938400732214,
+          "steady_rms_gain_reference_db": -3.156401960302135,
+          "steady_rms_gain_focus_db": -1.6120668641746292
+        },
+        "step_3000.wav": {
+          "spectral_rmse_db": 2.868076882488054,
+          "steady_rms_gain_reference_db": -14.27762540137891,
+          "steady_rms_gain_focus_db": -12.674656141206384
+        },
+        "step_500.wav": {
+          "spectral_rmse_db": 8.568270537019858,
+          "steady_rms_gain_reference_db": -15.013854898339122,
+          "steady_rms_gain_focus_db": -13.327581152588516
+        },
+        "step_80.wav": {
+          "spectral_rmse_db": 4.141284781639623,
+          "steady_rms_gain_reference_db": -12.791310975438074,
+          "steady_rms_gain_focus_db": -13.229947684960964
+        },
+        "stereo.wav": {
+          "spectral_rmse_db": 4.422691760359904,
+          "steady_rms_gain_reference_db": -9.647887933089958,
+          "steady_rms_gain_focus_db": -11.737100547681525
+        },
+        "tone_10000_-12.wav": {
+          "spectral_rmse_db": 2.5636206175853937,
+          "steady_rms_gain_reference_db": -8.690923529902934,
+          "steady_rms_gain_focus_db": -6.251440527707167
+        },
+        "tone_10000_-3.wav": {
+          "spectral_rmse_db": 3.4815616418197406,
+          "steady_rms_gain_reference_db": -14.689708374964294,
+          "steady_rms_gain_focus_db": -12.156476687744151
+        },
+        "tone_10000_-30.wav": {
+          "spectral_rmse_db": 1.8194308814005937,
+          "steady_rms_gain_reference_db": -1.8923111767515826,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_1000_-12.wav": {
+          "spectral_rmse_db": 1.769315262977537,
+          "steady_rms_gain_reference_db": -7.856075736673466,
+          "steady_rms_gain_focus_db": -7.075148309450804
+        },
+        "tone_1000_-3.wav": {
+          "spectral_rmse_db": 11.454151565902288,
+          "steady_rms_gain_reference_db": -14.12440123358429,
+          "steady_rms_gain_focus_db": -13.782116621758957
+        },
+        "tone_1000_-30.wav": {
+          "spectral_rmse_db": 1.4699082903867569,
+          "steady_rms_gain_reference_db": -1.503836556683547,
+          "steady_rms_gain_focus_db": -1.3912362004353124e-09
+        },
+        "tone_250_-12.wav": {
+          "spectral_rmse_db": 8.786014883291658,
+          "steady_rms_gain_reference_db": -9.944477870833605,
+          "steady_rms_gain_focus_db": -7.125594137357584
+        },
+        "tone_250_-3.wav": {
+          "spectral_rmse_db": 8.927293780095429,
+          "steady_rms_gain_reference_db": -15.692477694825334,
+          "steady_rms_gain_focus_db": -13.962674810876237
+        },
+        "tone_250_-30.wav": {
+          "spectral_rmse_db": 2.280788941542376,
+          "steady_rms_gain_reference_db": -2.324813311677284,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_4000_-12.wav": {
+          "spectral_rmse_db": 3.6435999966760257,
+          "steady_rms_gain_reference_db": -10.412016431110708,
+          "steady_rms_gain_focus_db": -6.696645105804499
+        },
+        "tone_4000_-3.wav": {
+          "spectral_rmse_db": 3.6891130016827933,
+          "steady_rms_gain_reference_db": -16.40454840711494,
+          "steady_rms_gain_focus_db": -12.942432287522394
+        },
+        "tone_4000_-30.wav": {
+          "spectral_rmse_db": 2.363684519399678,
+          "steady_rms_gain_reference_db": -2.425791303828321,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_60_-12.wav": {
+          "spectral_rmse_db": 1.8718748388538844,
+          "steady_rms_gain_reference_db": -7.630670487426431,
+          "steady_rms_gain_focus_db": -6.996741168482815
+        },
+        "tone_60_-3.wav": {
+          "spectral_rmse_db": 2.2836690150002026,
+          "steady_rms_gain_reference_db": -13.765723051715842,
+          "steady_rms_gain_focus_db": -13.680089042553824
+        },
+        "tone_60_-30.wav": {
+          "spectral_rmse_db": 1.4010490533129307,
+          "steady_rms_gain_reference_db": -1.4331991400750754,
+          "steady_rms_gain_focus_db": -1.823133400270315e-09
+        }
+      },
+      "reference_wav_sha256": {
+        "burst.wav": "3d4da3f83f1337de6c787b01bb0f13f8805a0f369beef718c695e8b937609934",
+        "multitone.wav": "1741f119c595cbc61d34940665c87102956b975479b7d89fc83ca7813de3badb",
+        "noise.wav": "ba313f4390c5f2d1c69668217da3a307431630f287909a45b7eebed623328f64",
+        "step_3000.wav": "01efe3fe4bbfbf9aed6c30f35f342eec12e3e3c3bb9c5aa9eb73306cd59cbdc9",
+        "step_500.wav": "fa475b3c71188db95ab75b42d137d0fb31fb5fb206323a5528f2419ad822eff6",
+        "step_80.wav": "0aedeeed729bd3abff14f6e89ea2ca648460cd4d83f51eb355b2cfd6a9187a69",
+        "stereo.wav": "9faf2228c0172d190e300c1bd6e46fe61d6a3ad588c793794cbd3288d64d4fa8",
+        "tone_10000_-12.wav": "082b1052003bb27d8e308f64102637506ca1ebd437775a19fbb115671cd464e7",
+        "tone_10000_-3.wav": "a6e036fcb1ebd0dac9dac1f83887f3ac694acbb19bea000ca489bff7d8fbd2c3",
+        "tone_10000_-30.wav": "a5990a03e8e09b81cde43d8c29d2a77786c7c7ec9000668e21c72673b840abfa",
+        "tone_1000_-12.wav": "c00184907ca695db4c435ba4ebdd70a94f627f943052bf9cd4034be8d182ddad",
+        "tone_1000_-3.wav": "a6f732ff9861ff3b177ed53bd6fe36e06f32722c22d1284fcc420392e7a8ce61",
+        "tone_1000_-30.wav": "a714f9046ea092c0c0ba0ccb0c07c9a57a84613c611eeffe5928ee860f98003f",
+        "tone_250_-12.wav": "33f968f286f52684c1b99f0c644ca495076d763559afc65ba5c587643e817cf4",
+        "tone_250_-3.wav": "8f757d67942198f41f09b59dcad40a42864aad589a93039244ab78876a91fb9d",
+        "tone_250_-30.wav": "611fe7f1446f092dc026c877ccb23d350b9fc2378bdcf8c1db9ca190cd0d8be3",
+        "tone_4000_-12.wav": "af2a2c79f9bfeb38da5c2c1a8f51861c6a375ff522a8687ef98ac9ae15cec331",
+        "tone_4000_-3.wav": "b63da08d2b46d2803e2beb1457890de9dc77a828838bc87fdaec95ce7084a277",
+        "tone_4000_-30.wav": "c614ccf77cbc44f950657870d743d8acf176bde44ca929287e37d759349029dc",
+        "tone_60_-12.wav": "8dfa9acf77978cd5234f9882a1294ee34882cd0ccb20d46a8cc6238c9389745e",
+        "tone_60_-3.wav": "51cf210dfa7b8d7632dcc38bbdeb0f2edc5e9ed848564426460526263f038569",
+        "tone_60_-30.wav": "500a0690b675c547fba94afdb0e9fd75fa48e3b8e21234fa3e45228a38a7b384"
+      }
+    },
+    "soft36": {
+      "settings": {
+        "bypass": false,
+        "threshold": -36.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "training_db": 4.931815370984624,
+      "holdout_db": 3.412181075114896,
+      "probes": {
+        "burst.wav": {
+          "spectral_rmse_db": 1.8440473809457436,
+          "steady_rms_gain_reference_db": -9.39420639378132,
+          "steady_rms_gain_focus_db": -8.901591282962709
+        },
+        "multitone.wav": {
+          "spectral_rmse_db": 2.430145610241659,
+          "steady_rms_gain_reference_db": -12.384568726554168,
+          "steady_rms_gain_focus_db": -14.612593143269038
+        },
+        "noise.wav": {
+          "spectral_rmse_db": 1.3575063502103195,
+          "steady_rms_gain_reference_db": -8.138658828115767,
+          "steady_rms_gain_focus_db": -9.086419129225652
+        },
+        "step_3000.wav": {
+          "spectral_rmse_db": 4.993317875176132,
+          "steady_rms_gain_reference_db": -22.881574313064572,
+          "steady_rms_gain_focus_db": -20.208518975108
+        },
+        "step_500.wav": {
+          "spectral_rmse_db": 6.626545512513016,
+          "steady_rms_gain_reference_db": -23.0599029712535,
+          "steady_rms_gain_focus_db": -21.256324290703983
+        },
+        "step_80.wav": {
+          "spectral_rmse_db": 4.799462546851391,
+          "steady_rms_gain_reference_db": -21.007871653387966,
+          "steady_rms_gain_focus_db": -20.928306941431437
+        },
+        "stereo.wav": {
+          "spectral_rmse_db": 6.455861025402829,
+          "steady_rms_gain_reference_db": -17.586001725913924,
+          "steady_rms_gain_focus_db": -19.616104441810947
+        },
+        "tone_10000_-12.wav": {
+          "spectral_rmse_db": 4.004487000596202,
+          "steady_rms_gain_reference_db": -16.995565573033513,
+          "steady_rms_gain_focus_db": -14.207931197777409
+        },
+        "tone_10000_-3.wav": {
+          "spectral_rmse_db": 5.928162820775179,
+          "steady_rms_gain_reference_db": -24.51587903638383,
+          "steady_rms_gain_focus_db": -20.539983911608815
+        },
+        "tone_10000_-30.wav": {
+          "spectral_rmse_db": 2.8696550104573073,
+          "steady_rms_gain_reference_db": -5.61776288317137,
+          "steady_rms_gain_focus_db": -2.643937117284688
+        },
+        "tone_1000_-12.wav": {
+          "spectral_rmse_db": 1.6978477441263242,
+          "steady_rms_gain_reference_db": -16.568147612262457,
+          "steady_rms_gain_focus_db": -16.03335591110157
+        },
+        "tone_1000_-3.wav": {
+          "spectral_rmse_db": 3.0441281336201347,
+          "steady_rms_gain_reference_db": -24.47884043254868,
+          "steady_rms_gain_focus_db": -22.81669475077036
+        },
+        "tone_1000_-30.wav": {
+          "spectral_rmse_db": 1.8514613771954829,
+          "steady_rms_gain_reference_db": -4.828467851732837,
+          "steady_rms_gain_focus_db": -2.9430410096602024
+        },
+        "tone_250_-12.wav": {
+          "spectral_rmse_db": 8.970902746998691,
+          "steady_rms_gain_reference_db": -17.720312719389412,
+          "steady_rms_gain_focus_db": -16.346609637982883
+        },
+        "tone_250_-3.wav": {
+          "spectral_rmse_db": 11.079708330562662,
+          "steady_rms_gain_reference_db": -24.184685786774935,
+          "steady_rms_gain_focus_db": -23.489247392548847
+        },
+        "tone_250_-30.wav": {
+          "spectral_rmse_db": 3.624555330568606,
+          "steady_rms_gain_reference_db": -6.646137905930428,
+          "steady_rms_gain_focus_db": -2.956377017999044
+        },
+        "tone_4000_-12.wav": {
+          "spectral_rmse_db": 3.7979413968167215,
+          "steady_rms_gain_reference_db": -18.46511531024803,
+          "steady_rms_gain_focus_db": -15.06401476416493
+        },
+        "tone_4000_-3.wav": {
+          "spectral_rmse_db": 4.326926941336329,
+          "steady_rms_gain_reference_db": -24.743193060138978,
+          "steady_rms_gain_focus_db": -21.52861309220841
+        },
+        "tone_4000_-30.wav": {
+          "spectral_rmse_db": 4.032993628438998,
+          "steady_rms_gain_reference_db": -6.9476310640159085,
+          "steady_rms_gain_focus_db": -2.8050473610143296
+        },
+        "tone_60_-12.wav": {
+          "spectral_rmse_db": 2.7635748061187404,
+          "steady_rms_gain_reference_db": -16.13790914673587,
+          "steady_rms_gain_focus_db": -15.91197509408981
+        },
+        "tone_60_-3.wav": {
+          "spectral_rmse_db": 3.7003350706319122,
+          "steady_rms_gain_reference_db": -23.760923962528445,
+          "steady_rms_gain_focus_db": -22.669926388314373
+        },
+        "tone_60_-30.wav": {
+          "spectral_rmse_db": 2.3024520861941067,
+          "steady_rms_gain_reference_db": -4.661095938273512,
+          "steady_rms_gain_focus_db": -2.7463618202731337
+        }
+      },
+      "reference_wav_sha256": {
+        "burst.wav": "271414e655181fdd5693b257a11302bf211e76b245a8ecb65e8559a302044be7",
+        "multitone.wav": "fa94664fd2a5274cc608f878cc7299f262ea8fe8edb8cee8fb72c53cde97dcfc",
+        "noise.wav": "dfc3b93ffa5f0b29bcd0c17d839ced907be3a2ef3da9ddbf0e1b2d3fc4ca2eec",
+        "step_3000.wav": "1421a7f6ded02066090caa568419ef9021b4f2f65d0201cc96f4a43d0bc2ce72",
+        "step_500.wav": "51a0980babc742c863752dec0d37cac209ae7f216a729444c7fc67e6b9f75b00",
+        "step_80.wav": "9f63a06ed8b3c847230f0f5f7bc74ae3b5ea79204fcd92fb61a4982daff20ce3",
+        "stereo.wav": "bcf703b07dd862209d6f73e2e5b088079f38a72ee88084199998b531f1921bb2",
+        "tone_10000_-12.wav": "5d6f8c113ac39bc3b83a40562a21221c88e7820f13fe8f4883a7076d2e52e78a",
+        "tone_10000_-3.wav": "e3ea118dae8509cd1a88601af0006849f3f9cc2c1055bb775daa7edebfa4b9ac",
+        "tone_10000_-30.wav": "cc7bb862b2ae16030cc7fa1c9f9dc7b1ad0dd48aa95fa9010e3d1bc7600f93ea",
+        "tone_1000_-12.wav": "bd7503fd937156db6a2e6798ed90a82da68782e7cc81638ac69a2445cc48dc22",
+        "tone_1000_-3.wav": "b3a3d6891e24ad9768e25f0919bd992abdda0840da2fde053c201a040f9fd682",
+        "tone_1000_-30.wav": "b97d9a38a0d7646e068976f103c7e2776fbe0257ce0c126d5d74e2ec89005da6",
+        "tone_250_-12.wav": "3406cf17aa97d781a66be2278ecc9dba8af844c1d33931408b7bc2c20eee950d",
+        "tone_250_-3.wav": "9fdf15086c8e7d335fdc3f2fd5c49f8446e488a591594fc8e3a6a8d25d466dbd",
+        "tone_250_-30.wav": "4746618ea0ffb12fcb3edd4c5224e98260a692c4995035d7831b1e4965676498",
+        "tone_4000_-12.wav": "f3b74e3bb8a721bec7c526df9e695a2bdaf5d57279bad1c1223efcd730276037",
+        "tone_4000_-3.wav": "461dbee8962cb6d40f674be9da87d126c92c527849c10e74f4910cce02a191ed",
+        "tone_4000_-30.wav": "8680eb74e7d2c5f02b15624be987f5ccdb7c61cf41fdb512ab8417c1f063d836",
+        "tone_60_-12.wav": "a810f4e36025fd85ffa3bf36c73317d17203378b5093cef21b82956798c0c957",
+        "tone_60_-3.wav": "a74878d0cd80b56f3ede8115edbd08c8e6d72c21dd97b80c23708ef88a2d9f72",
+        "tone_60_-30.wav": "4ed323dfab603d472ac2106a5e3d505587327e56d633cfb191d3163bb6e304cd"
+      }
+    },
+    "hard24": {
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Manual ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Hard ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "training_db": 6.314640923080844,
+      "holdout_db": 7.513821308383068,
+      "probes": {
+        "burst.wav": {
+          "spectral_rmse_db": 2.419354368737653,
+          "steady_rms_gain_reference_db": -0.32954112072340774,
+          "steady_rms_gain_focus_db": -3.351014320373917
+        },
+        "multitone.wav": {
+          "spectral_rmse_db": 4.288142708923729,
+          "steady_rms_gain_reference_db": -0.901258276575852,
+          "steady_rms_gain_focus_db": -5.068684544013787
+        },
+        "noise.wav": {
+          "spectral_rmse_db": 1.0315831895212098,
+          "steady_rms_gain_reference_db": 1.0393907165435762e-10,
+          "steady_rms_gain_focus_db": -1.530448066121302
+        },
+        "step_3000.wav": {
+          "spectral_rmse_db": 7.129333906235928,
+          "steady_rms_gain_reference_db": -11.58469070397979,
+          "steady_rms_gain_focus_db": -12.662410038826
+        },
+        "step_500.wav": {
+          "spectral_rmse_db": 8.636956599840918,
+          "steady_rms_gain_reference_db": -12.677974273516075,
+          "steady_rms_gain_focus_db": -13.327551977036611
+        },
+        "step_80.wav": {
+          "spectral_rmse_db": 5.5398415202013584,
+          "steady_rms_gain_reference_db": -10.69979942077061,
+          "steady_rms_gain_focus_db": -13.222728306015545
+        },
+        "stereo.wav": {
+          "spectral_rmse_db": 7.885387971815742,
+          "steady_rms_gain_reference_db": -6.328731755078581,
+          "steady_rms_gain_focus_db": -11.736989729970082
+        },
+        "tone_10000_-12.wav": {
+          "spectral_rmse_db": 1.7754922507804527,
+          "steady_rms_gain_reference_db": -5.381007500897422,
+          "steady_rms_gain_focus_db": -6.2190550434314265
+        },
+        "tone_10000_-3.wav": {
+          "spectral_rmse_db": 2.8449698641466177,
+          "steady_rms_gain_reference_db": -12.091466049276491,
+          "steady_rms_gain_focus_db": -12.139533734553638
+        },
+        "tone_10000_-30.wav": {
+          "spectral_rmse_db": 0.0,
+          "steady_rms_gain_reference_db": 0.0,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_1000_-12.wav": {
+          "spectral_rmse_db": 13.950355827844918,
+          "steady_rms_gain_reference_db": -3.231915307272409,
+          "steady_rms_gain_focus_db": -7.058141960963917
+        },
+        "tone_1000_-3.wav": {
+          "spectral_rmse_db": 13.705921482526284,
+          "steady_rms_gain_reference_db": -12.183327290462254,
+          "steady_rms_gain_focus_db": -13.773787154099512
+        },
+        "tone_1000_-30.wav": {
+          "spectral_rmse_db": 0.0,
+          "steady_rms_gain_reference_db": 0.0,
+          "steady_rms_gain_focus_db": -1.3912362004353124e-09
+        },
+        "tone_250_-12.wav": {
+          "spectral_rmse_db": 11.039036077820027,
+          "steady_rms_gain_reference_db": -7.535098717034928,
+          "steady_rms_gain_focus_db": -7.107521511470747
+        },
+        "tone_250_-3.wav": {
+          "spectral_rmse_db": 9.223397475090058,
+          "steady_rms_gain_reference_db": -14.029268854843718,
+          "steady_rms_gain_focus_db": -13.961426127406009
+        },
+        "tone_250_-30.wav": {
+          "spectral_rmse_db": 3.159772363901452e-07,
+          "steady_rms_gain_reference_db": 0.0,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_4000_-12.wav": {
+          "spectral_rmse_db": 1.4472934963074933,
+          "steady_rms_gain_reference_db": -8.00611491752305,
+          "steady_rms_gain_focus_db": -6.672388268330688
+        },
+        "tone_4000_-3.wav": {
+          "spectral_rmse_db": 2.6767625670706763,
+          "steady_rms_gain_reference_db": -15.169543879186067,
+          "steady_rms_gain_focus_db": -12.92842983007568
+        },
+        "tone_4000_-30.wav": {
+          "spectral_rmse_db": 0.0,
+          "steady_rms_gain_reference_db": 0.0,
+          "steady_rms_gain_focus_db": 0.0
+        },
+        "tone_60_-12.wav": {
+          "spectral_rmse_db": 4.2585583032418,
+          "steady_rms_gain_reference_db": -3.133753735165522,
+          "steady_rms_gain_focus_db": -6.981567725952611
+        },
+        "tone_60_-3.wav": {
+          "spectral_rmse_db": 2.867869509519446,
+          "steady_rms_gain_reference_db": -11.892983057864361,
+          "steady_rms_gain_focus_db": -13.67038870389946
+        },
+        "tone_60_-30.wav": {
+          "spectral_rmse_db": 0.0,
+          "steady_rms_gain_reference_db": 0.0,
+          "steady_rms_gain_focus_db": -1.823133400270315e-09
+        }
+      },
+      "reference_wav_sha256": {
+        "burst.wav": "b2303d8fa245027217f9af9e24e006a63f8295947fa62dc0d53b812495cf9a12",
+        "multitone.wav": "1d3ee69c313f62d9b186d28de48db732833d428bb647fa4ab6304ff03127d6f7",
+        "noise.wav": "af724dbfcdab639fc155e09845f06ec8c1236ab5e7db386d3c58db7267a2fc86",
+        "step_3000.wav": "c55c87623ed66961190d0341ac81efa699eabc1796de3a0213e690a11c9afbc6",
+        "step_500.wav": "6590cb32915dc29e9d3279da32860a85c5f0b3d5e72af5cb7b3f44f7ad7c4c20",
+        "step_80.wav": "b24fc857d770f9725f7e8dff77ef8c7cc931dda7a42103e339da86906ca60954",
+        "stereo.wav": "b5e59ee3ff546faa90fe188218182a4bdd9b6ed06098074828551ce3e2a804aa",
+        "tone_10000_-12.wav": "3a8499eb7ac571239b7527d48f0cd517a7386b77fd981d6ada53b4786dbad4ca",
+        "tone_10000_-3.wav": "68c06be8acf8b92fa044f8de984c98f5a64c383907b0b5519299e2c49d5f9591",
+        "tone_10000_-30.wav": "03e0c55d0739f1c19531d0d3727510250b29839ac82c5950a64579d11668d1d6",
+        "tone_1000_-12.wav": "ace174da626e353349c31b987f635e49fd92473144126a762e14bc67d1e431a3",
+        "tone_1000_-3.wav": "37cfbc56f3077a67e37cf9a4855acc4cdd023aa1a3b79d3e3f45ff736f47a246",
+        "tone_1000_-30.wav": "301004b7bcd0e9cac22e6ff8eff74baec95d28b45cf9713cb16b670b020f9c44",
+        "tone_250_-12.wav": "a14204fadd6d063870a47731007259309bb46d84ebb4ed991bd6f2ed15ebcc18",
+        "tone_250_-3.wav": "196c20e80ffb96e6b5193573b1df50765cced1aaa51c47fad70bf6510dd132ec",
+        "tone_250_-30.wav": "898772908282784035734c159e34cdc8539a99606172ee1346a80454c6c1a01d",
+        "tone_4000_-12.wav": "9890a0cac809fbbf37ca23d906b57bce465fcc072eb16ce8e7000dde5efd3a26",
+        "tone_4000_-3.wav": "48824617e08c0df863930218a615b4799a25e1731749e5f76b7d496422e310ce",
+        "tone_4000_-30.wav": "47f4c040a3e3b5b0ff16e7307be10e479486307036c03974622fd8c8a367eaa2",
+        "tone_60_-12.wav": "3fbe901f3d2d718563bd47b324b5d42c0049bdd3857678f87f5bfad0f6881301",
+        "tone_60_-3.wav": "fc7f173eda60a71355e832fd8268a7d700f20b19e58de723bc62bc2b3ee01ca0",
+        "tone_60_-30.wav": "1eeb5609d93cdc6e6bab8ebfbd049eea7af6dc541a6b8b296eada037124f845f"
+      }
+    },
+    "auto24": {
+      "settings": {
+        "bypass": false,
+        "threshold": -24.0,
+        "auto_gain": "Auto ",
+        "output": 0.0,
+        "speed": 10.0,
+        "knee": "Soft ",
+        "priority": 0.0,
+        "tilt": 0.0,
+        "mix": 100.0,
+        "priority_freq": 1000.0,
+        "priority_type": "Bell ",
+        "priority_on_off": "Off "
+      },
+      "training_db": 5.979877466404188,
+      "holdout_db": 6.031427512868621,
+      "probes": {
+        "burst.wav": {
+          "spectral_rmse_db": 0.8181609380857188,
+          "steady_rms_gain_reference_db": 1.0466877772914225,
+          "steady_rms_gain_focus_db": 1.8252352167313037
+        },
+        "multitone.wav": {
+          "spectral_rmse_db": 0.9681589517946418,
+          "steady_rms_gain_reference_db": -0.25014977985389325,
+          "steady_rms_gain_focus_db": 0.08436628462224662
+        },
+        "noise.wav": {
+          "spectral_rmse_db": 1.202382804016606,
+          "steady_rms_gain_reference_db": 2.0609895518493744,
+          "steady_rms_gain_focus_db": 3.6053246527274254
+        },
+        "step_3000.wav": {
+          "spectral_rmse_db": 7.168499153232781,
+          "steady_rms_gain_reference_db": -9.060234130993845,
+          "steady_rms_gain_focus_db": -7.457264572314251
+        },
+        "step_500.wav": {
+          "spectral_rmse_db": 10.293296510098678,
+          "steady_rms_gain_reference_db": -9.796463381587218,
+          "steady_rms_gain_focus_db": -8.110189655180186
+        },
+        "step_80.wav": {
+          "spectral_rmse_db": 4.128795696829446,
+          "steady_rms_gain_reference_db": -7.573919436982007,
+          "steady_rms_gain_focus_db": -8.012556162576367
+        },
+        "stereo.wav": {
+          "spectral_rmse_db": 6.574998365664698,
+          "steady_rms_gain_reference_db": -4.430496437621009,
+          "steady_rms_gain_focus_db": -6.519709022215626
+        },
+        "tone_10000_-12.wav": {
+          "spectral_rmse_db": 2.589850727204384,
+          "steady_rms_gain_reference_db": -3.4735319913329326,
+          "steady_rms_gain_focus_db": -1.0340489860053317
+        },
+        "tone_10000_-3.wav": {
+          "spectral_rmse_db": 3.5836027073685157,
+          "steady_rms_gain_reference_db": -9.472316853666316,
+          "steady_rms_gain_focus_db": -6.939085197660695
+        },
+        "tone_10000_-30.wav": {
+          "spectral_rmse_db": 1.823471608883806,
+          "steady_rms_gain_reference_db": 3.3250802812245146,
+          "steady_rms_gain_focus_db": 5.217391423127263
+        },
+        "tone_1000_-12.wav": {
+          "spectral_rmse_db": 11.361248640139026,
+          "steady_rms_gain_reference_db": -2.638684241850293,
+          "steady_rms_gain_focus_db": -1.857756725041131
+        },
+        "tone_1000_-3.wav": {
+          "spectral_rmse_db": 14.356842195619548,
+          "steady_rms_gain_reference_db": -8.90700970791054,
+          "steady_rms_gain_focus_db": -8.564725127328554
+        },
+        "tone_1000_-30.wav": {
+          "spectral_rmse_db": 1.4845874659534868,
+          "steady_rms_gain_reference_db": 3.7135549132903254,
+          "steady_rms_gain_focus_db": 5.217391464219235
+        },
+        "tone_250_-12.wav": {
+          "spectral_rmse_db": 8.445603060835069,
+          "steady_rms_gain_reference_db": -4.7270863904105545,
+          "steady_rms_gain_focus_db": -1.9082026164839196
+        },
+        "tone_250_-3.wav": {
+          "spectral_rmse_db": 8.92847738239943,
+          "steady_rms_gain_reference_db": -10.475086179533257,
+          "steady_rms_gain_focus_db": -8.745283296966365
+        },
+        "tone_250_-30.wav": {
+          "spectral_rmse_db": 2.288899987704508,
+          "steady_rms_gain_reference_db": 2.89257823125634,
+          "steady_rms_gain_focus_db": 5.217391529581877
+        },
+        "tone_4000_-12.wav": {
+          "spectral_rmse_db": 3.6593470430339567,
+          "steady_rms_gain_reference_db": -5.194624992211329,
+          "steady_rms_gain_focus_db": -1.4792536500543365
+        },
+        "tone_4000_-3.wav": {
+          "spectral_rmse_db": 3.8343641024254134,
+          "steady_rms_gain_reference_db": -11.1871569372421,
+          "steady_rms_gain_focus_db": -7.725040795960182
+        },
+        "tone_4000_-30.wav": {
+          "spectral_rmse_db": 2.3688838249101094,
+          "steady_rms_gain_reference_db": 2.7916001253382876,
+          "steady_rms_gain_focus_db": 5.217391314809613
+        },
+        "tone_60_-12.wav": {
+          "spectral_rmse_db": 1.6795463495375713,
+          "steady_rms_gain_reference_db": -2.4132789835341555,
+          "steady_rms_gain_focus_db": -1.779349663596885
+        },
+        "tone_60_-3.wav": {
+          "spectral_rmse_db": 2.1104179937963425,
+          "steady_rms_gain_reference_db": -8.548331546061696,
+          "steady_rms_gain_focus_db": -8.462697513510982
+        },
+        "tone_60_-30.wav": {
+          "spectral_rmse_db": 1.4373217159360996,
+          "steady_rms_gain_reference_db": 3.7841923600163954,
+          "steady_rms_gain_focus_db": 5.217391520388372
+        }
+      },
+      "reference_wav_sha256": {
+        "burst.wav": "5f0f409add0c731ac53cf2fa72d69341cd7a51d7f760ec2ea300b79cb76d0517",
+        "multitone.wav": "20c20cb7d4408398d6886b069430465a362efbbd5dc8bb41ff5339ca57b34f88",
+        "noise.wav": "1cadd1e2b0b5f1602c7d70e5c6be795095d581d6a71d711c273207c224bce8b3",
+        "step_3000.wav": "711f0730a3e98ae5fa1e2c1e3a0972b3f472ed94ef48381d11d3aaee0f277ab9",
+        "step_500.wav": "a285e2307758705fb48e67510c048cdfffe0829a7bc1e88b2e4d732a942f59d9",
+        "step_80.wav": "fa6f26f0839672b525ae604d5b305b1e1e7c48f51684cf460dcceef3c564fbfb",
+        "stereo.wav": "f41f9966a53696d8206f60210b37661a5bfb3c1f22c611261ab243a290a9ef01",
+        "tone_10000_-12.wav": "d6a68a15adb8fce5acda203d11293ccc3f29fc10b5678d8a7dac7c6a654a69ae",
+        "tone_10000_-3.wav": "bd1e6debe7708131961c35be51089a081bdcdf72fa84e07152598751efa2fd65",
+        "tone_10000_-30.wav": "3313416b06248a8aacedac4138a68b89f2817b1cc9d789e66c5ada0adcebc8eb",
+        "tone_1000_-12.wav": "067d9a077a22078102dffc4cfe7085f37ae88c7ef2235b836c953c076c6f96d0",
+        "tone_1000_-3.wav": "fb9f1164b2be9c38bdfad3cf9a69759bb1521143326d04709ac514360a8c82cd",
+        "tone_1000_-30.wav": "204d1c1ac56e97d8bce329f9f9281e0e17dc1c92fcb3b30169fdb7d7542d4b22",
+        "tone_250_-12.wav": "c3da82bfa183946efd7ff21ec16fa90f65d395d53c3917d65d9a5f1ec617d3fc",
+        "tone_250_-3.wav": "49f1751b17e13b43b1738b7fb2e868fd26b349207cf3cb87653a69c5d7455b38",
+        "tone_250_-30.wav": "31ca5b5c689e5636f5091c611a7a9dc1a116a2fe618e59cf72ec09729a12e34a",
+        "tone_4000_-12.wav": "01233a6c4aee94eb9becde1438d2f3f263d88613398ff25b7561a97e42aca709",
+        "tone_4000_-3.wav": "db6ca38572d529a9f34d287a6484a9b4ecfd3152d8ebc8a22da4ed73770d527d",
+        "tone_4000_-30.wav": "b02ac411acd87715c5b752d9773815b85a036fe30300668b14b08d86d4bc74af",
+        "tone_60_-12.wav": "dc88adf443a3d883c10c6e036241c79ef0ca803aac4a4f90295cdf276e364af5",
+        "tone_60_-3.wav": "2db6cb3e765c807ff37815c9ca8a84e457c381aefdfca4ddf77f409eb932a25e",
+        "tone_60_-30.wav": "a3caefccc68046582f0030e3bbcc2f0865ff425ee1fe9e8e98c652b769d3a2dd"
+      }
+    }
+  },
+  "auto_gain_measurements_db": {
+    "-12.0": 2.3188405104997463,
+    "-24.0": 5.21739151215151,
+    "-36.0": 8.11594214104731,
+    "-48.0": 11.01449273349142,
+    "0.0": 0.0,
+    "-1.0": 0.0,
+    "-2.0": 0.0,
+    "-3.0": 0.14492804449495345,
+    "-6.0": 0.8695655321540713
+  },
+  "auto_gain_formula_db": "max(0, (-threshold - 2.4) / 4.14)",
+  "initial_fit": {
+    "ratio": 0.7984393294571996,
+    "threshold_offset": 0.06435087240721148,
+    "release_multiplier": 1.0000001508364114,
+    "settings": {
+      "bypass": false,
+      "threshold": -24.0,
+      "auto_gain": "Manual ",
+      "output": 0.0,
+      "speed": 10.0,
+      "knee": "Soft ",
+      "priority": 0.0,
+      "tilt": 0.0,
+      "mix": 100.0,
+      "priority_freq": 1000.0,
+      "priority_type": "Bell ",
+      "priority_on_off": "Off "
+    },
+    "baseline_holdout_db": 3.8567274155427933,
+    "fitted_holdout_db": 2.561577527347769,
+    "training_db": 5.28290141294595,
+    "holdout": [
+      "burst.wav",
+      "step_80.wav",
+      "tone_1000_-12.wav",
+      "tone_250_-30.wav",
+      "tone_60_-3.wav"
+    ],
+    "optimizer_success": false,
+    "optimizer_message": "The maximum number of function evaluations is exceeded.",
+    "knee_width": 6.0,
+    "note": "Three-coefficient exploratory fit; 20-evaluation limit reached. Soft-knee width was fixed at 6 dB. Current constants rounded to float."
+  },
+  "limitations": [
+    "No music listening or perceptual test performed.",
+    "Factory Bank presets and generic MIDI controllers are not implemented.",
+    "Priority curves, speed, soft knee, phase and transients still approximate IDX.",
+    "Hard output clamp is not a model of the reference limiter.",
+    "No Live component or non-48-kHz reference measurements.",
+    "Additional settings reuse the probe families and are not an independent music validation set.",
+    "Native MPC and desktop VST3 subsequently built and host-tested; physical MPC and interactive GUI review remain pending."
+  ],
+  "core_source_sha256": "32ac2116fc6667707cfd5cab89a6b156af517df7820a0afce22b03f198000353",
+  "input_sha256_at_report": {
+    "burst.wav": "58f6f516c5272d9f7d3ab38879bb492937852e584b4a835654c6542846f925e6",
+    "multitone.wav": "c2adaff76b465bd071405ceeb25f58212d1deba75c803a9dc79253728319c35f",
+    "noise.wav": "2d082ee678b08997181e5fb9a3136c5d4e0dbbcf937455a69042f8f1de54447c",
+    "step_3000.wav": "43ed0274d797a89dd61784b0ccab9cddf3ad85c4964d5ca9b6b586640113320f",
+    "step_500.wav": "78f50f1e9716d29ac4b7d0a0add6d75679e6c807f3a2761f49bdf2045dbc47d8",
+    "step_80.wav": "f9470dd00c0b596b397d8505a0ca3beb69c31991f16a8a0cb757a173ee6bcdb6",
+    "stereo.wav": "5d30a1c6dea6ffd277584ab8b9e383c2766a8d816140e32d4309c147fcc1a5d6",
+    "tone_10000_-12.wav": "04f8e897823158d01034f231299535079a78892a1d00aa654541ff5b1e81a031",
+    "tone_10000_-3.wav": "1a2fe2fa1abee1797c161bed60273a5c284525c3eacb1316ab6b53696d30b7a0",
+    "tone_10000_-30.wav": "7139b464cbb962afb01e500e696b933e4d7105c98dc22bfaa0475bb38f02020f",
+    "tone_1000_-12.wav": "be79888d39f19b6609553116005f3e53b9e719953ff2d4c4e49110b4fdeb8d6e",
+    "tone_1000_-3.wav": "e5a3bc8873c06f1386557e396801c10c3a5ced7bcb4febf0836a8e35042e07d1",
+    "tone_1000_-30.wav": "cbb9712b4a26f911c4265040025866dcfd536c4edd8b3e4811fc6009f2df31b1",
+    "tone_250_-12.wav": "f481338f80c4f5870fb21a6b8679eacfc72829b073e6b5a25e2150466ee4022d",
+    "tone_250_-3.wav": "9a15a423558f040ac1bd69c7ab9516c3a845f02f2bfb3bee09ec2caa883345ef",
+    "tone_250_-30.wav": "2c7ab10ffb36640f2b12eac509c794ff0f4a86541410c30b64af1ee5ae7c632b",
+    "tone_4000_-12.wav": "947f6f26b569e8b6e0c65965264a6ed71a64f6696e5a34fb33c092faccdd06fb",
+    "tone_4000_-3.wav": "8582dae1c249e747d24d537c166aa07db13300f5cf1d29810523bc62e6554420",
+    "tone_4000_-30.wav": "d1908a99d14f60e7f16330005aa700419eb47f9522a17828f3b6dfa7003cc981",
+    "tone_60_-12.wav": "ceb53b8f0349804166a3b2a620f64ec135db824d4de565c39544801cbbbbf18d",
+    "tone_60_-3.wav": "faf42521d68572305c1431770e6ee21e1e849b330667e231c9f3c85001b7e685",
+    "tone_60_-30.wav": "67bcdef2214cfbb7580e1855d89e5a9d68002c1ec3b692af085033c090697f1c"
+  },
+  "optimized_core_source_sha256": "e45c2fd837ebf7b4c5aced677bf862d37b62047ff7b13f427adf889970e80b9a",
+  "arm_math_validation": {
+    "max_absolute_sample_difference_vs_analytic_core": 2.2649765014648438e-06,
+    "probes": 22,
+    "note": "Metrics above precede the lookup-table optimization; optimized core was checked against those renders."
+  }
+}

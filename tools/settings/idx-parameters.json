@@ -1,0 +1,118 @@
+{
+  "bypass": {
+    "name": "Bypass",
+    "default": "False",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Bypass\" discrete raw_value=0 value=Off boolean (\"False\" and \"True\")>",
+    "values": [
+      false,
+      true
+    ]
+  },
+  "bank": {
+    "name": "Bank",
+    "default": "Full Reset",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Bank\" discrete raw_value=0 value=\"Full Reset\" (14 valid string values)>",
+    "values": [
+      "Full Reset",
+      "Ac Guitar Set To Free",
+      "Drums Tension",
+      "Hit Harsh",
+      "Inside Out",
+      "Low End Relief",
+      "Open Up Pad",
+      "Kick Impact",
+      "Responsive EQ",
+      "Squeeze the Soul",
+      "Steady Bass",
+      "Transient Tamer",
+      "UnProximity",
+      "Vocal To Front"
+    ]
+  },
+  "threshold": {
+    "name": "Threshold",
+    "default": 0.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Threshold\" discrete raw_value=-0 value=0.0 dB range=(-48.0, 0.0, 0.1)>",
+    "minimum": -48.0,
+    "maximum": 0.0
+  },
+  "auto_gain": {
+    "name": "Auto Gain",
+    "default": "Auto ",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Auto Gain\" discrete raw_value=1 value=\"Auto \" (2 valid string values)>",
+    "values": [
+      "Manual ",
+      "Auto "
+    ]
+  },
+  "output": {
+    "name": "Output",
+    "default": 0.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Output\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 24.0, 0.1)>",
+    "minimum": -30.0,
+    "maximum": 24.0
+  },
+  "speed": {
+    "name": "Speed",
+    "default": 10.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Speed\" discrete raw_value=0.384 value=10 ms range=(1.0, 400.0, ~2.0)>",
+    "minimum": 1.0,
+    "maximum": 400.0
+  },
+  "knee": {
+    "name": "Knee",
+    "default": "Soft ",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Knee\" discrete raw_value=1 value=\"Soft \" (2 valid string values)>",
+    "values": [
+      "Hard ",
+      "Soft "
+    ]
+  },
+  "priority": {
+    "name": "Priority",
+    "default": 0.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Priority\" discrete raw_value=0.5 value=0.0 dB range=(-18.0, 18.0, 0.1)>",
+    "minimum": -18.0,
+    "maximum": 18.0
+  },
+  "tilt": {
+    "name": "Tilt",
+    "default": 0.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Tilt\" discrete raw_value=0.5 value=0.0 dB range=(-12.0, 12.0, 0.1)>",
+    "minimum": -12.0,
+    "maximum": 12.0
+  },
+  "mix": {
+    "name": "Mix",
+    "default": 100.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Mix\" discrete raw_value=1 value=100 % range=(0.0, 100.0, 1.0)>",
+    "minimum": 0.0,
+    "maximum": 100.0
+  },
+  "priority_freq": {
+    "name": "Priority Freq",
+    "default": 1000.0,
+    "description": "<pedalboard.AudioProcessorParameter name=\"Priority Freq\" discrete raw_value=0.5 value=1000 Hz range=(20.0, 20000.0, ~56.0)>",
+    "minimum": 20.0,
+    "maximum": 20000.0
+  },
+  "priority_type": {
+    "name": "Priority Type",
+    "default": "Bell ",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Priority Type\" discrete raw_value=0 value=\"Bell \" (3 valid string values)>",
+    "values": [
+      "Bell ",
+      "Lo-Shelf ",
+      "Hi-Shelf "
+    ]
+  },
+  "priority_on_off": {
+    "name": "Priority On/Off",
+    "default": "On ",
+    "description": "<pedalboard.AudioProcessorParameter name=\"Priority On/Off\" discrete raw_value=1 value=\"On \" (2 valid string values)>",
+    "values": [
+      "Off ",
+      "On "
+    ]
+  }
+}

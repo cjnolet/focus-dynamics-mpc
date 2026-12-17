@@ -1,0 +1,46 @@
+{
+  "name": "FOCUS Dynamics",
+  "manufacturer": "FreqHeads",
+  "version": "0.5.5",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "FQsg",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "FOCUS",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Thresh"
+    },
+    {
+      "parameter": 3,
+      "label": "Speed"
+    },
+    {
+      "parameter": 6,
+      "label": "Tilt"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 0,
+      "label": "Output"
+    },
+    {
+      "parameter": 7,
+      "label": "Mix"
+    },
+    {
+      "parameter": 2,
+      "label": "AutoGain"
+    }
+  ],
+  "file32": "VST/focus-dynamics-arm32.so",
+  "file64": "VST/focus-dynamics-arm64.so",
+  "description": "Zero added latency spectral dynamics with IDX LIVE-compatible controls; experimental reference-tuned core.",
+  "author": "FreqHeads",
+  "url": "https://github.com/cjnolet/focus-dynamics-mpc",
+  "license": "UNLICENSED"
+}

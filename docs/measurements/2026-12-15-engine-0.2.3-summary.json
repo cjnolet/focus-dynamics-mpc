@@ -1,0 +1,533 @@
+{
+  "version": "0.2.3",
+  "reference_component": "IDX Intelligent Dynamics Stereo",
+  "sonic_identity_established": false,
+  "interpretation": "Arithmetic mean of per-clip residual RMS/reference RMS, not a perceptual similarity percentage. Finite passing checks cannot prove universal identity.",
+  "original_suite": {
+    "total": 248,
+    "active": 208,
+    "baseline_active_mean_relative_rms": 0.13176645242942084,
+    "final_active_mean_relative_rms": 0.05074226900745626,
+    "relative_error_reduction_percent": 61.49075271292155,
+    "identity_passes": 42,
+    "identity_failures": 206,
+    "improved_active_clips": 176,
+    "regressed_active_clips": 24,
+    "unchanged_active_clips": 8,
+    "groups": [
+      {
+        "rate": 44100,
+        "setting": "hard24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.12911999278397768,
+        "final_mean_relative_rms": 0.059316130898029534
+      },
+      {
+        "rate": 44100,
+        "setting": "soft24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.09447203834207205,
+        "final_mean_relative_rms": 0.04801312895054307
+      },
+      {
+        "rate": 48000,
+        "setting": "auto24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.08473010222223497,
+        "final_mean_relative_rms": 0.03878262012609762
+      },
+      {
+        "rate": 48000,
+        "setting": "ceiling",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.0035440385621055832,
+        "final_mean_relative_rms": 0.0035440385621055832
+      },
+      {
+        "rate": 48000,
+        "setting": "hard24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.1162169960413822,
+        "final_mean_relative_rms": 0.0548574123464087
+      },
+      {
+        "rate": 48000,
+        "setting": "mix50",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.02339234396831156,
+        "final_mean_relative_rms": 0.009241587077912035
+      },
+      {
+        "rate": 48000,
+        "setting": "output6",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.08473010376808165,
+        "final_mean_relative_rms": 0.03878260673370501
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_-12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.13348912514807912,
+        "final_mean_relative_rms": 0.05086545270700038
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.12896655919710887,
+        "final_mean_relative_rms": 0.05904374827755226
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_freq250",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.15295070355485182,
+        "final_mean_relative_rms": 0.05054450843561499
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_freq4000",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.12551570940767287,
+        "final_mean_relative_rms": 0.05477204614961296
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_high_-12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.19205617404883576,
+        "final_mean_relative_rms": 0.06781331858075294
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_high_12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.16170202221712845,
+        "final_mean_relative_rms": 0.08435783179740491
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_low_-12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.1617020201564305,
+        "final_mean_relative_rms": 0.08435783806388202
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_low_12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.19205618660050047,
+        "final_mean_relative_rms": 0.06781334504267394
+      },
+      {
+        "rate": 48000,
+        "setting": "soft12",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.050748709281287434,
+        "final_mean_relative_rms": 0.01995843488229065
+      },
+      {
+        "rate": 48000,
+        "setting": "soft24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.08473010328845908,
+        "final_mean_relative_rms": 0.038782621201762915
+      },
+      {
+        "rate": 48000,
+        "setting": "soft36",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.2388806055492618,
+        "final_mean_relative_rms": 0.09701322281105601
+      },
+      {
+        "rate": 48000,
+        "setting": "speed1",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.12447045779680595,
+        "final_mean_relative_rms": 0.03607670581889774
+      },
+      {
+        "rate": 48000,
+        "setting": "speed100",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.12519356188865668,
+        "final_mean_relative_rms": 0.02802920373620939
+      },
+      {
+        "rate": 48000,
+        "setting": "speed400",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.14513446538287675,
+        "final_mean_relative_rms": 0.025835769811563693
+      },
+      {
+        "rate": 48000,
+        "setting": "tilt_negative",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.20950769367676075,
+        "final_mean_relative_rms": 0.07795124834939404
+      },
+      {
+        "rate": 48000,
+        "setting": "tilt_off",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.22032329817927843,
+        "final_mean_relative_rms": 0.06336937647639293
+      },
+      {
+        "rate": 48000,
+        "setting": "tilt_on",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.22032329817927843,
+        "final_mean_relative_rms": 0.06336937647639293
+      },
+      {
+        "rate": 96000,
+        "setting": "hard24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.13526016717386274,
+        "final_mean_relative_rms": 0.05710067496953047
+      },
+      {
+        "rate": 96000,
+        "setting": "soft24",
+        "count": 8,
+        "baseline_mean_relative_rms": 0.08671128674964028,
+        "final_mean_relative_rms": 0.03970674591107601
+      }
+    ],
+    "regressions": [
+      {
+        "rate": 48000,
+        "setting": "tilt_negative",
+        "probe": "noise_steps",
+        "baseline": 0.07324283513138521,
+        "final": 0.09720776083648869
+      },
+      {
+        "rate": 48000,
+        "setting": "soft12",
+        "probe": "tone_60",
+        "baseline": 0.03391962195397912,
+        "final": 0.057588984439216846
+      },
+      {
+        "rate": 48000,
+        "setting": "speed1",
+        "probe": "noise_steps",
+        "baseline": 0.03841795921370852,
+        "final": 0.06141394154860627
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_freq250",
+        "probe": "tone_10000",
+        "baseline": 0.07787235191601281,
+        "final": 0.09975186390318533
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_high_12",
+        "probe": "tone_10000",
+        "baseline": 0.05312431885175286,
+        "final": 0.0729122874281252
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_low_-12",
+        "probe": "tone_10000",
+        "baseline": 0.053124291575664874,
+        "final": 0.07291218815935453
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_12",
+        "probe": "tone_10000",
+        "baseline": 0.07530227537897849,
+        "final": 0.09312523634513625
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_12",
+        "probe": "tone_4000",
+        "baseline": 0.08105835738567567,
+        "final": 0.09680531308390261
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_high_-12",
+        "probe": "tone_10000",
+        "baseline": 0.08887080024002433,
+        "final": 0.10054711073967415
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_low_12",
+        "probe": "tone_10000",
+        "baseline": 0.08887082218612143,
+        "final": 0.10054711156084893
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_12",
+        "probe": "tone_60",
+        "baseline": 0.06713816673114485,
+        "final": 0.076581497944097
+      },
+      {
+        "rate": 48000,
+        "setting": "tilt_off",
+        "probe": "noise_steps",
+        "baseline": 0.026832383493643294,
+        "final": 0.03405091206983471
+      },
+      {
+        "rate": 48000,
+        "setting": "tilt_on",
+        "probe": "noise_steps",
+        "baseline": 0.026832383493643294,
+        "final": 0.03405091206983471
+      },
+      {
+        "rate": 48000,
+        "setting": "soft36",
+        "probe": "tone_4000",
+        "baseline": 0.13342225026254764,
+        "final": 0.1400958932733311
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_-12",
+        "probe": "tone_60",
+        "baseline": 0.05533766188036531,
+        "final": 0.061078435619817954
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_bell_-12",
+        "probe": "tone_1000",
+        "baseline": 0.06289457077510194,
+        "final": 0.0662240949214179
+      },
+      {
+        "rate": 48000,
+        "setting": "priority_freq4000",
+        "probe": "tone_60",
+        "baseline": 0.10664350645585763,
+        "final": 0.10934198671073553
+      },
+      {
+        "rate": 44100,
+        "setting": "soft24",
+        "probe": "tone_4000",
+        "baseline": 0.07075330669817646,
+        "final": 0.07339596114496902
+      },
+      {
+        "rate": 48000,
+        "setting": "auto24",
+        "probe": "tone_4000",
+        "baseline": 0.07242285589545505,
+        "final": 0.07395858368942242
+      },
+      {
+        "rate": 48000,
+        "setting": "soft24",
+        "probe": "tone_4000",
+        "baseline": 0.07242286836709304,
+        "final": 0.07395859090480257
+      },
+      {
+        "rate": 48000,
+        "setting": "output6",
+        "probe": "tone_4000",
+        "baseline": 0.07242285627424985,
+        "final": 0.0739585702797639
+      },
+      {
+        "rate": 96000,
+        "setting": "soft24",
+        "probe": "tone_4000",
+        "baseline": 0.07160949501616172,
+        "final": 0.07280517969434296
+      },
+      {
+        "rate": 48000,
+        "setting": "soft12",
+        "probe": "synthetic_bus",
+        "baseline": 0.019921440962672298,
+        "final": 0.020289675030307215
+      },
+      {
+        "rate": 48000,
+        "setting": "mix50",
+        "probe": "tone_4000",
+        "baseline": 0.011808440385432505,
+        "final": 0.012058830113833546
+      }
+    ]
+  },
+  "controls": {
+    "independent108": {
+      "comparisons": 108,
+      "mean_relative_rms": 0.07213209868422016,
+      "identity_passes": 0,
+      "baseline_mean_relative_rms": 0.17237820881505664,
+      "regressions_vs_baseline": 13
+    },
+    "controls80": {
+      "comparisons": 80,
+      "mean_relative_rms": 0.0682505508173802,
+      "identity_passes": 1,
+      "baseline_mean_relative_rms": 0.20928993237623747,
+      "regressions_vs_baseline": 13
+    },
+    "simultaneous32": {
+      "comparisons": 32,
+      "mean_relative_rms": 0.07715922283245247,
+      "identity_passes": 0,
+      "baseline_mean_relative_rms": 0.19825500077199698,
+      "regressions_vs_baseline": 4
+    }
+  },
+  "musiclike_validation": {
+    "musiclike": {
+      "sample_rate": 48000,
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.06963532955048651,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.1738456164821168,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "soft24",
+          "probe": "drum_loop",
+          "baseline": 0.05280303270793802,
+          "candidate": 0.07540213948286018
+        },
+        {
+          "group": "soft36",
+          "probe": "drum_loop",
+          "baseline": 0.1261018905399851,
+          "candidate": 0.13953258905046112
+        },
+        {
+          "group": "coupled",
+          "probe": "drum_loop",
+          "baseline": 0.04186976000262451,
+          "candidate": 0.0765161900009952
+        }
+      ],
+      "all_eight_group_means_improve": true
+    },
+    "musiclike-v2": {
+      "sample_rate": 44100,
+      "summary": {
+        "candidate": {
+          "mean_relative_rms": 0.08132222623954241,
+          "identity_passes": 0
+        },
+        "baseline": {
+          "mean_relative_rms": 0.1777811249958942,
+          "identity_passes": 0
+        }
+      },
+      "regressions": [
+        {
+          "group": "soft24",
+          "probe": "drum_loop",
+          "baseline": 0.03838506418079417,
+          "candidate": 0.08286312349472069
+        },
+        {
+          "group": "soft24",
+          "probe": "bass_pluck",
+          "baseline": 0.12486953631973478,
+          "candidate": 0.1324389540551531
+        },
+        {
+          "group": "soft36",
+          "probe": "drum_loop",
+          "baseline": 0.1154851735386996,
+          "candidate": 0.14695756121812767
+        },
+        {
+          "group": "slow400",
+          "probe": "bass_pluck",
+          "baseline": 0.08276004337070288,
+          "candidate": 0.10581997876734643
+        },
+        {
+          "group": "bell4k",
+          "probe": "drum_loop",
+          "baseline": 0.06377259028262872,
+          "candidate": 0.08597345026212591
+        },
+        {
+          "group": "bell4k",
+          "probe": "bass_pluck",
+          "baseline": 0.16830587134100783,
+          "candidate": 0.18476670424905886
+        },
+        {
+          "group": "coupled",
+          "probe": "drum_loop",
+          "baseline": 0.05731589875301223,
+          "candidate": 0.07353533558018431
+        },
+        {
+          "group": "parallel_auto",
+          "probe": "bass_pluck",
+          "baseline": 0.14682151865045218,
+          "candidate": 0.16216455469940746
+        }
+      ],
+      "all_eight_group_means_improve": true
+    }
+  },
+  "holdout_provenance": {
+    "musiclike": "Original 48k set: no coefficient fitting; its diagnostic results motivated a frequency-dependent timing investigation using original training data. Nominal parameter settings were set but readback was not recorded.",
+    "musiclike-v2": "New 44.1k set captured only after final detector coefficients were frozen. Seed817623,97bpm,pitch\u22123semitones,coupled Priority1000Hz; requested controls read back within0.05. An incomplete capture at Priority600Hz was excluded because IDX read back601Hz. All audio remains local."
+  },
+  "validation": {
+    "ctest_targets_pass": 2,
+    "native_host_passes": 20,
+    "native_host_warnings": 0,
+    "vst3_core_renders": 63,
+    "vst3_max_absolute_error": 8.940696716308594e-08,
+    "asan_ubsan": "PASS",
+    "multi_rate_unity_reset_block_allocation": "PASS",
+    "control_invariants": 99,
+    "desktop_cpu_44100_128_frame_average_percent": 0.84,
+    "mpc_hardware_tested": false,
+    "recorded_music_listening_tested": false
+  },
+  "latency_samples": {
+    "44100": 1343,
+    "48000": 1343,
+    "96000": 2687
+  },
+  "native_uid": "FQsg",
+  "manufacturer": "FreqHeads",
+  "parameter_contract_changed": false,
+  "limiter_changed": false,
+  "dsp_sources_sha256": {
+    "include/focus/dynamics.hpp": "43981997edfb77b3a63c3ccdb19c5d723f1c74c90130143edac3ef857f24c0fa",
+    "include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126"
+  },
+  "renderer_sha256": "305d6ee80d9dc8cbd5a55f1dc7281fffa7b6f47114fcd9dd65f38349cd689f71",
+  "limitations": [
+    "206/248 original comparisons fail the strict identity gate.",
+    "24 original active comparisons regress versus0.2.2; each is retained.",
+    "3/32 original and8/32 newly captured procedural music comparisons regress; transient differences remain.",
+    "Limiter history-dependent release remains unresolved; prototype deferred.",
+    "Actual MPC CPU, delay compensation, UI and saved-project behavior remain untested."
+  ]
+}

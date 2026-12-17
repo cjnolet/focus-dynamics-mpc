@@ -1,0 +1,15 @@
+# Matched initialization and further IDX investigation
+
+The first 0.2.3 report gave IDX a half-second silent prefix while starting the FOCUS renderer at the signal. That advances the spectral frame grid by a different amount. Both processors now receive the same silent prefix, and both prefixes are cropped after latency compensation. This corrects the comparison setup; it changes no plugin audio code, public parameters or reported latency. Historical numerical reports remain intact.
+
+Across the same 208 active clips, matched initialization gives **0.13176367 for 0.2.2 and 0.05107546 for 0.2.3**, a **61.237% error reduction**. The prior unmatched figures were 0.13176645 and 0.05074227 (61.491%). The change is small and does not explain the remaining onset error. The strict gate still passes 42 and fails 206 of 248 comparisons; 24 active clips regress versus 0.2.2.
+
+The optional `pre_roll_samples` argument to `compare.candidate` defaults to zero for raw rendering and VST3/core parity. Capture analyzers supply each manifest's recorded prefix. The original procedural set used half a second according to its preserved capture script, although that field was absent from its manifest. New manifests record it explicitly. The renderer compensates its own latency before the helper crops pre-roll, preserving the requested input frame count. The main analyzer now accepts `--source-root` so an older renderer can be reported with its actual source hashes.
+
+Both frozen versions were remeasured across all 248 original clips, 220 additional control clips and both 32-clip procedural sets. Reference/input hashes were checked. All 63 zero-prefix VST3/core state/parameter/latency comparisons still pass. New reports use `aligned-` in their filenames and the [aligned summary](measurements/2026-12-15-aligned-summary.json) records the exact verification tool hashes.
+
+Ten-second steady tones confirm a further structural gap rather than startup settling alone. At second nine, the 60 Hz Soft/Speed10 reference has +0.4185 degrees fundamental phase and -44.18 dB THD; FOCUS has -0.0191 degrees and -53.77 dB. At 1 kHz/Speed400 both are near -0.006 degrees and -75 dB THD, while faster Speed settings diverge. These observations support further investigation of gain modulation; they do not identify Waves' internal implementation. Source and reference hashes plus every per-second observation are in [the steady-state evidence](measurements/2026-12-15-steady-modulation.json).
+
+A half-hop gain-control smoothing candidate reduced average onset error and passed nine new burst probes, but every parallel Auto Gain clip in both procedural sets regressed, along with both slow-speed groups. It remains deferred; see [transient research](TRANSIENT-CONTROL-RESEARCH.md). A history-dependent limiter model also remains deferred after worse sustained-output validation; see [limiter history research](LIMITER-HISTORY-RESEARCH.md).
+
+Raw captures and reproducible experiments remain local in ignored `measurements/` directories. No device installation occurred. FOCUS is still not sonically identical to IDX.

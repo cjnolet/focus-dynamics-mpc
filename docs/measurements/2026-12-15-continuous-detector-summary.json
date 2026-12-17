@@ -1,0 +1,862 @@
+{
+  "status": "Private detector identification; no complete FOCUS audio identity established",
+  "sample_rate": 48000,
+  "model": {
+    "rectifier": "absolute value",
+    "attack_seconds": "Speed*.001*bandFactor",
+    "release_seconds": "max(.010,Speed*.002)*bandFactor",
+    "state_order": "updated state controls current sample",
+    "relative_detector_gain_delay_samples": 0,
+    "provisional_low_band_factor": "max(1,sqrt(500/bandHz))",
+    "threshold_conversion": "decimal10^(threshold/20), confirmed independently bycross-thresholdratios",
+    "common_coefficient_at_threshold_minus24": 0.0625,
+    "common_normalization_vs_decimal_threshold": 0.9905582452881958
+  },
+  "notes": [
+    "Staticcarrierfloors are independently measured nuisance synthesis calibration; dynamic parameters held fixed.",
+    "All referenceaudio,denseIRs,densecontrolenvelopesstaylocalandignored.",
+    "Gainisolationgatesare not completepluginaudioidentitygates.",
+    "Lowband factor remainsprovisional.",
+    "The160Hz capture manifest conservatively retains the template diagnostic-data label; the sqrt500/bandHz hypothesis was communicated before this fresh capture. Staticfloorcalibration was newly measured but shared timing coefficients were not refitted."
+  ],
+  "provenance": {
+    "manifest.json": "c31c7afcb52d744ac65ee491f24dd42b72855b9195c5aa053ef4fe53433b50cc",
+    "ladder/manifest.json": "b16be9a0a17d458cb615a14de170ae1914aaffac141270c5a7ea269250bd3bf0",
+    "rectifier-holdout/manifest.json": "112761a34b3a2c22810400e3c713ea61623cd597341920bd5625e8fd4b26153e",
+    "fast-holdout/manifest.json": "ab039973232851b1a2b34c138d613395a3e2af3f9a6022804744968c91a57e8d",
+    "low/manifest.json": "b0e13786a414db2f0f0fd61ae09f3c05a6a6d3228d3a73bdebc05c9264fa0c46",
+    "low-ladder/manifest.json": "c5de9afb4faf865322ab60b0ebe616ce1f8e7ad7a3d1525ad9a50a0d6231479a",
+    "low-holdout/manifest.json": "a44011170e94e5d07274e42ea0e49a8960e2adda854451859f83f71a565c77cb",
+    "low-holdout-ladder/manifest.json": "53b62a792dc15d6b39b9f62326a5005ef6f32b6f47e9e5211a3b9555745c3faf"
+  },
+  "evidence": {
+    "rectifier-fits": [
+      {
+        "frequency": 240.0,
+        "fits": {
+          "1.0": {
+            "attack_seconds_per_speed": 0.0014332271014987831,
+            "release_seconds_per_speed": 0.002866630686360374,
+            "gain_rms_error": 0.00018869721144347868,
+            "gain_peak_error": 0.004745891171642036,
+            "per_speed": {
+              "10": 0.0002799679885112546,
+              "100": 0.00011668002548903229,
+              "400": 0.00012175224794834584
+            }
+          },
+          "2.0": {
+            "attack_seconds_per_speed": 0.007915672845954526,
+            "release_seconds_per_speed": 0.0015906512441083518,
+            "gain_rms_error": 0.020253522406241703,
+            "gain_peak_error": 0.30721126143980615,
+            "per_speed": {
+              "10": 0.004511780803801834,
+              "100": 0.016727070162143608,
+              "400": 0.030503515655569507
+            }
+          }
+        }
+      },
+      {
+        "frequency": 1200.0,
+        "fits": {
+          "1.0": {
+            "attack_seconds_per_speed": 0.0009994818230660196,
+            "release_seconds_per_speed": 0.001999647953894288,
+            "gain_rms_error": 4.7863418927739076e-05,
+            "gain_peak_error": 0.0016204053509937255,
+            "per_speed": {
+              "10": 6.948601787010608e-05,
+              "100": 3.372977760345388e-05,
+              "400": 3.011172591754907e-05
+            }
+          },
+          "2.0": {
+            "attack_seconds_per_speed": 0.005423597895042338,
+            "release_seconds_per_speed": 0.0010812432949689147,
+            "gain_rms_error": 0.016780006527490766,
+            "gain_peak_error": 0.32671565408377845,
+            "per_speed": {
+              "10": 0.0023337210358274603,
+              "100": 0.011194856660665962,
+              "400": 0.026719558148704057
+            }
+          }
+        }
+      },
+      {
+        "frequency": 6000.0,
+        "fits": {
+          "1.0": {
+            "attack_seconds_per_speed": 0.0009998256272558844,
+            "release_seconds_per_speed": 0.0019999334399311702,
+            "gain_rms_error": 9.244713614684522e-06,
+            "gain_peak_error": 0.00033431260403238294,
+            "per_speed": {
+              "10": 6.303319913576114e-06,
+              "100": 1.0730560234526602e-05,
+              "400": 1.007558556972801e-05
+            }
+          },
+          "2.0": {
+            "attack_seconds_per_speed": 0.00447999358244156,
+            "release_seconds_per_speed": 0.0011025094922204656,
+            "gain_rms_error": 0.018326811414006695,
+            "gain_peak_error": 0.33984678666089174,
+            "per_speed": {
+              "10": 0.0025490747911088964,
+              "100": 0.012799684017602954,
+              "400": 0.028935900825316482
+            }
+          }
+        }
+      }
+    ],
+    "fast-release-floor": [
+      {
+        "frequency": 240.0,
+        "models": {
+          "0.0": {
+            "steady_gain_mean_predicted": 0.24345647875046045,
+            "steady_gain_mean_observed": 0.21290061856714396,
+            "steady_gain_rms_error": 0.03178096398302105,
+            "steady_gain_peak_error": 0.04391957142961175
+          },
+          "0.01": {
+            "steady_gain_mean_predicted": 0.21290029673740968,
+            "steady_gain_mean_observed": 0.21290061856714396,
+            "steady_gain_rms_error": 2.138457775833584e-06,
+            "steady_gain_peak_error": 4.459130424322444e-06
+          }
+        }
+      },
+      {
+        "frequency": 1200.0,
+        "models": {
+          "0.0": {
+            "steady_gain_mean_predicted": 0.22423748572733684,
+            "steady_gain_mean_observed": 0.19423976348603972,
+            "steady_gain_rms_error": 0.03010439510640405,
+            "steady_gain_peak_error": 0.033617588193883746
+          },
+          "0.01": {
+            "steady_gain_mean_predicted": 0.1942401037985055,
+            "steady_gain_mean_observed": 0.19423976348603972,
+            "steady_gain_rms_error": 5.010723494138903e-07,
+            "steady_gain_peak_error": 1.4673171548629238e-06
+          }
+        }
+      },
+      {
+        "frequency": 6000.0,
+        "models": {
+          "0.0": {
+            "steady_gain_mean_predicted": 0.23370772763008685,
+            "steady_gain_mean_observed": 0.19484984606246625,
+            "steady_gain_rms_error": 0.03886461500289567,
+            "steady_gain_peak_error": 0.03966297630130439
+          },
+          "0.01": {
+            "steady_gain_mean_predicted": 0.19485006712195502,
+            "steady_gain_mean_observed": 0.19484984606246625,
+            "steady_gain_rms_error": 3.513683202869191e-07,
+            "steady_gain_peak_error": 6.871654162632357e-07
+          }
+        }
+      }
+    ],
+    "rectifier-holdout-prediction": [
+      {
+        "frequency": 6000.0,
+        "pump_phase": 0.39269908169872414,
+        "observed_K_ratio": 0.9277609152895928,
+        "observed_floor": 0.05248203895334233,
+        "hypotheses": {
+          "1": {
+            "predicted_K_ratio": 0.9277646315266843,
+            "predicted_K": 0.08406486539973318,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7250017346998783,
+              0.5008287603005899,
+              0.3887422731009456,
+              0.27665578590130135,
+              0.22061254230147923
+            ],
+            "rms_gain_error": 2.4648919573502035e-06,
+            "peak_gain_error": 3.7145281969186428e-06
+          },
+          "2": {
+            "predicted_K_ratio": 0.9854479730558396,
+            "predicted_K": 0.08929155994776285,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7668152910841156,
+              0.528704464556748,
+              0.4096490512930643,
+              0.2905936380293805,
+              0.23106593139753856
+            ],
+            "rms_gain_error": 0.025560349576667987,
+            "peak_gain_error": 0.04181650921572566
+          }
+        },
+        "note": "No geometry change modeled;6173basisvariation confounds fixed6000floor."
+      },
+      {
+        "frequency": 6001.0,
+        "pump_phase": 0,
+        "observed_K_ratio": 0.9531540300211251,
+        "observed_floor": 0.05251704579592852,
+        "hypotheses": {
+          "1": {
+            "predicted_K_ratio": 0.9523912415663849,
+            "predicted_K": 0.08629628551200073,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7428530955980187,
+              0.5127296675660168,
+              0.39766795355001583,
+              0.2826062395340148,
+              0.22507538252601433
+            ],
+            "rms_gain_error": 0.0003690788529224699,
+            "peak_gain_error": 0.0005871385247717686
+          },
+          "2": {
+            "predicted_K_ratio": 0.9931575048022411,
+            "predicted_K": 0.08999012155114033,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7724037839111355,
+              0.532430126441428,
+              0.41244329770657423,
+              0.29245646897172045,
+              0.23246305460429353
+            ],
+            "rms_gain_error": 0.01769371488076272,
+            "peak_gain_error": 0.028963549788345033
+          }
+        },
+        "note": "No geometry change modeled;6173basisvariation confounds fixed6000floor."
+      },
+      {
+        "frequency": 6173.0,
+        "pump_phase": 0,
+        "observed_K_ratio": 0.9519154220922686,
+        "observed_floor": 0.06381093275212556,
+        "hypotheses": {
+          "1": {
+            "predicted_K_ratio": 0.9519244260802675,
+            "predicted_K": 0.08625398730438057,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7425147099370574,
+              0.5125040771253759,
+              0.39749876071953516,
+              0.2824934443136944,
+              0.224990786110774
+            ],
+            "rms_gain_error": 0.011324532942067896,
+            "peak_gain_error": 0.011326505350057692
+          },
+          "2": {
+            "predicted_K_ratio": 0.9928957438284406,
+            "predicted_K": 0.08996640335766574,
+            "frozen_floor": 0.05248281150201287,
+            "predicted_gains": [
+              0.7722140383633388,
+              0.5323036294095636,
+              0.41234842493267587,
+              0.2923932204557882,
+              0.23241561821734436
+            ],
+            "rms_gain_error": 0.009372953562851161,
+            "peak_gain_error": 0.018377725753849328
+          }
+        },
+        "note": "No geometry change modeled;6173basisvariation confounds fixed6000floor."
+      }
+    ],
+    "phase-clock": [
+      {
+        "frequency": 240.0,
+        "pump_phase": 0.0,
+        "best_integer_input_offset": -200,
+        "gain_modulation_rms_error_at0": 1.0394040349063396e-06,
+        "gain_modulation_rms_error_best": 1.0394040349028897e-06,
+        "nearby_errors": {
+          "-256": 0.0021554959474360744,
+          "-1": 6.930687044363497e-05,
+          "0": 1.0394040349063396e-06,
+          "1": 6.928335676738679e-05,
+          "256": 0.0021555008702364366
+        },
+        "best8": [
+          {
+            "offset": -200,
+            "error": 1.0394040349028897e-06
+          },
+          {
+            "offset": -300,
+            "error": 1.0394040349033538e-06
+          },
+          {
+            "offset": -100,
+            "error": 1.0394040349038724e-06
+          },
+          {
+            "offset": -400,
+            "error": 1.0394040349050327e-06
+          },
+          {
+            "offset": 400,
+            "error": 1.039404034905784e-06
+          },
+          {
+            "offset": 300,
+            "error": 1.0394040349061643e-06
+          },
+          {
+            "offset": 0,
+            "error": 1.0394040349063396e-06
+          },
+          {
+            "offset": 100,
+            "error": 1.039404034907161e-06
+          }
+        ]
+      },
+      {
+        "frequency": 1200.0,
+        "pump_phase": 0.0,
+        "best_integer_input_offset": 60,
+        "gain_modulation_rms_error_at0": 3.537514605877562e-07,
+        "gain_modulation_rms_error_best": 3.5375146058523015e-07,
+        "nearby_errors": {
+          "-256": 0.000375091828994803,
+          "-1": 0.00010034072782476913,
+          "0": 3.537514605877562e-07,
+          "1": 0.00010029831090422543,
+          "256": 0.00037513023529642356
+        },
+        "best8": [
+          {
+            "offset": 60,
+            "error": 3.5375146058523015e-07
+          },
+          {
+            "offset": 40,
+            "error": 3.5375146058530787e-07
+          },
+          {
+            "offset": 340,
+            "error": 3.537514605855614e-07
+          },
+          {
+            "offset": 20,
+            "error": 3.537514605860232e-07
+          },
+          {
+            "offset": 360,
+            "error": 3.5375146058652786e-07
+          },
+          {
+            "offset": 380,
+            "error": 3.5375146058766426e-07
+          },
+          {
+            "offset": 0,
+            "error": 3.537514605877562e-07
+          },
+          {
+            "offset": 400,
+            "error": 3.537514605877602e-07
+          }
+        ]
+      },
+      {
+        "frequency": 6000.0,
+        "pump_phase": 0.0,
+        "best_integer_input_offset": -400,
+        "gain_modulation_rms_error_at0": 2.646750777445007e-07,
+        "gain_modulation_rms_error_best": 2.6467507774316764e-07,
+        "nearby_errors": {
+          "-256": 2.646750777436383e-07,
+          "-1": 0.0001271851714987879,
+          "0": 2.646750777445007e-07,
+          "1": 0.00012696096907192282,
+          "256": 2.646750777454832e-07
+        },
+        "best8": [
+          {
+            "offset": -400,
+            "error": 2.6467507774316764e-07
+          },
+          {
+            "offset": -344,
+            "error": 2.646750777433802e-07
+          },
+          {
+            "offset": -396,
+            "error": 2.646750777433966e-07
+          },
+          {
+            "offset": -384,
+            "error": 2.646750777434304e-07
+          },
+          {
+            "offset": -348,
+            "error": 2.6467507774343314e-07
+          },
+          {
+            "offset": -340,
+            "error": 2.6467507774346834e-07
+          },
+          {
+            "offset": -388,
+            "error": 2.6467507774348353e-07
+          },
+          {
+            "offset": -372,
+            "error": 2.6467507774349513e-07
+          }
+        ]
+      },
+      {
+        "frequency": 6000.0,
+        "pump_phase": 0.39269908169872414,
+        "best_integer_input_offset": -340,
+        "gain_modulation_rms_error_at0": 1.6248584555949074e-07,
+        "gain_modulation_rms_error_best": 1.624858455525083e-07,
+        "nearby_errors": {
+          "-256": 1.624858455581358e-07,
+          "-1": 8.510339361922454e-05,
+          "0": 1.6248584555949074e-07,
+          "1": 8.487476338565996e-05,
+          "256": 1.6248584555801142e-07
+        },
+        "best8": [
+          {
+            "offset": -340,
+            "error": 1.624858455525083e-07
+          },
+          {
+            "offset": -336,
+            "error": 1.6248584555275428e-07
+          },
+          {
+            "offset": -332,
+            "error": 1.6248584555300072e-07
+          },
+          {
+            "offset": -344,
+            "error": 1.6248584555325247e-07
+          },
+          {
+            "offset": -328,
+            "error": 1.6248584555333757e-07
+          },
+          {
+            "offset": -324,
+            "error": 1.6248584555365238e-07
+          },
+          {
+            "offset": -320,
+            "error": 1.6248584555396602e-07
+          },
+          {
+            "offset": -348,
+            "error": 1.624858455539983e-07
+          }
+        ]
+      },
+      {
+        "frequency": 6001.0,
+        "pump_phase": 0.0,
+        "best_integer_input_offset": 0,
+        "gain_modulation_rms_error_at0": 3.241544511860161e-07,
+        "gain_modulation_rms_error_best": 3.241544511860161e-07,
+        "nearby_errors": {
+          "-256": 0.0009465850859171925,
+          "-1": 9.986213441030018e-05,
+          "0": 3.241544511860161e-07,
+          "1": 9.986560440930656e-05,
+          "256": 0.0009465826246964527
+        },
+        "best8": [
+          {
+            "offset": 0,
+            "error": 3.241544511860161e-07
+          },
+          {
+            "offset": 4,
+            "error": 1.4889242234453105e-05
+          },
+          {
+            "offset": -4,
+            "error": 1.4889811609053927e-05
+          },
+          {
+            "offset": 8,
+            "error": 2.9773323203178814e-05
+          },
+          {
+            "offset": -8,
+            "error": 2.9773894436428474e-05
+          },
+          {
+            "offset": 12,
+            "error": 4.4658277099268984e-05
+          },
+          {
+            "offset": -12,
+            "error": 4.465885083684025e-05
+          },
+          {
+            "offset": 16,
+            "error": 5.954307043512122e-05
+          }
+        ]
+      },
+      {
+        "frequency": 6173.0,
+        "pump_phase": 0.0,
+        "best_integer_input_offset": 0,
+        "gain_modulation_rms_error_at0": 3.6387789411411883e-07,
+        "gain_modulation_rms_error_best": 3.6387789411411883e-07,
+        "nearby_errors": {
+          "-256": 9.0196377971544e-05,
+          "-1": 9.929968440765449e-05,
+          "0": 3.6387789411411883e-07,
+          "1": 9.931567074470882e-05,
+          "256": 9.018253862482824e-05
+        },
+        "best8": [
+          {
+            "offset": 0,
+            "error": 3.6387789411411883e-07
+          },
+          {
+            "offset": -35,
+            "error": 3.5674571026940124e-06
+          },
+          {
+            "offset": 35,
+            "error": 3.574351474639516e-06
+          },
+          {
+            "offset": 381,
+            "error": 5.556746307257771e-06
+          },
+          {
+            "offset": -381,
+            "error": 5.5635672778246105e-06
+          },
+          {
+            "offset": -70,
+            "error": 6.936790404888175e-06
+          },
+          {
+            "offset": 70,
+            "error": 6.943804020022474e-06
+          },
+          {
+            "offset": 346,
+            "error": 8.772851699009421e-06
+          }
+        ]
+      }
+    ],
+    "fast-heldout-validation": {
+      "description": "No coefficient refits. Frozen a=Speedms,r=max(10,2Speed)ms; static nuisancefloor from prior independent ladder. Strictgain gate isnot complete plugin audioidentity.",
+      "cases": [
+        {
+          "frequency": 1200.0,
+          "speed": 2.0,
+          "phase": 0.0,
+          "frozen_static_floor": 0.05139666257449768,
+          "physical_coefficient_at_threshold_minus24": 0.0625,
+          "models": {
+            "raw_carrier": {
+              "full_after_500ms": {
+                "relative_rms": 0.00246398397098963,
+                "null_db": -52.167242434481764,
+                "peak_gain_error": 0.11386310097105604,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 8.405536922544058e-07,
+                "null_db": -121.50869079606568,
+                "peak_gain_error": 1.4681060939812243e-06,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "current18": {
+              "full_after_500ms": {
+                "relative_rms": 0.00012953970066505088,
+                "null_db": -77.75194221661161,
+                "peak_gain_error": 0.002076550204414873,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 8.405430067324193e-07,
+                "null_db": -121.50880121596569,
+                "peak_gain_error": 1.4681027019186997e-06,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "frozen_erb18": {
+              "full_after_500ms": {
+                "relative_rms": 9.500844109100213e-05,
+                "null_db": -80.44475615603608,
+                "peak_gain_error": 0.0015187988273005926,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 8.401510018748975e-07,
+                "null_db": -121.51285300763547,
+                "peak_gain_error": 1.4679782121232868e-06,
+                "strict_gain_gate_pass": true
+              }
+            }
+          }
+        },
+        {
+          "frequency": 6000.0,
+          "speed": 3.0,
+          "phase": 0.39269908169872414,
+          "frozen_static_floor": 0.05248281150201287,
+          "physical_coefficient_at_threshold_minus24": 0.0625,
+          "models": {
+            "raw_carrier": {
+              "full_after_500ms": {
+                "relative_rms": 0.0003329657139181591,
+                "null_db": -69.55200968559501,
+                "peak_gain_error": 0.019937106382841654,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 3.074560369764547e-07,
+                "null_db": -130.24433950108912,
+                "peak_gain_error": 5.246240103908908e-07,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "current18": {
+              "full_after_500ms": {
+                "relative_rms": 3.9155968844770016e-05,
+                "null_db": -88.14404051438912,
+                "peak_gain_error": 0.0022993633967193228,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 3.0745603686448897e-07,
+                "null_db": -130.24433950425225,
+                "peak_gain_error": 5.246240078859135e-07,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "frozen_erb18": {
+              "full_after_500ms": {
+                "relative_rms": 7.075053020155304e-06,
+                "null_db": -103.0054060241311,
+                "peak_gain_error": 0.0004793598671510871,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 3.074560368904087e-07,
+                "null_db": -130.24433950352,
+                "peak_gain_error": 5.246240079902877e-07,
+                "strict_gain_gate_pass": true
+              }
+            }
+          }
+        },
+        {
+          "frequency": 6173.0,
+          "speed": 5.0,
+          "phase": 0.0,
+          "frozen_static_floor": 0.06381093275212556,
+          "physical_coefficient_at_threshold_minus24": 0.0625,
+          "models": {
+            "raw_carrier": {
+              "full_after_500ms": {
+                "relative_rms": 0.0002369980420674682,
+                "null_db": -72.50510483699682,
+                "peak_gain_error": 0.016191841397854314,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 7.209846834977576e-07,
+                "null_db": -122.8414792255299,
+                "peak_gain_error": 2.1007554486481823e-06,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "current18": {
+              "full_after_500ms": {
+                "relative_rms": 2.5352187460790557e-05,
+                "null_db": -91.91969125034856,
+                "peak_gain_error": 0.000977167056821062,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 7.209846879144133e-07,
+                "null_db": -122.8414791723213,
+                "peak_gain_error": 2.100755472056088e-06,
+                "strict_gain_gate_pass": true
+              }
+            },
+            "frozen_erb18": {
+              "full_after_500ms": {
+                "relative_rms": 8.108517557404497e-06,
+                "null_db": -101.82117077148189,
+                "peak_gain_error": 0.0002806209837943427,
+                "strict_gain_gate_pass": false
+              },
+              "steady": {
+                "relative_rms": 7.209848374100371e-07,
+                "null_db": -122.84147737130891,
+                "peak_gain_error": 2.1007567043313177e-06,
+                "strict_gain_gate_pass": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "frontend-comparison": [
+      {
+        "f": 240.0,
+        "models": {
+          "current18": {
+            "nearest_band": 242.70820327729714,
+            "normalized_response_at_pump": 0.9537854323827675,
+            "rms_abs_frontend_error": 0.0023394019229181153,
+            "peak_error": 0.007859469405897046
+          },
+          "frozen_erb18": {
+            "nearest_band": 242.05727928312547,
+            "normalized_response_at_pump": 0.924576411915593,
+            "rms_abs_frontend_error": 0.0008711210008745503,
+            "peak_error": 0.0041166494751588845
+          }
+        }
+      },
+      {
+        "f": 1200.0,
+        "models": {
+          "current18": {
+            "nearest_band": 1196.9106254459737,
+            "normalized_response_at_pump": 0.9635018323165775,
+            "rms_abs_frontend_error": 0.0005561346385623417,
+            "peak_error": 0.0025956977130345837
+          },
+          "frozen_erb18": {
+            "nearest_band": 1195.3645963924605,
+            "normalized_response_at_pump": 0.9614668229453195,
+            "rms_abs_frontend_error": 0.0005260140583561986,
+            "peak_error": 0.0025879495904649052
+          }
+        }
+      },
+      {
+        "f": 6000.0,
+        "models": {
+          "current18": {
+            "nearest_band": 5902.540688617411,
+            "normalized_response_at_pump": 0.9616782586991651,
+            "rms_abs_frontend_error": 0.0003664417158274951,
+            "peak_error": 0.0025300806758377925
+          },
+          "frozen_erb18": {
+            "nearest_band": 5903.133847246058,
+            "normalized_response_at_pump": 0.9649375910338787,
+            "rms_abs_frontend_error": 0.0003512473018208998,
+            "peak_error": 0.002558104423426688
+          }
+        }
+      }
+    ],
+    "low-factor-fresh-check": {
+      "frequency": 160.0,
+      "speed": 37.0,
+      "description": "Sharedsqrt500/bandHz law formed beforefresh160Hz/Speed37 capture; newstaticladderprovidesnuisanceflooronly. Bestfactorisdiagnosticnotrefittedproduction.",
+      "calibration": {
+        "floor": 0.09571596905497955,
+        "K": 0.08626246993716001,
+        "errors": [
+          -3.1497317254380874e-07,
+          7.207025397582001e-07,
+          -3.140690657543743e-07,
+          1.839747473253439e-07,
+          -2.791401402801874e-07
+        ],
+        "rms": 4.07191737113887e-07
+      },
+      "results": [
+        {
+          "frontend": "raw_carrier",
+          "band_frequency": 162.86964077063922,
+          "frozen_predicted_factor": 1.7521243810244382,
+          "diagnostic_best_factor": 1.7456992458191947,
+          "relative_factor_error": 0.0036805510574808853,
+          "frozen_gain_rms_error": 0.0004963592073460674,
+          "diagnostic_best_gain_rms_error": 0.00020608164544875897
+        },
+        {
+          "frontend": "current18",
+          "band_frequency": 162.86964077063922,
+          "frozen_predicted_factor": 1.7521243810244382,
+          "diagnostic_best_factor": 1.7503409998526702,
+          "relative_factor_error": 0.0010188764200336209,
+          "frozen_gain_rms_error": 0.0001834150202164102,
+          "diagnostic_best_gain_rms_error": 0.00013389648941975694
+        },
+        {
+          "frontend": "frozen_erb18",
+          "band_frequency": 162.3762798299075,
+          "frozen_predicted_factor": 1.7547841725679008,
+          "diagnostic_best_factor": 1.7510908394006979,
+          "relative_factor_error": 0.0021091613776398344,
+          "frozen_gain_rms_error": 0.00026211752146002395,
+          "diagnostic_best_gain_rms_error": 3.8284361486873985e-05
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "capture_low_holdout.py": "ea682d308aa0ebbd8f953775c7bd496a220db1dd4aa69390dfd820db204b5b62",
+    "validate_low_factor.py": "7f882ed352291bd2ddf9daf1539ccbc2fcfc84302711a8210563bd703bc32117",
+    "fit_rectifier.py": "2734e73553eb52ad6641b0334db450785f3573db3ec4a357780bef0b3c05e7dd",
+    "capture_low_holdout_ladder.py": "e873a83d0ddede9381c57266cbf1811d0851667dc5d0e939935898a4059ee127",
+    "analyze_ladder.py": "e2dd18457c0161f3200b1d3b7942c4e16e75f4dd44046cbddd49812fcc121a44",
+    "fit_steps_fixed.py": "17568ab4ab529855e395fe42b4b9d4d70922e1bcbd425324374fd120be3cd472",
+    "check_fast.py": "d1883124c5dfe64a8ea75a0c7758f497e946f3d19b6273143e9d72f209ad8aed",
+    "capture_rectifier_holdout.py": "ede4667e98128319eb4ebf9eb975d637569a465d8446027d56b9f56f7b493eab",
+    "analyze_low_holdout_ladder.py": "ad9443c2c68d8585949bff7144e9e8fd3c577f2b39ce02d9524ec2cfd2695b34",
+    "checks.py": "1a3efdab9f6bbb23f5c1a7828438b9503d36c731e722f20100d2e4528d1a1b11",
+    "validate_fast.py": "09c4dc424d3206bf7b97c7a61b2836d3a202eb9bc3b05fbe17d0fa9439fbc382",
+    "compare_frontend.py": "d77f0eb4428138fba1ad463b625ebc2066e3c69cc463d666e3ab13fc09e10512",
+    "analyze_rectifier_holdout.py": "9f21d3a8007871bcafcf5f6fa36a865e0ca409d506c0eab20385cc501e22e011",
+    "fit_shared.py": "8d596ededd86e7d2625c0dbbb9eb55d791e4d4f873fdec325b8f964310046c2a",
+    "fit_shared_ar.py": "9c995fb6fb90733cbbe5f548dc34d7163cb1af000dd45e3ad8a9bf43a152314e",
+    "capture_low_ladder.py": "65e271dd9e3fd15f33b03cf0181a4f3a09330e973545b7027805b1f2b06d5d3f",
+    "invert_ballistics.py": "d8ab66967a66c5991d5fba78f79ad0140655932907aedd23a34b1868ca55f64d",
+    "capture.py": "127cd47661593dd9fcbdfe54447d90de6a968a06c8ba4a91748a2a476056c2a6",
+    "phase_clock.py": "e8494e24f132dcadb6d62b67ab66d71be3d33c8d1b0067558c6919d4d48b0386",
+    "ballistics.cpp": "043fe126de6fed7b22d3db45935f2e2633241c961620a1c42b99b95bb55a2b5e",
+    "analyze_low_ladder.py": "339de4ecde892763a22043fcc2ca3b042379e02d89c58c659e1909e2dbf8b3ca",
+    "fit_low_rectifier.py": "b1846b75ce864c50d0fb74f29466d658519952131711d016d991c6908766cfaa",
+    "analyze_quadrature.py": "2786636abc02305ef1e0f91bf9be46a0dbf32f1245444ec5bfe17f74a6844767",
+    "capture_low.py": "1e8e947acb813abad07a350e4749becbfd1999c12e44573579733a3e255a7fc5",
+    "capture_fast_holdout.py": "c1b8bfdb6f0df19eab2218df49e0aaabbcc22eb0c409cb1d0ecd9fb08f19248b",
+    "ripple.py": "3e88df4ece5877904726d36c68770eba3ac567b4b8f40b5e07694b12eba6318a",
+    "fit_steps.py": "74f5bf6e32ff503e332a987cbcd684a9c1dd63c1e9c059519e4ea0d000a6852c",
+    "fit_shared_power.py": "d20fc921797e78bc4cc8e50b10a09e49820ab2c6f848359db951bd7dd514487a",
+    "predict_rectifier_holdout.py": "6fb11a201aae3f7f3eae137ed073da42ff8a1f99c906c07960791906a07dae3c",
+    "capture_ladder.py": "65db9d2f711366bd93b3d4aa5cb3947791ebc0682c1dd33e654f580b38304591"
+  }
+}

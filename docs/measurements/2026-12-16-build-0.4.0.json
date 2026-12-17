@@ -1,0 +1,165 @@
+{
+  "version": "0.4.0",
+  "base_commit": "e290fd18882664bf58adaa6027c7346513e70075",
+  "native_uid": "FQsg",
+  "manufacturer": "FreqHeads",
+  "parameter_contract": "Existing 13 native IDs/order and 12 audio IDs/ranges/defaults preserved",
+  "source_sha256": {
+    "CMakeLists.txt": "d2e4747f2a5795fb3b78a482709e3db0c1d0304d165df157486126c32d283733",
+    "include/focus/dynamics.hpp": "78bcb88dcf0b8a6a00c0eebea44644211b27ffd31d97e881e0799034e755b00b",
+    "include/focus/synthesis_geometry.hpp": "032d40e467a9b47c4ccd45e19d212b1e11c7276b97a93e71486be7901efad065",
+    "include/focus/synthesis_kernels.hpp": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2",
+    "include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+    "include/focus/wet_mix.hpp": "d0c28708c1537efe8a80887f1c309a13d210e5f220a94de0d478fc6acd9723b5",
+    "plugin/processor.cpp": "c26be057900840310a270835d7ec1d8ae89194c6e65c3edead04e2ff699ff397",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "413e6e62efe77b24b2f01c3a5c4259598982d5054a27b46b15e65fe0647fa940",
+    "mpc/plugins/FOCUS Dynamics/plugin.json": "8efddd559fce98fb3a7ffcf8a730d61bc425388122c905518f11c6536c21eaab"
+  },
+  "artifacts_sha256": {
+    "build/focus_render": "175151b03e240959ebf4e721d6f27c38ae26f3d3e43a9551ff05dafb6d75e14b",
+    "build/focus_native_automation": "5bfa238dd3969aaf00c54b9098333a9e06875c4ffe3033272ccfa3d9c7e7d71a",
+    "build/libfocus_automation_core.dylib": "597b7c7c37ba463fd942b3ddc7e1fa227310fd924039aa8c4db55c18744dc843",
+    "mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib": "47cd638450e141d0050d0c914546a7cd7b815abd2e561e39325a5516a6f9de4b",
+    "build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3/Contents/MacOS/FOCUS Dynamics": "146420ba48fccd717dcfdbe450215a034667698f89c42ade39e2392362534836",
+    "mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.4.0-mpc.zip": "39dbd59f4e406ffa2736fc9802e4bdf87a967b0c0d385b1d6f594e13d23027ff",
+    "dist/focus-dynamics-0.4.0-macos-vst3.zip": "6cbdd2a6fa229f306ca26f43ec36879d233fa3aaec4a7fc9d032529f93af5fd6",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm32.so": "de91faf4ab69040900b4472ce110cfa4fdcb6c897812fe5026b9651b1e73e801",
+    "mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/VST/focus-dynamics-arm64.so": "2537dabab47196dceef033000986f02abbae0a60bb20f6d54e0f89bd528499ba"
+  },
+  "tool_sha256": {
+    "tools/vst3_controls.py": "2d4a7354b31a833373e53716c919d548665783beffa0ddc7f64557b238a7c02a",
+    "tools/verify_native_automation.cpp": "537e4126afdfc42d3e9339c51743301cf04d7b55e7a61d5edf7de5bf529a2c3f",
+    "tools/verify_vst3_active_automation.py": "5e7ba106d961eecac324118592d25570149f4ab123cf4d3ab2e04ed53620d0fd",
+    "tools/verify_vst3_automation.py": "b25df1ae6ad61318abbb52d0e054d38d1beed963fd667b7099b94b4f9c7ac72a",
+    "tools/validate_vst3.py": "786e0eefa8c8aaa9956a0491bbb81484696cf9e269ddd0020c6edc48660b37bd",
+    "tools/compare.py": "4603201a0d3dc872a913d2b6c5f24caede0ec2dfdea84efbf4cb30084ea7d6e8"
+  },
+  "local_validation_log_sha256": {
+    "build/v040-ctest.log": "cc67b7a50007a6272a7d040103d15650c98d38376fc862790b3f51699ae8b988",
+    "build/v040-sanitizers.log": "f735c82e1e2dda3162ab72884f71dec96356eee83cac0ffa06c182664949d86f",
+    "build/v040-mpc-build.log": "263830a59fc7f20745db84341f94cc3386f24d07bebf612b17cdd9e05fa6d180",
+    "build/v040-host-sim.log": "f7a2348e382ae2ac3fc8cb91b800cdcc6ff765c6b20a05e6633707a708ba238d",
+    "build/v040-native-automation.json": "679731eba164e25825788b9030c9cee64771c82fbe10264f4fb865fcea37abad",
+    "build/v040-vst3-static-validation.json": "348ddfb4d563692c5e5a638f75934d1d8c33b7f186ebadf956d96c8a25d2cce5"
+  },
+  "validation": {
+    "cmake_ctest": {
+      "passed": 4,
+      "failed": 0
+    },
+    "asan_ubsan": {
+      "passed": 4,
+      "failed": 0,
+      "leak_sanitizer": "Unsupported on this macOS platform; disabled"
+    },
+    "sdk_validation": {
+      "errors": 0,
+      "warnings": 0,
+      "targets": [
+        "native",
+        "arm32",
+        "arm64"
+      ]
+    },
+    "native_host_sim": {
+      "passed": 20,
+      "warnings": 0,
+      "failures": 0,
+      "average_desktop_cpu_percent": 1.76,
+      "worst_desktop_cpu_percent": 3.42
+    },
+    "native_automation": {
+      "comparisons": 96,
+      "failures": 0,
+      "maximum_absolute_error": 0,
+      "maximum_relative_rms_error": 0,
+      "io_changed_callbacks": 33,
+      "all_pass": true,
+      "timeline_events": 576,
+      "parameter_set_calls": 948,
+      "state_restore_events": 12,
+      "resume_reset_events": 12,
+      "compared_channel_samples": 24764544
+    },
+    "vst3_static_renders": 63,
+    "vst3_active_and_edge": {
+      "wrapper_core_pass": true,
+      "wrapper_readbacks_pass": true,
+      "pass": true,
+      "automation_and_edge_cases": 31,
+      "maximum_wrapper_core_peak_error": 0.0,
+      "maximum_wrapper_core_relative_rms": 0.0,
+      "conditioned_idx_strict_passes": 9,
+      "idx_comparison_scope": "Named finite reference gates only; active compressor and automation sonic identity remain unproven.",
+      "conditioned_idx_by_dataset": {
+        "active_automation": {
+          "cases": 3,
+          "mean_relative_rms": 0.0014889266540491063,
+          "strict_reference_passes": 0
+        },
+        "fresh_control_holdouts": {
+          "cases": 3,
+          "mean_relative_rms": 0.008370722371009205,
+          "strict_reference_passes": 0
+        },
+        "threshold_zero_edge": {
+          "cases": 2,
+          "mean_relative_rms": 0.0001961568340836829,
+          "strict_reference_passes": 0
+        },
+        "near_zero_static": {
+          "cases": 10,
+          "mean_relative_rms": 0.00012911667895770812,
+          "strict_reference_passes": 2
+        },
+        "neutral_discriminators": {
+          "cases": 6,
+          "mean_relative_rms": 0.00010327005038340065,
+          "strict_reference_passes": 3
+        },
+        "threshold_precision": {
+          "cases": 7,
+          "mean_relative_rms": 7.441391881330251e-05,
+          "strict_reference_passes": 4
+        }
+      }
+    },
+    "vst3_gain_stage": {
+      "pass": true,
+      "automation_replays": 21,
+      "wrapper_core_peak_max": 2.980232238769531e-07,
+      "wrapper_core_relative_rms_max": 2.3849981124798803e-07,
+      "quiet_hard_gain_stage_reference_passes": 9,
+      "quiet_hard_gain_stage_reference_cases": 9,
+      "all_reference_diagnostic_passes": 18,
+      "buffer_checks": 3,
+      "buffer_checks_pass": true
+    },
+    "final_vst3_signature_verified": true,
+    "extracted_vst3_signature_verified": true,
+    "mpc_zip": {
+      "crc_and_all_payloads_verified": true,
+      "entries": 18,
+      "readme_matches_project": true,
+      "version_xml": "0.4.0.0"
+    },
+    "vst3_zip": {
+      "crc_and_all_payloads_verified": true,
+      "entries": 5
+    },
+    "hardware_installation": false,
+    "hardware_dsp_validation": false
+  },
+  "waveform_identity": {
+    "original_static_passes": 43,
+    "original_static_failures": 205,
+    "original_active_comparisons": 208,
+    "baseline_original_active_mean_relative_rms": 0.04776279825292617,
+    "original_active_mean_relative_rms": 0.015232661350641025,
+    "active_improved": 178,
+    "active_regressed": 22,
+    "active_unchanged": 8,
+    "universal_identity_established": false
+  },
+  "reference_audio": "Local ignored measurements; not published; no captured tap tables in source or packages"
+}

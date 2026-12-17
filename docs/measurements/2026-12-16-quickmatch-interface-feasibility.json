@@ -1,0 +1,121 @@
+{
+  "date_local": "2026-12-16T09:10:08.972446",
+  "status": "Blocked: Quick Match public editor control cannot be identified through permitted UI access",
+  "target_component": "IDX Intelligent Dynamics Stereo",
+  "target_format": "WaveShell VST3 15.5",
+  "protocol": "Public JUCE AudioPluginInstance parameters/editor; own AppKit accessibility subtree; realtime-paced synthetic stereo offline; no audio device",
+  "sample_rate": 48000,
+  "block_size": 512,
+  "reported_latency_samples": 1343,
+  "public_parameter_count": 144,
+  "audio_parameters": [
+    {
+      "index": 2,
+      "name": "Threshold",
+      "public_id": "0"
+    },
+    {
+      "index": 3,
+      "name": "Auto Gain",
+      "public_id": "1"
+    },
+    {
+      "index": 4,
+      "name": "Output",
+      "public_id": "2"
+    },
+    {
+      "index": 5,
+      "name": "Speed",
+      "public_id": "3"
+    },
+    {
+      "index": 6,
+      "name": "Knee",
+      "public_id": "4"
+    },
+    {
+      "index": 7,
+      "name": "Priority",
+      "public_id": "5"
+    },
+    {
+      "index": 8,
+      "name": "Tilt",
+      "public_id": "6"
+    },
+    {
+      "index": 9,
+      "name": "Mix",
+      "public_id": "7"
+    },
+    {
+      "index": 10,
+      "name": "Bypass",
+      "public_id": "8"
+    },
+    {
+      "index": 11,
+      "name": "Priority Freq",
+      "public_id": "9"
+    },
+    {
+      "index": 12,
+      "name": "Priority Type",
+      "public_id": "10"
+    },
+    {
+      "index": 13,
+      "name": "Priority On/Off",
+      "public_id": "11"
+    }
+  ],
+  "host_parameters": [
+    {
+      "index": 0,
+      "name": "Bypass",
+      "public_id": "10000001",
+      "is_automatable": true
+    },
+    {
+      "index": 1,
+      "name": "Bank",
+      "public_id": "10000002",
+      "is_automatable": false
+    }
+  ],
+  "remaining_parameters": {
+    "count": 130,
+    "public_id_min": 5200,
+    "public_id_max": 5329,
+    "identification": "128 MIDI CCs, Pitch Bend and After Touch",
+    "all_nonautomatable": true,
+    "all_meta_false": true,
+    "all_display_text_empty": true
+  },
+  "quick_match_named_public_parameter": false,
+  "accessibility_result": "Own content view only exposes AXUnknown nodes and unlabeled AXGroup leaves; no identifiable Quick Match text, value or control element",
+  "rendering_result": "Earlier NSView cache snapshot black; ScreenCaptureKit explicit TCC denial: The user declined TCCs for application, window, display capture",
+  "denial_respected": "No further screen/window capture attempts, no permission changes. ScreenCaptureKit was removed from the later host source/build.",
+  "measurements_not_performed": [
+    "Quick Match click Output delta/direction",
+    "live signed offset/color",
+    "repeated click after settling",
+    "Quick Match interaction with Auto Gain/Mix/strong limiting"
+  ],
+  "clicks_issued": 0,
+  "boundaries": "No guessed coordinates; no private plugin binary/API access; no DAW/session/device/systemsetting changes; no production source or FOCUS bundle writes",
+  "source_files": {
+    "Main.mm": "26c10ec1343ab7c6f38e22a92e04213d742d567beb985fe782cf976bd07c465f",
+    "CMakeLists.txt": "2e279bce617c7069728b1326df513144e51b7ba68d5546759e45b8cecf255735",
+    "run2/events.ndjson": "7f13d8d25b37cab121b7de2952e6a374d419b7c43e6a3db64dc3675e4b087001",
+    "run4/events.ndjson": "870fdd36aeea6b9824df036fd755fbeda64533c6009e7957c4131fc1e7c844ec"
+  },
+  "evidence_files": [
+    "run2/events.ndjson",
+    "run4/events.ndjson",
+    "run4/public-parameter-inventory.json",
+    "run4/public-editor-accessibility.json"
+  ],
+  "cleanup": "Old reference host PID83511 received own command-file quit. Final run used automatic quit after public inventory/accessibility; separate scoped process check confirms exit."
+}
