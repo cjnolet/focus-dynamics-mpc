@@ -1,0 +1,26 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -29,15 +29,22 @@
+ // Direct form I uses actual past input/output samples while poles are modulated.
+ class ShelfSection {
+ public:
++    void* diagnosticContext=nullptr;
++    void (*diagnosticObserver)(void*,std::size_t,double,double,bool,double,const double*,const double*) noexcept=nullptr;
++    double diagnosticRatio=1.;
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+     void reset() noexcept {x1={};x2={};y1={};y2={};}
+     void setPoleRatio(double ratio) noexcept {
++        diagnosticRatio=ratio;
+         const double pole=zero*ratio,den=1.+pole*k+pole*pole;
+         b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
+         a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
+     }
+     double process(double x,std::size_t c) noexcept {
+-        double y=identity?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;return y;
++        const double diagnosticState[4]={x1[c],x2[c],y1[c],y2[c]};
++        double y=identity?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;
++        if(diagnosticObserver) {const double diagnosticCoefficients[5]={b0,b1,b2,a1,a2};diagnosticObserver(diagnosticContext,c,x,y,identity,diagnosticRatio,diagnosticState,diagnosticCoefficients);}
++        return y;
+     }
+ private:
+     double zero=0.,k=1.,a1=0.,a2=0.,b0=1.,b1=0.,b2=0.;bool identity=true;

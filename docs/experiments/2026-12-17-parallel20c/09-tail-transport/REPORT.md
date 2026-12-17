@@ -1,0 +1,32 @@
+# Two-sample tail-preserving DF2T transport
+
+Rejected. The fixed model passes static transfer, supported-domain and two-tail-sample continuity tests, but 11 of 144 synthetic coefficient-switch cycles become nonfinite. Its complete eight-stream diagnostic also loses four near-unity strict records, has five original material-regression records and increases cold-case unexpected clipping by 41 channel samples. No source promotion qualifies.
+
+Only `include/focus/live_shelf.hpp` differs in a private source-only archive of exact main `6212b59bd669743029914eb69af36bc1afd84c98`. The existing coefficients, root approximation, analysis, detector, band gains, geometry, global gain, routing and controls are unchanged. This state transport is distinct from prior natural DF2T: prior state retains both raw delay variables, while this model retains the first two zero-input outputs when coefficients change. It stores no physical input/output histories, so it is not a DF1 history-recomputation rewrite.
+
+At each coefficient boundary, the fixed rule is `z1new=z1old`, `z2new=z2old+(a1new-a1old)*z1old`. The original coefficients are then installed and processing uses `y=b0*x+z1`, `z1=b1*x-a1*y+z2`, `z2=b2*x-a2*y`. Zero-input head values are `y0=z1` and `y1=-a1*z1+z2`; substitution proves both are preserved through the transport. At constant coefficients the delta is zero and the standard DF2T transfer is exactly the original biquad. At unity the ordinary arithmetic continues; there is no forced-wire branch or state clear.
+
+This continuity property does not guarantee switching stability. In tail coordinates `u=z1`, `v=-a1*z1+z2`, the zero-input state update is `[u_next,v_next]=[v,-a2*u-a1*v]`. That companion map has no assumed common contracting norm. The frozen switch test deliberately records divergence rather than replacing the realization. Eleven synthetic cycles fail: the first listed is 44.1kHz/1kHz/Q≈.7071, pattern .1/10/1/1 at dwell1, becoming nonfinite at frame10606. Each arm stops after its first nonfinite; maximum finite values and original DF1 comparator remain in ENGINEERING. These are extreme synthetic switching checks, not a claim that every supported real signal diverges.
+
+All 480 constant-coefficient section/full-shelf checks pass `1e-8+1e-8*reference_peak`, with maximum absolute difference 5.54194024005e-10. Reset repeats are bit exact and static onsets unchanged. All 2,025 supported-domain checks pass finite coefficients and positive Jury margins (minimum 3.79696274422e-14). All 2,700 boundary-state checks preserve the first two zero-input outputs within the prospectively fixed normalized1e-12 bound; maximum measured normalized error is 6.1918084359e-17. No exact-internal-unity condition was imposed.
+
+FREEZE pins the source, compiled library, grids, data, helpers, order and gates before every candidate output. It explicitly permits completing the fixed eight-stream diagnostic after valid static/domain/tail checks even when synthetic switching fails. All eight authoritative b95 baseline rerenders first reproduce saved arrays bit exactly. Candidate renders then use fresh instances, raw128 calls shortened only at original control boundaries, original physical settings and original-index frames. Every clipped sample is retained; no alignment, gain/time/phase fit, priming, resampling, control re-selection or fallback model is used.
+
+| Full stream | Baseline ABS | Candidate ABS | Unexpected clipping count |
+| --- | ---: | ---: | ---: |
+| speed-dev-soft-combined-r96000-q2p0 | 0.667474741408 | 0.0122076990494 | 101302 → 0 |
+| new-reset08-strong-limiting-mix-output-r96000 | 0.106638280741 | 0.108547443196 | 1273 → 1314 |
+| guard-cold-soft-r044100 | 0.00105752559031 | 0.00105767242095 | 0 → 0 |
+| auto-active-soft-manual-r096000 | 0.0490955439878 | 0.00012032528272 | 1356 → 0 |
+| auto-active-hard-manual-r048000 | 0.000383572190841 | 0.000376668496861 | 0 → 0 |
+| auto-active-soft-manual-r048000 | 0.000372442319494 | 0.000365878912234 | 0 → 0 |
+| auto-active-hard-manual-r096000 | 7.95039173033e-05 | 7.74997266712e-05 | 0 → 0 |
+| unseen-06-near-unity-fractional-priority-r48000 | 0.000606220849173 | 0.00060472090752 | 0 → 0 |
+
+q2 ABS error falls by 98.171062% and unexpected clipping falls from101302 to0. Soft96 also improves substantially. These gains do not erase the cold first480 regression: RR 0.036800200075→0.049546183743, peak 0.273612357676→0.330956459045. Case08 clipping rises1273→1314 at both.989999 and legacy.99 thresholds. Four original cold windows represent two physical intervals with aliases; the supplemental first480 repeats one of them. The fifth original material record and all four strict losses are near-unity Priority windows. Exact original bounds and failure deltas remain in RUN/SUMMARY. Aliases and threshold conventions are not independent cases.
+
+Both panel means, including the seven streams excluding q2, improve. Coverage is eight full streams plus all511 named windows (519 original records), with two supplemental prefixes. All519 saved scalar records per model and clipping counts were independently recomputed from the saved arrays with maximum delta0. The remaining216 streams and all required nested193/192,195/194,199/198,224/223 mean gates are unevaluated; full224 extension was not earned. Every measured input/candidate/baseline onset agrees on the16 channel paths and every API latency reading is zero. No audio FIFO or staging delay was added; filter and detector behavior are separate from signal onset.
+
+The full archived-source comparison confirms the current387 wrapper,15 persistent controls, four programs, UIDFQsg, FreqHeads, statev2/8944, UI and version source remain unchanged. Native/ARM format, CPU, sanitizer and hardware validation were not run for this rejected model. No reference-plugin load, production/index edit, device install/restart, Git commit/push/merge or external communication occurred. All data are seen development evidence, establishing no fresh acceptance, vendor internals, listening result or audible identity.
+
+One pre-freeze source-identity path diagnostic searched one directory too high and found no prior headers. Its original JSON remains, with the corrected prior header pins in SOURCE-IDENTITY; no candidate equation or output changed. Candidate source, complete scalar results, own patch and final pins are retained. Arrays, binaries, raw licensed references and source archives remain private.

@@ -1,0 +1,1 @@
+Initial source-only archive requested untracked `cmake` (and possibly `src`) and failed before extraction/build/test output. Correction selects requested paths that actually exist in the exact commit; no source or numerical rule changed.

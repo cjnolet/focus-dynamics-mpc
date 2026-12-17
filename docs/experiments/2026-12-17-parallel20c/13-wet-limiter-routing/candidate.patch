@@ -1,0 +1,11 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -146,7 +146,7 @@
+             gain+=(gainTarget-gain)*controlSmoothing;
+             blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
+             double output[2];
+-            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
++            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(std::clamp(gain*wet[c],-.99,.99)-input[c]),-.99,.99);
+             left[i]=float(output[0]);right[i]=float(output[1]);
+             inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
+             outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);

@@ -8,6 +8,8 @@ The **0.5.5 MPC UI** enlarges labels, units, scales and gain readouts for the MP
 
 The unreleased desktop parameter correction preserves legal decimal settings through float host transport and keeps Speed continuous, including distinct 1.499 and 1.501 ms requests. Its DSP and current MPC wrapper are unchanged. [Desktop parameter verification](docs/DESKTOP-PARAMETER-PRECISION.md).
 
+Quick Match now preserves Output when Mix is 0 or Bypass is requested. The [latest 20-experiment results](docs/experiments/2026-12-17-parallel20c/RESULTS.md) document the remaining sonic discrepancies, rejected proposals and validation of this narrow correction.
+
 FreqHeads branding, native UID `FQsg`, original parameter IDs/order, four native programs and state version 2 are preserved. Display parameters and Input gain are appended; the current native adapter exposes 387 parameters and 8944-byte state chunks. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
 - [Stability research and rejected startup candidate](docs/LIVE-STABILITY-RESEARCH-2026-12-17.md)
