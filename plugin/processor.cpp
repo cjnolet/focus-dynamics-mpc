@@ -1,6 +1,8 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <focus/dynamics.hpp>
 #include <atomic>
+#include <cstring>
+#include <limits>
 
 namespace {
 using State = juce::AudioProcessorValueTreeState;
@@ -10,6 +12,36 @@ State::ParameterLayout layout() {
                           float step, float initial, const char* unit, float centre = 0.f) {
         juce::NormalisableRange<float> range(low, high, step);
         if (centre > low && centre < high) range.setSkewForCentre(centre);
+        const bool continuousSpeed = step == 0.f && std::strcmp(id, "speed") == 0;
+        if (step > 0.f || continuousSpeed) {
+            // Keep JUCE's conversion and snap ordinal, then represent each
+            // advertised decimal step by its nearest binary32 value.
+            const auto originalRange = range;
+            const double decimalScale = continuousSpeed ? 100. : (step == .01f ? 100. : (step == .1f ? 10. : 1.));
+            range = juce::NormalisableRange<float>(
+                low, high,
+                [originalRange](float, float, float normalised) {
+                    return originalRange.convertFrom0to1(normalised);
+                },
+                [originalRange](float, float, float plain) {
+                    return originalRange.convertTo0to1(plain);
+                },
+                [originalRange, decimalScale, continuousSpeed](float, float, float plain) {
+                    const float snapped = originalRange.snapToLegalValue(plain);
+                    const float canonical = float(std::round(double(snapped) * decimalScale) / decimalScale);
+                    if (continuousSpeed) {
+                        // Preserve established decimal settings through the
+                        // float normalised channel without stepping off-grid values.
+                        const double bound = 8. * double(std::numeric_limits<float>::epsilon())
+                                           * std::max(1., std::abs(double(snapped)));
+                        if (std::abs(double(canonical) - double(snapped)) > bound) return snapped;
+                    }
+                    return canonical;
+                });
+            range.interval = originalRange.interval;
+            range.skew = originalRange.skew;
+            range.symmetricSkew = originalRange.symmetricSkew;
+        }
         result.add(std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID{id, 1}, name, range, initial,
             juce::AudioParameterFloatAttributes()
@@ -32,7 +64,7 @@ State::ParameterLayout layout() {
     continuous("threshold", "Threshold", -48, 0, 0.f, 0, "dB");
     choice("auto_gain", "Auto Gain", {"Manual ", "Auto "}, 1);
     continuous("output", "Output", -30, 24, .1f, 0, "dB");
-    continuous("speed", "Speed", 1, 400, .01f, 10, "ms", 10);
+    continuous("speed", "Speed", 1, 400, 0.f, 10, "ms", 10);
     choice("knee", "Knee", {"Hard ", "Soft "}, 1);
     continuous("priority", "Priority", -18, 18, .1f, 0, "dB");
     continuous("tilt", "Tilt", -12, 12, .1f, 0, "dB");
