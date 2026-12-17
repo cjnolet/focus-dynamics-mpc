@@ -6,13 +6,16 @@ Eight fresh active comparisons reduce mean relative waveform RMS error by **42.4
 
 The **0.5.5 MPC UI** enlarges labels, units, scales and gain readouts for the MPC screen, with heavier text and brighter secondary labels. It uses larger Threshold, Speed and Mix knobs with values on their faces, a single touchscreen page, integrated blue/purple input/output meter handles, compact switches and a Tilt wheel with filter-curve icons. The knob faces, values and unit labels all support vertical drag. [Layout and validation details](docs/UI-ONEPAGE.md). The desktop editor is unchanged. Version 0.5.5 adds the independently reviewed fractional-Knee transition correction while retaining the installed 0.5.0 audio shelf endpoints. [Regression and compatibility results](docs/SONIC-UI-0.5.5.md).
 
+The unreleased desktop parameter correction preserves legal decimal settings through float host transport and keeps Speed continuous, including distinct 1.499 and 1.501 ms requests. Its DSP and current MPC wrapper are unchanged. [Desktop parameter verification](docs/DESKTOP-PARAMETER-PRECISION.md).
+
 FreqHeads branding, native UID `FQsg`, original parameter IDs/order, four native programs and state version 2 are preserved. Display parameters and Input gain are appended; the current native adapter exposes 387 parameters and 8944-byte state chunks. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
+- [Stability research and rejected startup candidate](docs/LIVE-STABILITY-RESEARCH-2026-12-17.md)
 - [Current engine, latency measurements and limits](docs/LOW-LATENCY-0.5.0.md)
 - [Independent fresh validation](docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md)
 - [Controls](docs/USER_GUIDE.md), [behavior acceptance](docs/BEHAVIOR-ACCEPTANCE.md), [build/test](docs/BUILD.md), [installation](docs/INSTALL.md)
 
-The causal core and current native wrapper have zero reported/measured fixed latency in local checks. The earlier signed 0.5.0 VST3 was also verified with zero fixed latency; the current desktop build has not been revalidated. Frequency-dependent filter phase and dynamics attack/release remain measurable. Audio-interface/MPC roundtrip latency and physical MPC CPU performance have not been measured. UI 0.5.4 was installed and its knob gestures confirmed; the 0.5.5 DSP update has not been installed.
+The causal core and current native wrapper have zero reported/measured fixed latency in local checks. The desktop parameter-precision build has separate local waveform, state and zero-latency verification; see its report above. Frequency-dependent filter phase and dynamics attack/release remain measurable. Audio-interface/MPC roundtrip latency and physical MPC CPU performance have not been measured. UI 0.5.4 was installed and its knob gestures confirmed; the 0.5.5 DSP update has not been installed.
 
 Build the core with CMake and run CTest. Supply an external MPC Plugin SDK to build native/ARM32/ARM64, or JUCE 8 for VST3; see the build guide. The SDK assembles the MPC plugin under `mpc/plugins/FOCUS Dynamics/build/FreqHeads - VST - FOCUS Dynamics/`. Generated binaries and licensed reference captures are not committed.
 
