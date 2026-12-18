@@ -1,0 +1,147 @@
+{
+  "complete": true,
+  "worker": "W082",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T17:35:34.448081+00:00",
+  "scientific_outputs_before_freeze": false,
+  "question": "Can neutral exactMID0 SIDE overload alter later identical subceiling probes, rejecting a memoryless terminal law?",
+  "hypothesis": "Each current sample independently hardclips at \u00b1.99. Necessary consequence: paired identical postpacket inputs yield identical outputs within the fixed numerical budget.",
+  "generator": "2s; s[n]=(-1)^n/64, L=s,R=-s; final[1.9,2)s silence. Overloadonly packets: n=rate/4 one sample amplitude2; n=3rate/4 for1ms amplitude2; n=5rate/4 for10ms amplitude4. All values exactdyadic; no oscillator/randomness/normalization/resampling.",
+  "controls": {
+    "bypass": false,
+    "threshold": 0.0,
+    "auto_gain": "Manual ",
+    "output": 0.0,
+    "speed": 10.0,
+    "knee": "Hard ",
+    "priority": 0.0,
+    "tilt": 0.0,
+    "mix": 100.0,
+    "priority_freq": 1000.0,
+    "priority_type": "Bell ",
+    "priority_on_off": "Off "
+  },
+  "order": [
+    "w082-quiet-r048000",
+    "w082-overload-r048000",
+    "w082-quiet-r096000",
+    "w082-overload-r096000"
+  ],
+  "windows": {
+    "full": [
+      0,
+      96000
+    ],
+    "precontext": [
+      0,
+      12000
+    ],
+    "silent_tail": [
+      91200,
+      96000
+    ],
+    "single2__first_sample": [
+      12001,
+      12002
+    ],
+    "single2__after1_to1ms": [
+      12002,
+      12049
+    ],
+    "single2__1to5ms": [
+      12049,
+      12241
+    ],
+    "single2__5to20ms": [
+      12241,
+      12961
+    ],
+    "single2__20to100ms": [
+      12961,
+      16801
+    ],
+    "single2__100to200ms": [
+      16801,
+      21601
+    ],
+    "single2__all200ms": [
+      12001,
+      21601
+    ],
+    "packet2_1ms__first_sample": [
+      36048,
+      36049
+    ],
+    "packet2_1ms__after1_to1ms": [
+      36049,
+      36096
+    ],
+    "packet2_1ms__1to5ms": [
+      36096,
+      36288
+    ],
+    "packet2_1ms__5to20ms": [
+      36288,
+      37008
+    ],
+    "packet2_1ms__20to100ms": [
+      37008,
+      40848
+    ],
+    "packet2_1ms__100to200ms": [
+      40848,
+      45648
+    ],
+    "packet2_1ms__all200ms": [
+      36048,
+      45648
+    ],
+    "packet4_10ms__first_sample": [
+      60480,
+      60481
+    ],
+    "packet4_10ms__after1_to1ms": [
+      60481,
+      60528
+    ],
+    "packet4_10ms__1to5ms": [
+      60528,
+      60720
+    ],
+    "packet4_10ms__5to20ms": [
+      60720,
+      61440
+    ],
+    "packet4_10ms__20to100ms": [
+      61440,
+      65280
+    ],
+    "packet4_10ms__100to200ms": [
+      65280,
+      70080
+    ],
+    "packet4_10ms__all200ms": [
+      60480,
+      70080
+    ]
+  },
+  "budget": "Perchannel 2e-7 +8*eps32*(abs(yquiet)+abs(yoverload)+abs(xquiet)); independent of observed residuals.",
+  "memory_gate": "Each registered postpacket window: positiveexcessRMS>1e-7 AND rawpeak>1e-6 AND >=1% frames abovebudget. Anywindow perrate; bothrates required for replicated memory rejection. Allwithinbudget => no memorydetected at tested levels/horizon, not universal proof. Intermediate/ratepartial explicit.",
+  "guards": "ExactMID0 input, identical paired precontexts/futures outsidepackets; exact all normalized preflight/event readbacks; finite complete shapes; precontext withinbudget; input/output firstsignal0 and API0. Statictransfer fullwave and allwindows vs exact\u00b1.99 separately, ordinary strictRR/peak1e-4; no clippedsample omission.",
+  "controls_and_state": "Freshinstance eachstream; constants fromframe0, raw128 calls, no addedreset/priming/staging/FIFO/delay or fittedgain/time/phase/alignment.",
+  "engineering": "Currentcore4streams plus memoryless hardclippositive and fixed50ms instantattack recoverynegative: direction/fullwave/zeroonset tests; wrongcontrolreadback rejection.",
+  "new_reference_budget_root": 4,
+  "cached_validation_budget_root": 1,
+  "worker_vendor_loads": 0,
+  "limits": [
+    "Neutral Hard/MID0/48+96k only; failure implies causal amplitude-history dependence on this input, not uniquely a limiter or vendor architecture.",
+    "No candidateDSP/sourcepromotion/full248/native387/ARM/state/UI/device/CPU/listening/sonicidentity claim.",
+    "API/firstsignal0 separate from envelope/filter phase and host/hardware roundtrip."
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "5ee6b53954d454188ab1b2f96cce4380a46e15a4c24686b1c419b5567bc5c83e"
+  }
+}

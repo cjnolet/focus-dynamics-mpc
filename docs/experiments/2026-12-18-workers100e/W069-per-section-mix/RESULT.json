@@ -1,0 +1,498 @@
+{
+  "complete": true,
+  "worker": "W069",
+  "experiment_count": 1,
+  "candidate_count": 1,
+  "fitted_parameters": 0,
+  "verdict": "REJECT_ORIGINAL_POLE_PER_SOS_MIX",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "setup_correction": null,
+  "development_eligible": false,
+  "production_acceptance": false,
+  "coverage": {
+    "full": 51,
+    "original_named": 2072,
+    "supplemental_prefix_aliases": 2
+  },
+  "records_with_supplemental_aliases": 2125,
+  "target_streams": 34,
+  "fixed_panel_streams": 51,
+  "full248_evaluated": false,
+  "primary_target_pass": false,
+  "panel_regression_gates_pass": false,
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.027560422851575134,
+      "relative_rms": 0.08575420053887829,
+      "peak_error": 0.5127836029474994
+    },
+    "candidate": {
+      "absolute_rms": 0.03433511279621573,
+      "relative_rms": 0.10866911145025404,
+      "peak_error": 0.5502737336980371
+    }
+  },
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.02037490060469039,
+      "relative_rms": 0.09143432979735869,
+      "peak_error": 0.36675864520115214
+    },
+    "candidate": {
+      "absolute_rms": 0.025027129326569773,
+      "relative_rms": 0.10916212980973085,
+      "peak_error": 0.3920340701223205
+    }
+  },
+  "baseline_strict_records": 288,
+  "strict_loss_count": 56,
+  "material_regression_count": 581,
+  "clipping_increase_unique_cases": 12,
+  "clipping_increase_cases": [
+    "fresh-bootstrap-01-r048000",
+    "fresh-bootstrap-01-r096000",
+    "fresh-bootstrap-06-r048000",
+    "fresh-bootstrap-06-r096000",
+    "fresh-fractional-01-r048000",
+    "fresh-fractional-01-r096000",
+    "fresh-fractional-06-r048000",
+    "fresh-fractional-06-r096000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-hard-r088200",
+    "guard-auto-soft-r192000",
+    "new-reset08-strong-limiting-mix-output-r96000"
+  ],
+  "clipping_convention_entries": 24,
+  "invalid_cases": [],
+  "zero_reference_records_retained": 44,
+  "positive_delta_records": 910,
+  "complete_failure_records_path": "PRIVATE-RESEARCH/workers100e/W069-per-section-mix/science/RESULT.json",
+  "minimal_engineering": {
+    "all_pass": true,
+    "failures": 0,
+    "static_control_rows": 216,
+    "constant_frequency_checks": 648,
+    "max_complex_response_error": 1.9349260905487312e-11,
+    "max_roundoff_bound_fraction": 0.0005876018449668839,
+    "max_first_sample_error": 7.4479430123286505e-09,
+    "finite_channel_samples": 19968,
+    "block_comparisons": 18,
+    "independent_Mix_Bypass_samples": 24576,
+    "max_independent_Mix_recurrence_error": 5.551115123125783e-17,
+    "exact_zero_Mix_causal_samples": 768,
+    "reset_replays": 6,
+    "zero_calls": 6,
+    "input_relative_onset_API0_cases": 6
+  },
+  "fullwet_identity": {
+    "all_pass": true,
+    "cached_streams": 14,
+    "cached_channel_samples": 5793774,
+    "cached_bypass_streams": [
+      "live-bypass-steps-r48000"
+    ],
+    "procedural_streams": 12,
+    "procedural_channel_samples": 196608,
+    "q2_included": false
+  },
+  "q2_actual_mix63": {
+    "baseline": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.22060072341445686,
+      "absolute_rms": 0.01212561498493106,
+      "peak_error": 0.12818677723407745,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.32799925937166724,
+      "absolute_rms": 0.018028919728477803,
+      "peak_error": 0.1399805247783661,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate_unexpected_clips": {
+      "0.989999": 0,
+      "0.99": 0
+    },
+    "candidate_raw_sha256": "f5c2bd234e7bbf3211d5653df034b5b997cb184384ea2ed8c08d99450dc00452",
+    "bitidentity_claimed": false
+  },
+  "mix_diagnostic": {
+    "diagnostic_only": true,
+    "streams": 16,
+    "stereo_full_and_named_records": 160,
+    "partial_mix63_full": [
+      {
+        "case": "w038-hard-auto-r048000",
+        "mode": "Auto",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.11422828868062372,
+          "absolute_rms": 0.005311245936698751,
+          "peak_error": 0.04006514698266983,
+          "reference_rms": 0.046496765363864385,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 28.81299166508169,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.4132737737538958,
+          "absolute_rms": 0.019215893689273667,
+          "peak_error": 0.08561768848448992,
+          "reference_rms": 0.046496765363864385,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 28.81299166508169,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-soft-auto-r048000",
+        "mode": "Auto",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.10494643364151218,
+          "absolute_rms": 0.004786790246563179,
+          "peak_error": 0.034068763256073,
+          "reference_rms": 0.04561174763607884,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 28.26456623775185,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.41138960138239733,
+          "absolute_rms": 0.018764198678361,
+          "peak_error": 0.0704670324921608,
+          "reference_rms": 0.04561174763607884,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 28.26456623775185,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-hard-auto-r096000",
+        "mode": "Auto",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.11571772543745136,
+          "absolute_rms": 0.00537887312001491,
+          "peak_error": 0.05504150688648224,
+          "reference_rms": 0.04648270694641544,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 40.73540340552644,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.4142786751011944,
+          "absolute_rms": 0.019256794248878217,
+          "peak_error": 0.08592716697603464,
+          "reference_rms": 0.04648270694641544,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 40.73540340552644,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-soft-auto-r096000",
+        "mode": "Auto",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.1054670930765091,
+          "absolute_rms": 0.0048097768915231365,
+          "peak_error": 0.039413802325725555,
+          "reference_rms": 0.04560452697822907,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 39.96580504052662,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.4124677349171516,
+          "absolute_rms": 0.01881039594467839,
+          "peak_error": 0.07069030217826366,
+          "reference_rms": 0.04560452697822907,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 39.96580504052662,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-hard-manual-r048000",
+        "mode": "Manual",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.054024080184332274,
+          "absolute_rms": 0.002351836408863883,
+          "peak_error": 0.01600581407546997,
+          "reference_rms": 0.04353311339756839,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 26.97648371157468,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.23369250162624944,
+          "absolute_rms": 0.010173362173457021,
+          "peak_error": 0.04279784485697746,
+          "reference_rms": 0.04353311339756839,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 26.97648371157468,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-soft-manual-r048000",
+        "mode": "Manual",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.045065572642899863,
+          "absolute_rms": 0.0019400251326008855,
+          "peak_error": 0.012831553816795349,
+          "reference_rms": 0.04304893999625075,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 26.676452428377875,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.22563427010243933,
+          "absolute_rms": 0.009713316154737788,
+          "peak_error": 0.03466935083270073,
+          "reference_rms": 0.04304893999625075,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 26.676452428377875,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-hard-manual-r096000",
+        "mode": "Manual",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.05451003408883791,
+          "absolute_rms": 0.0023727589827244886,
+          "peak_error": 0.020651422441005707,
+          "reference_rms": 0.04352884789720433,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 38.14677103281626,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.23413199007585928,
+          "absolute_rms": 0.010191495783881902,
+          "peak_error": 0.042990799993276596,
+          "reference_rms": 0.04352884789720433,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 38.14677103281626,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      },
+      {
+        "case": "w038-soft-manual-r096000",
+        "mode": "Manual",
+        "baseline": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.045233967859666074,
+          "absolute_rms": 0.00194717922585798,
+          "peak_error": 0.01459997147321701,
+          "reference_rms": 0.04304683665821334,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 37.724357547110216,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        },
+        "candidate": {
+          "label": "full",
+          "kind": "primary_full",
+          "bounds": [
+            0,
+            384000
+          ],
+          "quantity": "stereo",
+          "relative_rms": 0.2262565421909124,
+          "absolute_rms": 0.009739628414544501,
+          "peak_error": 0.03473950922489166,
+          "reference_rms": 0.04304683665821334,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 37.724357547110216,
+          "relative_rms_denominator_floored": false,
+          "strict": false
+        }
+      }
+    ],
+    "fullmix100_all8_bitexact": true,
+    "strict_losses": 0,
+    "material_regressions": 72,
+    "clipping_increases": 0,
+    "cannot_waive_science_gates": true
+  },
+  "new_reference_calls": 0,
+  "candidate_audio_arrays_saved": 0,
+  "no_audio_FIFO": true,
+  "no_fit_or_alignment": true,
+  "source_scope": "Private E056 dynamics.hpp and live_shelf.hpp research copy only; currentmainQuickMatchbank/native387 compatibility remains untested.",
+  "skipped": [
+    "freshreference",
+    "actual387native",
+    "ARM",
+    "state/UIintegration",
+    "hardwareCPU",
+    "listening/audibleidentity",
+    "conditionalfull248: target and/or regression gates failed"
+  ],
+  "limits": [
+    "Cached seen development references only; lower aggregate residuals do not override original per-record/clip failures.",
+    "API0 and input-relative first-signal onset0 do not imply absence of causal filter/envelope phase or hardware latency.",
+    "Defined amplitude routing implementation tests do not prove vendor internals or arbitrary LTV stability."
+  ],
+  "plan_sha256": "ae5494599e50f34130d8db0620dc84c9adc81822f1b31e4629a733f316e86f32",
+  "science_result_sha256": "7e4167b7b98eb6940788532c6fb2b0e43f5eaa873b3581e8a0e057ec3bbdaef7",
+  "source_patch_sha256": "3515e071df4f5434ef29dd29d040c1c62345727cc1f26f4aa10a8ec70ebc2af0",
+  "final_free_bytes": 19896958976
+}

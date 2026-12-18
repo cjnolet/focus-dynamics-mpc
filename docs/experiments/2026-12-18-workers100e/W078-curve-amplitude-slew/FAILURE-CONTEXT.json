@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "reporting_only": true,
+  "no_new_render_or_model_change": true,
+  "failures": [
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "record": 44,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          432048,
+          432288
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.0499648420479798,
+        "absolute_rms": 0.0005353345770497084,
+        "peak_error": 0.0014160256832838058,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.05592387920674804,
+        "absolute_rms": 0.0005991810440104033,
+        "peak_error": 0.0016965540125966072,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.005959037158768235
+      },
+      "event_frame": 432048,
+      "original_control_changes": {
+        "tilt": {
+          "before": 0.0,
+          "after": 4.0
+        }
+      },
+      "rr_material_delta_limit": 0.0024982422023989903,
+      "association_is_not_causal_isolation": true
+    }
+  ],
+  "source": "Unchanged BASELINE.json controls and own science/RESULT.json scalar failure records."
+}

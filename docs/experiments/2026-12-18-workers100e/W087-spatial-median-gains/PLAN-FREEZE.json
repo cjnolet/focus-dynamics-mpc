@@ -1,0 +1,115 @@
+{
+  "complete": true,
+  "worker": "W087",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T18:01:12.095552+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "Narrow spatial outliers in instantaneous gain contrast may contribute to fast/deep errors; a fixed neighboring-band median may suppress these without temporal smoothing. This is not a proved vendor architecture.",
+  "equations": {
+    "raw": "All original analysis, detector, gain law, clamp and float raw bandGain[b] remain unchanged.",
+    "effective": "e[0]=raw[0];e[15]=raw[15];e[b]=median(raw[b-1],raw[b],raw[b+1]) for b1..14, all from same sample.",
+    "median": "max(min(a,b),min(max(a,b),c)): comparison selection only, no added arithmetic/rounding.",
+    "audio": "Original float e[r]/e[edge], original SixthRoot, E056 shelves, final e[15] attenuation. All master/clip/Mix/Bypass processing unchanged.",
+    "getters": "detectorEnvelopes,currentBandGains,gainReductionDb keep original raw states/values/clock semantics.",
+    "reset": "No new persistent state, history, smoothing, FIFO, staging or reset logic.",
+    "fitted_parameters": 0,
+    "alternatives": 0,
+    "candidate_count": 1
+  },
+  "scope": "Only isolated dynamics.hpp audio gain selection changes. Seven other headers/core transport exact. No MPC/UI/wrapper edits. Future integration must preserve main5315 QuickMatch code; this is research-source-only patch.",
+  "out": "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/science",
+  "library": "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/libcandidate.dylib",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01
+  },
+  "diagnostic_full248": false,
+  "gates": {
+    "target": "fast3 mean full ABS and RR >=1pct lower; peak nonincrease+1e-8",
+    "strict": "Retain every baseline RR AND peak<=1e-4 record",
+    "material": "Every record RR/peak delta<=max(.001,.05*baseline)+1e-10RR/1e-8peak",
+    "clipping": "No per-case increase absY>=.989999 and absRef<.9; retain .99",
+    "means": "Panel and every complete nested mean ABS/RR/peak nonincrease1e-10/1e-10/1e-8"
+  },
+  "engineering": "Before science:512 triples from8values against independent std::sort exact; endpoints/local bounds;8uniform profiles exact and monotonic/static profiles invariant. Six rates8/44.1/48/88.2/96/192k,2048 actual single samples perrate: raw getters bitexact to namespace-only baseline; effective selection/audio route independently sorted and replayed with prior shelves, exact branch arithmetic. Finite domain,1/37/128 block exact and reset replay1536 procedural frames perrate; neutral exact pass-through and active onset17/API0. No new dynamic numeric approximation, so selection/uniform/unchanged states exact; scalar means audit budgets1e-14ABS/RR/1e-12peak.",
+  "conditional_extension": "Full248 only if initial21 all gates and fast3 target pass; stop after veto without fallback or extended ARM/native validation. Root owns fresh/native387/ARM/state/UI/CPU acceptance.",
+  "processing": "Fresh core/raw128 original bounds/windows, one stream in memory then discard; no alignment/gain/time/phase fit/resampling/extra reset/preroll/clipped omission.",
+  "permissions": {
+    "reference_calls": 0,
+    "Git_mutations": 0,
+    "production_edits": 0,
+    "device_actions": 0,
+    "audio_files_created": 0
+  },
+  "builds": [
+    {
+      "name": "library",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/candidate/include",
+        "-IPRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/candidate/include/focus",
+        "-dynamiclib",
+        "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/candidate/tools/core_stream.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/libcandidate.dylib"
+      ]
+    },
+    {
+      "name": "minimal",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/candidate/include",
+        "-IPRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/candidate/include/focus",
+        "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/minimal.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/minimal"
+      ]
+    }
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "3abd0e096a755caa79fe35d6dcf546d96cef9b37452a9a5c87d5a7882eb7e892"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "scientific_model_changed": false,
+  "original_failed_source": "PRIVATE-RESEARCH/workers100e/W059-output-quantization/prepare_holdout.py",
+  "original_source_sha256": "9407d9bf81a0d5cef2029b9866e3787c1ed26b34e24f8509022e523630b51c66",
+  "failure": "AssertionError in frozen holdout_cases: negative nominal .25/-1.25/-8.25 levels are not exact ties after float32 public inverse.",
+  "outputs_before_failure": 0,
+  "reference_calls_before_failure": 0,
+  "primary_cached_results_unchanged": true,
+  "correction": "Retain all21 levels and append -3.75,+0.75 exact public inverse ties; same equation, rates,250ms segments, all original gates. Prospective source setup correction before any new capture."
+}

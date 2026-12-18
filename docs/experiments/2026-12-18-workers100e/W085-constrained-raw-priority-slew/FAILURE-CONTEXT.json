@@ -1,0 +1,388 @@
+{
+  "complete": true,
+  "original_metadata_only": true,
+  "material_failure_cases": [
+    {
+      "case": "fresh-gn02-low-priority-shapes-r48000",
+      "original_events": [
+        {
+          "frame": 34541,
+          "previous": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "current": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": -12.7,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "changed": {
+            "priority": {
+              "before": 0.0,
+              "after": -12.7
+            }
+          }
+        },
+        {
+          "frame": 66485,
+          "previous": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": -12.7,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "current": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": 11.3,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "changed": {
+            "priority": {
+              "before": -12.7,
+              "after": 11.3
+            }
+          }
+        },
+        {
+          "frame": 98309,
+          "previous": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": 11.3,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "current": {
+            "bypass": false,
+            "threshold": -30.3,
+            "auto_gain": "Manual ",
+            "output": -1.7,
+            "speed": 61.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 510.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          "changed": {
+            "priority": {
+              "before": 11.3,
+              "after": 0.0
+            }
+          }
+        }
+      ],
+      "material_records": [
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 2,
+          "window": {
+            "kind": "segment",
+            "label": "segment",
+            "bounds": [
+              34541,
+              66485
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.12623916122916495,
+            "absolute_rms": 0.0028010299574369045,
+            "peak_error": 0.01661711558699608,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.12357363090430422,
+            "absolute_rms": 0.002741886422105282,
+            "peak_error": 0.01873217150568962,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.0021150559186935425
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 3,
+          "window": {
+            "kind": "segment",
+            "label": "segment",
+            "bounds": [
+              66485,
+              98309
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.09272912099269003,
+            "absolute_rms": 0.003611625578362051,
+            "peak_error": 0.02153610810637474,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.09019975853488979,
+            "absolute_rms": 0.003513111648199161,
+            "peak_error": 0.030053749680519104,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.008517641574144363
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 4,
+          "window": {
+            "kind": "segment",
+            "label": "segment",
+            "bounds": [
+              98309,
+              130145
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.03690802763822184,
+            "absolute_rms": 0.001245906216529213,
+            "peak_error": 0.008627945557236671,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.03832515775747239,
+            "absolute_rms": 0.001293744351975296,
+            "peak_error": 0.013345334678888321,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.0047173891216516495
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 9,
+          "window": {
+            "kind": "event",
+            "label": "post20ms",
+            "bounds": [
+              34541,
+              35501
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.30003237971746205,
+            "absolute_rms": 0.008915342867228377,
+            "peak_error": 0.01661711558699608,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.27752880553952725,
+            "absolute_rms": 0.008246658108192287,
+            "peak_error": 0.01873217150568962,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.0021150559186935425
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 10,
+          "window": {
+            "kind": "event",
+            "label": "post200ms",
+            "bounds": [
+              34541,
+              44141
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.16580624647336306,
+            "absolute_rms": 0.003824192438595818,
+            "peak_error": 0.01661711558699608,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.15950262592378142,
+            "absolute_rms": 0.003678804321114008,
+            "peak_error": 0.01873217150568962,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.0021150559186935425
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 12,
+          "window": {
+            "kind": "event",
+            "label": "post20ms",
+            "bounds": [
+              66485,
+              67445
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.5436285933128053,
+            "absolute_rms": 0.013490919710369937,
+            "peak_error": 0.02153610810637474,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.5046292672426285,
+            "absolute_rms": 0.01252309575253674,
+            "peak_error": 0.030053749680519104,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.008517641574144363
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 13,
+          "window": {
+            "kind": "event",
+            "label": "post200ms",
+            "bounds": [
+              66485,
+              76085
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.15744408205926025,
+            "absolute_rms": 0.005880326956123545,
+            "peak_error": 0.02153610810637474,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.15205467667615552,
+            "absolute_rms": 0.005679039836676147,
+            "peak_error": 0.030053749680519104,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.008517641574144363
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 15,
+          "window": {
+            "kind": "event",
+            "label": "post20ms",
+            "bounds": [
+              98309,
+              99269
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.13736379919759154,
+            "absolute_rms": 0.0051750436118397115,
+            "peak_error": 0.008627945557236671,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.14670676078302244,
+            "absolute_rms": 0.005527030335785796,
+            "peak_error": 0.013345334678888321,
+            "strict": false
+          },
+          "deltas": {
+            "relative_rms": 0.009342961585430909,
+            "peak_error": 0.0047173891216516495
+          }
+        },
+        {
+          "case": "fresh-gn02-low-priority-shapes-r48000",
+          "record": 16,
+          "window": {
+            "kind": "event",
+            "label": "post200ms",
+            "bounds": [
+              98309,
+              107909
+            ],
+            "quantity": "stereo"
+          },
+          "baseline": {
+            "relative_rms": 0.05970920189760708,
+            "absolute_rms": 0.002044695604801736,
+            "peak_error": 0.008627945557236671,
+            "strict": false
+          },
+          "candidate": {
+            "relative_rms": 0.06252010155007091,
+            "absolute_rms": 0.002140952697214184,
+            "peak_error": 0.013345334678888321,
+            "strict": false
+          },
+          "deltas": {
+            "peak_error": 0.0047173891216516495
+          }
+        }
+      ]
+    }
+  ],
+  "nested_mean_failures": [
+    {
+      "group": "seen_fractional12",
+      "quantity": "relative_rms",
+      "baseline": 0.07231940382751993,
+      "candidate": 0.0723194039589599,
+      "increase": 1.3143997001918706e-10,
+      "tolerance": 1e-10
+    }
+  ],
+  "no_retune": true
+}

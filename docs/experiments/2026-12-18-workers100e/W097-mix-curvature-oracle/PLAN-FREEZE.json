@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "worker": "W097",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T18:37:55.223144+00:00",
+  "scientific_reference_outputs_before_freeze": false,
+  "question": "Five-level Mix curvature and one independent control-history transition distinguish fixed shared-wet, internal amplitude and detector-drive model signatures, without fitting.",
+  "novelty": "Earlier W060/W066 test one63/100necessary relation. This fixes the entire0/25/50/75/100curvature profile plus25to75history contrast and compares three preregistered global proxy signatures. No unique vendor architecture inference.",
+  "source": "Exact dyadic375Hz squareMID plusNyquistSIDE1/64, same input across allsix48kHardstreams; MID0before2s,1/8[2,2.5),1/4[2.5,3),1/16[3,3.5),3/16[3.5,3.75),0tail; no extra prime/reset/alignment.",
+  "controls": "ManualOutput-18 grid,Threshold-30,Speed10,PriorityOff,Tilt0; transition at2.75s whileMIDamplitudeconstant. No AutoGain/makeup/offgridOutput or changed detector controls.",
+  "witnesses": "C25=y0-2*y25+y50; C50=y25-2*y50+y75; C75=y50-2*y75+y100; D=ytransition-x-b_transition*(y100-x), b unity-reset20ms event-first. Fullstereo/MID/SIDE, all8windows retained.",
+  "budget": "u=2^-24. Curvature budget128u*(abs(ylo)+2abs(ymid)+abs(yhi)+4abs(x))+1e-10; D budget128u*(abs(ytransition)+abs(x)+abs(b*y100)+abs(b*x))+1e-10. These are declared numerical classes, not a theorem of vendor arithmetic. Pair-proxy budget is sum of each witness budget. No outcome-dependent tolerance.",
+  "resolution": "Atleast2of3proxy fullactive curvature signatures must differ with positive-excessRMS>1e-5, >100times RMSbudget, peakexcess>1e-4; otherwise stop beforecaptures. Parallel witnesses allwithin budget; internal and detector signatures each nonzero/resolved. Same6proxywindows/headroom/onset/API guards required.",
+  "reference_classification": "Compatible with a registeredproxy only if ALL fullwitness stereochannel samples within sum reference+proxy budgets, plus every guard. Multiple/none means unresolved. Distances to allproxies reported descriptively, never optimized or production acceptance. Positive-excessRMS>1e-6 ANDfractionabovebudget>.01 on active rejects the parallelzero-curvatureclass; no percasegain/time/phasefit.",
+  "guards": "Allactualandproxyframesfinite,headroom<.9,API0,onset0; all12normalized requested/readbacks/publicinverse exact, six inputs exactsamehash. Neutralprefixcurvature withinbudget; no clippedsampleomission. Fixed4sframes/8windows/3projections retained; no audioFIFO.",
+  "acquisition": "ROOTONLY1cacheduint32exact validation then6once-onlyraw128streams, freshplugin/case, transientinputcasewisecleanup,private referencesonly. Rootdriver timeout120s; no vendor calls byworker.",
+  "limits": [
+    "OneHard48kproceduralsource/controlset,notuniversal Mixlaw; models have other known errors.",
+    "No freshmodelacceptance,DSPcorrection,native387/ARM/state/UI/MPC/CPU/listening/sonicidentity claim.",
+    "API/onset0doesnotremove causalfilter/envelopephase or measurehardwarelatency."
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "0f49672ed5fe92e82edf7c7703dc0099b5c205097b5eb2be6ad16daab707dc56"
+  }
+}

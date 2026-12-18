@@ -1,0 +1,57 @@
+{
+  "complete": true,
+  "worker": "W094",
+  "created_utc": "2026-12-18T18:31:47.894475+00:00",
+  "stage": "Fixed regression extension after cached class support, no model change",
+  "out": "PRIVATE-RESEARCH/workers100e/W094-physical-output-halfup/panel-full248",
+  "library": "PRIVATE-RESEARCH/workers100e/W094-physical-output-halfup/libcandidate.dylib",
+  "panel": [
+    "live-output-steps-r48000",
+    "live-output-steps-r96000",
+    "live-high-output-m100-r48000",
+    "live-high-output-m37-r48000",
+    "heldout-control-01-output-steps-r44100",
+    "heldout-control-03-output-clip-r96000",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "guard-auto-hard-r088200",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000"
+  ],
+  "target_cases": [
+    "live-output-steps-r48000",
+    "live-output-steps-r96000",
+    "live-high-output-m100-r48000",
+    "live-high-output-m37-r48000",
+    "heldout-control-01-output-steps-r44100",
+    "heldout-control-03-output-clip-r96000",
+    "new-reset08-strong-limiting-mix-output-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.0,
+    "min_relative_rms_fraction": 0.0
+  },
+  "primary_discovery": "All94cachedW062ordinarystrict+fourW055prefixes PASSED. Useful target is that prospectively frozen cached correction; this extension protects canonical panel/full248 and its fixed Output subset without requiring a second optimization.",
+  "no_model_changes": true,
+  "no_sweeps_or_fallback": true,
+  "diagnostic_full248": false,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "86227147384e940125e95a38462cfc31777798f5dcc01387ab98950078841efb"
+  }
+}

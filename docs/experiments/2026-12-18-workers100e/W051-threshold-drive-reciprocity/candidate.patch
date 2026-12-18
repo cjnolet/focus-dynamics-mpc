@@ -1,0 +1,11 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -116,7 +116,7 @@
+             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
+             const double mid=.5*(input[0]+input[1]);
+             thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
+-            thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
++            thresholdAmplitude=1./thresholdDrive;
+             kneeValue+=(kneeTarget-kneeValue)*controlSmoothing;
+             const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
+             const double minimumGain=four*four;

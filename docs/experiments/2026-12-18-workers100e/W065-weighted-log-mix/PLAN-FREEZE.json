@@ -1,0 +1,71 @@
+{
+  "complete": true,
+  "worker": "W065",
+  "experiment_count": 1,
+  "hypothesis": "A gain-normalized geometric interpolation of raw compression bands at partial Mix may resolve some nonlinear Mix/AutoGain shape behavior while preserving fullwet E056 exactly.",
+  "frozen_model": {
+    "gain_and_mix": "Advance unchanged gain/blend one-poles before shelves on same event sample, independently of raw detector.",
+    "master": "(1-b)+b*g, where g is existing smoothed combined manual+AutoGain amplitude; master is strictly positive for legal controls.",
+    "weight": "b*g/master in [0,1]",
+    "effective_band": "float(std::pow(double(rawBandGain),weight)) for b!=1; rawBandGain exactly for b==1",
+    "synthesis": "Existing float adjacent-band ratio, SixthRoot and accepted E056 shelf cascade; multiply by effectiveBand.back().",
+    "output": "b==1: exact original clamp(input+b*(g*wet-input),-.99,.99); otherwise clamp(master*wet,-.99,.99), no external dry sum.",
+    "raw_band_getters": "Unchanged raw compression and reduction; effective bands are sample-local.",
+    "reset": "All original reset values; b0 effective gains/master exactly1; no added state/FIFO/latency/queue/allocation."
+  },
+  "novelty": "See NOVELTY.json; one fixed model, no training/sweep/fallback.",
+  "library": "PRIVATE-RESEARCH/workers100e/W065-weighted-log-mix/libcandidate.dylib",
+  "out": "PRIVATE-RESEARCH/workers100e/W065-weighted-log-mix/score",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000",
+    "heldout-active-04-soft-high-shelf-r96000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "heldout-active-07-gain-mix-auto-events-r88200",
+    "adjust-mix-r48000",
+    "adjust-mix-r96000"
+  ],
+  "target_cases": [
+    "heldout-active-04-soft-high-shelf-r96000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "heldout-active-07-gain-mix-auto-events-r88200",
+    "adjust-mix-r48000",
+    "adjust-mix-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01
+  },
+  "target_requirement": "Five fixed whole-stream target means: >=1% ABS and RR reduction and nonincreasing peak; all unchanged per-record/clip/panel/nested-mean gates mandatory.",
+  "protocol": "Unmodified immutable common.py/SCORER.py canonical raw128, fresh core/stream, original bounds/windows/aliases, no alignment/gain fit/priming/clipping exclusions. Baseline FP environment same as frozen common scorer; separate minimal scoped denormal mode is not claimed.",
+  "engineering": "Before scientific outputs: six-rate finite/reset/domain/constant-band equations and unity; raw gain/getter invariance by independent output reconstruction; sample onset/API0; block partitions1/37/128; fullwet baseline uint32 equality including q2 and synthetic AG/manual/knees.",
+  "engineering_tolerance": "Actual-process oracle exact for original identical arithmetic, geometric independent exp(log) within 2e-15 before float cast; static real-domain 1e-14; no new static identity stronger than wire law.",
+  "full248_condition": "Run only after minimal engineering pass AND every fixed panel gate and target pass. No extended ARM/CPU/native audit after rejection.",
+  "limits": "Research only; root main QuickMatch bank depends old routing. No automatic promotion/native copy. pow cost and MPC CPU uncertified; fresh/native387/state/UI/listening not covered.",
+  "diagnostic_full248": false,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "58499b3b5645404f5f92f142287a77b88ae2fa7005651875799b516be572b2c6"
+  }
+}

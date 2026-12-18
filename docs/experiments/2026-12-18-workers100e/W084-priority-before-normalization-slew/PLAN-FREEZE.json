@@ -1,0 +1,127 @@
+{
+  "complete": true,
+  "worker": "W084",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T17:42:54.143059+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "Priority and Tilt may travel in physically separate controller paths: bounded raw Priority shape transport before instantaneous Tilt plus original global normalization preserves Tilt timing while dezippering Priority.",
+  "equations": {
+    "target": "Unchanged original float Bell/shelf shape U_b(P,f,type,on), saved BEFORE Tilt addition. Raw Tilt V_b(T) and original tiltEnergy are cached at original curve events. Original endpoint curveAmplitude calculation/order/constants untouched and saved as endpoint.",
+    "reset": "rawCurrent double=0, rawTarget float=0, rawTilt float=0, endpoint/activeAmp float=1, ramp=false, curveValid=false. Empty calls inert. First nonempty event or type/enable change snaps rawCurrent=double(rawTarget); original exact endpoint active.",
+    "sample": "Only while rawPriorityRamping, before per-band audio law, delta=double(rawTarget)-rawCurrent; rawCurrent += sign(delta)*min(abs(delta),1800/double(sr)), exact target on arrival. Any unfinished band: shape=float(rawCurrent), curve=shape+current rawTilt, original combinedEnergy, tiltReferenceEnergy and normalize in original float order/constants; amplitudeFromDb(curve-normalize). All settled: exact original float endpoint. Continuous P/f edits retarget current state; Tilt alone never lags; discrete type/enable snaps globally.",
+    "domain": "Transport is RAW Priority dB per processing band BEFORE Tilt addition/global normalization; normalization remains original float Bell22.235610575870407 or shelf20 with original tiltEnergy term. No slew on normalized curve, Tilt, normalization offset or final amplitude.",
+    "caching": "Raw target, endpoint, Tilt and tiltEnergy recomputed only original curve-cache event. Per-sample raw/normalization work only while ramp active. No new queue, FIFO, control stage, event sampling cadence or audio delay.",
+    "free_parameters": 0,
+    "global_rate_db_per_second": 1800.0,
+    "alternatives": 0
+  },
+  "library": "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/libcandidate.dylib",
+  "out": "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/science",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "adjust-priority-tilt-r96000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "unseen-03-frequency-enable-r88200",
+    "unseen-04-joint-shapes-r96000",
+    "fresh-gn07-high-priority-tilt-r96000"
+  ],
+  "target_cases": [
+    "adjust-priority-tilt-r48000",
+    "adjust-priority-tilt-r96000",
+    "heldout-active-06-priority-shape-events-r48000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01,
+    "peak_nonincrease_tolerance": 1e-08
+  },
+  "gates": {
+    "strict": "Retain all baseline RR AND peak<=1e-4 records",
+    "material": "Each RR/peak delta<=max(.001,.05*baseline)+1e-10RR/1e-8peak",
+    "clipping": "No percase increase absY>=.989999 with absRef<.9; retain legacy.99",
+    "means": "Panel and all complete nested ABS/RR/peak means nonincrease within1e-10/1e-10/1e-8",
+    "primary": "Fixed3 target full-stream means improve ABS and RR>=1%, peak nonincrease"
+  },
+  "diagnostic_full248": false,
+  "engineering": {
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "requirements": "Raw target/first/discrete/reset/empty/domain/rate/closed form; exact settled original endpoint; normalization float arithmetic/order; API0 and impulse first signal17; static and continuous Tilt-only exact identity E056; variable blocks and reset identity.",
+    "numeric_budget": "Independent long-double not used. C++ STEP oracle1800/rate within2e-16; signed move abs error<=5e-13. Closed form start+sign*min(distance,n*1800/rate) scaled error<=2e-10 for8192 binary64 adds. Exactness reserved to float endpoint/raw target/original operation normalization/static/Tilt-only/block/reset. No waveform tolerance alteration."
+  },
+  "conditional_extension": "Same W07324 panel/3primary >=1% ABS/RR with nonincreasing peak; unchanged strict/material/clip/panel+nested means. Full248 only if all qualify; root handles fresh/native387/ARM/state/UI. No extended builds after reject.",
+  "processing": "Fresh core/stream; original raw128 shortened only original control bounds; no fits/alignment/reset/priming/resampling/clipped omission; casewise buffer discard.",
+  "budget": {
+    "max_jobs": 2,
+    "min_free_bytes": 4294967296
+  },
+  "permissions": {
+    "reference_calls": 0,
+    "git_mutations": 0,
+    "production_edits": 0,
+    "device_actions": 0,
+    "audio_arrays_saved": 0
+  },
+  "builds": [
+    [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "SDKROOT",
+      "-isystem",
+      "SDKROOT/usr/include/c++/v1",
+      "-IPRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/candidate/include",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-dynamiclib",
+      "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/core_stream.cpp",
+      "-Wl,-exported_symbols_list,PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/exports.txt",
+      "-o",
+      "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/libcandidate.dylib"
+    ],
+    [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "SDKROOT",
+      "-isystem",
+      "SDKROOT/usr/include/c++/v1",
+      "-IPRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/candidate/include",
+      "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/minimal.cpp",
+      "-o",
+      "PRIVATE-RESEARCH/workers100e/W084-priority-before-normalization-slew/minimal"
+    ]
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "399cdc2b8ae4e17047143ff677c6770054a39fda790ad4af2c41d36325676806"
+  }
+}

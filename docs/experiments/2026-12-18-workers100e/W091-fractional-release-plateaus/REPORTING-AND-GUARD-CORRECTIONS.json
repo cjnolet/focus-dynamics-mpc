@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "source_or_input_or_gates_changed": false,
+  "reference_output_samples_read": 0,
+  "notes": [
+    "Frozen protocol descriptive guards string incorrectly says13 controls. Actual schema/controlkeys/proposals and code always hold12controls; total16x2x12=384readbackrows. Original auditor416count would falselyassert; retained audit.py unchanged and audit_v2.py corrects only416to384 before newreferenceoutputs.",
+    "Supplemental guardqualificationv1 erroneously expected a commonstereo perturbation to change SIDE. SIDEiszero inboth; originalv1retained. Corrected expectation preservesSIDEzero flags. No change toscientific reducer/model/input/gates."
+  ],
+  "auditor_v1_sha256": "2ceed55e3d66acabe6f0cd479367edc13ec29998cdac41ec9b9e93e5c6c763cf",
+  "auditor_v2_sha256": "527326fe0cacc3d3696d40f2a7ae096303b015a81b06b1d01ba8c21fc3ac4c89",
+  "guard_v1_sha256": "b574fc89702399572f391ff3a9ca8d0f828e6adf15f15e5292040f1873789c64",
+  "guard_v2_sha256": "80a767d978938f29d781c392ad42169bf99181580cbbceec32e1b43afed70396"
+}

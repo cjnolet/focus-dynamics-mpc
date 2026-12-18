@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T16:23:01.580876+00:00",
+  "purpose": "Independently reconstruct four fixed predictions and their raw hashes, decisive full stereo/MID/SIDE and prefix stereo metrics, active determinant reductions and verdict. No NumPy, DSP or original runner import.",
+  "result_sha256": "e6f909634213af7d5dbdd4866d4289576b6497a2272545c9208c3f27171e3f47",
+  "source_sha256": "cf5931d4a338501a462b5d1d10c356cd7193078900c352bf3b4cb9893d7161f6",
+  "checks": "Predictions byte-exact. Scalar RR/peak/ABS <=1e-12 absolute difference; scalar rejection criteria independently identical. Whole relevant windows scored without masking.",
+  "original_plan_unchanged": true,
+  "new_reference_calls": 0
+}

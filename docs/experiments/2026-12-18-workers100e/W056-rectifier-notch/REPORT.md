@@ -1,0 +1,21 @@
+# W056 — rectifier ripple notch
+
+The single frozen candidate is **rejected**. Fast3 full ABS improves 3.229741% and RR 3.229741%, meeting the 1% target; mean peak improves 2.954607%. The unchanged regression gates fail with 63 material records across 7 cases and increased unexpected clipping in 4 cases. There are no strict losses or nonfinite cases. No retuning or fallback followed results.
+
+Each original analysis magnitude is rectified/scaled as before, then passed through a causal unit-DC biquad notch before the unchanged asymmetric EMA. The notch frequency is the folded digital alias of twice the unchanged stored physical band center. Pole radius is `exp(-pi*B/sr)`, where B is the original analysis bandwidth clipped at its existing .499sr safe edge. Zeros lie on the unit circle; poles share their angle; a DC normalization scalar preserves the unclamped linear filter's constant response. The exact equations and DC/disabled-band edge handling are in `PLAN-FREEZE.json`. The result is clamped nonnegative before EMA, while filter history uses the unclamped output. States reset to zero. The original gain law, seven other headers and core transport remain byte-identical. There is no audio FIFO or control staging.
+
+This differs from W045/W047's post-envelope pole, W043's amplitude-gain EMA, W048's log-gain EMA, and the prior RMS/quadrature/integration models. A bounded 636-file report/script/patch scan excluding nested source archives found no notch model; relevant detector reports were read. W037/W044 motivate a spectrally selective test but did not establish uniformly excessive model modulation. No vendor architecture is inferred.
+
+| Mean metric | Baseline fast3 | Candidate fast3 |
+| --- | ---: | ---: |
+| Absolute RMS | 0.0215728158845 | 0.0208760698163 |
+| Relative RMS | 0.319885254536 | 0.309553789697 |
+| Peak error | 0.242096995314 | 0.234943980972 |
+
+All21 default-plus-fast streams complete, retaining827 original named windows, two supplemental aliases and21 primary full records (850 total). All73 baseline strict records remain strict; 16 zero-reference flags and 202 positive-delta records remain. Panel ABS/RR/peak means improve but do not waive individual failures. Material records occur in case08 (5), fresh-knee09 (8), Soft192 (11), Priority/Tilt automation (12), Speed automation (9), Knee automation (16), and near-unity fractional Priority (2). Aliases/projections overlap and are not independent failures. Case08 cold480 RR worsens .0368002000483 to .0431873270966. Unexpected clipped channel-sample counts rise Hard88.2 3622→3739, case08 1273→1315, fresh-knee09 4292→5507 and Soft192 2978→4456 under both .989999 and legacy .99 conventions. Eight convention records represent four cases.
+
+Minimal engineering passes at8/44.1/48/88.2/96/192kHz:92 enabled and four disabled rate-band instances;184 DC/notch response checks (maximum DC error 2.47191e-12, notch response 4.82761e-11);23,644 independent direct-form-I vs actual transposed-form-II forcing checks (max error 2.40974e-13);613 negative internal values exercise the output clamp; stable finite coefficients, nonnegative detector/core domain, exact reset,18 block comparisons, six reset replays and12 edge passthrough checks. Six neutral and six active impulse cases preserve first nonzero sample17 and API latency0. These are audio-onset/API checks, distinct from causal detector phase; native/hardware roundtrip is untested. All21 immutable baseline arrays and full/named scalar metadata reproduce exactly before candidate reference outputs.
+
+Full248, the W037 spectrum extension and costly engineering/ARM/native/UI/state/CPU tests are skipped after panel rejection. Coverage is seen development, with no fresh/audible/production acceptance. Candidate audio was held casewise in memory and discarded; no media/dense arrays were saved, no reference or vendor plugin was loaded, and no source outside this lane, Git/index, production wrapper, device or installed plugin changed. Preparation, compilation and execution had no setup failures. Root owns review and any merge.
+
+Freeze SHA256 `f500e727a41b4c645b285c9dfa27ddb01536317b8b9f83b71aeed09b10271c3c`. `science/RESULT.json` retains every failed record; `RESULT.json` is the compact handoff. `candidate.patch` is the exact rejected research change. Final pins are sealed after all writers close.

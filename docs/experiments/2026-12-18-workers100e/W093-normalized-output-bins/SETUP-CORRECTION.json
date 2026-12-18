@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "stage": "pre-freeze metadata only",
+  "original_failure": "Direct binary64 equality against host JSON normalized row failed because host serializes15significant decimal digits.",
+  "correction": "Compare source/readback binary32 bits, the actual parameter boundary; retain exact serialized raw rows and full inverse metadata in METADATA-AUDIT. No law or gates frozen/scored yet.",
+  "scientific_audio_reads_before_correction": 0
+}

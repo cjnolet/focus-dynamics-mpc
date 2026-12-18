@@ -1,0 +1,10 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -90,6 +90,7 @@
+         if(!count)return;
+         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
+         p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
++        p.output=float(std::copysign(std::floor(std::abs(double(p.output))*10.+.5)/10.,double(p.output)));
+         p.speed=std::clamp(finite(p.speed,10.f),1.f,400.f);
+         p.mix=std::clamp(finite(p.mix,100.f),0.f,100.f);
+         p.priority=std::clamp(finite(p.priority,0.f),-18.f,18.f);

@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "selected_id": "k09",
+  "feasible_ids": [
+    "k09",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16"
+  ],
+  "rule": "Evaluate all17 finite trials on ALL fixed24 training cases. Hard feasibility: finite output, no strict loss/material record/clipping increase; alltrain ABS/RR/peak means nonincrease (1e-10/1e-10/1e-8) and EVERY nonempty root-group TRAIN INTERSECTION means nonincrease under the same tolerances, explicitly distinct from full-group coverage. Require >=1% primary3 ABS and RR improvement, primary peak nonincrease+1e-8. Among feasible finite trials choose earliest ascending-k argmin of primary3 absolute_rms. Infinity must reproduce exact E056 audio/scalar records on alltrain; it cannot be selected as fallback. If no feasible finite rate: reject, reserve224 untouched.",
+  "no_fallback": true,
+  "selection_freeze_sha256": "386b24da613c2eb5fa6e6d5ebbdf841af807836a18221fe688b030439a0ad062",
+  "reserved224_used_for_selection": false
+}

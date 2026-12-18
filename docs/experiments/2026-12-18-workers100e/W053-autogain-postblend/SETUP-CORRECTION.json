@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T16:22:04.511089+00:00",
+  "stage": "Before scientific freeze or outputs",
+  "failed_commands": [
+    "python3 experiment.py freeze",
+    "python3 experiment.py engineering"
+  ],
+  "failure": "System Python lacks NumPy: ModuleNotFoundError before any action body ran.",
+  "correction": "Use existing Focus .venv/bin/python. No package install, source/model/equation/gate change, capture or production change.",
+  "frozen_plan_existed": false,
+  "scientific_outputs_existed": false
+}

@@ -1,0 +1,131 @@
+{
+  "complete": true,
+  "worker": "W055",
+  "all_pass": true,
+  "scope": "Independent full/prefix stereo reductions using closed-form known control states, float32 product rounding and math.fsum; no experiment/DSP/NumPy helper imported.",
+  "reductions": [
+    {
+      "pair": "hard-r048000",
+      "label": "full",
+      "recomputed": {
+        "relative_rms": 0.005606997902470424,
+        "absolute_rms": 4.888367053288251e-05,
+        "peak_error": 0.0005196332931518555
+      },
+      "absolute_differences": {
+        "relative_rms": 4.163336342344337e-17,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "hard-r048000",
+      "label": "side_prefix",
+      "recomputed": {
+        "relative_rms": 0.0054625370166689795,
+        "absolute_rms": 3.1241683434482484e-05,
+        "peak_error": 3.147916868329048e-05
+      },
+      "absolute_differences": {
+        "relative_rms": 1.1015494072452725e-16,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "soft-r048000",
+      "label": "full",
+      "recomputed": {
+        "relative_rms": 0.003996885493843448,
+        "absolute_rms": 2.9780145029313645e-05,
+        "peak_error": 0.0002252049744129181
+      },
+      "absolute_differences": {
+        "relative_rms": 1.214306433183765e-17,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "soft-r048000",
+      "label": "side_prefix",
+      "recomputed": {
+        "relative_rms": 0.0038934262949127984,
+        "absolute_rms": 2.3562961493939956e-05,
+        "peak_error": 2.3741740733385086e-05
+      },
+      "absolute_differences": {
+        "relative_rms": 8.673617379884035e-19,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "hard-r096000",
+      "label": "full",
+      "recomputed": {
+        "relative_rms": 0.005606659021127536,
+        "absolute_rms": 4.854660700228597e-05,
+        "peak_error": 0.0005419328808784485
+      },
+      "absolute_differences": {
+        "relative_rms": 3.0357660829594124e-17,
+        "absolute_rms": 6.776263578034403e-21,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "hard-r096000",
+      "label": "side_prefix",
+      "recomputed": {
+        "relative_rms": 0.005462406668893202,
+        "absolute_rms": 3.1241162643912425e-05,
+        "peak_error": 3.147916868329048e-05
+      },
+      "absolute_differences": {
+        "relative_rms": 3.2959746043559335e-16,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "soft-r096000",
+      "label": "full",
+      "recomputed": {
+        "relative_rms": 0.004117736474871317,
+        "absolute_rms": 3.0555162018614e-05,
+        "peak_error": 0.00023101642727851868
+      },
+      "absolute_differences": {
+        "relative_rms": 8.933825901280557e-17,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    },
+    {
+      "pair": "soft-r096000",
+      "label": "side_prefix",
+      "recomputed": {
+        "relative_rms": 0.0038932371554581536,
+        "absolute_rms": 2.3561975146546147e-05,
+        "peak_error": 2.3741740733385086e-05
+      },
+      "absolute_differences": {
+        "relative_rms": 3.3263322651855276e-16,
+        "absolute_rms": 0.0,
+        "peak_error": 0.0
+      }
+    }
+  ],
+  "independently_confirmed_prefix_guards": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "original_formal_verdict": "INCONCLUSIVE_GUARD_FAILURE",
+  "audited_manifest_sha256": "265e0a4bd8cd00b9bba41d5bf502122b4c145b9e28ecaa966a0ba84cf7d1b5f8",
+  "audited_result_sha256": "8aeba1ee532259610b1a6f2c0753a4d6c821143aa7d40dfdb48f6ba2e6579ef3",
+  "no_model_or_gate_change": true,
+  "no_new_reference_calls": true
+}

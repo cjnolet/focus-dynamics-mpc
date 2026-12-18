@@ -1,0 +1,49 @@
+{
+  "worker": "W063",
+  "created_utc": "2026-12-18T16:50:57.982123+00:00",
+  "before_any_candidate_outputs": true,
+  "initial_failure_preserved": "INITIAL-FAILURE.json",
+  "hypothesis": "The fixed65-node bank interpolates between nonzero gain nodes at zero dB and spuriously changes a settled already-level-matched Output, causing an unwanted host Output notification.",
+  "new_model_count": 1,
+  "exact_change": [
+    [
+      "        virtualGain.fill(1.);virtualPower.fill(0.);",
+      "        virtualGain.fill(1.);virtualPower.fill(0.);\n        processedOutput=std::numeric_limits<float>::quiet_NaN();"
+    ],
+    [
+      "        const double output=20.*std::log10(a)-double(makeup);",
+      "        // Preserve a settled, already matched Output at float precision.\n        // One float amplitude ulp changes power by at most 2e+e^2. This also\n        // covers the SDK's normalized/plain zero-dB roundtrip. The requested\n        // Output must have been processed and its effective gain must have\n        // settled; an earlier equal-power history cannot approve a new knob.\n        constexpr double e=std::numeric_limits<float>::epsilon();\n        constexpr double powerRoundoff=2.*e+e*e;\n        if(p.output==processedOutput && float(gain)==amplitudeFromDb(p.output+makeup) &&\n           std::abs(outputPower-inputPower)<=powerRoundoff*std::max(inputPower,outputPower))return;\n        const double output=20.*std::log10(a)-double(makeup);"
+    ],
+    [
+      "        p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);",
+      "        p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);\n        processedOutput=p.output;"
+    ],
+    [
+      "    float virtualMakeup=std::numeric_limits<float>::quiet_NaN();",
+      "    float virtualMakeup=std::numeric_limits<float>::quiet_NaN();\n    float processedOutput=std::numeric_limits<float>::quiet_NaN();"
+    ]
+  ],
+  "rule": "After all original guards and analytic-validity checks, retain Output only when it equals the most recently processed sanitized Output, float(gain) equals the requested effective float amplitude target, and abs(Pout-Pin)<= (2*FLT_EPSILON+FLT_EPSILON^2)*max(Pin,Pout). Reset processedOutput to NaN. Otherwise bank selection is unchanged.",
+  "numerical_basis": "For one binary32 amplitude ULP e around unit gain, |(1+e)^2-1|=2e+e^2. The 300ms nonnegative EMA cannot amplify this relative power bound. This is a representation-scale no-op bound, about1.04e-6dB, not a fitted matching tolerance. No parameter or constant sweep.",
+  "order": [
+    "Compile and seal before candidate run",
+    "Unchanged existing32 actualSDK notification ownership cases normal+ASanUBSan",
+    "Focused24 neutral and120 requested/history/reset checks normal+ASanUBSan; originalW057 must fail neutral",
+    "Existing engineering7guards/6partition/64cells normal+ASanUBSan",
+    "W058 public72 recent/guards full regression normal+ASanUBSan exact saved JSON",
+    "Conditional allW04672programs/216commands/96past+16endpoint streams exact; W052new32 actualSDK phases exact saved rows",
+    "Conditional native75 actual387 controls+225commands+audio/state/notification exact saved W057 rows"
+  ],
+  "gates": "Original existing32 SDK test is unmodified and must pass. New focused checks must pass. Every saved W058 public JSON, W04672program scalar command/audio record (excluding already deleted clip_loss), W05232endpoint/native row and W057native75 row must remain exact; all original finite/reset/partition/allocation/guard/API0 tests pass. Failure means reject this sole candidate, no revision/tuning.",
+  "unused248": "Conditional unnecessary if exact source review proves sole audio-process change writes processedOutput, read only by quickMatch; no process/audio/control arithmetic or counterfactual bank arithmetic changes. Root can broaden; no duplicate corpus will be made.",
+  "include_correction": "W052 source compiled quoted wrapper-relative dynamics.hpp in focus-quickmatch-notifications checkout; its -I candidate did not select candidate DSP for notification ownership. Original claim retained; direct SDK test now physically stages candidate header at relative path.",
+  "limits": "Development integration correction only; no vendor/fresh sonic/perceptual/hardwareCPU claim. No Waves/device/Git/production edits/subagents/audio files.",
+  "max_jobs": 2,
+  "free_guard_bytes": 4294967296,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "3c2360f54dc47a20ed39f2b3a7bda533af3857a2bd8c8c3af53c2d22cf953b6b"
+  }
+}

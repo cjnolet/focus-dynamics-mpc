@@ -1,0 +1,27 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -123,7 +123,7 @@
+             for(std::size_t b=0;b<bands;++b) {
+                 const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
+                 const double old=energy[b];
+-                energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
++                energy[b]=updateDetectorEnvelope(old,instantaneous,attackCoeff[b],releaseCoeff[b]);
+                 const double t=double(curveAmplitude[b])/thresholdDrive;
+                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                 const double soft=t/(t+energy[b]);
+@@ -159,6 +159,15 @@
+     const std::array<double,bands>& detectorEnvelopes() const noexcept {return energy;}
+     const std::array<float,bands>& currentBandGains() const noexcept {return bandGain;}
+ private:
++    static double updateDetectorEnvelope(double old,double instantaneous,float attack,float release) noexcept {
++        if(instantaneous>old || instantaneous==0.)
++            return old+(instantaneous-old)*double(instantaneous>old?attack:release);
++        if(instantaneous==old)return old;
++        const double r=double(release);
++        const double r2=2.*r-r*r;
++        const double oldPower=old*old;
++        return std::sqrt(std::max(0.,oldPower+r2*(instantaneous*instantaneous-oldPower)));
++    }
+     static constexpr float detectorScale=1.00953175f;
+     static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
+     float amplitudeFromDb(float db) const noexcept {

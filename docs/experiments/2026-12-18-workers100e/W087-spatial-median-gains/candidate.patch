@@ -1,0 +1,35 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -133,16 +133,17 @@
+                     oldGain+0.0625*(reciprocalGain-oldGain);
+                 bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+             }
++            const auto effectiveBandGain=spatialMedianGains(bandGain);
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+             double wet[2]={input[0],input[1]};
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+-                const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
++                const float ratio=sixthRoot(effectiveBandGain[r]/effectiveBandGain[edge]);
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }
+-            wet[0]*=bandGain.back();wet[1]*=bandGain.back();
++            wet[0]*=effectiveBandGain.back();wet[1]*=effectiveBandGain.back();
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+             gain+=(gainTarget-gain)*controlSmoothing;
+@@ -159,6 +160,12 @@
+     const std::array<double,bands>& detectorEnvelopes() const noexcept {return energy;}
+     const std::array<float,bands>& currentBandGains() const noexcept {return bandGain;}
+ private:
++    static std::array<float,bands> spatialMedianGains(const std::array<float,bands>& raw) noexcept {
++        auto effective=raw;
++        for(std::size_t b=1;b+1<bands;++b)
++            effective[b]=std::max(std::min(raw[b-1],raw[b]),std::min(std::max(raw[b-1],raw[b]),raw[b+1]));
++        return effective;
++    }
+     static constexpr float detectorScale=1.00953175f;
+     static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
+     float amplitudeFromDb(float db) const noexcept {

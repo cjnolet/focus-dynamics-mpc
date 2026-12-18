@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "worker": "W060",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T16:44:19.553112+00:00",
+  "scientific_outputs_before_freeze": false,
+  "hypothesis": "A true parallel Mix shares the exact same wet path independent of Mix: y63=x+b(t)*(y100-x), with identical Auto/-18 controls, source, reset and raw sample clock.",
+  "novelty": "Direct cross-capture Mix63 vs Mix100 with same AG and exact grid Output -18. Neither AG makeup formula nor off-grid Manual Output enters this relation; W038/W050/W055/W059 original gates and verdicts remain unchanged.",
+  "state": "b reset1; before every sample b+=(.63-b)*(1-exp(-1/(fs*.020))). Actual inverse control becomes float32 63 exactly; fullwet b=1 throughout. No staging, priming, extra reset, delay, FIFO or audio-derived parameter.",
+  "relation": "Predict raw double p=x+b*(y100-x); residual p-y63; no clipping of the prediction, no division by audio, no gain/time/phase/alignment fitting.",
+  "budget": {
+    "u": "u32=2^-24,u64=2^-53; e100=16*u32*(abs(y100)+abs(x)); e63=16*u32*(abs(y63)+abs(x)+abs(b)*(abs(y100)+abs(x)))",
+    "blend": "W050 geometric bound reimplemented: alpha=1-exp(-1/(fs*.020)); alphaF=f32(alpha); targetF=f32(.63); q=max(1-alpha,1-alphaF); A=4*u32*max(1,abs(target))+abs(alphaF-alpha)*abs(1-target)+alphaF*abs(targetF-target); db=A*(1-q^(n+1))/(1-q).",
+    "total": "e63+abs(b)*e100+db*(abs(y100-x)+e100)+128*u64*(abs(p)+abs(x)+abs(y100)+1e-30). MID/SIDE budget=(budgetL+budgetR)/2 by triangle inequality.",
+    "derivation": "Each terminal route allows16float32 unit-roundoffs scaled by all additive terms, including cancellation against x. Error of fullwet output propagates through b; independent blend-state deviation multiplies wet-minus-dry, including fullwet error. This is deliberately more permissive than double-state core. No error threshold is selected from reference outputs."
+  },
+  "guards": {
+    "metadata": "All four exact generated input hashes and all non-Mix nominal/normalized/inverse controls match before reading output samples. Root capture attestations and API0 retained.",
+    "engineering": "Current8 core streams all finite/API0 and all108 records within budget, four nonlinear-shared-wet positive mocks within budget, fixed active-only Mix-dependent one-pole profile negative detected both knees/rates; direct binary32 blend verification at48/96k targets.63/1 for4seconds and independent numerical audit.",
+    "prefix": "Allfour side_prefix stereo positive-excess RMS<=1e-7 AND peak<=1e-6. This is a newly frozen numerical-class guard; old W055/W038 prefix limits/results are not altered.",
+    "headroom": "Every frame of both actual outputs and raw prediction has abs<.9; allframes/clippingcounts retained regardless.",
+    "rejection": "Each knee must have active_all stereo RMS(max(abs(residual)-budget,0))>1e-6 AND >=1percent active frames above budget at BOTH48/96k. Bothknees required for main rejection verdict.",
+    "not_rejected": "All108 full/named stereo/MID/SIDE records have zero above-budget frames after guards. Otherwise partial/unresolved, never force architecture identification."
+  },
+  "order": [
+    "hard-r048000",
+    "soft-r048000",
+    "hard-r096000",
+    "soft-r096000"
+  ],
+  "coverage": "4pairs x9originalwindows x3quantities=108 scalar records for each reference/core/mock panel; full4seconds192k/384kframes perstream retained.",
+  "tests": "Verify actual W050 blend proof only for needed48/96k,.63/1 programs4sec; re-use prior independent36-program proof as contextual evidence. Closed-form state/fsum scalar audit of full/prefix/active stereo/MID/SIDE only; no census or historical replay.",
+  "permits": {
+    "reference_calls": 0,
+    "audio_files_saved": 0,
+    "production_edits": 0,
+    "git_mutations": 0,
+    "device_actions": 0,
+    "subagents": 0
+  },
+  "limits": [
+    "Necessary shared-wet20msparallel relation on seen cached4secondsource, not unique architecture.",
+    "Mix-dependent upstream profile/filter gain, detector path, nonlinear stages or another dry/wet law remain alternatives.",
+    "A robust failure may motivate one later separately frozen structural filter-gainMix candidate; no such candidate or acceptance in W060.",
+    "No full248/fresh/native387/ARM/state/UI/hardwareCPU/listening/audibleidentity claim. API0 differs from causalfilter/envelopephase."
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "8ec343dfcabad30021939be89a54740a99023b93b2adffafa24045e269ac10a0"
+  }
+}

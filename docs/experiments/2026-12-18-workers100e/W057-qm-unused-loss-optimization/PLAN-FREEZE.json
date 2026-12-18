@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "worker": "W057",
+  "created_utc": "2026-12-18T16:31:48.864333+00:00",
+  "before_any_candidate_outputs": true,
+  "new_model_count": 0,
+  "baseline_header_sha256": "b251bfd60661a45092b06a14e023cc822e6fa1cc53b8f983bf8d5d45b1abbc33",
+  "candidate_header_sha256": "09c1ac073dc414636a7048c2504f7dbc743ae92281af552cd4ff1dbac774f149",
+  "hypothesis": "Delete only unobserved per-node virtualClipLoss arithmetic/state; retain exact audio, selected Output, guards, bankGain/bankPower and analytics/moments; reduce local process CPU.",
+  "source_change": "Four literal replacements in SOURCE-USE-PROOF.json, no other production change.",
+  "order": [
+    "compile and seal libraries before first render",
+    "normal+ASanUBSan engineering",
+    "all72 W046 click programs and96 selected-output past streams +16 endpoint streams exact except removed debug loss field",
+    "W052 new32 endpoints then native32 exact saved scalar rows",
+    "paired actual387 native75 sourceW046/candidate plus saved W052 diagnostic",
+    "248unusedbutton exactE056 hashes",
+    "bounded sameprocess CPUbenchmark"
+  ],
+  "hard_gates": "No waiver: all audio hashes/channel values, all Output commands and retained bank/guard/statistics exactly equal exactW046 baseline; normal and ASanUBSan finite/reset/partition/allocation/API0 guards pass. Only omitted debug clip_loss may differ by design. All existing functional/future limitations retained.",
+  "native75": "Same clangO3 compiler/library flags for both exactW046 and candidate modules; every saved row/audio hash/command/guard must match paired baseline. Original W052 SDK-generated module saved rows also compared separately and differences reported, never silently substituted.",
+  "benchmark": {
+    "trials": 9,
+    "warmup_trials": 2,
+    "frames_per_trial": 96000,
+    "rate": 48000,
+    "block": 128,
+    "programs": [
+      "neutral threshold0 autooff output0 mix100",
+      "active threshold-30 autoon output18 mix35",
+      "limiting threshold-12 autoon output24 mix81"
+    ],
+    "order": "rotate E056,W046,candidate order by trial modulo3, same process, fresh prepare outside timing, fixed128 procedural input scratch; include memcpy/identicalCAPIcalls, no allocation inside process",
+    "target": "candidate median process ns/frame lower than W046 on active and limiting; report all9 values, median/range and ratios versusE056; localMac only, no hardwareCPU claim"
+  },
+  "all_data_seen_development": true,
+  "no_Waves_Git_production_device_subagents": true,
+  "no_audio_files": true,
+  "max_jobs": 2,
+  "free_guard_bytes": 4294967296,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "c80ee67f1230de71888f293758a5b2d09cad1fcdc626dd5e5b9a252057642778"
+  }
+}

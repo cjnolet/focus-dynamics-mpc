@@ -1,0 +1,116 @@
+{
+  "complete": true,
+  "worker": "W056",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T16:28:33.210549+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "A spectrally selective notch of twice-band-center rectifier ripple before the unchanged asymmetric envelope may reduce fast/deep error without broadband attenuation timing smoothing. W037/W044 motivate testing, not a uniform excess-ripple or vendor-architecture claim.",
+  "equations": {
+    "input": "x=abs(originalAnalysis(mid))*original float detectorScale",
+    "frequency": "f_alias=abs(remainder(2*double(stored float physical band center),sr)); omega=2*pi*f_alias/sr",
+    "bandwidth": "B=max(0,min(original upper crossover or sr/2,0.499*sr)-original lower crossover or 0); original analysis bandwidth clipped to its safe upper edge",
+    "poles": "r=exp(-pi*B/sr); a1=-2*r*cos(omega); a2=r*r",
+    "zeros_and_DC": "D=4*sin(omega/2)^2; K=((1-r)^2+r*D)/D; b0=b2=K; b1=-2*K*cos(omega). H(1)=1 before clamping.",
+    "update": "transposed DFII: y=b0*x+s1; s1=b1*x-a1*y+s2; s2=b2*x-a2*y; detector=max(0,y). Internal history uses unclamped y.",
+    "edge_handling": "B<=0 or f_alias<=sr*1e-9: exact passthrough, zero state. Includes disabled above-safe analysis bands and aliased DC. Nyquist notch is allowed as repeated real zeros/poles.",
+    "reset": "All notch s1=s2=0; coefficients persist, all original core resets unchanged",
+    "envelope": "Original E += (detector-E)*(detector>E?attack:release), table/float/interpolation and every gain-law use unchanged",
+    "fitted_parameters": 0,
+    "alternatives": 0,
+    "candidate_count": 1
+  },
+  "scope": "Only detector forcing is filtered. All other seven DSP headers and core transport byte-identical, no audio FIFO/staging/latency/control/path changes. No prior smoothing candidate is included.",
+  "out": "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/science",
+  "library": "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/libcandidate.dylib",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01
+  },
+  "diagnostic_full248": false,
+  "gates": {
+    "target": "fast3 mean full ABS and RR >=1pct lower; peak nonincrease+1e-8",
+    "strict": "Retain every baseline RR AND peak<=1e-4 record",
+    "material": "Every record RR/peak delta<=max(.001,.05*baseline)+1e-10RR/1e-8peak",
+    "clipping": "No per-case increase absY>=.989999 and absRef<.9; retain .99",
+    "means": "Panel and every complete nested mean ABS/RR/peak nonincrease1e-10/1e-10/1e-8"
+  },
+  "engineering": "Before science: six rates 8/44.1/48/88.2/96/192k; notch DC/ripple complex response tolerance2e-9; stable poles/finite coefficients; independent DF1 vs productionDF2 on257 nonnegative forcing samples perband tol2e-11*(1+peak); nonnegative finite detector/core/gain, used clamp; reset exact; one block1/37/128 comparison and reset replay perrate for1536 procedural frames; neutral exact impulse and active onset17/API0. Edge synthetic B0/aliasDC pass-through. No dense audio retained.",
+  "conditional_extension": "Full248 only if every initial21 regression gate and fast3 target passes. Root owns fresh/native387/ARM/state/UI/CPU/acceptance. Stop after failed panel; no fallback or retune.",
+  "processing": "Fresh core/raw128 original control bounds/windows, one case in memory/discard. No alignment/fitted gain/time/phase/resampling/extra reset/preroll/clipped omission.",
+  "permissions": {
+    "reference_calls": 0,
+    "Git_mutations": 0,
+    "production_edits": 0,
+    "device_actions": 0,
+    "audio_files_created": 0
+  },
+  "builds": [
+    {
+      "name": "library",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W056-rectifier-notch/candidate/include",
+        "-dynamiclib",
+        "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/candidate/tools/core_stream.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/libcandidate.dylib"
+      ]
+    },
+    {
+      "name": "minimal",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W056-rectifier-notch/candidate/include",
+        "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/minimal.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/minimal"
+      ]
+    }
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "5cb7172486fe8f9ca40caed57a2fd7c5cae94dc6b943c9a9e70a4816a34d2c3e"
+  }
+}

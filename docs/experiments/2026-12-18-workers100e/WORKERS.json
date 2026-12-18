@@ -1,0 +1,1011 @@
+{
+  "complete": true,
+  "completed_distinct_workers": 100,
+  "max_concurrent_workers": 3,
+  "source_baseline": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "main_at_review": "a880d13acb4c4ba8e0e84c0f1865585950a0fbed",
+  "runtime_changes_in_this_archive": 0,
+  "sonic_identity": false,
+  "workers": [
+    {
+      "worker": "W001",
+      "lane": "W001-heavy-forensics",
+      "report": "../2026-12-18-workers-checkpoint/W001-heavy-forensics/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "411eae646d9baa98d3cc9e561aa24ae03ad324c3637c392833354c4168ad48b7",
+      "result_sha256": "a81d72321f7d4d5006648cb77dc6aaba0adff91852702f40d83902fbb1d440e9"
+    },
+    {
+      "worker": "W002",
+      "lane": "W002-bypass-identify",
+      "report": "../2026-12-18-workers-checkpoint/W002-bypass-identify/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "36b227b84df8920b475002abe9e9f27206fccca70c943fa602e7c1dc28038c01",
+      "result_sha256": "a60e67af9bf76c826d17bf9d3144796038592d133374ba6d983de9b5cac3cc96"
+    },
+    {
+      "worker": "W003",
+      "lane": "W003-fast-dynamics",
+      "report": "../2026-12-18-workers-checkpoint/W003-fast-dynamics/REPORT.md",
+      "original_study_verdict": "SUPPORTED_FIXED_DIAGNOSTIC",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "52eb031f2fcf7e1162ca3de6946821cd36f9aa6fcf203129917ed0aad704bd45",
+      "result_sha256": "5d979663d1a81427c164ffdb6463395748c0fe1e4fff88dea10c135c96d4e2ca"
+    },
+    {
+      "worker": "W004",
+      "lane": "W004-state-transport",
+      "report": "../2026-12-18-workers-checkpoint/W004-state-transport/REPORT.md",
+      "original_study_verdict": "REJECT_FIXED_TRANSPORT",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "124b9bd87e8a95c34e84e99759fbccf9460f3a3b994f94c9ef12b5a55aebd08c",
+      "result_sha256": "a357634c2fef0df4861bb0842ac32845f8abbcdf0b758b3ac6651b93b2503467"
+    },
+    {
+      "worker": "W005",
+      "lane": "W005-quickmatch-quadratic",
+      "report": "../2026-12-18-workers-checkpoint/W005-quickmatch-quadratic/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_FUNCTIONAL_GATES",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "8af29aa7f2b6db9f0e8d83dc7e78b010dc94355194162fd4c85eb038c4676f69",
+      "result_sha256": "fd763d6d323a802c9bb431a2842c32aa19329f60e665c29a2497c8f278b09763"
+    },
+    {
+      "worker": "W006",
+      "lane": "W006-floor-calibration",
+      "report": "../2026-12-18-workers-checkpoint/W006-floor-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_NO_USEFUL_RESERVED_IMPROVEMENT",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "613865351d291c1f28c253831e86911298a88c4a63c8ff0ebb3eddfe5f330e8d",
+      "result_sha256": "ca0b68efd129a18f1d3a45190b0845647ad8fb65347698d9d459f75d444cc8c5"
+    },
+    {
+      "worker": "W007",
+      "lane": "W007-bypass-model",
+      "report": "../2026-12-18-workers-checkpoint/W007-bypass-model/REPORT.md",
+      "original_study_verdict": "REJECT_TRAINING_MATERIAL_REGRESSIONS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "1a1d5a8607820723182f10a676712a0f5ddb338e2c47e8bb689cc2c7b8dc1b22",
+      "result_sha256": "8e666531733849d10e0e51e2d1e8058f2c32285ea389994a8470310f519eda47"
+    },
+    {
+      "worker": "W008",
+      "lane": "W008-quickmatch-signbit",
+      "report": "../2026-12-18-workers-checkpoint/W008-quickmatch-signbit/REPORT.md",
+      "original_study_verdict": "DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_FRESH_IDX_BUTTON_NATIVE_REVIEW",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "961939c0206a5b7a2183069254b606171a444b7ab8b474eeb221f90c78a5319f",
+      "result_sha256": "352dde5bf2b7475839caa709175c7d47729a2f0ca4557f2235998fc9ddbfb206"
+    },
+    {
+      "worker": "W009",
+      "lane": "W009-edge-direction",
+      "report": "../2026-12-18-workers-checkpoint/W009-edge-direction/REPORT.md",
+      "original_study_verdict": "NOT_SUPPORTED_BY_REGISTERED_GATE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "73921e77674d38d09e32921aa64cd3c724b8fee58a3b7e7a3a2e9a7cf4695dcb",
+      "result_sha256": "b7b93dbd8305c95723e4f2fe503a0eb66d94ba59044fee02febba619b0eee03a"
+    },
+    {
+      "worker": "W010",
+      "lane": "W010-bypass-gain-clock",
+      "report": "../2026-12-18-workers-checkpoint/W010-bypass-gain-clock/REPORT.md",
+      "original_study_verdict": "REJECT_CURRENTMAIN_MATERIAL_AND_CLIPPING_REGRESSION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "3ff0d985b22f3d1315bb22e704d9738d1ec2d299f8dabfcc9d84ca06e2935b8a",
+      "result_sha256": "9fa71c1105fdd10c8404f43a5f2f5c0f939e537cea946e066dfca8dbdefb17b1"
+    },
+    {
+      "worker": "W011",
+      "lane": "W011-early-late-discriminator",
+      "report": "../2026-12-18-workers-checkpoint/W011-early-late-discriminator/REPORT.md",
+      "original_study_verdict": "PRIMARY_EARLY_DOMINANCE_NOT_SUPPORTED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "37504443b95fdda6f56e94ce534d25f26d418e188ad0eaa1ea31ca8f8f64a05f",
+      "result_sha256": "8858392371f01aaba0fa9dd97bdd12f3026bcae501da1bc9919e361c4ba5b422"
+    },
+    {
+      "worker": "W012",
+      "lane": "W012-quickmatch-native",
+      "report": "../2026-12-18-workers-checkpoint/W012-quickmatch-native/REPORT.md",
+      "original_study_verdict": "WORKFLOW_OR_ENGINEERING_GATE_FAILURE",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "9aa4cde803efb363653bd8917438a53f07f5f7cc1e19c11368a3b8dc52eab4d0",
+      "result_sha256": "ce1ca7d6df010ee60dc2fc210135a9175897f41970aaddda5e950f79ea4efa40"
+    },
+    {
+      "worker": "W013",
+      "lane": "W013-bypass-wet-target-latch",
+      "report": "../2026-12-18-workers-checkpoint/W013-bypass-wet-target-latch/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "f528c841a162e57970458861206b66e9eaad6d6f82c0cf351ac4097c5b770dc3",
+      "result_sha256": "49c585d6ef78da3fc80a6cc68c34538a2c8b9a1d70dc6c2bd30667b6a7155a36"
+    },
+    {
+      "worker": "W014",
+      "lane": "W014-bypass-nested-ceiling",
+      "report": "../2026-12-18-workers-checkpoint/W014-bypass-nested-ceiling/REPORT.md",
+      "original_study_verdict": "REJECT_FIXED_NESTED_CEILING_CANDIDATE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "5b0999797e156a49ccbf55d59322be029d2d1efd4c81515a4990ef0b1909cfce",
+      "result_sha256": "52d8a734ecdda1e81ece26a06a9a642bf35b6e54a44e78bfae9c4e8996b03d22"
+    },
+    {
+      "worker": "W015",
+      "lane": "W015-attack-scale-calibration",
+      "report": "../2026-12-18-workers-checkpoint/W015-attack-scale-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_GLOBAL_ATTACK_SCALE_CALIBRATION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "a77115c9e86bff760d79edb1f58571d6cc24e8148a69bc9e8842768c81936524",
+      "result_sha256": "5888316d8bc96baa50f55c52d03a61748dd3d068c81768fdded358ee2e8b8c02"
+    },
+    {
+      "worker": "W016",
+      "lane": "W016-bypass-output-only-latch",
+      "report": "../2026-12-18-workers-checkpoint/W016-bypass-output-only-latch/REPORT.md",
+      "original_study_verdict": "REJECT_CLIPPING_REGRESSION_AND_ROOT_MECHANISM_CONTRADICTION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "97b3fd740004faf623cc12dfc9feef2f0df0a3b88c0bc0ed30ace05ffbafdf84",
+      "result_sha256": "f90ac10d04309254d52be0b2819275231dae18a767669abb5085c29de24984bf"
+    },
+    {
+      "worker": "W017",
+      "lane": "W017-qm-notification-snapshot",
+      "report": "../2026-12-18-workers-checkpoint/W017-qm-notification-snapshot/REPORT.md",
+      "original_study_verdict": "DEVELOPMENT_WORKFLOW_ENGINEERING_QUALIFIER_REQUIRES_ROOT_REVIEW",
+      "root_disposition": "Blocked by deterministic stale-host ownership failures in W020.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "4be768b307efd3ef706f07dd2e17a390c33c8260ae9d66450253f74eeb1aa3e9",
+      "result_sha256": "2ec687abba97a79ae5c039d2db900580771f7534e46f7243685e3c840177039e"
+    },
+    {
+      "worker": "W018",
+      "lane": "W018-bypass-detector-history",
+      "report": "../2026-12-18-workers-checkpoint/W018-bypass-detector-history/REPORT.md",
+      "original_study_verdict": "SCIENTIFIC_REJECTION_OF_REFERENCE_HISTORY_INVARIANCE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e717a973ae2737f037c5de3a48cfad49eb52c122b98a494256cf30c0c236fd37",
+      "result_sha256": "4129418a2ad533005d12b6cbb9ddd416bd5c7146b79ccb00d1c19faded14a48f"
+    },
+    {
+      "worker": "W019",
+      "lane": "W019-bypass-detector-pause",
+      "report": "../2026-12-18-workers-checkpoint/W019-bypass-detector-pause/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e2a69af348042b7221bba548faa127087fae57ed32ec3f9affb39019c0fcab6d",
+      "result_sha256": "4c80dafd402f21a1ee1e125adb79af94590ede745454a3e889b2c1b0f91b7428"
+    },
+    {
+      "worker": "W020",
+      "lane": "W020-quickmatch-independent-acceptance",
+      "report": "../2026-12-18-workers-checkpoint/W020-quickmatch-independent-acceptance/REPORT.md",
+      "original_study_verdict": "REJECT_COMBINED_CANDIDATE_HOST_STATE_OWNERSHIP_BLOCKER",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "0a57cccdaa5c01cae824945d1c10cd9d1532fd2d07e7c865409e79919e31231b",
+      "result_sha256": "62a00186665ff9b37d09e0308d150ab686f5a11f906e8d3ab6f9107deac5d4de"
+    },
+    {
+      "worker": "W021",
+      "lane": "W021-bypass-pause-latch-interaction",
+      "report": "../2026-12-18-workers-checkpoint/W021-bypass-pause-latch-interaction/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "3a6645614bd8cf15d5289461d2379554c37822e6b56f7d80bb8091e5c85a6d6a",
+      "result_sha256": "fa108680206d12cbd6adf96ca55c21d9b09c11145356fcfab363838313c93133"
+    },
+    {
+      "worker": "W022",
+      "lane": "W022-wet-state-homotopy",
+      "report": "../2026-12-18-workers-checkpoint/W022-wet-state-homotopy/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "d7ae5afea67c27be1b589bde52bd7d01041c3432215c35ce2f36b3adcab8f54f",
+      "result_sha256": "6444d9ae60de5be26e91d34db4bb4194eaaa226ce43394935e026a5d5e600533"
+    },
+    {
+      "worker": "W023",
+      "lane": "W023-quickmatch-limiting-witness",
+      "report": "../2026-12-18-workers-checkpoint/W023-quickmatch-limiting-witness/REPORT.md",
+      "original_study_verdict": "REJECT_STRONG_CLIPPING_FUNCTIONAL_HYPOTHESIS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "7ff47ecfc5e6faec9d3bcfefd4ae6017413413d745af4d7710888a92b5084771",
+      "result_sha256": "93e111728974da335fa6d20b9a72c0b7b0f964f95b57359baf99c19825c5d530"
+    },
+    {
+      "worker": "W024",
+      "lane": "W024-qm-latest-notifications",
+      "report": "../2026-12-18-workers-checkpoint/W024-qm-latest-notifications/REPORT.md",
+      "original_study_verdict": "DEVELOPMENT_WRAPPER_ONLY_ELIGIBLE_PENDING_INDEPENDENT_ROOT_REVIEW",
+      "root_disposition": "Wrapper-only notification correction merged separately in PR10.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "6503ee016291a8fb8cd5837045c99e53344ede69b990fdbde530ed8ef302696d",
+      "result_sha256": "35592b1fe5fe0728c2e48f9f12c3966c42104c9c41f33dc292dd1a1d939b480d"
+    },
+    {
+      "worker": "W025",
+      "lane": "W025-common-envelope-time-scale",
+      "report": "../2026-12-18-workers-checkpoint/W025-common-envelope-time-scale/REPORT.md",
+      "original_study_verdict": "REJECT_COMMON_ENVELOPE_TIME_SCALE_CALIBRATION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "9d9d36c2dec3003bbfe1e538bcca518e0f7cd7977fd90347e01ec7bd29b7143a",
+      "result_sha256": "c63f326790b832709403afdfebbb2ae1475173dbfa24c156a2f089dce6099940"
+    },
+    {
+      "worker": "W026",
+      "lane": "W026-qm-clipped-counterfactual-bank",
+      "report": "../2026-12-18-workers-checkpoint/W026-qm-clipped-counterfactual-bank/REPORT.md",
+      "original_study_verdict": "REJECT_FIXED_COUNTERFACTUAL_BANK",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "f7ee040beb4b34a3908c6070e4d8110320c2db79200229dd3e314aad4800fd85",
+      "result_sha256": "cb4f1396de5a29bd1be4df01edd2311f74d6c218606108cabcc9dac804ff66a1"
+    },
+    {
+      "worker": "W027",
+      "lane": "W027-bell-temperature-calibration",
+      "report": "../2026-12-18-workers-checkpoint/W027-bell-temperature-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_BELL_TEMPERATURE_CALIBRATION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "18be6894ab965bd1cce57902647f4eaba5f340d9dd06438d37b5a8650b200192",
+      "result_sha256": "0daaa47ba3f7e19c2dae9767eb65d861304fe7e1eaf3b40a2e4586615a04334c"
+    },
+    {
+      "worker": "W028",
+      "lane": "W028-qm-bank-error-decomposition",
+      "report": "../2026-12-18-workers-checkpoint/W028-qm-bank-error-decomposition/REPORT.md",
+      "original_study_verdict": "PAST_BANK_INTERPOLATION_ADEQUATE_ON_FIXED24_FUTURE_ERRORS_REMAIN",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "a6a5ee28955d13614750db19369647645a665da35f9d3723e01283ec173cded3",
+      "result_sha256": "0ec1346afaf48f428262c549d229fb5cf1e7fc6d884a27b054f9d0e45cc5bc8d"
+    },
+    {
+      "worker": "W029",
+      "lane": "W029-qm-wrapper-independent-regression",
+      "report": "../2026-12-18-workers-checkpoint/W029-qm-wrapper-independent-regression/REPORT.md",
+      "original_study_verdict": "INDEPENDENT_WRAPPER_ONLY_ACCEPTANCE_RECOMMENDED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "880e709171b74baf823aebabb59bb50b06f7fd88af0ee6dcdd41978808dafdca",
+      "result_sha256": "8a1905ce2494b73b585f8de452e3fdb91411a14a0f8df18bc6b57c33b6458e78"
+    },
+    {
+      "worker": "W030",
+      "lane": "W030-low-frequency-time-exponent",
+      "report": "../2026-12-18-workers-checkpoint/W030-low-frequency-time-exponent/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "f9bf009aadf8595286840cdb9ca8a0f4441d150323c4446b231f83a81d9b079f",
+      "result_sha256": "632729d6ddc4b208847f387d6a75b6f6af6b84129469a767d588e757128e3838"
+    },
+    {
+      "worker": "W031",
+      "lane": "W031-qm-dense-bank-boundary",
+      "report": "../2026-12-18-workers-checkpoint/W031-qm-dense-bank-boundary/REPORT.md",
+      "original_study_verdict": "RECENT_OBJECTIVE_DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_REVIEW",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "83e7f53a2552e245c2bce68dfbad0519da6709d2c119952f2b07b6e9360c2bb9",
+      "result_sha256": "b2db37bf3143a3a3daced3149612e5d3873c0949fa8bbcea278e89afc694563b"
+    },
+    {
+      "worker": "W032",
+      "lane": "W032-detector-scale-calibration",
+      "report": "../2026-12-18-workers-checkpoint/W032-detector-scale-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "b034f1e9da49c6f0dfc9295351d98c36020fce0890c359a75ae727aff896fc7a",
+      "result_sha256": "2fb18b1ba39e474a1b7beaf802af0d8aa2243ab6f8dc79ed4b3457f39af1040a"
+    },
+    {
+      "worker": "W033",
+      "lane": "W033-capped-low-frequency-time",
+      "report": "../2026-12-18-workers-checkpoint/W033-capped-low-frequency-time/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "56e4d393d938deaf4bb6dca62cd5b88fa48e853022fcf263da4b327b7baed3ab",
+      "result_sha256": "619bf8af4539b33110c55ae41b06f826035240f5f4b93a5084a86cd1dbe1c7b0"
+    },
+    {
+      "worker": "W034",
+      "lane": "W034-envelope-frequency-pivot",
+      "report": "../2026-12-18-workers-checkpoint/W034-envelope-frequency-pivot/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "4a788243159803cf631f56791ad8c4560a3f82f99c1b81f1c58b6598e6bc42a2",
+      "result_sha256": "a1f4cfd36e8401949fe827190c3cc2556e9e42915ae359ef50a4c8616000195e"
+    },
+    {
+      "worker": "W035",
+      "lane": "W035-compression-exponent-calibration",
+      "report": "../2026-12-18-workers-checkpoint/W035-compression-exponent-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "dff27aadb311ab31a275508427248eec6c9404460b16fe3255f4b3d71f97ec37",
+      "result_sha256": "c96004ef74d490e683cf45fd2138e499bc8360f8e8d987b1b7ed5c104c1d1d26"
+    },
+    {
+      "worker": "W036",
+      "lane": "W036-qm-recent-native-acceptance",
+      "report": "../2026-12-18-workers-checkpoint/W036-qm-recent-native-acceptance/REPORT.md",
+      "original_study_verdict": "RECOMMEND_SCOPED_RECENT_AB_ACCEPTANCE",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "ad9e5fb0062d239f28bffb8c3b97959fad3b8f4d39c4466ccf6ecdc306bcd996",
+      "result_sha256": "396c603ebd3039d9862ed5e5238e67bcfd0049ab879c7d6827c055b1742f2879"
+    },
+    {
+      "worker": "W037",
+      "lane": "W037-steady-side-spectrum",
+      "report": "../2026-12-18-workers-checkpoint/W037-steady-side-spectrum/REPORT.md",
+      "original_study_verdict": "ANGULAR_DOMINANCE_NOT_SUPPORTED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "6c21079aed0608e0ce65faaa6d8efbabec5d3e1c127a40f6ac452b0a392ee446",
+      "result_sha256": "70129cf5ddb37b6bb2e39aaea78bfb036b4f20c4d8fd8ef00a6a22fece35a2ba"
+    },
+    {
+      "worker": "W038",
+      "lane": "W038-autogain-scalar-mechanism",
+      "report": "../2026-12-18-workers-checkpoint/W038-autogain-scalar-mechanism/REPORT.md",
+      "original_study_verdict": "PREPARATION_PASS_NEW_REFERENCE_HYPOTHESIS_NOT_EVALUATED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "37fe529261526a5aa7ba305832160633b029d8edd268c292b5ac7b28f5b73624",
+      "result_sha256": "7ebab83d413e08d3ef965ef22a2c083266ef1461440006432dcabf9efbf621e1"
+    },
+    {
+      "worker": "W039",
+      "lane": "W039-qm-recent-public-regression",
+      "report": "../2026-12-18-workers-checkpoint/W039-qm-recent-public-regression/REPORT.md",
+      "original_study_verdict": "RECOMMEND_PUBLIC_REGRESSION_AND_EXACT_W031_SCOPED_RECENT_AB_PATCH",
+      "root_disposition": "Early qualification limited by later clipping/history failures; do not promote the old patch.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "d1545eae8072255beb6b6c6275358d0fa20780e9836023ac693624913155d9ed",
+      "result_sha256": "1a90f34d9b94d6cbe6c58da0235760b34dfd18b99b4ab2a405900bda25186a41"
+    },
+    {
+      "worker": "W040",
+      "lane": "W040-interior-rms-observable",
+      "report": "../2026-12-18-workers-checkpoint/W040-interior-rms-observable/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "bf58e056048853bc2edd3ca1bd3d7c460539ada4d02e3b3db9e6d8bb84714b80",
+      "result_sha256": "be6bc9deaabb0438606e1d3322ee5a5f99189d93d207d1fc2df9444d2dddc51d"
+    },
+    {
+      "worker": "W041",
+      "lane": "W041-constrained-low-release-pair",
+      "report": "../2026-12-18-workers-checkpoint/W041-constrained-low-release-pair/REPORT.md",
+      "original_study_verdict": "NO_USEFUL_IMPROVEMENT_BASELINE_WINNER",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "26da6677211891656d6ace8993747ad1cd357772e463c8dbec839479c5012e63",
+      "result_sha256": "51675ecb82b8fb708b0577da093e01f862b99bebe8293a4e2a3a197027be9fdd"
+    },
+    {
+      "worker": "W042",
+      "lane": "W042-qm-control-history-limits",
+      "report": "../2026-12-18-workers-checkpoint/W042-qm-control-history-limits/REPORT.md",
+      "original_study_verdict": "CONTROL_HISTORY_SCOPE_LIMIT_FOUND",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "7ef278940725452cb63fa1f966574b63db154bb68e5ab3b4d75933927ef2134c",
+      "result_sha256": "5eeac546b946e42a912da921a984d36935d50d87c9ed03a58ee310ff548efda3"
+    },
+    {
+      "worker": "W043",
+      "lane": "W043-band-gain-ripple-smoothing",
+      "report": "../2026-12-18-workers-checkpoint/W043-band-gain-ripple-smoothing/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "85163f9b817c339ae2bd7c997c0313c16527effc0c584e4808adf696580f2b63",
+      "result_sha256": "b4840b43d4e34c92ca5dba008c07b052249aa8e955c0908dfff64ee50c5c885c"
+    },
+    {
+      "worker": "W044",
+      "lane": "W044-modulation-error-direction",
+      "report": "../2026-12-18-workers-checkpoint/W044-modulation-error-direction/REPORT.md",
+      "original_study_verdict": "EXCESS_RADIAL_MODULATION_NOT_SUPPORTED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "94daa8b4683a1118acd945de1ff45654d1bd8130df4685a2fa7d4821da897886",
+      "result_sha256": "6dedda649231e6d44127965d204d1f96a81ec7a9eb97a4929320c80a1320c631"
+    },
+    {
+      "worker": "W045",
+      "lane": "W045-detector-envelope-ripple-filter",
+      "report": "../2026-12-18-workers-checkpoint/W045-detector-envelope-ripple-filter/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "30733c9fb59b6ab054ceb15509d848a9201fc905694a308f6f9dd2a652c284f5",
+      "result_sha256": "f74b5e7f5221908b4a1429a1310fb811961c2de755a2668ecf2556277294eb9b"
+    },
+    {
+      "worker": "W046",
+      "lane": "W046-qm-always-bank-history",
+      "report": "../2026-12-18-workers-checkpoint/W046-qm-always-bank-history/REPORT.md",
+      "original_study_verdict": "REJECT_ALWAYS_BANK_HISTORY",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "964d7018de1bc6af571d9eadbe10b1e91f1793e2f9fc1dc87364f2e7c632c0af",
+      "result_sha256": "e33fdf023c4b35bc8b9bf5d3277fa6d4f9a53b45443409704f4b7aaa46dd72e7"
+    },
+    {
+      "worker": "W047",
+      "lane": "W047-constrained-ripple-filter-strength",
+      "report": "../2026-12-18-workers-checkpoint/W047-constrained-ripple-filter-strength/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "24fd63bd82736e343fe6ea473a7fab4ab71870244c168e73fa62ed3fc2308222",
+      "result_sha256": "bcf7a059048ef0a5b3ad06df0c5cf269cd7661cfe2b3e0323eaf5664d9138fe3"
+    },
+    {
+      "worker": "W048",
+      "lane": "W048-log-gain-ripple-smoothing",
+      "report": "../2026-12-18-workers-checkpoint/W048-log-gain-ripple-smoothing/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e52d7e86fe683f00729c910bddc91c14f9a67a3fe4d9e749dff14b7b7d042717",
+      "result_sha256": "a27b122063ac1fbeb0bb30e0c89a62ba2a81b9631aea702b3a7a25fc6c09a501"
+    },
+    {
+      "worker": "W049",
+      "lane": "W049-ema-numerical-bound",
+      "report": "W049-ema-numerical-bound/REPORT.md",
+      "original_study_verdict": "VALIDATOR_FALSE_POSITIVE_EXPLAINED",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "61b2fb5d29797f2af3b59e767bb80e5269f0236aa2ba7df7699ee91239b53e15",
+      "result_sha256": "60cd8f84cd7075b91f47753b9e9097bba6e77919f5100d0c6d0acdb60c200e57"
+    },
+    {
+      "worker": "W050",
+      "lane": "W050-autogain-neutral-discriminator",
+      "report": "W050-autogain-neutral-discriminator/REPORT.md",
+      "original_study_verdict": "REJECT_COMMON_WET_SCALAR_RELATION_WITHIN_REGISTERED_DRY_NUMERICS_CLASS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "9f0286af0547c4546f02ff31a7102a50600a9311aedfc3c149925c0887d09ffb",
+      "result_sha256": "7980fe2da050cf2b58ed42b2f9c608c13d936be39257070b2e830dbb36577eca"
+    },
+    {
+      "worker": "W051",
+      "lane": "W051-threshold-drive-reciprocity",
+      "report": "W051-threshold-drive-reciprocity/REPORT.md",
+      "original_study_verdict": "REJECT_NO_MEASURED_IMPROVEMENT",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "ea7fbaaaee6e4f43d158b9c62c3dc7fd2c14e29cbeecd43ee96f4edda153262a",
+      "result_sha256": "02f455b5ecd6e63dc7c1b6db9eff10fb488cac3fefe15aaebe035fa4c7f2d3c9"
+    },
+    {
+      "worker": "W052",
+      "lane": "W052-qm-bound-qualification",
+      "report": "W052-qm-bound-qualification/REPORT.md",
+      "original_study_verdict": "RECOMMEND_SCOPED_RECENT_MATCH_ROOT_REVIEW",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "6dab915f44126df224dc312742858d1d830571730728fa9be4f7dee0ec52bd34",
+      "result_sha256": "04caf3ffe5b4bc1d7edcc8ec290e0f1d94ba6855a22d0e93d0198630f07b6b63"
+    },
+    {
+      "worker": "W053",
+      "lane": "W053-autogain-postblend",
+      "report": "W053-autogain-postblend/REPORT.md",
+      "original_study_verdict": "REJECT_FIXED_AUTOGAIN_POSTBLEND",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "74b1c3428536a598061d031a25266b5f2e560f45d62e6bf77415ee10d753f17b",
+      "result_sha256": "e6f909634213af7d5dbdd4866d4289576b6497a2272545c9208c3f27171e3f47"
+    },
+    {
+      "worker": "W054",
+      "lane": "W054-autogain-dry-routing",
+      "report": "W054-autogain-dry-routing/REPORT.md",
+      "original_study_verdict": "REJECT_MANUAL_OUTPUT_POSTMIX_COMMON_WET_RELATION",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "efc6cd19699fa696ecf086beb4139e1d8c97d677f0c3b30a5940e6784f28d2d8",
+      "result_sha256": "a6d9ef9627a250a2bed82dc6a229970ac63ff0c0107af61b2f6b14c1f4b89dd6"
+    },
+    {
+      "worker": "W055",
+      "lane": "W055-autogain-fullwet-equal-target",
+      "report": "W055-autogain-fullwet-equal-target/REPORT.md",
+      "original_study_verdict": "INCONCLUSIVE_GUARD_FAILURE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "2dce165c9b4fa0d821be905240efcda94ec151a5376cf045b5810dfd370bb9f0",
+      "result_sha256": "0a5097393c501c9b05e33fb06424d78b565e6bd95c9e05042e21da8bcda692c4"
+    },
+    {
+      "worker": "W056",
+      "lane": "W056-rectifier-notch",
+      "report": "W056-rectifier-notch/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "54f4ab4a04782ce4f733b78ea672a6774f92e5e61d1402a48cb3ec574b5636aa",
+      "result_sha256": "78cc3ff61f32eb968da1447ec75ca2cc351b56e4deed5102fcd131a6cdfd5c5b"
+    },
+    {
+      "worker": "W057",
+      "lane": "W057-qm-unused-loss-optimization",
+      "report": "W057-qm-unused-loss-optimization/REPORT.md",
+      "original_study_verdict": "QUALIFIED_SCOPED_CPU_OPTIMIZATION_ROOT_REVIEW",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "542289c5b9ee1e105e24a3adbc0c9d58fed6bb739ffab4ca856af97a8c5a31e1",
+      "result_sha256": "b4cc7ebb8864ea4fac61c63239975d83a4cb58a052d4caea2fdb58cb1e5dbb8e"
+    },
+    {
+      "worker": "W058",
+      "lane": "W058-qm-public-history-regression",
+      "report": "W058-qm-public-history-regression/REPORT.md",
+      "original_study_verdict": "PUBLIC_RECENT_HISTORY_REGRESSION_PASSES",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "27e2563da9fe1926460dbed8af228a8cf7c753651cf541688bd46d7b93c0e5e5",
+      "result_sha256": "79081de321cf1dd8571b1071927b2443f48b464ec15b2eb6818b3f1b0d6d0a1b"
+    },
+    {
+      "worker": "W059",
+      "lane": "W059-output-quantization",
+      "report": "W059-output-quantization/REPORT.md",
+      "original_study_verdict": "CACHED_MANUAL_QUANTIZATION_SUPPORTED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "a4c676ed3cc9f670521b481f4bf7b883d492f691ea604935032add423c44a212",
+      "result_sha256": "8a78699da61d11f6aeb5721df4f34c294c87231b177a8c5347adf72ee5de76d1"
+    },
+    {
+      "worker": "W060",
+      "lane": "W060-mix-linearity",
+      "report": "W060-mix-linearity/REPORT.md",
+      "original_study_verdict": "REJECT_SHARED_WET_PARALLEL_MIX_BOTH_KNEES_RATES",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "86470f62276e478ac628fcb24302d50dfbea963dbdfbc4d889329e6f099f5734",
+      "result_sha256": "5e36bab415585c587bc502a983e11e5d7689c52cfc1c254592c85048d470b7d8"
+    },
+    {
+      "worker": "W061",
+      "lane": "W061-envelope-branch-crossing",
+      "report": "W061-envelope-branch-crossing/REPORT.md",
+      "original_study_verdict": "REJECTED_SCIENTIFIC_CANDIDATE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e2542c159530a4b087d3cb27444ad216b1c4153a2511ed68a9f9e698599613ab",
+      "result_sha256": "af841b4142a2df5085a280e44b4d9a2f1af0f5d4a130cb58bd271a83f112a6e6"
+    },
+    {
+      "worker": "W062",
+      "lane": "W062-output-quantization-holdout",
+      "report": "W062-output-quantization-holdout/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "c04f0b9df95e93bab49ba9166b56a85c4705eb9aa30cfde8bab0090a297c5c75",
+      "result_sha256": "7c3218bfdad98a8131969480c1ab227a66d402733b6a1b8f7e500b0d9a508fb9"
+    },
+    {
+      "worker": "W063",
+      "lane": "W063-qm-neutral-notification",
+      "report": "W063-qm-neutral-notification/REPORT.md",
+      "original_study_verdict": "REJECTED_FROZEN_UNCONDITIONAL_NATIVE75_EXACT_GATE",
+      "root_disposition": "Contributes to scoped recent-level Quick Match correction merged in PR12; original individual failures remain retained.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "c1f067279a61f4f33a6bf7e196ac1f7569a33a37580ef29dce7026b3cc9b47ce",
+      "result_sha256": "bda2a9b0cd0d70c56ebc81f71801682656d1a58f820505674b801dabd3b8fd5c"
+    },
+    {
+      "worker": "W064",
+      "lane": "W064-filter-gain-mix",
+      "report": "W064-filter-gain-mix/REPORT-v2.md",
+      "original_study_verdict": "REJECT_FIXED_AMPLITUDE_FILTER_GAIN_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT-v2.json",
+      "final_seal_sha256": "9c56c0bd325f4808144a24548fb2b42973d39ddce1d83feab3ffda85b129b25f",
+      "result_sha256": "d77ccbdad6ce7de0ef878c7c5418dc00c8a2cd16c29246e33bd49dc78e42f3ef"
+    },
+    {
+      "worker": "W065",
+      "lane": "W065-weighted-log-mix",
+      "report": "W065-weighted-log-mix/REPORT.md",
+      "original_study_verdict": "REJECT_FIXED_GEOMETRIC_WEIGHTED_BAND_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "5931673f6d0f4f0d2211cbfe822f5526714cac39ae058351b659a53d4b05c13f",
+      "result_sha256": "20355fd390ced93db2ce8771692ba37c5d6ae62d6423be7b93fd68a25b198394"
+    },
+    {
+      "worker": "W066",
+      "lane": "W066-manual-mix-linearity",
+      "report": "W066-manual-mix-linearity/REPORT.md",
+      "original_study_verdict": "REJECT_SHARED_WET_PARALLEL_MIX_BOTH_KNEES_RATES",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "293392a12a93c96f72c7bb1354e3e0092897f1ada0739e49fa7b8e66fa7706de",
+      "result_sha256": "723a7ab7b5ac105a3abef7be3cdbba0c0935656e69a316d96c5b9703dd9d5f5f"
+    },
+    {
+      "worker": "W067",
+      "lane": "W067-mix-bypass-separation",
+      "report": "W067-mix-bypass-separation/REPORT.md",
+      "original_study_verdict": "REJECT_SEPARATE_MIX_BYPASS_AMPLITUDE_TOPOLOGY",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "d89b6f3a8520ebf95f3511426091b7e9013d368cf4ad131a284ef2126fbc5c94",
+      "result_sha256": "a3c376ce6067d281f28201de3ceafd35645b1c9dedc7aae3219d20b40248ea78"
+    },
+    {
+      "worker": "W068",
+      "lane": "W068-autogain-scalar-error-floor",
+      "report": "W068-autogain-scalar-error-floor/REPORT.md",
+      "original_study_verdict": "MEASURED_GEOMETRIC_LOWER_BOUNDS_NO_PROCESSOR_CANDIDATE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "ac3730aa43a79a4abd15512202893ae3ec078c7970a4a15207894c5623a310d8",
+      "result_sha256": "fd7733bd8ec8677e0eca45893aaafb3eed925aabab76ad5826f5ca6599750b64"
+    },
+    {
+      "worker": "W069",
+      "lane": "W069-per-section-mix",
+      "report": "W069-per-section-mix/REPORT.md",
+      "original_study_verdict": "REJECT_ORIGINAL_POLE_PER_SOS_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "5b696e99f22ceea6397bb3fa04528744f9b9fdde28d77109e26e20b3958c6842",
+      "result_sha256": "c8feea208c452719f3ba4c0c3565c7b5aaf4f5794b9f66cd2ca8c94987fdd607"
+    },
+    {
+      "worker": "W070",
+      "lane": "W070-pole-ratio-mix",
+      "report": "W070-pole-ratio-mix/REPORT.md",
+      "original_study_verdict": "REJECT_LINEAR_PHYSICAL_POLE_RATIO_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "1b79d41142d283f3d3925c92b5ee471baa9912ba5f1a1bd2e4c636d689f27330",
+      "result_sha256": "abf25c06a56ee3691cc76469e66a7b5c1fa3937442d106620c9e5ba5dd92c3c1"
+    },
+    {
+      "worker": "W071",
+      "lane": "W071-zero-location-mix",
+      "report": "W071-zero-location-mix/REPORT.md",
+      "original_study_verdict": "REJECT_LINEAR_PHYSICAL_ZERO_LOCATION_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "b91857a8543ddc7736403895ecc2fe69d6e037e4f1438c9f3a17941e9d9aae75",
+      "result_sha256": "75ca7360f6b150c89c5a075eb6348eef7b8ec531a869ea152ba5e796dcb5af24"
+    },
+    {
+      "worker": "W072",
+      "lane": "W072-per-shelf-mix",
+      "report": "W072-per-shelf-mix/REPORT.md",
+      "original_study_verdict": "REJECT_ORIGINAL_POLE_WHOLE_BW6_SHELF_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e28a1987f3f9a1d2990e0a44fbefa861b614011afbd8e2ddd55bc897ae7a6a44",
+      "result_sha256": "fe8921eb4ab54ad08b7934ab40ee1a32e2c384a15995a85ed7e1a2d2050f5a9b"
+    },
+    {
+      "worker": "W073",
+      "lane": "W073-priority-curve-smoothing",
+      "report": "W073-priority-curve-smoothing/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "85560d827e77de847931d22f50ab6f7074ba7fa862eabaa7585f4b749253764e",
+      "result_sha256": "94589f5ca8e375f4a04d254112b6f8574eeb3952d3f931ff68c44e86b649121d"
+    },
+    {
+      "worker": "W074",
+      "lane": "W074-harmonic-mix",
+      "report": "W074-harmonic-mix/REPORT.md",
+      "original_study_verdict": "REJECT_HARMONIC_INVERSE_GAIN_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "14a9f539d21bd1ff211f1d6597969e27de87bd9d3287c945f5888492fbdf6254",
+      "result_sha256": "438e4b067346a677437b9d9077587c853a9aa19587b65de04b57290ee3d062a0"
+    },
+    {
+      "worker": "W075",
+      "lane": "W075-power-mix",
+      "report": "W075-power-mix/REPORT.md",
+      "original_study_verdict": "REJECT_POWER_ATTENUATION_MIX",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "1d7deadc051261c7c9d87b5212749240690b6be4781d834eaf7024d62bb2f67c",
+      "result_sha256": "9cda0157b1db2beaa8e996763e541c6f24c35b770645088a55dcdb5cd4b151b5"
+    },
+    {
+      "worker": "W076",
+      "lane": "W076-discrete-curve-snap",
+      "report": "W076-discrete-curve-snap/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "c0f68eca9d8e8cccd283cb82bf1cbd7d35bd3d028b81cd4d86ec297c0785f574",
+      "result_sha256": "7e119876b1e5519453290bb6b964434268a75ae3da8f2bcd1d7d4b8d1a491436"
+    },
+    {
+      "worker": "W077",
+      "lane": "W077-curve-db-slew",
+      "report": "W077-curve-db-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "ab264f80a199e84ee6309ddf806a50c0cded2e88bd9990a12c573dfca96bbf55",
+      "result_sha256": "6ae260aeecf753995f3d6571fb5e25cf6786565577bd613671152d3b85bb4c85"
+    },
+    {
+      "worker": "W078",
+      "lane": "W078-curve-amplitude-slew",
+      "report": "W078-curve-amplitude-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "8c34cd5ea66cc449a8a538249887c81ef9a1e016db0bf600a94d20f36a81d35e",
+      "result_sha256": "ceed59d3a8fe2e558d33708bdf7d6f80ef9201222fc593788b8cc6cd5797fc36"
+    },
+    {
+      "worker": "W079",
+      "lane": "W079-hybrid-power-release",
+      "report": "W079-hybrid-power-release/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "1973eeda59a938c99e7f0c41dc70d3c2bf209542af6d917ac3ec1637e27dfbde",
+      "result_sha256": "d37cbd0e15b306b44e29c36624bbaba290cfb1a09ed5b76d75a7cc2eb1e36194"
+    },
+    {
+      "worker": "W080",
+      "lane": "W080-constrained-amplitude-slew",
+      "report": "W080-constrained-amplitude-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "e874172fc435737ad7a638e0dca627fc79b5964a9ad26c3cf3c5cd6bf799e4e1",
+      "result_sha256": "ef16fdd1d361af326291795649d4af7f1dbdfcca28da8b1b623aecf66a1faf68"
+    },
+    {
+      "worker": "W081",
+      "lane": "W081-constrained-db-slew",
+      "report": "W081-constrained-db-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "20977787661659ccf4e5a1af5d8658a9af37051a4838ea876239bab370eaaee7",
+      "result_sha256": "01d85fce96eed0231459dd1a8d09a23c624fb8746539cc7b58617cf87d089765"
+    },
+    {
+      "worker": "W082",
+      "lane": "W082-limiter-memory-discriminator",
+      "report": "W082-limiter-memory-discriminator/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "bc52ed16e39ca6becff04c4058613a04dcb3dcae5fb48e127d5aebbdc6bf0f0d",
+      "result_sha256": "5af81ac2ab5e4149036e62b486e6ef48dc02121e28e948ff389047ef71f35911"
+    },
+    {
+      "worker": "W083",
+      "lane": "W083-reference-partition-audit",
+      "report": "W083-reference-partition-audit/REPORT.md",
+      "original_study_verdict": "NUMERICAL_VARIATION_WITHIN_STRICT_ON_TWO_PROGRAMS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "a858dcad020623801da9c5990da2861eb6501a241d4831e9712fb9e797d11413",
+      "result_sha256": "bdc04dadfb5603f41772f14eba22168d35658ed0c167210f287139461a7a4905"
+    },
+    {
+      "worker": "W084",
+      "lane": "W084-priority-before-normalization-slew",
+      "report": "W084-priority-before-normalization-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "24164756fe6c2d41b6d590f67fdfa6f8516fcac180edfb464bb400ac9d557b8b",
+      "result_sha256": "4b021e9ad59f9c1832aec033e2f1b3c163add2a88b19662c905da48b0455b0c7"
+    },
+    {
+      "worker": "W085",
+      "lane": "W085-constrained-raw-priority-slew",
+      "report": "W085-constrained-raw-priority-slew/REPORT.md",
+      "original_study_verdict": "See complete original report and scalar results.",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "f37f18dd2a02de45e86d727da9e440eb32ec2c6c32682f1fe9963d250275fda7",
+      "result_sha256": "37f6a14fb2c861dac20ff356f63cdd84e5255c1274304203e64ba05e7f37f5e6"
+    },
+    {
+      "worker": "W086",
+      "lane": "W086-detector-bandwidth-calibration",
+      "report": "W086-detector-bandwidth-calibration/REPORT.md",
+      "original_study_verdict": "REJECT_NO_FEASIBLE_GLOBAL_BETA",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "ece631bcbde6cdb4dd6671b3c2501541d88decc29cc588270528f61ed015aa78",
+      "result_sha256": "797298c092ef8d98d60d0a786b6954d770f0ac043ce0a44125d44e7dd0081e73"
+    },
+    {
+      "worker": "W087",
+      "lane": "W087-spatial-median-gains",
+      "report": "W087-spatial-median-gains/REPORT.md",
+      "original_study_verdict": "REJECT_SPATIAL_MEDIAN_GAINS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "95be927b1e8759f29e649a8bf3faf86b71b8a327c83373b922041c0ecfb48dc3",
+      "result_sha256": "d816be65464362e26bad70fd5d3b86cb5ba6d1bac9d894face3ca48b152d3839"
+    },
+    {
+      "worker": "W088",
+      "lane": "W088-speed-precision-discriminator",
+      "report": "W088-speed-precision-discriminator/REPORT.md",
+      "original_study_verdict": "COMPATIBLE_WITH_NEAREST_1MS_PLATEAUS",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "c55e773fa9fd3faec639e949453be3d28a1dbb336a85fd51a95d035d9e86031c",
+      "result_sha256": "d25eab6f1f66029c4f17633566d0d79568a19d627c98d115cc534ba1f05c03f8"
+    },
+    {
+      "worker": "W089",
+      "lane": "W089-rounded-attack-e056",
+      "report": "W089-rounded-attack-e056/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "59c99f637409d4f9601eae43dca5cf80d09ee4fc5a99bae732512c4a10fb20dd",
+      "result_sha256": "041e304c5c1e8fc9a84f0986ec5cd37d7d17a0a9991dc371b7f42b0071bdf65b"
+    },
+    {
+      "worker": "W090",
+      "lane": "W090-rounded-speed-e056",
+      "report": "W090-rounded-speed-e056/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "5879043893d3342f4a68ea8e279e1c79bd5ea82db3bddc1ad05bbf30994f8e2d",
+      "result_sha256": "a17119fa2dce1400294834556bf848f82bea2559bd4bab327a36d9e89656472d"
+    },
+    {
+      "worker": "W091",
+      "lane": "W091-fractional-release-plateaus",
+      "report": "W091-fractional-release-plateaus/REPORT.md",
+      "original_study_verdict": "BOTH_NEAREST_MS_RELEASE_PLATEAU_COMPATIBLE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "64e5b0c7dca8dadde16cac5515fb657fdb3583f5750efbce2cb9fd891a9733b7",
+      "result_sha256": "90d4534bf044fdc6fd54285edca34de751c44f5b0dd19c5df57794d2afd0e4a6"
+    },
+    {
+      "worker": "W092",
+      "lane": "W092-quantized-attack-offset",
+      "report": "W092-quantized-attack-offset/REPORT.md",
+      "original_study_verdict": "REJECT_NO_FEASIBLE_TRAINING_TRIAL",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "a3af55d2ed21f7b635ba37cf047cfedca82de900d0fb8cb67803f850e80432bf",
+      "result_sha256": "a8b6885140fbfd9b2bf4585b839fef94bc7146822fe02f6fbc019e4ed696a932"
+    },
+    {
+      "worker": "W093",
+      "lane": "W093-normalized-output-bins",
+      "report": "W093-normalized-output-bins/REPORT.md",
+      "original_study_verdict": "SCIENTIFIC_REJECTION_ON_SEEN_CACHE",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "5fba6f4412713d4306c6a5b07bbbba79dd99507c8cbd45403291a7c2d4ebae17",
+      "result_sha256": "b7862bb0fc854df991ac07f8b73579d8d45a527d747c886185cd67e3e38b3f0c"
+    },
+    {
+      "worker": "W094",
+      "lane": "W094-physical-output-halfup",
+      "report": "W094-physical-output-halfup/REPORT.md",
+      "original_study_verdict": "CACHED_SUPPORT_REQUIRES_FRESH_TEST",
+      "root_disposition": "Seen-data qualifier only; fixed law subsequently REJECTED by W099 fresh holdouts. Do not promote.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "c1381de262315f05e9a6189251c77c1b9b0789685b6415583fe63c87b34b9288",
+      "result_sha256": "53c835d48fb415e2728bf2ac8791ac1748f0a77690d0ec23be82f25eece75d70"
+    },
+    {
+      "worker": "W095",
+      "lane": "W095-mix-detector-identity",
+      "report": "W095-mix-detector-identity/REPORT.md",
+      "original_study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "bdb7ab2ab7e8aec01582f6e8f85915b133aa69b47cf619f90bb375ee9954d76c",
+      "result_sha256": "29273861d2f85a2b291492f8329cd1259bc2ac734c50c021e7fca14f63029a27"
+    },
+    {
+      "worker": "W096",
+      "lane": "W096-output-target-identification",
+      "report": "W096-output-target-identification/REPORT.md",
+      "original_study_verdict": "BOUNDED_TARGET_IDENTIFICATION_SUPPORTED",
+      "root_disposition": "Conditional cached target-bin support only; does not override W099 fresh rejection or stronger waveform misses.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "72f4c50e1e90fa2b9cf31c7dd1421f4f61f10dcbec15ee00f2bad425217e7ad9",
+      "result_sha256": "86bf25bfcfb7742d84244f9c06bac24cec439bbbfed0b37600c2272615de27c8"
+    },
+    {
+      "worker": "W097",
+      "lane": "W097-mix-curvature-oracle",
+      "report": "W097-mix-curvature-oracle/REPORT.md",
+      "original_study_verdict": "GUARD_FAILURE_UNRESOLVED",
+      "root_disposition": "Research only; no new production correction accepted.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "00406737d8179573b119c8d5c5600ecf9e86a8d8950bfd8d2d9efbca3586585b",
+      "result_sha256": "c9e79003963fc79c572cd0dd5902a3a468beb83281f5e49edfa8e292b68ae603"
+    },
+    {
+      "worker": "W098",
+      "lane": "W098-output-main-compatibility",
+      "report": "W098-output-main-compatibility/REPORT.md",
+      "original_study_verdict": "QUALIFIED_CURRENT_MAIN_ENGINEERING_REQUIRES_ROOT_FRESH_NATIVE_REVIEW",
+      "root_disposition": "Engineering compatibility can pass while the model fails W099 fresh references. Do not promote.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "3381a8a16481dfacc1dee100c2f5ac6849d251570c3b8096075e6cb2df176c3a",
+      "result_sha256": "52c2aed6cf3a496a2aa0283aaee5d9c28634972e1ff5715fcfb37a00252a3b5c"
+    },
+    {
+      "worker": "W099",
+      "lane": "W099-fresh-output-halfup",
+      "report": "W099-fresh-output-halfup/REPORT.md",
+      "original_study_verdict": "REJECT_FRESH_FIXED_HALFUP",
+      "root_disposition": "Fresh fixed-law rejection blocks Output candidate and its otherwise passing integration.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "eacfb68e2c7e2c6627651930bf95b971868c4695196b8f6b2c7a879d4c126854",
+      "result_sha256": "d8dd26001981889a4b20d26f42b9426a9cdf83feb73143df9fe90d4d67c7597c"
+    },
+    {
+      "worker": "W100",
+      "lane": "W100-native-output-integration",
+      "report": "W100-native-output-integration/REPORT.md",
+      "original_study_verdict": "ENGINEERING_COMPATIBLE_PRODUCTION_BLOCKED_BY_FRESH_REFERENCE",
+      "root_disposition": "Engineering compatibility can pass while the model fails W099 fresh references. Do not promote.",
+      "result_source": "RESULT.json",
+      "final_seal_sha256": "266b9f9e1a749b6e4738212bf365f2e6669b85384e2bb0534bb2b9f05f635825",
+      "result_sha256": "24090764375c295c69d0535853d95bc7b9a3611560e4d7eef801cde652ad1bae"
+    }
+  ]
+}

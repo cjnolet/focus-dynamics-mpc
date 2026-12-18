@@ -1,0 +1,2863 @@
+{
+  "complete": true,
+  "original_controls_match_process_controls": true,
+  "classification_counts": {
+    "strict_losses": {
+      "continuous_priority_only": 4
+    },
+    "material_regressions": {
+      "discrete_or_joint_event": 15,
+      "continuous_priority_only": 9
+    }
+  },
+  "unique_failed_records": 26,
+  "case_event_histories": {
+    "unseen-06-near-unity-fractional-priority-r48000": [
+      {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 2,
+        "frame": 64735,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.3,
+            "after": -0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 3,
+        "frame": 95969,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.1,
+            "after": 0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 4,
+        "frame": 127109,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.1,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 5,
+        "frame": 158353,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": -0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 6,
+        "frame": 189473,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.3,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      }
+    ],
+    "fresh-knee09-limiting-mixed-guard-r96000": [
+      {
+        "control_index": 1,
+        "frame": 16608,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -16.3,
+            "after": -36.4
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": 14.7,
+            "after": 24.0
+          },
+          "speed": {
+            "before": 191.0,
+            "after": 4.0
+          },
+          "priority": {
+            "before": -8.6,
+            "after": 13.1
+          },
+          "tilt": {
+            "before": 4.2,
+            "after": -4.7
+          },
+          "mix": {
+            "before": 35.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 516.0,
+            "after": 1187.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 2,
+        "frame": 69024,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -36.4,
+            "after": -28.2
+          },
+          "output": {
+            "before": 24.0,
+            "after": 18.4
+          },
+          "speed": {
+            "before": 4.0,
+            "after": 139.0
+          },
+          "knee": {
+            "before": "Hard ",
+            "after": "Soft "
+          },
+          "priority": {
+            "before": 13.1,
+            "after": -10.7
+          },
+          "tilt": {
+            "before": -4.7,
+            "after": 5.1
+          },
+          "mix": {
+            "before": 100.0,
+            "after": 58.0
+          },
+          "priority_freq": {
+            "before": 1187.0,
+            "after": 2933.0
+          },
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 3,
+        "frame": 128352,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "bypass": {
+            "before": false,
+            "after": true
+          },
+          "threshold": {
+            "before": -28.2,
+            "after": -11.8
+          },
+          "auto_gain": {
+            "before": "Auto ",
+            "after": "Manual "
+          },
+          "output": {
+            "before": 18.4,
+            "after": -5.6
+          },
+          "speed": {
+            "before": 139.0,
+            "after": 31.0
+          },
+          "tilt": {
+            "before": 5.1,
+            "after": 0.0
+          },
+          "mix": {
+            "before": 58.0,
+            "after": 14.0
+          },
+          "priority_on_off": {
+            "before": "On ",
+            "after": "Off "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 4,
+        "frame": 184992,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "bypass": {
+            "before": true,
+            "after": false
+          },
+          "threshold": {
+            "before": -11.8,
+            "after": -42.6
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": -5.6,
+            "after": 21.7
+          },
+          "speed": {
+            "before": 31.0,
+            "after": 2.0
+          },
+          "knee": {
+            "before": "Soft ",
+            "after": "Hard "
+          },
+          "priority": {
+            "before": -10.7,
+            "after": 15.3
+          },
+          "tilt": {
+            "before": 0.0,
+            "after": -6.3
+          },
+          "mix": {
+            "before": 14.0,
+            "after": 91.0
+          },
+          "priority_freq": {
+            "before": 2933.0,
+            "after": 371.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Lo-Shelf "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 5,
+        "frame": 231648,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -42.6,
+            "after": -20.4
+          },
+          "auto_gain": {
+            "before": "Auto ",
+            "after": "Manual "
+          },
+          "output": {
+            "before": 21.7,
+            "after": 8.9
+          },
+          "speed": {
+            "before": 2.0,
+            "after": 211.0
+          },
+          "knee": {
+            "before": "Hard ",
+            "after": "Soft "
+          },
+          "priority": {
+            "before": 15.3,
+            "after": -5.1
+          },
+          "tilt": {
+            "before": -6.3,
+            "after": 2.9
+          },
+          "mix": {
+            "before": 91.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 371.0,
+            "after": 4231.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      }
+    ],
+    "adjust-priority-tilt-r96000": [
+      {
+        "control_index": 1,
+        "frame": 86416,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 9.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 2,
+        "frame": 172832,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "priority_freq": {
+            "before": 1700.0,
+            "after": 500.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 3,
+        "frame": 259248,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "priority_freq": {
+            "before": 500.0,
+            "after": 5000.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 4,
+        "frame": 345664,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "priority_freq": {
+            "before": 5000.0,
+            "after": 1700.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 5,
+        "frame": 432000,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 9.0,
+            "after": -9.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 6,
+        "frame": 518416,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -9.0,
+            "after": 9.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 7,
+        "frame": 604832,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Lo-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 8,
+        "frame": 691248,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 9,
+        "frame": 777664,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_on_off": {
+            "before": "On ",
+            "after": "Off "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 10,
+        "frame": 864000,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "tilt": {
+            "before": 0.0,
+            "after": 4.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 11,
+        "frame": 950416,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "tilt": {
+            "before": 4.0,
+            "after": -4.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 12,
+        "frame": 1036832,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "tilt": {
+            "before": -4.0,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 13,
+        "frame": 1123248,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "tilt": {
+            "before": 0.0,
+            "after": 4.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Bell "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 14,
+        "frame": 1209664,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 9.0,
+            "after": -9.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 15,
+        "frame": 1296000,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": -9.0,
+            "after": 9.0
+          },
+          "tilt": {
+            "before": 4.0,
+            "after": -4.0
+          },
+          "priority_freq": {
+            "before": 1700.0,
+            "after": 5000.0
+          },
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Lo-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      }
+    ],
+    "fresh-gn07-high-priority-tilt-r96000": [
+      {
+        "control_index": 1,
+        "frame": 64697,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 9.7
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 2,
+        "frame": 128389,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 3,
+        "frame": 192199,
+        "classification": "continuous_curve_only",
+        "changes": {
+          "tilt": {
+            "before": 0.0,
+            "after": -3.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      {
+        "control_index": 4,
+        "frame": 256091,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "tilt": {
+            "before": -3.1,
+            "after": 0.0
+          },
+          "priority_on_off": {
+            "before": "On ",
+            "after": "Off "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 5,
+        "frame": 319795,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": 9.7,
+            "after": -9.1
+          },
+          "priority_freq": {
+            "before": 3870.0,
+            "after": 680.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Lo-Shelf "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      {
+        "control_index": 6,
+        "frame": 383783,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": -9.1,
+            "after": 0.0
+          },
+          "tilt": {
+            "before": 0.0,
+            "after": 0.2
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      }
+    ]
+  },
+  "strict_losses": [
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 2,
+      "window": {
+        "kind": "segment",
+        "label": "segment",
+        "bounds": [
+          33487,
+          64735
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.2332111268812088e-06,
+        "absolute_rms": 3.029239357832245e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0003098109422836592,
+        "absolute_rms": 2.9026607388860307e-05,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 8,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          33487,
+          33727
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.2338801653586706e-06,
+        "absolute_rms": 3.0298658499855733e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0032562744426605514,
+        "absolute_rms": 0.0003050847349782289,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 9,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          33487,
+          34447
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.2334270291293033e-06,
+        "absolute_rms": 3.0294413018944007e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0017674591012764103,
+        "absolute_rms": 0.00016559562200040595,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 10,
+      "window": {
+        "kind": "event",
+        "label": "post200ms",
+        "bounds": [
+          33487,
+          43087
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.233221550331295e-06,
+        "absolute_rms": 3.0292487866488987e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0005589280593780209,
+        "absolute_rms": 5.236672214811277e-05,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    }
+  ],
+  "material_regressions": [
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 2,
+      "window": {
+        "kind": "segment",
+        "label": "segment-1",
+        "bounds": [
+          16608,
+          69024
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.23469217699861078,
+        "absolute_rms": 0.1820962799282911,
+        "peak_error": 1.2451980113983154,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.2579889741295094,
+        "absolute_rms": 0.20017212781565316,
+        "peak_error": 1.8455308079719543,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.023296797130898605,
+        "peak_error": 0.6003327965736389
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 16608,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -16.3,
+            "after": -36.4
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": 14.7,
+            "after": 24.0
+          },
+          "speed": {
+            "before": 191.0,
+            "after": 4.0
+          },
+          "priority": {
+            "before": -8.6,
+            "after": 13.1
+          },
+          "tilt": {
+            "before": 4.2,
+            "after": -4.7
+          },
+          "mix": {
+            "before": 35.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 516.0,
+            "after": 1187.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 5,
+      "window": {
+        "kind": "segment",
+        "label": "segment-4",
+        "bounds": [
+          184992,
+          231648
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.2587108789479498,
+        "absolute_rms": 0.180815847427506,
+        "peak_error": 0.8915981948375702,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.2765122402372441,
+        "absolute_rms": 0.1932574124671214,
+        "peak_error": 0.8915981948375702,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.01780136128929427
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 4,
+        "frame": 184992,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "bypass": {
+            "before": true,
+            "after": false
+          },
+          "threshold": {
+            "before": -11.8,
+            "after": -42.6
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": -5.6,
+            "after": 21.7
+          },
+          "speed": {
+            "before": 31.0,
+            "after": 2.0
+          },
+          "knee": {
+            "before": "Soft ",
+            "after": "Hard "
+          },
+          "priority": {
+            "before": -10.7,
+            "after": 15.3
+          },
+          "tilt": {
+            "before": 0.0,
+            "after": -6.3
+          },
+          "mix": {
+            "before": 14.0,
+            "after": 91.0
+          },
+          "priority_freq": {
+            "before": 2933.0,
+            "after": 371.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Lo-Shelf "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 4,
+          "frame": 184992,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "bypass": {
+              "before": true,
+              "after": false
+            },
+            "threshold": {
+              "before": -11.8,
+              "after": -42.6
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": -5.6,
+              "after": 21.7
+            },
+            "speed": {
+              "before": 31.0,
+              "after": 2.0
+            },
+            "knee": {
+              "before": "Soft ",
+              "after": "Hard "
+            },
+            "priority": {
+              "before": -10.7,
+              "after": 15.3
+            },
+            "tilt": {
+              "before": 0.0,
+              "after": -6.3
+            },
+            "mix": {
+              "before": 14.0,
+              "after": 91.0
+            },
+            "priority_freq": {
+              "before": 2933.0,
+              "after": 371.0
+            },
+            "priority_type": {
+              "before": "Hi-Shelf ",
+              "after": "Lo-Shelf "
+            },
+            "priority_on_off": {
+              "before": "Off ",
+              "after": "On "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 9,
+      "window": {
+        "kind": "cold",
+        "label": "onset-post200ms",
+        "bounds": [
+          0,
+          19200
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.1941427429630295,
+        "absolute_rms": 0.07518853026745753,
+        "peak_error": 0.8421062007546425,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.3974486458868615,
+        "absolute_rms": 0.1539258129608018,
+        "peak_error": 1.8455308079719543,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.20330590292383202,
+        "peak_error": 1.0034246072173119
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": null,
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": true,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 10,
+      "window": {
+        "kind": "event",
+        "label": "control-0-post5ms",
+        "bounds": [
+          16608,
+          17088
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.023569857814488983,
+        "absolute_rms": 0.016087313394806155,
+        "peak_error": 0.12909328937530518,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.18506625162020635,
+        "absolute_rms": 0.12631466901705876,
+        "peak_error": 0.43661801517009735,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.16149639380571737,
+        "peak_error": 0.3075247257947922
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 16608,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -16.3,
+            "after": -36.4
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": 14.7,
+            "after": 24.0
+          },
+          "speed": {
+            "before": 191.0,
+            "after": 4.0
+          },
+          "priority": {
+            "before": -8.6,
+            "after": 13.1
+          },
+          "tilt": {
+            "before": 4.2,
+            "after": -4.7
+          },
+          "mix": {
+            "before": 35.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 516.0,
+            "after": 1187.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 11,
+      "window": {
+        "kind": "event",
+        "label": "control-0-post20ms",
+        "bounds": [
+          16608,
+          18528
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.2929154142033003,
+        "absolute_rms": 0.22991946402666477,
+        "peak_error": 0.8421062007546425,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.597103887654164,
+        "absolute_rms": 0.46868754309528726,
+        "peak_error": 1.8455308079719543,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.3041884734508637,
+        "peak_error": 1.0034246072173119
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 16608,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -16.3,
+            "after": -36.4
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": 14.7,
+            "after": 24.0
+          },
+          "speed": {
+            "before": 191.0,
+            "after": 4.0
+          },
+          "priority": {
+            "before": -8.6,
+            "after": 13.1
+          },
+          "tilt": {
+            "before": 4.2,
+            "after": -4.7
+          },
+          "mix": {
+            "before": 35.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 516.0,
+            "after": 1187.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 12,
+      "window": {
+        "kind": "event",
+        "label": "control-0-post200ms",
+        "bounds": [
+          16608,
+          35808
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.23245252718541173,
+        "absolute_rms": 0.18296852431881078,
+        "peak_error": 1.2257777750492096,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.2906565794113623,
+        "absolute_rms": 0.22878222087915306,
+        "peak_error": 1.8455308079719543,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.05820405222595057,
+        "peak_error": 0.6197530329227448
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 16608,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "threshold": {
+            "before": -16.3,
+            "after": -36.4
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": 14.7,
+            "after": 24.0
+          },
+          "speed": {
+            "before": 191.0,
+            "after": 4.0
+          },
+          "priority": {
+            "before": -8.6,
+            "after": 13.1
+          },
+          "tilt": {
+            "before": 4.2,
+            "after": -4.7
+          },
+          "mix": {
+            "before": 35.0,
+            "after": 100.0
+          },
+          "priority_freq": {
+            "before": 516.0,
+            "after": 1187.0
+          },
+          "priority_type": {
+            "before": "Lo-Shelf ",
+            "after": "Bell "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 20,
+      "window": {
+        "kind": "event",
+        "label": "control-3-post20ms",
+        "bounds": [
+          184992,
+          186912
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.3162141068033436,
+        "absolute_rms": 0.18315324067373862,
+        "peak_error": 0.4693235009908676,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.46457707714917656,
+        "absolute_rms": 0.26908602555015887,
+        "peak_error": 0.7669293135404587,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.14836297034583296,
+        "peak_error": 0.29760581254959106
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 4,
+        "frame": 184992,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "bypass": {
+            "before": true,
+            "after": false
+          },
+          "threshold": {
+            "before": -11.8,
+            "after": -42.6
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": -5.6,
+            "after": 21.7
+          },
+          "speed": {
+            "before": 31.0,
+            "after": 2.0
+          },
+          "knee": {
+            "before": "Soft ",
+            "after": "Hard "
+          },
+          "priority": {
+            "before": -10.7,
+            "after": 15.3
+          },
+          "tilt": {
+            "before": 0.0,
+            "after": -6.3
+          },
+          "mix": {
+            "before": 14.0,
+            "after": 91.0
+          },
+          "priority_freq": {
+            "before": 2933.0,
+            "after": 371.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Lo-Shelf "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 4,
+          "frame": 184992,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "bypass": {
+              "before": true,
+              "after": false
+            },
+            "threshold": {
+              "before": -11.8,
+              "after": -42.6
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": -5.6,
+              "after": 21.7
+            },
+            "speed": {
+              "before": 31.0,
+              "after": 2.0
+            },
+            "knee": {
+              "before": "Soft ",
+              "after": "Hard "
+            },
+            "priority": {
+              "before": -10.7,
+              "after": 15.3
+            },
+            "tilt": {
+              "before": 0.0,
+              "after": -6.3
+            },
+            "mix": {
+              "before": 14.0,
+              "after": 91.0
+            },
+            "priority_freq": {
+              "before": 2933.0,
+              "after": 371.0
+            },
+            "priority_type": {
+              "before": "Hi-Shelf ",
+              "after": "Lo-Shelf "
+            },
+            "priority_on_off": {
+              "before": "Off ",
+              "after": "On "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 21,
+      "window": {
+        "kind": "event",
+        "label": "control-3-post200ms",
+        "bounds": [
+          184992,
+          204192
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.262407454432611,
+        "absolute_rms": 0.19319510186761457,
+        "peak_error": 0.8870893940329552,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.2995357934300943,
+        "absolute_rms": 0.22053050379170977,
+        "peak_error": 0.887092262506485,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0371283389974833
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 4,
+        "frame": 184992,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "bypass": {
+            "before": true,
+            "after": false
+          },
+          "threshold": {
+            "before": -11.8,
+            "after": -42.6
+          },
+          "auto_gain": {
+            "before": "Manual ",
+            "after": "Auto "
+          },
+          "output": {
+            "before": -5.6,
+            "after": 21.7
+          },
+          "speed": {
+            "before": 31.0,
+            "after": 2.0
+          },
+          "knee": {
+            "before": "Soft ",
+            "after": "Hard "
+          },
+          "priority": {
+            "before": -10.7,
+            "after": 15.3
+          },
+          "tilt": {
+            "before": 0.0,
+            "after": -6.3
+          },
+          "mix": {
+            "before": 14.0,
+            "after": 91.0
+          },
+          "priority_freq": {
+            "before": 2933.0,
+            "after": 371.0
+          },
+          "priority_type": {
+            "before": "Hi-Shelf ",
+            "after": "Lo-Shelf "
+          },
+          "priority_on_off": {
+            "before": "Off ",
+            "after": "On "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 4,
+          "frame": 184992,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "bypass": {
+              "before": true,
+              "after": false
+            },
+            "threshold": {
+              "before": -11.8,
+              "after": -42.6
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": -5.6,
+              "after": 21.7
+            },
+            "speed": {
+              "before": 31.0,
+              "after": 2.0
+            },
+            "knee": {
+              "before": "Soft ",
+              "after": "Hard "
+            },
+            "priority": {
+              "before": -10.7,
+              "after": 15.3
+            },
+            "tilt": {
+              "before": 0.0,
+              "after": -6.3
+            },
+            "mix": {
+              "before": 14.0,
+              "after": 91.0
+            },
+            "priority_freq": {
+              "before": 2933.0,
+              "after": 371.0
+            },
+            "priority_type": {
+              "before": "Hi-Shelf ",
+              "after": "Lo-Shelf "
+            },
+            "priority_on_off": {
+              "before": "Off ",
+              "after": "On "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 28,
+      "window": {
+        "kind": "cold",
+        "label": "frame0-first200ms",
+        "bounds": [
+          0,
+          19200
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.1941427429630295,
+        "absolute_rms": 0.07518853026745753,
+        "peak_error": 0.8421062007546425,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.3974486458868615,
+        "absolute_rms": 0.1539258129608018,
+        "peak_error": 1.8455308079719543,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.20330590292383202,
+        "peak_error": 1.0034246072173119
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": null,
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 16608,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "threshold": {
+              "before": -16.3,
+              "after": -36.4
+            },
+            "auto_gain": {
+              "before": "Manual ",
+              "after": "Auto "
+            },
+            "output": {
+              "before": 14.7,
+              "after": 24.0
+            },
+            "speed": {
+              "before": 191.0,
+              "after": 4.0
+            },
+            "priority": {
+              "before": -8.6,
+              "after": 13.1
+            },
+            "tilt": {
+              "before": 4.2,
+              "after": -4.7
+            },
+            "mix": {
+              "before": 35.0,
+              "after": 100.0
+            },
+            "priority_freq": {
+              "before": 516.0,
+              "after": 1187.0
+            },
+            "priority_type": {
+              "before": "Lo-Shelf ",
+              "after": "Bell "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": true,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 4,
+      "window": {
+        "kind": "segment",
+        "label": "segment",
+        "bounds": [
+          95969,
+          127109
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.00010927068744225208,
+        "absolute_rms": 1.0238832227816596e-05,
+        "peak_error": 0.00026635080575942993,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.0011347415618095497,
+        "absolute_rms": 0.00010632703742656258,
+        "peak_error": 0.0010971203446388245,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0010254708743672976
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 3,
+        "frame": 95969,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.1,
+            "after": 0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 3,
+          "frame": 95969,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.1,
+              "after": 0.1
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 8,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          33487,
+          33727
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.2338801653586706e-06,
+        "absolute_rms": 3.0298658499855733e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0032562744426605514,
+        "absolute_rms": 0.0003050847349782289,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.003253040562495193
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 9,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          33487,
+          34447
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 3.2334270291293033e-06,
+        "absolute_rms": 3.0294413018944007e-07,
+        "peak_error": 4.3213367462158203e-07,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.0017674591012764103,
+        "absolute_rms": 0.00016559562200040595,
+        "peak_error": 0.0004789978265762329,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.001764225674247281
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 1,
+        "frame": 33487,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": 0.0,
+            "after": 0.3
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 1,
+          "frame": 33487,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": 0.0,
+              "after": 0.3
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 14,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          95969,
+          96209
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.0012447358421053536,
+        "absolute_rms": 0.00011654786061670624,
+        "peak_error": 0.00026635080575942993,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.007878036743350992,
+        "absolute_rms": 0.000737641110056224,
+        "peak_error": 0.0010971203446388245,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.006633300901245638
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 3,
+        "frame": 95969,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.1,
+            "after": 0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 3,
+          "frame": 95969,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.1,
+              "after": 0.1
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 15,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          95969,
+          96929
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.0006222419902371272,
+        "absolute_rms": 5.828942626386184e-05,
+        "peak_error": 0.00026635080575942993,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.00635996393982063,
+        "absolute_rms": 0.0005957789010184278,
+        "peak_error": 0.0010971203446388245,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.005737721949583502
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 3,
+        "frame": 95969,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.1,
+            "after": 0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 3,
+          "frame": 95969,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.1,
+              "after": 0.1
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 16,
+      "window": {
+        "kind": "event",
+        "label": "post200ms",
+        "bounds": [
+          95969,
+          105569
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.00019676596420707148,
+        "absolute_rms": 1.8434975112121288e-05,
+        "peak_error": 0.00026635080575942993,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.002043965701194069,
+        "absolute_rms": 0.0001914988549131812,
+        "peak_error": 0.0010971203446388245,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0018471997369869976
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 3,
+        "frame": 95969,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.1,
+            "after": 0.1
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 3,
+          "frame": 95969,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.1,
+              "after": 0.1
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 23,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          189473,
+          189713
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.007126267120789027,
+        "absolute_rms": 0.0006618657439557544,
+        "peak_error": 0.0010532587766647339,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.008312514044099363,
+        "absolute_rms": 0.0007720407049983443,
+        "peak_error": 0.0012038052082061768,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0011862469233103363
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 6,
+        "frame": 189473,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.3,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 6,
+          "frame": 189473,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.3,
+              "after": 0.0
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 24,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          189473,
+          190433
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.004472174655626813,
+        "absolute_rms": 0.00041674015866257556,
+        "peak_error": 0.0010532587766647339,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.008761833220843599,
+        "absolute_rms": 0.0008164725324480002,
+        "peak_error": 0.0012491419911384583,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.004289658565216786
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 6,
+        "frame": 189473,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.3,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 6,
+          "frame": 189473,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.3,
+              "after": 0.0
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "record": 25,
+      "window": {
+        "kind": "event",
+        "label": "post200ms",
+        "bounds": [
+          189473,
+          199073
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.003648391476714647,
+        "absolute_rms": 0.00034162259862425263,
+        "peak_error": 0.0010532587766647339,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.004820209957554397,
+        "absolute_rms": 0.0004513475766304191,
+        "peak_error": 0.0012491419911384583,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0011718184808397498
+      },
+      "original_event_classification": "continuous_priority_only",
+      "active_change_at_window_start": {
+        "control_index": 6,
+        "frame": 189473,
+        "classification": "continuous_priority_only",
+        "changes": {
+          "priority": {
+            "before": -0.3,
+            "after": 0.0
+          }
+        },
+        "hybrid_snap_trigger": false
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 6,
+          "frame": 189473,
+          "classification": "continuous_priority_only",
+          "changes": {
+            "priority": {
+              "before": -0.3,
+              "after": 0.0
+            }
+          },
+          "hybrid_snap_trigger": false
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "adjust-priority-tilt-r96000",
+      "record": 16,
+      "window": {
+        "kind": "segment",
+        "label": "segment",
+        "bounds": [
+          1296000,
+          1382400
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.24816038697346315,
+        "absolute_rms": 0.0006476588305888852,
+        "peak_error": 0.022035036236047745,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.2892064690382686,
+        "absolute_rms": 0.0007547825252065657,
+        "peak_error": 0.007506994064897299,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.04104608206480542
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 15,
+        "frame": 1296000,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": -9.0,
+            "after": 9.0
+          },
+          "tilt": {
+            "before": 4.0,
+            "after": -4.0
+          },
+          "priority_freq": {
+            "before": 1700.0,
+            "after": 5000.0
+          },
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Lo-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 15,
+          "frame": 1296000,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "priority": {
+              "before": -9.0,
+              "after": 9.0
+            },
+            "tilt": {
+              "before": 4.0,
+              "after": -4.0
+            },
+            "priority_freq": {
+              "before": 1700.0,
+              "after": 5000.0
+            },
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Lo-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "adjust-priority-tilt-r96000",
+      "record": 60,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          1296000,
+          1297920
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.6625722059571468,
+        "absolute_rms": 0.003850059814439961,
+        "peak_error": 0.022035036236047745,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.7544550584358892,
+        "absolute_rms": 0.004383970646774813,
+        "peak_error": 0.007506994064897299,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0918828524787424
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 15,
+        "frame": 1296000,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": -9.0,
+            "after": 9.0
+          },
+          "tilt": {
+            "before": 4.0,
+            "after": -4.0
+          },
+          "priority_freq": {
+            "before": 1700.0,
+            "after": 5000.0
+          },
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Lo-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 15,
+          "frame": 1296000,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "priority": {
+              "before": -9.0,
+              "after": 9.0
+            },
+            "tilt": {
+              "before": 4.0,
+              "after": -4.0
+            },
+            "priority_freq": {
+              "before": 1700.0,
+              "after": 5000.0
+            },
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Lo-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "adjust-priority-tilt-r96000",
+      "record": 61,
+      "window": {
+        "kind": "event",
+        "label": "post200ms",
+        "bounds": [
+          1296000,
+          1315200
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.41545023003013637,
+        "absolute_rms": 0.0012681720048207208,
+        "peak_error": 0.022035036236047745,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.4951296935482446,
+        "absolute_rms": 0.0015113955191884195,
+        "peak_error": 0.007506994064897299,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.07967946351810823
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 15,
+        "frame": 1296000,
+        "classification": "discrete_with_joint_continuous_or_other",
+        "changes": {
+          "priority": {
+            "before": -9.0,
+            "after": 9.0
+          },
+          "tilt": {
+            "before": 4.0,
+            "after": -4.0
+          },
+          "priority_freq": {
+            "before": 1700.0,
+            "after": 5000.0
+          },
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Lo-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 15,
+          "frame": 1296000,
+          "classification": "discrete_with_joint_continuous_or_other",
+          "changes": {
+            "priority": {
+              "before": -9.0,
+              "after": 9.0
+            },
+            "tilt": {
+              "before": 4.0,
+              "after": -4.0
+            },
+            "priority_freq": {
+              "before": 1700.0,
+              "after": 5000.0
+            },
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Lo-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-gn07-high-priority-tilt-r96000",
+      "record": 11,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          128389,
+          128869
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.049719344901660245,
+        "absolute_rms": 0.0010047137785779909,
+        "peak_error": 0.006524953991174698,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.08892644116034226,
+        "absolute_rms": 0.001796999153758307,
+        "peak_error": 0.002573370555182919,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.03920709625868202
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 2,
+        "frame": 128389,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 2,
+          "frame": 128389,
+          "classification": "discrete_only",
+          "changes": {
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Hi-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-gn07-high-priority-tilt-r96000",
+      "record": 12,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          128389,
+          130309
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.029120804257350495,
+        "absolute_rms": 0.0006009052254791631,
+        "peak_error": 0.006524953991174698,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.07321206351420839,
+        "absolute_rms": 0.0015107244684938819,
+        "peak_error": 0.002573370555182919,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0440912592568579
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 2,
+        "frame": 128389,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 2,
+          "frame": 128389,
+          "classification": "discrete_only",
+          "changes": {
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Hi-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    },
+    {
+      "case": "fresh-gn07-high-priority-tilt-r96000",
+      "record": 13,
+      "window": {
+        "kind": "event",
+        "label": "post200ms",
+        "bounds": [
+          128389,
+          147589
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.04816057140503307,
+        "absolute_rms": 0.0010393105351712128,
+        "peak_error": 0.006524953991174698,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.053697052238499805,
+        "absolute_rms": 0.0011587884128235145,
+        "peak_error": 0.002573370555182919,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0055364808334667365
+      },
+      "original_event_classification": "discrete_or_joint_event",
+      "active_change_at_window_start": {
+        "control_index": 2,
+        "frame": 128389,
+        "classification": "discrete_only",
+        "changes": {
+          "priority_type": {
+            "before": "Bell ",
+            "after": "Hi-Shelf "
+          }
+        },
+        "hybrid_snap_trigger": true
+      },
+      "changes_inside_window": [
+        {
+          "control_index": 2,
+          "frame": 128389,
+          "classification": "discrete_only",
+          "changes": {
+            "priority_type": {
+              "before": "Bell ",
+              "after": "Hi-Shelf "
+            }
+          },
+          "hybrid_snap_trigger": true
+        }
+      ],
+      "cold_window_overlaps_later_event": false,
+      "window_classification_is_not_causal_isolation": true
+    }
+  ],
+  "redundancy_proof": {
+    "witness_case": "unseen-06-near-unity-fractional-priority-r48000",
+    "post_initial_events": 6,
+    "post_initial_discrete_events": 0,
+    "hybrid_and_W073_first_target_snap_identical": true,
+    "hybrid_and_W073_every_subsequent_branch_and_recurrence_identical": true,
+    "proof": "Initial target, coefficient and state equal. At every later control boundary type/enable are unchanged, so no new snap branch is taken. By induction both pole states, active float amplitude, unchanged DSP states and all output samples remain equal at every sample. No new render is needed to infer the already measured four strict losses.",
+    "predicted_strict_loss_count_on_witness": 4,
+    "prediction_scope": "Exact for proposed branch-only source change under identical operation order; no new waveform measurement or vendor architecture claim."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "failure": "BLEND-TEST.json serialization after completed36 numerical rows raised TypeError: int64 not JSON serializable; original empty file retained",
+  "mathematical_changes": false,
+  "threshold_changes": false,
+  "original_experiment_sha256": "6c8789c36cb65f5cc28a3938f929303df4fb06e47325614f9bb88a630a30e358",
+  "adapter_sha256": "fc01f70cd402f799ba4c8482d6b7fe7a1cdb14e48384bd84373d5098fb50d4ae",
+  "correction": "Recursively convert NumPy scalars to native scalar JSON; write new BLEND-TEST-v2.json; original source, freeze and empty failure report unchanged",
+  "fixture": {
+    "int": 1,
+    "float": 0.0,
+    "bool": true
+  }
+}
