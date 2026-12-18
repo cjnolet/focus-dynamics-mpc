@@ -262,7 +262,8 @@ def main():
     parser.add_argument('--include-neutral-discriminators', action='store_true')
     parser.add_argument('--include-threshold-precision', action='store_true')
     parser.add_argument('--expected-binary-sha256')
-    parser.add_argument('--private-audio-out', type=Path)
+    parser.add_argument('--case-report-dir', '--private-audio-out', dest='private_audio_out', type=Path,
+                        help='Optional per-case JSON metrics only; legacy audio-out alias no longer saves sample arrays')
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--validate-inputs-only', action='store_true')
     parser.add_argument('--precision-first', action='store_true')
@@ -309,8 +310,6 @@ def main():
         if args.private_audio_out:
             folder = args.private_audio_out / case.dataset
             folder.mkdir(parents=True, exist_ok=True)
-            np.save(folder / f'{case.name}-actual-vst3.npy', actual)
-            np.save(folder / f'{case.name}-core.npy', core)
             (folder / f'{case.name}-metrics.json').write_text(json.dumps(rows[-1], indent=2) + '\n')
         print(f'Replayed actual VST3 {case.dataset}/{case.name}', flush=True)
     if before_bundle != file_hashes(args.plugin) or before_sources != source_hashes(args.source_root):
