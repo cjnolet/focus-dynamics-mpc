@@ -1,0 +1,47 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -30,18 +30,20 @@
+ class ShelfSection {
+ public:
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+-    void reset() noexcept {x1={};x2={};y1={};y2={};}
+-    void setPoleRatio(double ratio) noexcept {
++    void reset() noexcept {x1={};x2={};y1={};y2={};previousTrueUnity={};}
++    void setPoleRatio(double ratio,bool trueUnity=true) noexcept {
+         const double pole=zero*ratio,den=1.+pole*k+pole*pole;
+         b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
+-        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
++        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=trueUnity && ratio==1.;
+     }
+     double process(double x,std::size_t c) noexcept {
+-        double y=identity?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;return y;
++        const bool wire=identity && previousTrueUnity[c];previousTrueUnity[c]=identity;
++        double y=wire?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;return y;
+     }
+ private:
+     double zero=0.,k=1.,a1=0.,a2=0.,b0=1.,b1=0.,b2=0.;bool identity=true;
+     std::array<double,2> x1{},x2{},y1{},y2{};
++    std::array<bool,2> previousTrueUnity{};
+ };
+ 
+ class Shelf {
+@@ -51,7 +53,7 @@
+         for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
+     }
+     void reset() noexcept {for(auto& section:sections)section.reset();}
+-    void setPoleRatio(double ratio) noexcept {for(auto& section:sections)section.setPoleRatio(ratio);}
++    void setPoleRatio(double ratio,bool trueUnity=true) noexcept {for(auto& section:sections)section.setPoleRatio(ratio,trueUnity);}
+     double process(double x,std::size_t channel) noexcept {
+         for(auto& section:sections)x=section.process(x,channel);
+         return x;
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -139,7 +139,7 @@
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+                 const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
+-                shelves[edge].setPoleRatio(ratio);
++                shelves[edge].setPoleRatio(ratio,bandGain[r]==bandGain[edge]);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }
+             wet[0]*=bandGain.back();wet[1]*=bandGain.back();

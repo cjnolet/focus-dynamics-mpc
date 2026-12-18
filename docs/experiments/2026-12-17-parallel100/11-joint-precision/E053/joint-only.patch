@@ -1,0 +1,51 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -75,7 +75,7 @@
+     void reset() noexcept {
+         for(auto& filter:analysis)filter.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+-        energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
++        energy={};reduction={};bandGain.fill(1.);bandGainView.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+@@ -131,14 +131,16 @@
+                 const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
+                 const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
+                     oldGain+0.0625*(reciprocalGain-oldGain);
+-                bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
++                bandGain[b]=std::clamp(std::max(minimumGain,shaped),1e-20,1.);
++                bandGainView[b]=float(bandGain[b]);
+             }
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+             double wet[2]={input[0],input[1]};
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+-                const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
++                const double quotient=double(bandGain[r])/double(bandGain[edge]);
++                const double ratio=std::pow(std::clamp(quotient,double(1e-24f),double(1e24f)),1./6.);
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }
+@@ -157,7 +159,7 @@
+     }
+     const std::array<float,bands>& gainReductionDb() const noexcept {return reduction;}
+     const std::array<double,bands>& detectorEnvelopes() const noexcept {return energy;}
+-    const std::array<float,bands>& currentBandGains() const noexcept {return bandGain;}
++    const std::array<float,bands>& currentBandGains() const noexcept {return bandGainView;}
+ private:
+     static constexpr float detectorScale=1.00953175f;
+     static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
+@@ -245,9 +247,9 @@
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
+     std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+-    std::array<double,bands> energy{};
++    std::array<double,bands> energy{},bandGain{};
+     std::array<double,bands-1> crossovers{};
+-    std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
++    std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGainView{},reduction{},attackCoeff{},releaseCoeff{};
+     std::array<std::array<float,400>,bands> attackTable{},releaseTable{};
+     std::array<float,36001> amplitudeTable{};
+     std::array<float,1025> logMantissa{};

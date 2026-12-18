@@ -1,0 +1,18 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -185,8 +185,13 @@
+         if(value==desiredSpeed)return;desiredSpeed=value;
+         const float at=value-1.f;const auto index=std::size_t(at);const auto next=std::min(std::size_t(399),index+1);const float t=at-float(index);
+         for(std::size_t b=0;b<bands;++b) {
+-            attackCoeff[b]=attackTable[b][index]+t*(attackTable[b][next]-attackTable[b][index]);
+-            releaseCoeff[b]=releaseTable[b][index]+t*(releaseTable[b][next]-releaseTable[b][index]);
++            if(t==0.f) {attackCoeff[b]=attackTable[b][index];releaseCoeff[b]=releaseTable[b][index];}
++            else {
++                const double al=std::log1p(-double(attackTable[b][index])),ar=std::log1p(-double(attackTable[b][next]));
++                const double rl=std::log1p(-double(releaseTable[b][index])),rr=std::log1p(-double(releaseTable[b][next]));
++                attackCoeff[b]=float(-std::expm1(al+double(t)*(ar-al)));
++                releaseCoeff[b]=float(-std::expm1(rl+double(t)*(rr-rl)));
++            }
+         }
+     }
+     void updateCurve(const Parameters& p) noexcept {

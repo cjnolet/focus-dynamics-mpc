@@ -1,0 +1,103 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -25,9 +25,7 @@
+     std::array<float,255> exponent{};
+ };
+ 
+-// Analog numerator and denominator share Q but have distinct natural frequency.
+-// Direct form I uses actual past input/output samples while poles are modulated.
+-class ShelfSection {
++class OriginalSection {
+ public:
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+     void reset() noexcept {x1={};x2={};y1={};y2={};}
+@@ -44,11 +42,88 @@
+     std::array<double,2> x1{},x2{},y1{},y2{};
+ };
+ 
++class ResidualSection {
++public:
++    void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
++    void reset() noexcept {x1={};x2={};e1={};e2={};unityRun={};}
++    void setPoleRatio(double ratio,bool adjacentEqual=true) noexcept {
++        const double pole=zero*ratio,den=1.+pole*k+pole*pole;
++        const double difference=zero-pole,sum=zero+pole,squareDifference=difference*sum;
++        c0=(difference*k+squareDifference)/den;
++        c1=2.*squareDifference/den;
++        c2=(-difference*k+squareDifference)/den;
++        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;trueNeutral=identity&&adjacentEqual;
++    }
++    double process(double x,std::size_t c) noexcept {
++        const double e=c0*x+c1*x1[c]+c2*x2[c]-a1*e1[c]-a2*e2[c];
++        x2[c]=x1[c];x1[c]=x;
++        unityRun[c]=identity?std::min(2u,unityRun[c]+1u):0u;
++        if(unityRun[c]>=2u)e1[c]=e2[c]=0.;
++        else {e2[c]=e1[c];e1[c]=e;}
++        return identity?x:x+e;
++    }
++private:
++    double zero=0.,k=1.,a1=0.,a2=0.,c0=0.,c1=0.,c2=0.;bool identity=true,trueNeutral=true;
++    std::array<double,2> x1{},x2{},e1{},e2{};
++    std::array<unsigned,2> unityRun{};
++};
++
++class PhysicalSection {
++public:
++    void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
++    void reset() noexcept {v1={};v2={};previousInput={};}
++    void setPoleRatio(double ratio) noexcept {
++        const double g=zero*ratio,g2=g*g,den=1.+g*k+g2;
++        m11=(1.-g*k-g2)/den;m12=-2.*g/den;
++        m21=2.*g/den;m22=(1.+g*k-g2)/den;
++        f1=g/den;f2=g2/den;
++        const double h=1./ratio;
++        out1=k*(h-1.);out2=(h-1.)*(h+1.);
++    }
++    double process(double x,std::size_t c) noexcept {
++        const double sum=previousInput[c]+x;
++        const double n1=m11*v1[c]+m12*v2[c]+f1*sum;
++        const double n2=m21*v1[c]+m22*v2[c]+f2*sum;
++        v1[c]=n1;v2[c]=n2;previousInput[c]=x;
++        return x+out1*n1+out2*n2;
++    }
++private:
++    double zero=0.,k=1.,m11=1.,m12=0.,m21=0.,m22=1.,f1=0.,f2=0.,out1=0.,out2=0.;
++    std::array<double,2> v1{},v2{},previousInput{};
++};
++
++// Selection is a fixed canonical SOS INDEX, independent of signal and controls.
++// 0 original DF1; 1 E016 sustained-unity residual; 2 physical Cayley.
++class ShelfSection {
++public:
++    void prepare(double hz,double sr,double q,std::size_t index=0) noexcept {
++        constexpr std::array<unsigned,3> modes={0,0,1};
++        mode=modes[index];
++        original.prepare(hz,sr,q);residual.prepare(hz,sr,q);physical.prepare(hz,sr,q);
++    }
++    void reset() noexcept {original.reset();residual.reset();physical.reset();}
++    void setPoleRatio(double ratio) noexcept {
++        if(mode==0)original.setPoleRatio(ratio);
++        else if(mode==1)residual.setPoleRatio(ratio);
++        else physical.setPoleRatio(ratio);
++    }
++    double process(double x,std::size_t channel) noexcept {
++        if(mode==0)return original.process(x,channel);
++        if(mode==1)return residual.process(x,channel);
++        return physical.process(x,channel);
++    }
++private:
++    unsigned mode=0;
++    OriginalSection original;
++    ResidualSection residual;
++    PhysicalSection physical;
++};
++
+ class Shelf {
+ public:
+     void prepare(double analogCrossoverHz,double sampleRate) noexcept {
+         constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
+-        for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
++        for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i],i);
+     }
+     void reset() noexcept {for(auto& section:sections)section.reset();}
+     void setPoleRatio(double ratio) noexcept {for(auto& section:sections)section.setPoleRatio(ratio);}

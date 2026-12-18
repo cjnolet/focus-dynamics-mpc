@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T01:55:59.073060+00:00",
+  "scope": "New prospective fractional-Speed heldout12 for immutable E086 versus E056. Newseed and .371ms offset to every Speed control; same broad signal families, no reference results yet. Does not erase cached path-monitor failures.",
+  "experiment_count_added": 0,
+  "models": {
+    "E086": {
+      "library": "PRIVATE-RESEARCH/parallel20d/18-precision-interactions/E086/joint/lib.dylib",
+      "library_sha256": "cf5c6a7472885cbaa64ecd7875df773478767413bcb0df71557afd9b4ce8408d",
+      "source": "PRIVATE-RESEARCH/parallel20d/18-precision-interactions/E086/joint/source",
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "plan_sha256": "770dd1eded0f031768376d70acd92111d470151a9b96823a2c93764837d9fdb4"
+    },
+    "main": {
+      "library": "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/libcandidate.dylib",
+      "library_sha256": "304ebbf62df353174b4d93b457afb2602df548e6318190cb8d23de74ac930b5d"
+    }
+  },
+  "chosen_primary": "E086",
+  "baseline": "E056; fixed common .371ms offset, new input seeds, no after-outcome selection",
+  "new_reference_budget": 12,
+  "cached_validation_budget": 1,
+  "component": "IDX LIVE Intelligent Dynamics Stereo",
+  "protocol": "Fresh instance each stream; raw128 shortened only at listed boundaries; complete original arrays; no fit/alignment/resampling/extra resets/priming. Fixed12 complete despite scientific failures.",
+  "gates": "Stereo full/original windows strict-loss/material/count gates as CHARTER; all12 and both-rate means nonincreasing within1e-10 ABS/RR,1e-8 peak. MID/SIDE diagnostics retained separately. Engineering/noFIFO/API0 and actual387 compatibility still required.",
+  "existing_failures_retained": "E056 extra cached D01 near-silent SIDE monitors:5 relative-material flags at peak1.164e-10; E0604. No strict/kernel64/stereo loss. These remain open, no waiver or all-gates-pass claim.",
+  "heldout_status": "No reference arrays generated or inspected; neither immutable candidate changes after this point."
+}

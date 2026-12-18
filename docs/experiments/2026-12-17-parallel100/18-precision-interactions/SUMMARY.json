@@ -1,0 +1,728 @@
+{
+  "complete": true,
+  "family": 18,
+  "experiments": 5,
+  "distinct_worker": "/root/d20_precision_interactions",
+  "prospective_five_freeze_sha256": "52b424898bfc4e7e8bde44381a65902f25a1cc17e1d5ef8b382c32812d90502b",
+  "count_policy": "Five distinct prospective mechanism\u00d7state-policy interaction hypotheses; cases/arms/assertions are not extra experiments. E088 is a new geometric-pole interpolation.",
+  "experiments_results": [
+    {
+      "id": "E086",
+      "title": "Analytic fractional-Speed \u00d7 unity bootstrap interaction",
+      "hypothesis": "Removing unstable unity state changes the effect of analytic fractional-Speed evaluation: at least1% lower fractional-set meanABS than E056, original common gates retained, no additional unexpected clipping.",
+      "disposition": "PASS_DEVELOPMENT_REQUIRES_ROOT_REVIEW",
+      "coverage": {
+        "full": 224,
+        "named": 4259,
+        "prefix_aliases": 2,
+        "own_streams": 448,
+        "partition_rerenders": 74
+      },
+      "all_four_cells_measured": true,
+      "target": {
+        "cases": [
+          "adjust-speed-r48000",
+          "adjust-speed-r96000",
+          "speed-dev-hard-clean-r48000-q1p499",
+          "speed-dev-hard-clean-r48000-q1p5",
+          "speed-dev-hard-clean-r48000-q1p501",
+          "speed-dev-hard-clean-r48000-q2p499",
+          "speed-dev-hard-clean-r48000-q2p5",
+          "speed-dev-hard-clean-r48000-q2p501",
+          "speed-dev-hard-clean-r48000-q3p499",
+          "speed-dev-hard-clean-r48000-q3p5",
+          "speed-dev-hard-clean-r48000-q3p501",
+          "speed-dev-soft-combined-r96000-q1p499",
+          "speed-dev-soft-combined-r96000-q1p5",
+          "speed-dev-soft-combined-r96000-q1p501",
+          "speed-dev-soft-combined-r96000-q2p499",
+          "speed-dev-soft-combined-r96000-q2p5",
+          "speed-dev-soft-combined-r96000-q2p501",
+          "speed-dev-soft-combined-r96000-q3p499",
+          "speed-dev-soft-combined-r96000-q3p5",
+          "speed-dev-soft-combined-r96000-q3p501",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-soft-r192000"
+        ],
+        "metric": "absolute_rms",
+        "means": {
+          "main": {
+            "absolute_rms": 0.018690454969442674,
+            "relative_rms": 0.1950415657001453,
+            "peak_error": 0.17863910410691192
+          },
+          "single": {
+            "absolute_rms": 0.041049511269367435,
+            "relative_rms": 0.6028886762077503,
+            "peak_error": 0.22129369916877262
+          },
+          "foundation": {
+            "absolute_rms": 0.01777164965180576,
+            "relative_rms": 0.19161186304211777,
+            "peak_error": 0.1780592034812327
+          },
+          "joint": {
+            "absolute_rms": 0.01754305515469033,
+            "relative_rms": 0.1884211763775913,
+            "peak_error": 0.1764575698654409
+          }
+        },
+        "passes_1percent_vs_foundation": true
+      },
+      "panel_means": {
+        "main": {
+          "absolute_rms": 0.035926848402775706,
+          "relative_rms": 0.5736830459177933,
+          "peak_error": 0.2491017553854633
+        },
+        "single": {
+          "absolute_rms": 0.05224291651353161,
+          "relative_rms": 0.871301207639559,
+          "peak_error": 0.280228081511686
+        },
+        "foundation": {
+          "absolute_rms": 0.016220607841292055,
+          "relative_rms": 0.15207560880830415,
+          "peak_error": 0.1892283315191398
+        },
+        "joint": {
+          "absolute_rms": 0.016053795640694313,
+          "relative_rms": 0.14974726989094694,
+          "peak_error": 0.18805957185356198
+        }
+      },
+      "nested_means": {
+        "all193": {
+          "main": {
+            "absolute_rms": 0.011565647000836024,
+            "relative_rms": 0.18414184627461697,
+            "peak_error": 0.10768294733541335
+          },
+          "single": {
+            "absolute_rms": 0.014803965329506126,
+            "relative_rms": 0.2413730466321456,
+            "peak_error": 0.11365444552445376
+          },
+          "foundation": {
+            "absolute_rms": 0.00768424046627033,
+            "relative_rms": 0.10838353086957847,
+            "peak_error": 0.08951560077254524
+          },
+          "joint": {
+            "absolute_rms": 0.007652492785744921,
+            "relative_rms": 0.10794848949325342,
+            "peak_error": 0.0892958130844011
+          }
+        },
+        "excluding_q2_192": {
+          "main": {
+            "absolute_rms": 0.008149453800797176,
+            "relative_rms": 0.12185437936691619,
+            "peak_error": 0.10130317491287703
+          },
+          "single": {
+            "absolute_rms": 0.011404638370762435,
+            "relative_rms": 0.1793836588929736,
+            "peak_error": 0.10730577465498536
+          },
+          "foundation": {
+            "absolute_rms": 0.007661108307318971,
+            "relative_rms": 0.1077990663250739,
+            "peak_error": 0.08931418839514142
+          },
+          "joint": {
+            "absolute_rms": 0.007629195274290827,
+            "relative_rms": 0.10736175910824715,
+            "peak_error": 0.08909325597945487
+          }
+        },
+        "all195": {
+          "main": {
+            "absolute_rms": 0.011454109771928941,
+            "relative_rms": 0.1823105364358976,
+            "peak_error": 0.10666608231154187
+          },
+          "single": {
+            "absolute_rms": 0.01465921457927935,
+            "relative_rms": 0.23895475012309256,
+            "peak_error": 0.11257633436531007
+          },
+          "foundation": {
+            "absolute_rms": 0.0076125125351536645,
+            "relative_rms": 0.10732922939398766,
+            "peak_error": 0.08868506750829291
+          },
+          "joint": {
+            "absolute_rms": 0.007581090471864413,
+            "relative_rms": 0.10689864998049672,
+            "peak_error": 0.0884675340528477
+          }
+        },
+        "excluding_q2_194": {
+          "main": {
+            "absolute_rms": 0.008072560124318808,
+            "relative_rms": 0.12065576862086012,
+            "peak_error": 0.10034683916643442
+          },
+          "single": {
+            "absolute_rms": 0.01129418609046999,
+            "relative_rms": 0.1775919627909788,
+            "peak_error": 0.10628755643697463
+          },
+          "foundation": {
+            "absolute_rms": 0.007589249120464089,
+            "relative_rms": 0.10674535571346978,
+            "peak_error": 0.08848145044785072
+          },
+          "joint": {
+            "absolute_rms": 0.007557665087776441,
+            "relative_rms": 0.10631255681846602,
+            "peak_error": 0.08826279568593413
+          }
+        },
+        "all199": {
+          "main": {
+            "absolute_rms": 0.01123708334482439,
+            "relative_rms": 0.17904400068449888,
+            "peak_error": 0.1048954805533583
+          },
+          "single": {
+            "absolute_rms": 0.014377763934941626,
+            "relative_rms": 0.23454963721215225,
+            "peak_error": 0.11068693357086987
+          },
+          "foundation": {
+            "absolute_rms": 0.00747270414295917,
+            "relative_rms": 0.1055698555931801,
+            "peak_error": 0.08727589318334047
+          },
+          "joint": {
+            "absolute_rms": 0.007441913678932014,
+            "relative_rms": 0.10514793104227192,
+            "peak_error": 0.087062732259663
+          }
+        },
+        "excluding_q2_198": {
+          "main": {
+            "absolute_rms": 0.007922751738443227,
+            "relative_rms": 0.11861828607910158,
+            "peak_error": 0.09869495645280765
+          },
+          "single": {
+            "absolute_rms": 0.011079294351742871,
+            "relative_rms": 0.17440425410436936,
+            "peak_error": 0.10451565923303392
+          },
+          "foundation": {
+            "absolute_rms": 0.007449204593252241,
+            "relative_rms": 0.10498889161428478,
+            "peak_error": 0.0870692725568216
+          },
+          "joint": {
+            "absolute_rms": 0.00741825862183101,
+            "relative_rms": 0.10456483613130131,
+            "peak_error": 0.08685503506282254
+          }
+        },
+        "all224": {
+          "main": {
+            "absolute_rms": 0.02261649567909934,
+            "relative_rms": 0.566956909215311,
+            "peak_error": 0.14591771081125388
+          },
+          "single": {
+            "absolute_rms": 0.025311560500965273,
+            "relative_rms": 0.6161170519997096,
+            "peak_error": 0.15105911289460314
+          },
+          "foundation": {
+            "absolute_rms": 0.0084516711702999,
+            "relative_rms": 0.10302134442630843,
+            "peak_error": 0.0982865855864612
+          },
+          "joint": {
+            "absolute_rms": 0.008424117369308308,
+            "relative_rms": 0.10263675273013784,
+            "peak_error": 0.09809353153455772
+          }
+        },
+        "excluding_q2_223": {
+          "main": {
+            "absolute_rms": 0.019724754666860793,
+            "relative_rms": 0.5150448976308362,
+            "peak_error": 0.1405962689204416
+          },
+          "single": {
+            "absolute_rms": 0.022431904981201463,
+            "relative_rms": 0.564425489486017,
+            "peak_error": 0.14576072661851444
+          },
+          "foundation": {
+            "absolute_rms": 0.008435196085929355,
+            "relative_rms": 0.10249408263712394,
+            "peak_error": 0.09815250400956606
+          },
+          "joint": {
+            "absolute_rms": 0.008407518725292062,
+            "relative_rms": 0.1021077663145131,
+            "peak_error": 0.09795858424442534
+          }
+        }
+      },
+      "interaction_mean": {
+        "absolute_rms": -0.002722618622857522,
+        "relative_rms": -0.04954473448056943,
+        "peak_error": -0.0053344561352527565
+      },
+      "strict_losses": 0,
+      "original_material_records": 0,
+      "supplemental_material_aliases": 0,
+      "clip_count_increased_cases": [],
+      "versus_foundation_strict_losses": 0,
+      "versus_foundation_material_records": 0,
+      "joint_engineering_pass": true,
+      "noQM_joint_ratios": [
+        1.0051050927780363,
+        0.9996077094233752
+      ],
+      "library_sha256": "cf5c6a7472885cbaa64ecd7875df773478767413bcb0df71557afd9b4ce8408d",
+      "dynamics_sha256": "10cb8ce722eb9c67db20032279877e4c9f6dddd279a261c863a35a1a63e947b5",
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "plan_sha256": "770dd1eded0f031768376d70acd92111d470151a9b96823a2c93764837d9fdb4",
+      "run_sha256": "0d27afdc116a3a0ab6d4fa47ee44960ef70b9bf8e202025db34d76d283e274d9"
+    },
+    {
+      "id": "E087",
+      "title": "Analytic final gain \u00d7 unity bootstrap interaction",
+      "hypothesis": "State-stabilized final-gain precision yields at least1% lower isolated Output-step meanRR than E056 while preserving all original gates. Report difference-in-differences even if small.",
+      "disposition": "REJECT_FIXED_EXPERIMENT",
+      "coverage": {
+        "full": 37,
+        "named": 948,
+        "prefix_aliases": 2,
+        "own_streams": 74,
+        "partition_rerenders": 74
+      },
+      "all_four_cells_measured": true,
+      "target": {
+        "cases": [
+          "live-output-steps-r48000",
+          "live-output-steps-r96000",
+          "heldout-control-01-output-steps-r44100"
+        ],
+        "metric": "relative_rms",
+        "means": {
+          "main": {
+            "absolute_rms": 2.6710471021112184e-07,
+            "relative_rms": 7.678280007567448e-06,
+            "peak_error": 4.492700099945068e-06
+          },
+          "single": {
+            "absolute_rms": 2.6722454221701756e-07,
+            "relative_rms": 7.681991302843953e-06,
+            "peak_error": 4.49518362681071e-06
+          },
+          "foundation": {
+            "absolute_rms": 2.6710471021112184e-07,
+            "relative_rms": 7.678280007567448e-06,
+            "peak_error": 4.492700099945068e-06
+          },
+          "joint": {
+            "absolute_rms": 2.6722454221701756e-07,
+            "relative_rms": 7.681991302843953e-06,
+            "peak_error": 4.49518362681071e-06
+          }
+        },
+        "passes_1percent_vs_foundation": false
+      },
+      "panel_means": {
+        "main": {
+          "absolute_rms": 0.035926848402775706,
+          "relative_rms": 0.5736830459177933,
+          "peak_error": 0.2491017553854633
+        },
+        "single": {
+          "absolute_rms": 0.03592684838013742,
+          "relative_rms": 0.5736830457081507,
+          "peak_error": 0.2491017549827292
+        },
+        "foundation": {
+          "absolute_rms": 0.016220607841292055,
+          "relative_rms": 0.15207560880830415,
+          "peak_error": 0.1892283315191398
+        },
+        "joint": {
+          "absolute_rms": 0.016220607790285817,
+          "relative_rms": 0.1520756081024543,
+          "peak_error": 0.1892283311164057
+        }
+      },
+      "nested_means": {},
+      "interaction_mean": {
+        "absolute_rms": -2.8367959190526607e-11,
+        "relative_rms": -4.962073756766707e-10,
+        "peak_error": 0.0
+      },
+      "strict_losses": 0,
+      "original_material_records": 0,
+      "supplemental_material_aliases": 0,
+      "clip_count_increased_cases": [],
+      "versus_foundation_strict_losses": 0,
+      "versus_foundation_material_records": 0,
+      "joint_engineering_pass": true,
+      "noQM_joint_ratios": [
+        1.0051049655906903,
+        0.9996077185711655
+      ],
+      "library_sha256": "534c6f005a04c1bd4815ce2ebececaa1f3d624ba30dd24508805f12959d6bbde",
+      "dynamics_sha256": "40f379270e8a627369e6664a5b2d3e46d06cc61d30fca2b09314e909828b303c",
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "plan_sha256": "536b855e812a333d7c96592424b02228004f7c35aa163adc36ffbc60c3c1d738",
+      "run_sha256": "b84a3b8142cb6545d33490d9296ab79b5106e76c95df3b45bcdd96d1d5f85a0f"
+    },
+    {
+      "id": "E088",
+      "title": "NEW geometric one-sample pole interpolation \u00d7 unity bootstrap",
+      "hypothesis": "Geometric interpolation of stored decay poles improves fractional-set meanABS by at least1% versus E056, preserving integer targets and all original gates; effect differs between original and repaired state policies.",
+      "disposition": "REJECT_FIXED_EXPERIMENT",
+      "coverage": {
+        "full": 37,
+        "named": 948,
+        "prefix_aliases": 2,
+        "own_streams": 74,
+        "partition_rerenders": 74
+      },
+      "all_four_cells_measured": true,
+      "target": {
+        "cases": [
+          "adjust-speed-r48000",
+          "adjust-speed-r96000",
+          "speed-dev-hard-clean-r48000-q1p499",
+          "speed-dev-hard-clean-r48000-q1p5",
+          "speed-dev-hard-clean-r48000-q1p501",
+          "speed-dev-hard-clean-r48000-q2p499",
+          "speed-dev-hard-clean-r48000-q2p5",
+          "speed-dev-hard-clean-r48000-q2p501",
+          "speed-dev-hard-clean-r48000-q3p499",
+          "speed-dev-hard-clean-r48000-q3p5",
+          "speed-dev-hard-clean-r48000-q3p501",
+          "speed-dev-soft-combined-r96000-q1p499",
+          "speed-dev-soft-combined-r96000-q1p5",
+          "speed-dev-soft-combined-r96000-q1p501",
+          "speed-dev-soft-combined-r96000-q2p499",
+          "speed-dev-soft-combined-r96000-q2p5",
+          "speed-dev-soft-combined-r96000-q2p501",
+          "speed-dev-soft-combined-r96000-q3p499",
+          "speed-dev-soft-combined-r96000-q3p5",
+          "speed-dev-soft-combined-r96000-q3p501",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-soft-r192000"
+        ],
+        "metric": "absolute_rms",
+        "means": {
+          "main": {
+            "absolute_rms": 0.018690454969442674,
+            "relative_rms": 0.1950415657001453,
+            "peak_error": 0.17863910410691192
+          },
+          "single": {
+            "absolute_rms": 0.018604034329908942,
+            "relative_rms": 0.1934634064228328,
+            "peak_error": 0.17806656541371788
+          },
+          "foundation": {
+            "absolute_rms": 0.01777164965180576,
+            "relative_rms": 0.19161186304211777,
+            "peak_error": 0.1780592034812327
+          },
+          "joint": {
+            "absolute_rms": 0.0177728154708757,
+            "relative_rms": 0.1916274183325138,
+            "peak_error": 0.17806656541371788
+          }
+        },
+        "passes_1percent_vs_foundation": false
+      },
+      "panel_means": {
+        "main": {
+          "absolute_rms": 0.035926848402775706,
+          "relative_rms": 0.5736830459177933,
+          "peak_error": 0.2491017553854633
+        },
+        "single": {
+          "absolute_rms": 0.035863784692845686,
+          "relative_rms": 0.5725314161748896,
+          "peak_error": 0.248683956879619
+        },
+        "foundation": {
+          "absolute_rms": 0.016220607841292055,
+          "relative_rms": 0.15207560880830415,
+          "peak_error": 0.1892283315191398
+        },
+        "joint": {
+          "absolute_rms": 0.01622145857412688,
+          "relative_rms": 0.15208695996616067,
+          "peak_error": 0.18923370374014248
+        }
+      },
+      "nested_means": {},
+      "interaction_mean": {
+        "absolute_rms": 6.391444276484098e-05,
+        "relative_rms": 0.001162980900760292,
+        "peak_error": 0.00042317072684700424
+      },
+      "strict_losses": 0,
+      "original_material_records": 0,
+      "supplemental_material_aliases": 0,
+      "clip_count_increased_cases": [],
+      "versus_foundation_strict_losses": 0,
+      "versus_foundation_material_records": 0,
+      "joint_engineering_pass": true,
+      "noQM_joint_ratios": [
+        1.0051049656711986,
+        0.9996077190391712
+      ],
+      "library_sha256": "f9aa69e6f4cb0a0755edb230db135a9ee01fc237014f507863ee3b533dac97e6",
+      "dynamics_sha256": "2d4511dafab45e87f056b599de21237d1b867272a51413e86309c029b9d73dd3",
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "plan_sha256": "ef77cc93febfb6b0b85548a7655a9ea38ba3a1416ad893b04dee6949a8ead551",
+      "run_sha256": "ca73a8e8153f8b1bbc20dac2b34c056bb5307d62ca7d48ac773498d4eecfb405"
+    },
+    {
+      "id": "E089",
+      "title": "DC-normalization \u00d7 unity bootstrap interaction",
+      "hypothesis": "Once-only repaired residual state rescues dynamically DC-normalized stages: at least1% lower Common8 meanABS versus E056 without startup/clipping/strict/material regressions.",
+      "disposition": "REJECT_FIXED_EXPERIMENT",
+      "coverage": {
+        "full": 37,
+        "named": 948,
+        "prefix_aliases": 2,
+        "own_streams": 74,
+        "partition_rerenders": 74
+      },
+      "all_four_cells_measured": true,
+      "target": {
+        "cases": [
+          "speed-dev-soft-combined-r96000-q2p0",
+          "new-reset08-strong-limiting-mix-output-r96000",
+          "guard-cold-soft-r044100",
+          "auto-active-soft-manual-r096000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-hard-manual-r096000",
+          "unseen-06-near-unity-fractional-priority-r48000"
+        ],
+        "metric": "absolute_rms",
+        "means": {
+          "main": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "single": {
+            "absolute_rms": 0.12311771814786947,
+            "relative_rms": 2.821964475354851,
+            "peak_error": 0.6707717900280841
+          },
+          "foundation": {
+            "absolute_rms": 0.015173084225885652,
+            "relative_rms": 0.05893728782580381,
+            "peak_error": 0.2746634859358892
+          },
+          "joint": {
+            "absolute_rms": 0.016426014337337286,
+            "relative_rms": 0.06308295819716767,
+            "peak_error": 0.27590377524029464
+          }
+        },
+        "passes_1percent_vs_foundation": false
+      },
+      "panel_means": {
+        "main": {
+          "absolute_rms": 0.035926848402775706,
+          "relative_rms": 0.5736830459177933,
+          "peak_error": 0.2491017553854633
+        },
+        "single": {
+          "absolute_rms": 0.050885678905208225,
+          "relative_rms": 0.951338200161748,
+          "peak_error": 0.36645901620992133
+        },
+        "foundation": {
+          "absolute_rms": 0.016220607841292055,
+          "relative_rms": 0.15207560880830415,
+          "peak_error": 0.1892283315191398
+        },
+        "joint": {
+          "absolute_rms": 0.01753667430931135,
+          "relative_rms": 0.16001389718862127,
+          "peak_error": 0.19218668500213204
+        }
+      },
+      "nested_means": {},
+      "interaction_mean": {
+        "absolute_rms": -0.01364276403441323,
+        "relative_rms": -0.3697168658636377,
+        "peak_error": -0.11439890734146575
+      },
+      "strict_losses": 0,
+      "original_material_records": 316,
+      "supplemental_material_aliases": 1,
+      "clip_count_increased_cases": [
+        "new-reset08-strong-limiting-mix-output-r96000",
+        "guard-auto-soft-r192000"
+      ],
+      "versus_foundation_strict_losses": 0,
+      "versus_foundation_material_records": 354,
+      "joint_engineering_pass": true,
+      "noQM_joint_ratios": [
+        1.00510426414598,
+        0.9996020812424496
+      ],
+      "library_sha256": "8f3d4ba237c729d042c5edb231764340c6845d8fec6104a05b47a38459ddb11a",
+      "dynamics_sha256": "2aba48f361a0f437e8ad01ca17d07a798df9c50f73085289db1350a69e14fa35",
+      "shelf_sha256": "ec8533a4a3f48a169358e920e37e62f3ce588f31e54b8c48345b8ead7a8602ac",
+      "plan_sha256": "cf4b367fd3978b6db9820d87d3366f41bec0d8201e36a2fa6509d1d45bee7de1",
+      "run_sha256": "875a8cc9f1b0aad27128ebfcdb373f8915be1e675d89745e11f75489290dddc3"
+    },
+    {
+      "id": "E090",
+      "title": "Separated explicit FMA \u00d7 unity bootstrap interaction",
+      "hypothesis": "Repairing residual state prevents the old separated-FMA regressions and improves Common8 meanABS by at least1% versus E056; preserve all gates and quantify architecture-dependent effect.",
+      "disposition": "REJECT_FIXED_EXPERIMENT",
+      "coverage": {
+        "full": 37,
+        "named": 948,
+        "prefix_aliases": 2,
+        "own_streams": 74,
+        "partition_rerenders": 74
+      },
+      "all_four_cells_measured": true,
+      "target": {
+        "cases": [
+          "speed-dev-soft-combined-r96000-q2p0",
+          "new-reset08-strong-limiting-mix-output-r96000",
+          "guard-cold-soft-r044100",
+          "auto-active-soft-manual-r096000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-hard-manual-r096000",
+          "unseen-06-near-unity-fractional-priority-r48000"
+        ],
+        "metric": "absolute_rms",
+        "means": {
+          "main": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "single": {
+            "absolute_rms": 0.10341991747397489,
+            "relative_rms": 2.012404509171506,
+            "peak_error": 0.5496204923838377
+          },
+          "foundation": {
+            "absolute_rms": 0.015173084225885652,
+            "relative_rms": 0.05893728782580381,
+            "peak_error": 0.2746634859358892
+          },
+          "joint": {
+            "absolute_rms": 0.015173084225917866,
+            "relative_rms": 0.05893728782595378,
+            "peak_error": 0.2746634859358892
+          }
+        },
+        "passes_1percent_vs_foundation": false
+      },
+      "panel_means": {
+        "main": {
+          "absolute_rms": 0.035926848402775706,
+          "relative_rms": 0.5736830459177933,
+          "peak_error": 0.2491017553854633
+        },
+        "single": {
+          "absolute_rms": 0.035971483831814935,
+          "relative_rms": 0.5769496569809272,
+          "peak_error": 0.24910166539956588
+        },
+        "foundation": {
+          "absolute_rms": 0.016220607841292055,
+          "relative_rms": 0.15207560880830415,
+          "peak_error": 0.1892283315191398
+        },
+        "joint": {
+          "absolute_rms": 0.01622060784129321,
+          "relative_rms": 0.15207560880832846,
+          "peak_error": 0.1892283315191398
+        }
+      },
+      "nested_means": {},
+      "interaction_mean": {
+        "absolute_rms": -4.46354290380729e-05,
+        "relative_rms": -0.0032666110631096525,
+        "peak_error": 8.998589741217124e-08
+      },
+      "strict_losses": 0,
+      "original_material_records": 0,
+      "supplemental_material_aliases": 0,
+      "clip_count_increased_cases": [],
+      "versus_foundation_strict_losses": 0,
+      "versus_foundation_material_records": 0,
+      "joint_engineering_pass": true,
+      "noQM_joint_ratios": [
+        1.0051049655906903,
+        0.9996077185711663
+      ],
+      "library_sha256": "76218ea279a891a2cfd7d6a7c75bba89549f3042bd50858468ad0bbac31cd0d3",
+      "dynamics_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "shelf_sha256": "c527756fa76e31bbc8f3dde9b2ceddf008c8118832e13d5e07dab304fca2c5c5",
+      "plan_sha256": "93f7a211151bd959a390755941a1c224904fd0a26e029a2508f16b0236ce7d9c",
+      "run_sha256": "649f8adc3d4887746dd1429bfa22cfba54fe0e4409da11f8c6ead380da27d674"
+    }
+  ],
+  "audit": {
+    "complete": true,
+    "all_pass": true,
+    "independent_implementation": "Same worker, separate sum-of-squares metric implementation; not external review.",
+    "metrics_recomputed": 33732,
+    "numeric_fields_compared": 101196,
+    "clip_count_checks": 2976,
+    "onset_checks": 5952,
+    "own_prediction_files_rechecked": 744,
+    "unchanged_source_paths_checked": 1080,
+    "maximum_metric_delta": 6.821210263296962e-13,
+    "all_primary_gate_decisions_reproduced": true,
+    "all_original_pins_rechecked": true
+  },
+  "total_coverage": {
+    "canonical_full_rows": 372,
+    "canonical_named_rows": 8051,
+    "physical_prefix_aliases": 10,
+    "own_new_CAPI_streams": 744,
+    "noQM_plain_streams": 20,
+    "noQM_observer_streams": 20,
+    "raw37_partition_rerenders": 370
+  },
+  "source_eligible_requiring_root_fresh_actual387_review": [
+    "E086"
+  ],
+  "rejected": [
+    "E087",
+    "E088",
+    "E089",
+    "E090"
+  ],
+  "no_new_reference_queries": true,
+  "no_device_or_Git_or_production_edits": true,
+  "no_audible_identity_or_vendor_architecture_claim": true
+}

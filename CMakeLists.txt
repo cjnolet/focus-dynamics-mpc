@@ -103,3 +103,7 @@ endif()
 add_executable(focus_live_knee_transition_test tests/live_knee_transition_observed.cpp)
 target_link_libraries(focus_live_knee_transition_test PRIVATE focus)
 focus_add_test(focus_live_knee_transition_test focus_live_knee_transition_test)
+
+add_executable(focus_live_stability_test tests/live_stability.cpp)
+target_link_libraries(focus_live_stability_test PRIVATE focus)
+focus_add_test(focus_live_stability_test focus_live_stability_test)

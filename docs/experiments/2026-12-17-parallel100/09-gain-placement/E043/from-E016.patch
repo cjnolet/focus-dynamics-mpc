@@ -1,0 +1,42 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -37,7 +37,14 @@
+         c0=(difference*k+squareDifference)/den;
+         c1=2.*squareDifference/den;
+         c2=(-difference*k+squareDifference)/den;
+-        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;trueNeutral=identity&&adjacentEqual;
++        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;
++        // Numerator normalization changes histories in the LTV model; states are never rescaled.
++        const double numeratorScale=ratio;
++        const double deltaScale=numeratorScale-1.;
++        c0=numeratorScale*c0+deltaScale;
++        c1=numeratorScale*c1+deltaScale*a1;
++        c2=numeratorScale*c2+deltaScale*a2;
++        identity=ratio==1.;trueNeutral=identity&&adjacentEqual;
+     }
+     double process(double x,std::size_t c) noexcept {
+         const double e=c0*x+c1*x1[c]+c2*x2[c]-a1*e1[c]-a2*e2[c];
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -134,15 +134,19 @@
+                 bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+             }
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+-            // The top-band attenuation follows the cascade (static telescope).
++            // Research gain placement; fixed transfer preserved with actual float LUT roots.
++            double actualRootProduct=1.;
+             double wet[2]={input[0],input[1]};
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+                 const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
++                const double root=double(ratio);
++                actualRootProduct*=root*root*root;
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }
+-            wet[0]*=bandGain.back();wet[1]*=bandGain.back();
++            const double finalScale=double(bandGain.back())/actualRootProduct;
++            wet[0]*=finalScale;wet[1]*=finalScale;
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+             gain+=(gainTarget-gain)*controlSmoothing;

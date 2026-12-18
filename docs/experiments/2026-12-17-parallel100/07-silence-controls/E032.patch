@@ -1,0 +1,32 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -78,7 +78,7 @@
+         energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+-        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
++        controlActivity=false;initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+     }
+     void quickMatch(Parameters& p) const noexcept {
+         // Requested dry/bypass modes have no Output matching authority.
+@@ -115,8 +115,10 @@
+         for(std::size_t i=0;i<count;++i) {
+             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
+             const double mid=.5*(input[0]+input[1]);
+-            thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
+-            thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
++            controlActivity=controlActivity || (input[0]!=0. || input[1]!=0.);
++            const bool advanceInner=controlActivity;
++            if(advanceInner)thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
++            if(advanceInner)thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
+             kneeValue+=(kneeTarget-kneeValue)*controlSmoothing;
+             const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
+             const double minimumGain=four*four;
+@@ -236,6 +238,7 @@
+     }
+ 
+     float sr=48000.f,desiredSpeed=-1.f;
++    bool controlActivity=false;
+     bool initialized=false,curveValid=false,curveEnabled=false;
+     PriorityType curveType=PriorityType::Bell;
+     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;

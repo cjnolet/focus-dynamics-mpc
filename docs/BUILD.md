@@ -57,3 +57,5 @@ Run `python tools/validate_vst3.py --plugin ... --exe build/focus_render` direct
 The renderer accepts the twelve named physical controls and emits interleaved stereo float32. It reports zero processing latency in the new engine; there is no latency-removal buffer in its Live path. See [the independent validation](LIVE-INDEPENDENT-VALIDATION-0.5.0.md) for the prospective reference protocol and retained failures.
 
 CTest runs each compiled case through an owned temporary workspace, removed on success or failure before the next case. See [test audio lifecycle](TEST-AUDIO.md).
+
+The default `focus_live_stability_test` streams its own bounded colored noise in 128-frame blocks at 44.1/48/96 kHz and checks for a late self-generated power burst. It creates no audio files or persistent corpus and needs no NumPy/SciPy runtime. The test uses GCC/Clang unsigned 128-bit arithmetic for its small procedural generator; it is outside the MPC plugin runtime. See [the stability validation](LIVE-STABILITY-100-EXPERIMENTS.md).

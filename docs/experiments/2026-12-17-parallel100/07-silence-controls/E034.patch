@@ -1,0 +1,14 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -115,8 +115,9 @@
+         for(std::size_t i=0;i<count;++i) {
+             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
+             const double mid=.5*(input[0]+input[1]);
+-            thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
+-            thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
++            const bool advanceInner=(input[0]!=0. || input[1]!=0.);
++            if(advanceInner)thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
++            if(advanceInner)thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
+             kneeValue+=(kneeTarget-kneeValue)*controlSmoothing;
+             const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
+             const double minimumGain=four*four;

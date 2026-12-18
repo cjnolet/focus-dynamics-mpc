@@ -1,0 +1,40 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -76,7 +76,7 @@
+         for(auto& filter:analysis)filter.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+         energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+-        inputPower=outputPower=0.;gain=blend=1.;
++        inputPower=outputPower=0.;gain=blend=outputGainState=makeupGainState=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+     }
+@@ -97,7 +97,8 @@
+         p.priority_freq=std::clamp(finite(p.priority_freq,1000.f),20.f,20000.f);
+         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
+             (-p.threshold-14.4f)/3.05f:(-p.threshold-2.4f)/4.14f):0.f;
+-        const double gainTarget=amplitudeFromDb(p.output+makeup);
++        const double outputGainTarget=amplitudeFromDb(p.output);
++        const double makeupGainTarget=amplitudeFromDb(makeup);
+         const double blendTarget=p.bypass?0.:double(p.mix)*.01;
+         const double driveTarget=amplitudeFromDb(-p.threshold);
+         const double amplitudeTarget=amplitudeFromDb(p.threshold);
+@@ -145,7 +146,9 @@
+             wet[0]*=bandGain.back();wet[1]*=bandGain.back();
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+-            gain+=(gainTarget-gain)*controlSmoothing;
++            outputGainState+=(outputGainTarget-outputGainState)*controlSmoothing;
++            makeupGainState=makeupGainTarget;
++            gain=outputGainState*makeupGainState;
+             blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
+             double output[2];
+             for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
+@@ -241,6 +244,7 @@
+     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
+     std::uint64_t clock=0;
+     double gain=1.,blend=1.,inputPower=0.,outputPower=0.;
++    double outputGainState=1.,makeupGainState=1.;
+     double thresholdDrive=1.,thresholdAmplitude=1.,kneeValue=1.;
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
