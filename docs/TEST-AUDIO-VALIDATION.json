@@ -1,0 +1,34 @@
+{
+  "scope": "Audio storage/test lifecycle only; production DSP, controls, UI, and versions unchanged",
+  "history": "Preserved by user request; removed files remain in historical commits",
+  "lifecycle_tests": {
+    "passed": 5,
+    "covers": [
+      "success",
+      "failure",
+      "consecutive cases",
+      "preserved input/report files",
+      "graceful SIGTERM",
+      "staged extension and renamed-audio rejection"
+    ]
+  },
+  "generated_test_media_left_after_checks": 0,
+  "third_party_reference_captures_or_plugin_loads": 0,
+  "installed_plugin_or_device_actions": 0,
+  "baseline": "f0ac24a314236fbfe69d992ad6544436c0d41a47",
+  "removed_tracked_audio_files": 0,
+  "ctest_passed": 7,
+  "python_tests_passed": 23,
+  "original_procedural_probes_bitexact": 22,
+  "desktop_validation": {
+    "cases_passed": 63,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "fixture_storage": "Generated individually in memory",
+    "plugin": "Existing private frozen FOCUS 0.5.5 desktop bundle; newly built current renderer",
+    "original_request_comparisons_above_wrapper_gate": 0
+  }
+}

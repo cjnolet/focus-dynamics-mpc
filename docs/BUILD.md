@@ -1,6 +1,6 @@
 # Build and test
 
-The current engine is the zero-added-latency Live implementation. It needs C++17 and CMake 3.16+. No Waves installation or captured audio is required to build it or run the procedural CTests.
+The current engine is the zero-added-latency Live implementation. It needs C++17, CMake 3.16+, and Python 3 for the temporary test runner. No Waves installation or captured audio is required to build it or run the procedural CTests.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -50,8 +50,10 @@ python tools/measure_latency.py --core build/libfocus_automation_core.dylib \
 
 This generates its own impulses and conditioned side probes at several rates/buffer sizes. Active peak movement is reported separately from fixed I/O latency. It does not measure MPC/audio-interface roundtrip.
 
-Generate procedural wrapper inputs with `python tools/compare.py generate`, then run `tools/validate_vst3.py --plugin ... --exe build/focus_render`. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Quick Match has a separate host at `tools/verify_native_quickmatch.cpp`, taking a native library and optional expected version (`500`, or `402` for the archived baseline).
+Run `python tools/validate_vst3.py --plugin ... --exe build/focus_render` directly. It generates one deterministic probe at a time in memory; no pre-generated WAV corpus is needed. `--inputs` optionally reads existing local fixtures without changing them. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Quick Match has a separate host at `tools/verify_native_quickmatch.cpp`, taking a native library and optional expected version (`500`, or `402` for the archived baseline).
 
 `tools/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
 
 The renderer accepts the twelve named physical controls and emits interleaved stereo float32. It reports zero processing latency in the new engine; there is no latency-removal buffer in its Live path. See [the independent validation](LIVE-INDEPENDENT-VALIDATION-0.5.0.md) for the prospective reference protocol and retained failures.
+
+CTest runs each compiled case through an owned temporary workspace, removed on success or failure before the next case. See [test audio lifecycle](TEST-AUDIO.md).

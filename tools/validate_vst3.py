@@ -17,7 +17,7 @@ import numpy as np
 from pedalboard import load_plugin
 from scipy.signal import resample_poly
 from vst3_controls import set_controls_precisely
-from compare import AUDIO_KEYS, DEFAULTS, SR, candidate, read, settings
+from compare import AUDIO_KEYS, DEFAULTS, SR, candidate, probe as procedural_probe, read, settings
 
 
 def require(condition, message):
@@ -93,11 +93,11 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plugin', type=Path, required=True)
 parser.add_argument('--exe', default='build/focus_render')
 parser.add_argument('--rates', type=int, nargs='+', default=[44100, 48000, 96000])
-parser.add_argument('--inputs', type=Path, default=Path('measurements/input'))
+parser.add_argument('--inputs', type=Path, help='Optional existing fixtures; default generates each probe in memory')
 args = parser.parse_args()
 results = []
-for controls in [DEFAULTS, settings(Path('tools/settings/idx-soft-threshold24.json')),
-                 settings(Path('tools/settings/idx-hard24.json')),
+for controls in [DEFAULTS, settings(Path(__file__).resolve().parent / 'settings/idx-soft-threshold24.json'),
+                 settings(Path(__file__).resolve().parent / 'settings/idx-hard24.json'),
                  DEFAULTS | {'threshold': -24., 'auto_gain': 'Manual ', 'priority': 6.,
                              'priority_freq': 400., 'priority_type': 'Hi-Shelf ', 'tilt': -3., 'mix': 75.},
                  DEFAULTS | {'threshold': -24., 'auto_gain': 'Manual ',
@@ -117,7 +117,7 @@ for controls in [DEFAULTS, settings(Path('tools/settings/idx-soft-threshold24.js
             exposed = physical_state(plugin)
             require(exposed == before, 'Own parameter state restore changed physical values')
             mappings = mapping_errors(controls, exposed)
-            x = read(args.inputs / probe)
+            x = read(args.inputs / probe) if args.inputs else procedural_probe(probe.removesuffix('.wav'))
             if rate != SR:
                 divisor = math.gcd(rate, SR)
                 x = resample_poly(x, rate//divisor, SR//divisor).astype(np.float32)

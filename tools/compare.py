@@ -31,21 +31,42 @@ def calibration_values(path):
     return [values['ratio'], values['threshold_offset'], values['release_multiplier'], values.get('knee_width', 6.)]
 
 
-def generate(root):
-    root.mkdir(parents=True, exist_ok=True)
+PROBE_NAMES = tuple(f'tone_{f}_{db}' for f, db in
+                    itertools.product([60, 250, 1000, 4000, 10000], [-30, -12, -3])) + (
+                        'step_80', 'step_500', 'step_3000', 'multitone', 'noise', 'burst', 'stereo')
+
+
+def probe(name):
+    """Generate one original three-second float32 stereo fixture, without files."""
+    if name not in PROBE_NAMES:
+        raise ValueError('Unknown procedural probe: ' + name)
     t = np.arange(3 * SR) / SR
-    rng = np.random.default_rng(42)
-    probes = {}
-    for f, db in itertools.product([60, 250, 1000, 4000, 10000], [-30, -12, -3]):
-        probes[f'tone_{f}_{db}'] = 10 ** (db / 20) * np.sin(2 * np.pi * f * t)
-    for f in [80, 500, 3000]:
-        probes[f'step_{f}'] = np.sin(2 * np.pi * f * t) * np.where((t > .5) & (t < 1.5), .7, .03)
-    probes['multitone'] = sum(.12 * np.sin(2 * np.pi * f * t) for f in [60, 240, 1000, 4000, 10000])
-    probes['noise'] = rng.normal(0, .08, len(t))
-    probes['burst'] = rng.normal(0, .15, len(t)) * (np.mod(t, .5) < .08)
-    for name, x in probes.items():
-        wavfile.write(root / (name + '.wav'), SR, np.stack([x, x], axis=1).astype('float32'))
-    wavfile.write(root / 'stereo.wav', SR, np.stack([probes['step_80'], probes['step_3000']], axis=1).astype('float32'))
+    def step(f):
+        return np.sin(2 * np.pi * f * t) * np.where((t > .5) & (t < 1.5), .7, .03)
+    if name == 'stereo':
+        return np.stack([step(80), step(3000)], axis=1).astype('float32')
+    if name.startswith('tone_'):
+        _, f, db = name.split('_')
+        x = 10 ** (int(db) / 20) * np.sin(2 * np.pi * int(f) * t)
+    elif name.startswith('step_'):
+        x = step(int(name.split('_')[1]))
+    elif name == 'multitone':
+        x = sum(.12 * np.sin(2 * np.pi * f * t) for f in [60, 240, 1000, 4000, 10000])
+    else:
+        rng = np.random.default_rng(42)
+        if name == 'burst':
+            rng.normal(0, .08, len(t))  # Preserve the original RNG sequence.
+        x = rng.normal(0, .15 if name == 'burst' else .08, len(t))
+        if name == 'burst':
+            x *= np.mod(t, .5) < .08
+    return np.stack([x, x], axis=1).astype('float32')
+
+
+def generate(root, names=PROBE_NAMES):
+    """Explicit export for manual rendering; validators use probe() directly."""
+    root.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        wavfile.write(root / (name + '.wav'), SR, probe(name))
 
 
 def read(path):
@@ -99,6 +120,7 @@ def main():
     p.add_argument('--inputs', type=Path, default=Path('measurements/input'))
     p.add_argument('--reference', type=Path)
     p.add_argument('--plugin-name')
+    p.add_argument('--probe', choices=PROBE_NAMES, help='Export only this procedural probe')
     p.add_argument('--settings', type=Path)
     p.add_argument('--out', type=Path, default=Path('measurements/reference'))
     p.add_argument('--exe', default='build/focus_render')
@@ -108,7 +130,7 @@ def main():
     if a.command == 'tune' and a.exe == 'build/focus_render':
         p.error('tune requires --exe pointing to an archived pre-0.4 renderer')
     if a.command == 'generate':
-        generate(a.inputs)
+        generate(a.inputs, [a.probe] if a.probe else PROBE_NAMES)
         return
     paths = sorted(a.inputs.glob('*.wav'))
     if a.command != 'list' and not paths:
