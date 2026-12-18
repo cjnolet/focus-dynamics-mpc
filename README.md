@@ -8,7 +8,7 @@ The **0.5.5 MPC UI** enlarges labels, units, scales and gain readouts for the MP
 
 The unreleased desktop parameter correction preserves legal decimal settings through float host transport and keeps Speed continuous, including distinct 1.499 and 1.501 ms requests. Its DSP and current MPC wrapper are unchanged. [Desktop parameter verification](docs/DESKTOP-PARAMETER-PRECISION.md).
 
-Quick Match now preserves Output when Mix is 0 or Bypass is requested. The [latest 20-experiment results](docs/experiments/2026-12-17-parallel20c/RESULTS.md) document the remaining sonic discrepancies, rejected proposals and validation of this narrow correction.
+Quick Match now accounts for partial Mix, limiting and recent parameter changes, while preserving an already matched Output. The [recent-level validation](docs/QUICK-MATCH-RECENT-VALIDATION.md) records 72/72 public checks, unchanged button-unused audio, zero added latency and the remaining future-level limitations. The [48-worker research checkpoint](docs/experiments/2026-12-18-workers-checkpoint/README.md) preserves the ongoing IDX Live campaign’s measured failures and rejected proposals.
 
 The [100-experiment campaign](docs/experiments/2026-12-17-parallel100/README.md) adds a reviewed stationary-burst stability repair. A procedural test reproduces a late 26-fold power surge on the previous core and stable output with the repair. [Scope, validation and retained diagnostic failures](docs/LIVE-STABILITY-100-EXPERIMENTS.md). Exact and audible sonic identity with IDX Live remain unverified.
 
