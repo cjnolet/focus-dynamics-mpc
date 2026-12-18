@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T04:30:24.440654+00:00",
+  "reporting_setup_failure": true,
+  "scientific_model_or_gate_change": false,
+  "original_files_preserved": [
+    "audit.py",
+    "SCALAR-AUDIT-PLAN.json",
+    "audit.stderr",
+    "audit.stdout"
+  ],
+  "original_failure": "strong-01-r48000-m35-sparseburst_plus_noise:click3:prefixclipbounds",
+  "cause": "Independent scalar audit applied an unscaled1e-7 absolute tolerance to cumulative binary64 clipped-energy sum over up to864000frames. This was an additional reporting consistency check, not the frozen recent-EMA scientific gate.",
+  "correction": "Auditv2 uses standard gamma_N=N*epsilon/(1-N*epsilon),epsilon=2^-52, times count*ceiling^2 plus1e-12 for each prefixsum. Squaredfloat32 terms and the per-frame half/sum/2 operations are exact binary64; one cumulativeadd perframe. No original data/model/gate/output is changed or rerendered.",
+  "replacement": "audit_v2.py and SCALAR-AUDIT-PLAN-v2.json; final independent audit filename unchanged because first audit emitted no result."
+}

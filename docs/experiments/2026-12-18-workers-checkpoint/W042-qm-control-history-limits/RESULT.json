@@ -1,0 +1,361 @@
+{
+  "complete": true,
+  "worker": "W042",
+  "verdict": "CONTROL_HISTORY_SCOPE_LIMIT_FOUND",
+  "scientific_hypothesis_failed": true,
+  "setup_failure": false,
+  "partial_coverage": false,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "model_changed": false,
+  "engineering": {
+    "all_only_Output": true,
+    "all_raw_closed_form_EMAs_agree": true,
+    "all_raw_core_powers_agree": true,
+    "all_past_CAPI_review_bitexact": true,
+    "compared_channel_samples": 32256000,
+    "all_API_latency0": true,
+    "all_FP_restored": true,
+    "all_endpoint_nonbutton_hashes_paired": true,
+    "all_preclick_paired": true,
+    "all_inputs_bounded_unclipped": true,
+    "all_audio_finite": true,
+    "all_scratch_audio_discarded": true,
+    "audio_files_written": 0,
+    "audio_arrays_retained": 0
+  },
+  "gates": {
+    "complete8": true,
+    "all24_reachable_past_candidate_within_0p1_db": false,
+    "all16_reachable_first_third_candidate_within_0p1_db": false,
+    "no_reachable_E056_past_pass_lost": false
+  },
+  "summaries": {
+    "E056_ratio": [
+      {
+        "click": 1,
+        "cases": 8,
+        "recent_passes": 6,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 3.9219452930322927,
+        "recent_mean_abs_db": 0.7921676919492926,
+        "future_passes": 0,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 3.2759038810576575,
+        "future_clipped_ge_0p989999": 0
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "recent_passes": 6,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 2.3888223874390992,
+        "recent_mean_abs_db": 0.4475446032977914,
+        "future_passes": 6,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 0.44516125876423246,
+        "future_clipped_ge_0p989999": 0
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "recent_passes": 6,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 0.4908269631216728,
+        "recent_mean_abs_db": 0.09054687586518735,
+        "future_passes": 6,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 0.09572684940661522,
+        "future_clipped_ge_0p989999": 0
+      }
+    ],
+    "W031_65": [
+      {
+        "click": 1,
+        "cases": 8,
+        "recent_passes": 2,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 5.1972665178618085,
+        "recent_mean_abs_db": 1.5488334249051265,
+        "future_passes": 2,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 2.3597671493819434,
+        "future_clipped_ge_0p989999": 0
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "recent_passes": 8,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 0.025305124143068423,
+        "recent_mean_abs_db": 0.0044299567026956305,
+        "future_passes": 8,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 0.006624032636545261,
+        "future_clipped_ge_0p989999": 0
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "recent_passes": 8,
+        "recent_reachable": 8,
+        "recent_max_abs_db": 3.1638201499664825e-05,
+        "recent_mean_abs_db": 5.391954101247164e-06,
+        "future_passes": 8,
+        "future_bracketed": 8,
+        "future_mean_abs_db": 0.011423609919697923,
+        "future_clipped_ge_0p989999": 0
+      }
+    ]
+  },
+  "recent_failures": {
+    "E056_ratio": [
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 1,
+        "past_db": -2.415392658779922,
+        "reachable": true,
+        "future_db": -7.384412756350404
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 2,
+        "past_db": -2.3888223874390992,
+        "reachable": true,
+        "future_db": -2.388584031420757
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 3,
+        "past_db": -0.4908269631216728,
+        "reachable": true,
+        "future_db": -0.48362092687318803
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 1,
+        "past_db": -3.9219452930322927,
+        "reachable": true,
+        "future_db": -4.6372351092121376
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 2,
+        "past_db": -1.1522569424851627,
+        "reachable": true,
+        "future_db": -1.149096406805271
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 3,
+        "past_db": -0.21387261052801185,
+        "reachable": true,
+        "future_db": -0.20662268556313163
+      }
+    ],
+    "W031_65": [
+      {
+        "case": "history-02-auto_gain_toggle-lead50ms-r48000",
+        "click": 1,
+        "past_db": -4.310208622397919,
+        "reachable": true,
+        "future_db": -0.017264321330405816
+      },
+      {
+        "case": "history-03-auto_gain_toggle-lead600ms-r48000",
+        "click": 1,
+        "past_db": -0.4641455604097336,
+        "reachable": true,
+        "future_db": -0.017264321330405816
+      },
+      {
+        "case": "history-04-knee_paired_threshold-lead50ms-r48000",
+        "click": 1,
+        "past_db": -5.1972665178618085,
+        "reachable": true,
+        "future_db": -8.195559317163788
+      },
+      {
+        "case": "history-05-knee_paired_threshold-lead600ms-r48000",
+        "click": 1,
+        "past_db": -2.134326476905711,
+        "reachable": true,
+        "future_db": -2.78680073096752
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 1,
+        "past_db": -0.11202000961839083,
+        "reachable": true,
+        "future_db": -1.7194094653288405
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 1,
+        "past_db": -0.17269944421171465,
+        "reachable": true,
+        "future_db": -0.34684754516394195
+      }
+    ]
+  },
+  "future_failures": {
+    "E056_ratio": [
+      {
+        "case": "history-00-threshold_step-lead50ms-r48000",
+        "click": 1,
+        "future_db": -4.627212309524479,
+        "reachable": true
+      },
+      {
+        "case": "history-01-threshold_step-lead600ms-r48000",
+        "click": 1,
+        "future_db": -1.167777504127268,
+        "reachable": true
+      },
+      {
+        "case": "history-02-auto_gain_toggle-lead50ms-r48000",
+        "click": 1,
+        "future_db": 4.29294516749265,
+        "reachable": true
+      },
+      {
+        "case": "history-03-auto_gain_toggle-lead600ms-r48000",
+        "click": 1,
+        "future_db": 0.4468811452048542,
+        "reachable": true
+      },
+      {
+        "case": "history-04-knee_paired_threshold-lead50ms-r48000",
+        "click": 1,
+        "future_db": -2.998292944551764,
+        "reachable": true
+      },
+      {
+        "case": "history-05-knee_paired_threshold-lead600ms-r48000",
+        "click": 1,
+        "future_db": -0.6524741119977044,
+        "reachable": true
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 1,
+        "future_db": -7.384412756350404,
+        "reachable": true
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 2,
+        "future_db": -2.388584031420757,
+        "reachable": true
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 3,
+        "future_db": -0.48362092687318803,
+        "reachable": true
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 1,
+        "future_db": -4.6372351092121376,
+        "reachable": true
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 2,
+        "future_db": -1.149096406805271,
+        "reachable": true
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 3,
+        "future_db": -0.20662268556313163,
+        "reachable": true
+      }
+    ],
+    "W031_65": [
+      {
+        "case": "history-00-threshold_step-lead50ms-r48000",
+        "click": 1,
+        "future_db": -4.627213315064738,
+        "reachable": true
+      },
+      {
+        "case": "history-01-threshold_step-lead600ms-r48000",
+        "click": 1,
+        "future_db": -1.1677781787059078,
+        "reachable": true
+      },
+      {
+        "case": "history-04-knee_paired_threshold-lead50ms-r48000",
+        "click": 1,
+        "future_db": -8.195559317163788,
+        "reachable": true
+      },
+      {
+        "case": "history-05-knee_paired_threshold-lead600ms-r48000",
+        "click": 1,
+        "future_db": -2.78680073096752,
+        "reachable": true
+      },
+      {
+        "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+        "click": 1,
+        "future_db": -1.7194094653288405,
+        "reachable": true
+      },
+      {
+        "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+        "click": 1,
+        "future_db": -0.34684754516394195,
+        "reachable": true
+      }
+    ]
+  },
+  "all_E056_pass_losses": [
+    {
+      "case": "history-02-auto_gain_toggle-lead50ms-r48000",
+      "click": 1,
+      "domain": "past",
+      "baseline_db": 7.141985101969252e-07,
+      "candidate_db": -4.310208622397919
+    },
+    {
+      "case": "history-03-auto_gain_toggle-lead600ms-r48000",
+      "click": 1,
+      "domain": "past",
+      "baseline_db": -9.742130972812551e-08,
+      "candidate_db": -0.4641455604097336
+    },
+    {
+      "case": "history-04-knee_paired_threshold-lead50ms-r48000",
+      "click": 1,
+      "domain": "past",
+      "baseline_db": -1.6560326804792179e-07,
+      "candidate_db": -5.1972665178618085
+    },
+    {
+      "case": "history-05-knee_paired_threshold-lead600ms-r48000",
+      "click": 1,
+      "domain": "past",
+      "baseline_db": 1.5554957883074952e-07,
+      "candidate_db": -2.134326476905711
+    }
+  ],
+  "coverage": {
+    "cases": 8,
+    "models": 2,
+    "endpoint_streams": 32,
+    "button_streams": 16,
+    "selected_command_past_streams": 48,
+    "CAPI_independent_past_streams": 48,
+    "selected_commands": 48
+  },
+  "limits": [
+    "No automatic implementation-bug/repair conclusion: user semantic proof required.",
+    "Future objective separate; prior two changing-Threshold first-future misses retained.",
+    "No vendor/IDX/reference loads, source edits, Git/device/UI deployment, full sonic or audible identity claim."
+  ],
+  "frozen_pins_unchanged": true,
+  "new_reference_calls": 0
+}

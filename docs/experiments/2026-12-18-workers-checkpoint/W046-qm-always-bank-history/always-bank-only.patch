@@ -1,0 +1,18 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -196,14 +196,8 @@
+ private:
+     static constexpr std::size_t virtualNodes=65;
+     // W026 fixed global clipped-power counterfactual bank; no retained audio.
+-    // Authority:1 exact analytic,2 first upward bracket,3 low endpoint,4 high endpoint.
++    // Authority:2 first upward bracket,3 low endpoint,4 high endpoint; analytic is never selected.
+     double counterfactualOutput(double analytic,int* authority=nullptr) const noexcept {
+-        const double at=(analytic+30.)*64./54.;
+-        const auto lo=std::min(std::size_t(63),std::size_t(std::max(0.,std::floor(at))));
+-        const double epsilon=1e-6*std::max(inputPower,1e-30);
+-        if(virtualClipLoss[lo]<=epsilon && virtualClipLoss[lo+1]<=epsilon) {
+-            if(authority)*authority=1;return analytic;
+-        }
+         for(std::size_t j=0;j+1<virtualNodes;++j) {
+             const double lower=virtualPower[j],upper=virtualPower[j+1];
+             if(lower<=inputPower && inputPower<=upper && upper>lower) {

@@ -1,0 +1,326 @@
+{
+  "complete": true,
+  "worker": "W023",
+  "verdict": "REJECT_STRONG_CLIPPING_FUNCTIONAL_HYPOTHESIS",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "partial_coverage": false,
+  "development_eligible": false,
+  "source_candidate": false,
+  "true_acceptance": false,
+  "no_candidate_repair_or_fallback": true,
+  "cases": 8,
+  "clicks_per_model": 24,
+  "endpoint_streams": 16,
+  "click_streams": 16,
+  "bracketed_cases": 8,
+  "unbracketed_cases": [],
+  "gates": {
+    "exact_coverage8": true,
+    "input_level_and_crest": true,
+    "all8_preclick_strong_clipping": true,
+    "endpoint_sealed_before_any_click": true,
+    "at_least_one_bracketed_case": true,
+    "all_bracketed_candidate_first_third_within_0p1_db": false,
+    "no_E056_first_third_0p1_pass_lost": true,
+    "only_Output_mutates": true,
+    "controls_finite_legal": true,
+    "paired_preclick_bitexact": true,
+    "all_audio_finite": true,
+    "api_latency_zero": true,
+    "fp_scope_restored": true,
+    "deterministic_casewise_input_hashes": true,
+    "all_temporary_audio_cleaned": true
+  },
+  "summaries_all8": {
+    "E056_ratio": [
+      {
+        "click": 1,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 3.0110178439183555,
+        "maximum_absolute_error_db": 3.971777592733758,
+        "clipped_ge_0p989999": 534257,
+        "clipped_ge_0p99": 534257
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 2.2662216924855896,
+        "maximum_absolute_error_db": 3.3707626727150455,
+        "clipped_ge_0p989999": 396805,
+        "clipped_ge_0p99": 396805
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.5229458719008115,
+        "maximum_absolute_error_db": 2.512338747516967,
+        "clipped_ge_0p989999": 289848,
+        "clipped_ge_0p99": 289846
+      }
+    ],
+    "W008_signbit_covariance": [
+      {
+        "click": 1,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.674189911697343,
+        "maximum_absolute_error_db": 2.812054611200711,
+        "clipped_ge_0p989999": 77835,
+        "clipped_ge_0p99": 77835
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.6887713211873212,
+        "maximum_absolute_error_db": 2.8888925071474207,
+        "clipped_ge_0p989999": 78407,
+        "clipped_ge_0p99": 78407
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.7188742317051724,
+        "maximum_absolute_error_db": 2.9477035771306177,
+        "clipped_ge_0p989999": 78001,
+        "clipped_ge_0p99": 78001
+      }
+    ]
+  },
+  "summaries_bracketed": {
+    "E056_ratio": [
+      {
+        "click": 1,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 3.0110178439183555,
+        "maximum_absolute_error_db": 3.971777592733758,
+        "clipped_ge_0p989999": 534257,
+        "clipped_ge_0p99": 534257
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 2.2662216924855896,
+        "maximum_absolute_error_db": 3.3707626727150455,
+        "clipped_ge_0p989999": 396805,
+        "clipped_ge_0p99": 396805
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.5229458719008115,
+        "maximum_absolute_error_db": 2.512338747516967,
+        "clipped_ge_0p989999": 289848,
+        "clipped_ge_0p99": 289846
+      }
+    ],
+    "W008_signbit_covariance": [
+      {
+        "click": 1,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.674189911697343,
+        "maximum_absolute_error_db": 2.812054611200711,
+        "clipped_ge_0p989999": 77835,
+        "clipped_ge_0p99": 77835
+      },
+      {
+        "click": 2,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.6887713211873212,
+        "maximum_absolute_error_db": 2.8888925071474207,
+        "clipped_ge_0p989999": 78407,
+        "clipped_ge_0p99": 78407
+      },
+      {
+        "click": 3,
+        "cases": 8,
+        "within_0p1_db": 0,
+        "mean_absolute_error_db": 1.7188742317051724,
+        "maximum_absolute_error_db": 2.9477035771306177,
+        "clipped_ge_0p989999": 78001,
+        "clipped_ge_0p99": 78001
+      }
+    ]
+  },
+  "bracketed_first_third_failures": [
+    {
+      "case": "strong-00-r48000-m35-colored_gaussian",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 3.021247422357124,
+      "candidate_db": -0.619081019966742,
+      "baseline_clips": 45932,
+      "candidate_clips": 7323
+    },
+    {
+      "case": "strong-00-r48000-m35-colored_gaussian",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.78116685824016,
+      "candidate_db": -0.6358018308754416,
+      "baseline_clips": 26925,
+      "candidate_clips": 7539
+    },
+    {
+      "case": "strong-01-r48000-m35-sparseburst_plus_noise",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.6894515689806613,
+      "candidate_db": -2.7659090976039598,
+      "baseline_clips": 23365,
+      "candidate_clips": 5584
+    },
+    {
+      "case": "strong-01-r48000-m35-sparseburst_plus_noise",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 0.6242278561266783,
+      "candidate_db": -2.8591287822226135,
+      "baseline_clips": 15941,
+      "candidate_clips": 5608
+    },
+    {
+      "case": "strong-02-r48000-m100-colored_gaussian",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 3.859409336202794,
+      "candidate_db": -0.5679568070899416,
+      "baseline_clips": 63539,
+      "candidate_clips": 7353
+    },
+    {
+      "case": "strong-02-r48000-m100-colored_gaussian",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 2.112449236543071,
+      "candidate_db": -0.6402082078092872,
+      "baseline_clips": 31708,
+      "candidate_clips": 7353
+    },
+    {
+      "case": "strong-03-r48000-m100-sparseburst_plus_noise",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 3.6723506523663008,
+      "candidate_db": -2.7443884192995736,
+      "baseline_clips": 48845,
+      "candidate_clips": 5436
+    },
+    {
+      "case": "strong-03-r48000-m100-sparseburst_plus_noise",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.5543137994877767,
+      "candidate_db": -2.723685659698703,
+      "baseline_clips": 20950,
+      "candidate_clips": 5479
+    },
+    {
+      "case": "strong-04-r96000-m35-colored_gaussian",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 2.664470085667381,
+      "candidate_db": -0.617890862743981,
+      "baseline_clips": 79168,
+      "candidate_clips": 14693
+    },
+    {
+      "case": "strong-04-r96000-m35-colored_gaussian",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.5507889973332387,
+      "candidate_db": -0.5968516244099601,
+      "baseline_clips": 47230,
+      "candidate_clips": 14644
+    },
+    {
+      "case": "strong-05-r96000-m35-sparseburst_plus_noise",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.8869192538977073,
+      "candidate_db": -2.812054611200711,
+      "baseline_clips": 48481,
+      "candidate_clips": 10755
+    },
+    {
+      "case": "strong-05-r96000-m35-sparseburst_plus_noise",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 0.941271119145084,
+      "candidate_db": -2.733649902131694,
+      "baseline_clips": 32982,
+      "candidate_clips": 11015
+    },
+    {
+      "case": "strong-06-r96000-m100-colored_gaussian",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 3.971777592733758,
+      "candidate_db": -0.6183003631633723,
+      "baseline_clips": 137085,
+      "candidate_clips": 15143
+    },
+    {
+      "case": "strong-06-r96000-m100-colored_gaussian",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 2.512338747516967,
+      "candidate_db": -0.6139642693630633,
+      "baseline_clips": 74443,
+      "candidate_clips": 14842
+    },
+    {
+      "case": "strong-07-r96000-m100-sparseburst_plus_noise",
+      "click": 1,
+      "endpoint_bracketed": true,
+      "baseline_db": 3.322516839141116,
+      "candidate_db": -2.6479381125104617,
+      "baseline_clips": 87842,
+      "candidate_clips": 11548
+    },
+    {
+      "case": "strong-07-r96000-m100-sparseburst_plus_noise",
+      "click": 3,
+      "endpoint_bracketed": true,
+      "baseline_db": 1.1070103608135167,
+      "candidate_db": -2.9477035771306177,
+      "baseline_clips": 39669,
+      "candidate_clips": 11521
+    }
+  ],
+  "lost_E056_first_third_passes": [],
+  "all_future_clipping_count_increases_diagnostic": [],
+  "full_case_results": [
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-00-r48000-m35-colored_gaussian.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-01-r48000-m35-sparseburst_plus_noise.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-02-r48000-m100-colored_gaussian.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-03-r48000-m100-sparseburst_plus_noise.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-04-r96000-m35-colored_gaussian.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-05-r96000-m35-sparseburst_plus_noise.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-06-r96000-m100-colored_gaussian.json",
+    "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/functional-cases/strong-07-r96000-m100-sparseburst_plus_noise.json"
+  ],
+  "endpoint_authority_path": "PRIVATE-RESEARCH/workers100e/W023-quickmatch-limiting-witness/FEASIBILITY.json",
+  "endpoint_authority_sha256": "00a6c24ce8b634fc70c9450e19bc6f14d76be2abb6e417528a8c3a2eb9429589",
+  "all_frozen_pins_unchanged": true,
+  "audio_arrays_retained": 0,
+  "transient_case_input_arrays": 16,
+  "transient_input_files_cleaned": 16,
+  "all_clipped_audio_included": true,
+  "new_reference_calls": 0,
+  "production_git_device_changes": 0,
+  "added_audio_FIFO": false,
+  "api_latency_samples": 0,
+  "installed_IDX_button_algorithm_measured": false,
+  "audible_identity_claim": false
+}

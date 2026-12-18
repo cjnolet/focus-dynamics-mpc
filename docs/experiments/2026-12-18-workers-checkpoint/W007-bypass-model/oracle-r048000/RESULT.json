@@ -1,0 +1,213 @@
+{
+  "complete": true,
+  "rate": 48000,
+  "cases": 5,
+  "means": {
+    "baseline": {
+      "absolute_rms": 0.00026847379575030314,
+      "relative_rms": 0.010811315298998012,
+      "peak_error": 0.0047574866563081745
+    },
+    "candidate": {
+      "absolute_rms": 2.1721465682144567e-05,
+      "relative_rms": 0.0007512599637299301,
+      "peak_error": 0.0002671960741281509
+    }
+  },
+  "target90percent": true,
+  "strict_losses": [],
+  "material_regressions": [
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 40,
+      "window": {
+        "kind": "original_named",
+        "label": "segment05",
+        "bounds": [
+          51427,
+          91739
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.00541416680094231,
+        "absolute_rms": 4.200925909847426e-05,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.030595650692265466,
+        "absolute_rms": 0.0002373958292149575,
+        "peak_error": 0.0013342127203941345,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.025181483891323155
+      }
+    },
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 42,
+      "window": {
+        "kind": "original_named",
+        "label": "event05_first5ms",
+        "bounds": [
+          51427,
+          51667
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.03165194016628094,
+        "absolute_rms": 0.00044837184404856263,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.05982835901811088,
+        "absolute_rms": 0.0008475105007283909,
+        "peak_error": 0.0011049723252654076,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.02817641885182994
+      }
+    },
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 43,
+      "window": {
+        "kind": "original_named",
+        "label": "event05_first10ms",
+        "bounds": [
+          51427,
+          51907
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.027083706812196746,
+        "absolute_rms": 0.00036550354180013735,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.07873682090416817,
+        "absolute_rms": 0.0010625793252789365,
+        "peak_error": 0.0013204365968704224,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.051653114091971424
+      }
+    },
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 44,
+      "window": {
+        "kind": "original_named",
+        "label": "event05_first20ms",
+        "bounds": [
+          51427,
+          52387
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.021833072702349337,
+        "absolute_rms": 0.0002712292597672241,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.09514732371816975,
+        "absolute_rms": 0.0011820021181963413,
+        "peak_error": 0.0013342127203941345,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.07331425101582041
+      }
+    },
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 45,
+      "window": {
+        "kind": "original_named",
+        "label": "event05_first50ms",
+        "bounds": [
+          51427,
+          53827
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.016336140906171262,
+        "absolute_rms": 0.00017215460041597594,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.09092053206680308,
+        "absolute_rms": 0.0009581447636543983,
+        "peak_error": 0.0013342127203941345,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.07458439116063181
+      }
+    },
+    {
+      "case": "w002-bypass-r048000-output-history",
+      "record": 46,
+      "window": {
+        "kind": "original_named",
+        "label": "event05_first100ms",
+        "bounds": [
+          51427,
+          56227
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.013145765057867524,
+        "absolute_rms": 0.00012174209595070342,
+        "peak_error": 0.0005741892382502556,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.07427903525685844,
+        "absolute_rms": 0.0006878934316534224,
+        "peak_error": 0.0013342127203941345,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.061133270198990924
+      }
+    }
+  ],
+  "clip_count_increases": [],
+  "pass_gate": false,
+  "rows": {
+    "w002-bypass-r048000-m17": {
+      "path": "PRIVATE-RESEARCH/workers100e/W007-bypass-model/oracle-r048000/w002-bypass-r048000-m17.json",
+      "sha256": "8292ac201f8d4030cecdbd639e667d5494c616f10542bc7136f6244f59abab69"
+    },
+    "w002-bypass-r048000-m63": {
+      "path": "PRIVATE-RESEARCH/workers100e/W007-bypass-model/oracle-r048000/w002-bypass-r048000-m63.json",
+      "sha256": "b92c11821db14b171a5b40f33d6e6d408177afb1300176099f251b6b7d3d8aa7"
+    },
+    "w002-bypass-r048000-m100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W007-bypass-model/oracle-r048000/w002-bypass-r048000-m100.json",
+      "sha256": "c2918133694211bcbc045274c5217ebf616619a25b97e3d087c916f6d364dc35"
+    },
+    "w002-bypass-r048000-mix-history": {
+      "path": "PRIVATE-RESEARCH/workers100e/W007-bypass-model/oracle-r048000/w002-bypass-r048000-mix-history.json",
+      "sha256": "f290bb7ca6830fc2b77afd38c90005673d8c4e43df13df94931059064b4070a7"
+    },
+    "w002-bypass-r048000-output-history": {
+      "path": "PRIVATE-RESEARCH/workers100e/W007-bypass-model/oracle-r048000/w002-bypass-r048000-output-history.json",
+      "sha256": "0a47eac797737a73f2cc5d7f22ad6900693388cb8d0903a18a31b080dfa27a32"
+    }
+  }
+}

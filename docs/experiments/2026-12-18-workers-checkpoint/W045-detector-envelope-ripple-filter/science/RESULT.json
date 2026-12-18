@@ -1,0 +1,319 @@
+{
+  "complete": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "development_eligible": false,
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": false,
+  "full248_evaluated": false,
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2
+  },
+  "strict_losses": [],
+  "material_regressions": [
+    {
+      "case": "guard-auto-hard-r088200",
+      "record": 16,
+      "window": {
+        "kind": "onset",
+        "label": "frame0-first20ms",
+        "bounds": [
+          0,
+          1764
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.06039381292722557,
+        "absolute_rms": 0.05519272876714779,
+        "peak_error": 0.3328619599342346,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.060787695207473215,
+        "absolute_rms": 0.05555269010765944,
+        "peak_error": 0.3519706130027771,
+        "strict": false
+      },
+      "deltas": {
+        "peak_error": 0.01910865306854248
+      }
+    },
+    {
+      "case": "guard-auto-hard-r088200",
+      "record": 18,
+      "window": {
+        "kind": "onset",
+        "label": "frame0-first20ms",
+        "bounds": [
+          0,
+          1764
+        ],
+        "quantity": "normalized_side"
+      },
+      "baseline": {
+        "relative_rms": 0.12982961680169286,
+        "absolute_rms": 0.2817302283367184,
+        "peak_error": 1.386924833059311,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.12952034620223604,
+        "absolute_rms": 0.28105911123147503,
+        "peak_error": 1.4665442208449047,
+        "strict": false
+      },
+      "deltas": {
+        "peak_error": 0.07961938778559374
+      }
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "record": 5,
+      "window": {
+        "kind": "onset",
+        "label": "first-signal-post5ms",
+        "bounds": [
+          0,
+          480
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.036800200048319145,
+        "absolute_rms": 0.03207927370105466,
+        "peak_error": 0.2736123576760292,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.04068571762930367,
+        "absolute_rms": 0.03546633631992636,
+        "peak_error": 0.2851175367832184,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0038855175809845224
+      }
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "record": 17,
+      "window": {
+        "kind": "cold",
+        "label": "frame0-first5ms",
+        "bounds": [
+          0,
+          480
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.036800200048319145,
+        "absolute_rms": 0.03207927370105466,
+        "peak_error": 0.2736123576760292,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.04068571762930367,
+        "absolute_rms": 0.03546633631992636,
+        "peak_error": 0.2851175367832184,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0038855175809845224
+      }
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "record": 22,
+      "window": {
+        "kind": "supplemental_alias",
+        "label": "supplemental_cold480",
+        "bounds": [
+          0,
+          480
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.036800200048319145,
+        "absolute_rms": 0.03207927370105466,
+        "peak_error": 0.2736123576760292,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.04068571762930367,
+        "absolute_rms": 0.03546633631992636,
+        "peak_error": 0.2851175367832184,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.0038855175809845224
+      }
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "record": 17,
+      "window": {
+        "kind": "onset",
+        "label": "frame0-first20ms",
+        "bounds": [
+          0,
+          3840
+        ],
+        "quantity": "mid"
+      },
+      "baseline": {
+        "relative_rms": 0.20060624446880015,
+        "absolute_rms": 0.17971572878580855,
+        "peak_error": 0.9465762823820114,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.215399962941914,
+        "absolute_rms": 0.19296887503700227,
+        "peak_error": 1.0345728407264687,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.014793718473113837,
+        "peak_error": 0.0879965583444573
+      }
+    },
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "record": 77,
+      "window": {
+        "kind": "late",
+        "label": "late15",
+        "bounds": [
+          686400,
+          691200
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.013859223059965332,
+        "absolute_rms": 0.00016719545165003736,
+        "peak_error": 0.00028547830879688263,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.015285420512375494,
+        "absolute_rms": 0.00018440086974354236,
+        "peak_error": 0.00029227137565612793,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.001426197452410162
+      }
+    }
+  ],
+  "clipping_count_increases": [],
+  "invalid_cases": [],
+  "nested_means": {},
+  "unevaluated_groups": [
+    "all193",
+    "excluding_q2_192",
+    "all195",
+    "excluding_q2_194",
+    "all199",
+    "excluding_q2_198",
+    "canonical224",
+    "seen_broad12",
+    "seen_fractional12",
+    "all248"
+  ],
+  "cases": {
+    "guard-auto-hard-r088200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/guard-auto-hard-r088200.json",
+      "sha256": "a0f511b5221892e5a22ef37b13d7e8b45d9cb5935732126085bf16cd3a3f21fd"
+    },
+    "new-reset08-strong-limiting-mix-output-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/new-reset08-strong-limiting-mix-output-r96000.json",
+      "sha256": "04d637759549ba33a56f69b4632b8557529477ac45f088ec8d1c234ed1037ee5"
+    },
+    "fresh-knee09-limiting-mixed-guard-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/fresh-knee09-limiting-mixed-guard-r96000.json",
+      "sha256": "09a1a5a9947ebcb1bb12dbbabf4f9c74541e08316d9f959eb1af2311cdc6d639"
+    },
+    "guard-auto-soft-r192000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/guard-auto-soft-r192000.json",
+      "sha256": "1048d95a364492762adfb43f6a9994ca7c67bba6eaa2edcbec481051d2e8d15a"
+    },
+    "live-active-bus-hard-fast-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-active-bus-hard-fast-r48000.json",
+      "sha256": "12faa00f35e1f4b5c5ff83d931faf50167467caff87e8f64a317facbfc175006"
+    },
+    "heldout-active-01-hard-fast-cold-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/heldout-active-01-hard-fast-cold-r44100.json",
+      "sha256": "db8496befe38a0742263414ff69c8a59d0e6fd10bbb22111fa615627a47c68d7"
+    },
+    "adjust-priority-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/adjust-priority-tilt-r48000.json",
+      "sha256": "11a031418ce4a5d548ddf559913f57cc3f75fc590b9f4d489219179bf1625a64"
+    },
+    "adjust-speed-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/adjust-speed-r48000.json",
+      "sha256": "36465207fc63fd89d862e69fbd4d80f6fada982a6eebc13e540aacd441323495"
+    },
+    "adjust-knee-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/adjust-knee-r48000.json",
+      "sha256": "c3e073d196a410cd44783fc284fbab753303293ab60b87b8d569c2dfe38d986d"
+    },
+    "live-bypass-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-bypass-steps-r48000.json",
+      "sha256": "2a149db611669c06f7134a573a484a01f0cef3aa886c472bcd1a6b93f484014c"
+    },
+    "live-output-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-output-steps-r48000.json",
+      "sha256": "697e1fe50d3f0ca658d98a155b57a78d35802b0f73cb5e2bf984fc9a3fc0c2c6"
+    },
+    "live-mix-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-mix-steps-r48000.json",
+      "sha256": "70b558a5709b1f6b9bf3f9f33fb0d92cc4e5d93d1caaa8463321f051735473be"
+    },
+    "speed-dev-soft-combined-r96000-q2p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/speed-dev-soft-combined-r96000-q2p0.json",
+      "sha256": "58a9dd37667bfed788708805729e71c31e9abcd81055ea0279b3928517b094d6"
+    },
+    "guard-cold-soft-r044100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/guard-cold-soft-r044100.json",
+      "sha256": "b5233f6d81a491b8e4ea4081ea2f3e70c2bfeebd4606def1a418552eeaf378c6"
+    },
+    "auto-active-soft-manual-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/auto-active-soft-manual-r096000.json",
+      "sha256": "06938c27625a6ff1731f1d02637af1a5fa4e5bf32d04f084c597e7bf2f5eeedb"
+    },
+    "auto-active-hard-manual-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/auto-active-hard-manual-r048000.json",
+      "sha256": "089f304c6517060f4cacff5be04c49cc929c8d3d1b9615bf0f59f9c5c64ef3aa"
+    },
+    "auto-active-soft-manual-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/auto-active-soft-manual-r048000.json",
+      "sha256": "87163952dd16eeefdcb12b5c1c02e8a3f9ee51db0c053d6787dbb468d19e3140"
+    },
+    "auto-active-hard-manual-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/auto-active-hard-manual-r096000.json",
+      "sha256": "afa2d85a7efdb0d74815dc3a516cbce142ee2ce2ad6031c629f185dd726a27f3"
+    },
+    "unseen-06-near-unity-fractional-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/unseen-06-near-unity-fractional-priority-r48000.json",
+      "sha256": "83a3f145e1106e2d33c79326c4951a2ff18af78b990d37c03013a1c7d555de5b"
+    },
+    "live-active-bus-hard-fast-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-active-bus-hard-fast-r44100.json",
+      "sha256": "767d3990afd65e11947d2928eaee8a9ebad1ea686f1f91a75d42c0d5bd103390"
+    },
+    "live-active-bus-hard-fast-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science/cases/live-active-bus-hard-fast-r96000.json",
+      "sha256": "b1ef54044d849c1b90f61a52db4d300c101a54c5e2c217a7154971e110c96a2f"
+    }
+  },
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "no_new_audio_FIFO_or_alignment_claimed": true,
+  "raw_source_interface_scope": "Nominal canonical controls; readbackmatched oldfresh24 asfrozenbaseline. NativeFPscope validationseparate."
+}

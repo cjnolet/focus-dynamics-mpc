@@ -1,0 +1,1139 @@
+{
+  "complete": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "verdict": "DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_FRESH_NATIVE_REVIEW",
+  "development_eligible": true,
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": true,
+  "full248_evaluated": true,
+  "coverage": {
+    "full": 248,
+    "original_named": 5487,
+    "supplemental_prefix_aliases": 2
+  },
+  "strict_losses": [],
+  "material_regressions": [],
+  "clipping_count_increases": [],
+  "invalid_cases": [],
+  "nested_means": {
+    "all193": {
+      "baseline": {
+        "absolute_rms": 0.00768424046627033,
+        "relative_rms": 0.10838353086957847,
+        "peak_error": 0.08951560077254524
+      },
+      "candidate": {
+        "absolute_rms": 0.00768424046627033,
+        "relative_rms": 0.10838353086957847,
+        "peak_error": 0.08951560077254524
+      }
+    },
+    "excluding_q2_192": {
+      "baseline": {
+        "absolute_rms": 0.007661108307318971,
+        "relative_rms": 0.1077990663250739,
+        "peak_error": 0.08931418839514142
+      },
+      "candidate": {
+        "absolute_rms": 0.007661108307318971,
+        "relative_rms": 0.1077990663250739,
+        "peak_error": 0.08931418839514142
+      }
+    },
+    "all195": {
+      "baseline": {
+        "absolute_rms": 0.0076125125351536645,
+        "relative_rms": 0.10732922939398766,
+        "peak_error": 0.08868506750829291
+      },
+      "candidate": {
+        "absolute_rms": 0.0076125125351536645,
+        "relative_rms": 0.10732922939398766,
+        "peak_error": 0.08868506750829291
+      }
+    },
+    "excluding_q2_194": {
+      "baseline": {
+        "absolute_rms": 0.007589249120464089,
+        "relative_rms": 0.10674535571346978,
+        "peak_error": 0.08848145044785072
+      },
+      "candidate": {
+        "absolute_rms": 0.007589249120464089,
+        "relative_rms": 0.10674535571346978,
+        "peak_error": 0.08848145044785072
+      }
+    },
+    "all199": {
+      "baseline": {
+        "absolute_rms": 0.00747270414295917,
+        "relative_rms": 0.1055698555931801,
+        "peak_error": 0.08727589318334047
+      },
+      "candidate": {
+        "absolute_rms": 0.00747270414295917,
+        "relative_rms": 0.1055698555931801,
+        "peak_error": 0.08727589318334047
+      }
+    },
+    "excluding_q2_198": {
+      "baseline": {
+        "absolute_rms": 0.007449204593252241,
+        "relative_rms": 0.10498889161428478,
+        "peak_error": 0.0870692725568216
+      },
+      "candidate": {
+        "absolute_rms": 0.007449204593252241,
+        "relative_rms": 0.10498889161428478,
+        "peak_error": 0.0870692725568216
+      }
+    },
+    "canonical224": {
+      "baseline": {
+        "absolute_rms": 0.0084516711702999,
+        "relative_rms": 0.10302134442630843,
+        "peak_error": 0.0982865855864612
+      },
+      "candidate": {
+        "absolute_rms": 0.0084516711702999,
+        "relative_rms": 0.10302134442630843,
+        "peak_error": 0.0982865855864612
+      }
+    },
+    "seen_broad12": {
+      "baseline": {
+        "absolute_rms": 0.01299639385905605,
+        "relative_rms": 0.07258513898388569,
+        "peak_error": 0.3995867584211131
+      },
+      "candidate": {
+        "absolute_rms": 0.01299639385905605,
+        "relative_rms": 0.07258513898388569,
+        "peak_error": 0.3995867584211131
+      }
+    },
+    "seen_fractional12": {
+      "baseline": {
+        "absolute_rms": 0.012959493122887642,
+        "relative_rms": 0.07231940382751993,
+        "peak_error": 0.3886944412564238
+      },
+      "candidate": {
+        "absolute_rms": 0.012959493122887642,
+        "relative_rms": 0.07231940382751993,
+        "peak_error": 0.3886944412564238
+      }
+    },
+    "all248": {
+      "baseline": {
+        "absolute_rms": 0.008889697523913314,
+        "relative_rms": 0.10006304703721758,
+        "peak_error": 0.12691761922378125
+      },
+      "candidate": {
+        "absolute_rms": 0.008889697523913314,
+        "relative_rms": 0.10006304703721758,
+        "peak_error": 0.12691761922378125
+      }
+    }
+  },
+  "unevaluated_groups": [],
+  "cases": {
+    "guard-auto-hard-r088200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-auto-hard-r088200.json",
+      "sha256": "8bb8f41f3e617fbec3c6bb5bc679a662a57cc023035f1e21cebe5cb0f8a3ba74"
+    },
+    "new-reset08-strong-limiting-mix-output-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset08-strong-limiting-mix-output-r96000.json",
+      "sha256": "bdab2a50ec13313144270d0390e886e21986f5d08b35332147dec176b0ba388f"
+    },
+    "fresh-knee09-limiting-mixed-guard-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee09-limiting-mixed-guard-r96000.json",
+      "sha256": "c675ac843d2388ed0a3e701e74898fc1fec7bcebbf81315685ae24f455c5a0f5"
+    },
+    "guard-auto-soft-r192000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-auto-soft-r192000.json",
+      "sha256": "6187b86e0ada211247693ef70973f8feb70d5ccf1939190370192c3924e5cede"
+    },
+    "live-active-bus-hard-fast-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-hard-fast-r48000.json",
+      "sha256": "8bb7d749ecc973e1dc4c8b01fcaa8f48f3b680c9b523c502c2ad58a7fbeed1e3"
+    },
+    "heldout-active-01-hard-fast-cold-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-01-hard-fast-cold-r44100.json",
+      "sha256": "526e2e8faa45ba43b55b4f2911258e906c7f9a1dbc21cefb90e53a96edfc888d"
+    },
+    "adjust-priority-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-priority-tilt-r48000.json",
+      "sha256": "10a3e6ddcf6f7ef3fc403150dec0a52a6bc6cc9bdae056d2c55e94a7775b4adb"
+    },
+    "adjust-speed-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-speed-r48000.json",
+      "sha256": "8f9570b9ca9bd954ee7dc9c47d2d4179062770909a9dbd9a747e1a3092b88207"
+    },
+    "adjust-knee-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-knee-r48000.json",
+      "sha256": "bb295c433cf9e6b713a2fce92bdc600d94e316d885e17d7450976023c22a75cf"
+    },
+    "live-bypass-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-bypass-steps-r48000.json",
+      "sha256": "b5604619fb40edf0310c5d9dfd3819beb146e28b94ebcabf70bb01d74c8f1ace"
+    },
+    "live-output-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-output-steps-r48000.json",
+      "sha256": "697e1fe50d3f0ca658d98a155b57a78d35802b0f73cb5e2bf984fc9a3fc0c2c6"
+    },
+    "live-mix-steps-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-mix-steps-r48000.json",
+      "sha256": "70b558a5709b1f6b9bf3f9f33fb0d92cc4e5d93d1caaa8463321f051735473be"
+    },
+    "speed-dev-soft-combined-r96000-q2p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q2p0.json",
+      "sha256": "c22da77fa768c3f369edfa26758f5c4a80df0500becce80745d8cf4a18cee6ae"
+    },
+    "guard-cold-soft-r044100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-cold-soft-r044100.json",
+      "sha256": "222dc2f00fbe942691dcf902df55e9d4ac4accd972ecff7989734c86f941b2ad"
+    },
+    "auto-active-soft-manual-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-soft-manual-r096000.json",
+      "sha256": "9c810f5f5480dcc86649d6cacfaaeced0d53ebf88a93e516519a12e478ab9520"
+    },
+    "auto-active-hard-manual-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-hard-manual-r048000.json",
+      "sha256": "f7563e48a6b8baa7372461aa2a29dd6e569c81fc772978e7b804fc0ea710df27"
+    },
+    "auto-active-soft-manual-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-soft-manual-r048000.json",
+      "sha256": "cded4da77fb481e925b39674abc8d2c6ee910eefdf29aabfb7a1f069296e7834"
+    },
+    "auto-active-hard-manual-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-hard-manual-r096000.json",
+      "sha256": "f48746927bdc694eb4a4574d85479dcad5d628ead2321b715542917645f3322d"
+    },
+    "unseen-06-near-unity-fractional-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-06-near-unity-fractional-priority-r48000.json",
+      "sha256": "47c852845b263de50a09cf4e6d5c28467cdb2c8b109c726b9b86bca3778a2149"
+    },
+    "live-neutral-impulse-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-neutral-impulse-r44100.json",
+      "sha256": "ce591ff14a47072d86595fd049ce9f402c344a4fd28a6323b1690a95ab8ace8b"
+    },
+    "live-bypass-impulse-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-bypass-impulse-r44100.json",
+      "sha256": "1611d048eab3a28781cc2a1b6dfd43dc1d9b112425453056e4938cd5d0d40f7a"
+    },
+    "live-active-bus-hard-fast-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-hard-fast-r44100.json",
+      "sha256": "0c019a65c8093654021de4bb810128b8688b0cedaa629fdbd8a5d59b181d8435"
+    },
+    "live-active-bus-soft-slow-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-soft-slow-r44100.json",
+      "sha256": "40b75930c76fdf43a41abaaa56404522c85da3063502f7a974cf69c0e3cd4b84"
+    },
+    "live-neutral-impulse-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-neutral-impulse-r48000.json",
+      "sha256": "60f6d9e32aa0ae61948881e5cacf36a19a9c41140ad40faaf10340216c59e980"
+    },
+    "live-bypass-impulse-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-bypass-impulse-r48000.json",
+      "sha256": "17a7909e6d8281311fcf60747a749ba44e48803b758df03874a0ac72fe1b80bd"
+    },
+    "live-active-bus-soft-slow-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-soft-slow-r48000.json",
+      "sha256": "afdc7225b2b8e707190ada2710afe37910b5c3c1937475941b8839023612ec0f"
+    },
+    "live-neutral-impulse-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-neutral-impulse-r96000.json",
+      "sha256": "d93a518efdfeb966bf2677e397246fae216eafe4d952614d702ef4ab4d2da34a"
+    },
+    "live-bypass-impulse-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-bypass-impulse-r96000.json",
+      "sha256": "737e71d5dcd8f4bb47b8da573663d2c0a829952efa320dd29bf7321ea88b54f8"
+    },
+    "live-active-bus-hard-fast-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-hard-fast-r96000.json",
+      "sha256": "9058458d97a53705a30511c59e124cc75ec49032f336ab9b566c0fba943cf11b"
+    },
+    "live-active-bus-soft-slow-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-active-bus-soft-slow-r96000.json",
+      "sha256": "e06ca63ee3cf96c3c414d04c8af9e60a30d18770b653f87f60107b5dc5bd3320"
+    },
+    "live-side-impulse-t0-a0.015625-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-impulse-t0-a0.015625-r48000.json",
+      "sha256": "926a2e9f6d46b1b7b7015392b24d35e447b71ee70b11a20725ff5ed75b628d9a"
+    },
+    "live-side-impulse-t0-a0.0078125-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-impulse-t0-a0.0078125-r48000.json",
+      "sha256": "ced48315c2693aed257cc4d2b2579668011991b441556faeb4f5a3e883ed5fec"
+    },
+    "live-side-impulse-t-30-a0.015625-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-impulse-t-30-a0.015625-r48000.json",
+      "sha256": "35db8fb4fbc3e2e5fb1a6fb3dd6f09b1d910d204872f4adfff6143c3177e816e"
+    },
+    "live-side-impulse-t-30-a0.0078125-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-impulse-t-30-a0.0078125-r48000.json",
+      "sha256": "d5924c58c570e9fb18e4e61fcac4869653ff1582e5427752d99dbe380054653a"
+    },
+    "live-output-steps-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-output-steps-r96000.json",
+      "sha256": "aed20a0e31f82f7bd8d24efe4a6a3f95deab6c61e6419a134a9d866157966c92"
+    },
+    "live-mix-steps-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-mix-steps-r96000.json",
+      "sha256": "dd6f1d25379e8af8392654e4122629c27b11b3f149fb206eb174517beb5d789d"
+    },
+    "live-bypass-steps-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-bypass-steps-r96000.json",
+      "sha256": "5fb120de06be21f775599699e64835c73e7248624d254a5a31e263364cb102db"
+    },
+    "live-high-output-m100-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-high-output-m100-r48000.json",
+      "sha256": "4b8af605d9ae40b1bac53808514f937913447a45be79fa05954cb9d0b308c338"
+    },
+    "live-high-output-m37-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-high-output-m37-r48000.json",
+      "sha256": "72fddf4dcd81df0ec607fdc6195c69e3c2447e0a658bd07f143f9eeaa19f4040"
+    },
+    "live-autogain-hard-t-24-manual-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-hard-t-24-manual-r48000.json",
+      "sha256": "def78bd619eacdaaeeb61cd6579fa9fb86c86fc684b46fc004077a59f7daad51"
+    },
+    "live-autogain-hard-t-24-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-hard-t-24-auto-r48000.json",
+      "sha256": "22b76a32ae43efeb2ce1b11ee089bfabd21d6f3160589f7d99686a1eec774e2c"
+    },
+    "live-autogain-hard-t-42-manual-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-hard-t-42-manual-r48000.json",
+      "sha256": "c80c0f4b045ecbe04eab97e40729054f19cc15540d126a835ce44cdbc884ff04"
+    },
+    "live-autogain-hard-t-42-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-hard-t-42-auto-r48000.json",
+      "sha256": "80832586b51aa105d05a8b2e26a9f8e6db1b1ad612a47404b599bb7c4f530643"
+    },
+    "live-autogain-soft-t-24-manual-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-soft-t-24-manual-r48000.json",
+      "sha256": "d8cc4e8b653cf6e7c8394502ae8f7ae65e600006b92a839a876edcc785225868"
+    },
+    "live-autogain-soft-t-24-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-soft-t-24-auto-r48000.json",
+      "sha256": "2525a8a357823cceee52ae2eb09960075c1cb5bff56604feca0768c6f99642e1"
+    },
+    "live-autogain-soft-t-42-manual-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-soft-t-42-manual-r48000.json",
+      "sha256": "a672a039299ccef139caca0c30c61956a90e552d9cde1f2555246ab02d443da3"
+    },
+    "live-autogain-soft-t-42-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-autogain-soft-t-42-auto-r48000.json",
+      "sha256": "9bfe6f8a62cf9f2660f2bb556c0b910200c3952b5e569b9ca7f45952c004f62d"
+    },
+    "live-side-family-f1000-t-18-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-family-f1000-t-18-r48000.json",
+      "sha256": "ade9cdf9e9e55b252afa18a9d329cbe30aa8428be48ff1facbd228deee8e1591"
+    },
+    "live-side-family-f1000-t-42-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-family-f1000-t-42-r48000.json",
+      "sha256": "5975518050f1bddf6e8c8ffc4b488a3b775787007985e02f9da5a8a4e978ce64"
+    },
+    "live-side-family-f125-t-30-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-family-f125-t-30-r48000.json",
+      "sha256": "a875b88cba616e061c3d29dc809deddef994904af57216a2c0e1333aea4eba13"
+    },
+    "live-side-family-f4000-t-30-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-family-f4000-t-30-r48000.json",
+      "sha256": "9659e109639c1d65016abe8e2fd5cc0e9cc83b305b4ecce9454a1869588550e7"
+    },
+    "live-side-family-f10000-t-30-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-side-family-f10000-t-30-r48000.json",
+      "sha256": "aeaa610d9396067e8df42d948426c048070adbc6f036b7de9fed5bb4dcc744a8"
+    },
+    "heldout-active-02-soft-bell-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-02-soft-bell-auto-r48000.json",
+      "sha256": "0eedf9adca9d902248fa3491e80b5caa3f61d98c4464647ba22359cbd94a8827"
+    },
+    "heldout-active-03-hard-low-shelf-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-03-hard-low-shelf-r88200.json",
+      "sha256": "20c31723a57d84a27e19d5ce150ac913c7f82960a320f6b5f127acc8d74d8fed"
+    },
+    "heldout-active-04-soft-high-shelf-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-04-soft-high-shelf-r96000.json",
+      "sha256": "b595035bff535d56d551bb8c8fa2e46c9f9277982f572bd30f286c6c3db1b771"
+    },
+    "heldout-active-05-threshold-speed-events-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-05-threshold-speed-events-r44100.json",
+      "sha256": "8fd0b14c79fa910d0090dbf63707958da13795fd7e592f8732c96da90c2376d1"
+    },
+    "heldout-active-06-priority-shape-events-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-06-priority-shape-events-r48000.json",
+      "sha256": "3e19a58286e5ad6c3f8f9863c07ade647a2feab83eafa4864489d5455176937a"
+    },
+    "heldout-active-07-gain-mix-auto-events-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-07-gain-mix-auto-events-r88200.json",
+      "sha256": "75da0a7d8fb8510afcdb159d2771627fe0b343e0ddf2b50822e4633cf164d81f"
+    },
+    "heldout-active-08-soft-mid-side-onset-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-active-08-soft-mid-side-onset-r96000.json",
+      "sha256": "3bf6940ef863cd1eacf0360dbbfaea022a2f7bfc498016d6829ee1fd8079103b"
+    },
+    "heldout-control-01-output-steps-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-control-01-output-steps-r44100.json",
+      "sha256": "bb01ac2523c09cfc74eced987d6aa8dbd8fa9e7697e9dddb992b4662b6577baa"
+    },
+    "heldout-control-02-mix-steps-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-control-02-mix-steps-r88200.json",
+      "sha256": "ee1dd2e97dfac9834dbd4ceaff9e3ae219cef8add52e682c32d27a3a829425dc"
+    },
+    "heldout-control-03-output-clip-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-control-03-output-clip-r96000.json",
+      "sha256": "2080d865dab2de1ff28fe80933dbbd628f6190dc53a178f61cfcc8eddcbf795b"
+    },
+    "heldout-control-04-bypass-mix0-overunity-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/heldout-control-04-bypass-mix0-overunity-r48000.json",
+      "sha256": "5a29dd83dc686d996af3d9dc4d449d81da92fc28f1c4f6d82c87dad509f41d8b"
+    },
+    "adjust-threshold-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-threshold-r48000.json",
+      "sha256": "3eda3cecfb6257d6d06d89ea33597371bfbb4241cbbb41b10b303ac580357a13"
+    },
+    "adjust-auto-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-auto-r48000.json",
+      "sha256": "6f0fd34825297d54b53298f9c3ad6307c49038a3f245711c4656f360a2739bed"
+    },
+    "adjust-mix-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-mix-r48000.json",
+      "sha256": "459b658b32e8ebe603341548d528c8c0b53fb5b2ab2768f722eb081b3dd63161"
+    },
+    "adjust-threshold-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-threshold-r96000.json",
+      "sha256": "ae86dc6c90a4d8aa39bc0252335cb76ae3c8d42456d2d9672616dd9df6f06bce"
+    },
+    "adjust-speed-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-speed-r96000.json",
+      "sha256": "a6f12236f8edb0e04b9454263b7be41ea3e95c32cfcd257ab8d5774cda925a05"
+    },
+    "adjust-knee-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-knee-r96000.json",
+      "sha256": "23400021c7da72684fe23dc65605e417cdb2b635612038940500af185090e846"
+    },
+    "adjust-auto-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-auto-r96000.json",
+      "sha256": "fa0e072974d26418e73eacfd1d6778acfd7edddd6368bf5dfb5a09081608b76a"
+    },
+    "adjust-priority-tilt-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-priority-tilt-r96000.json",
+      "sha256": "3312cf93ba18e8bb7176abd2785b4f7bc93d5a8c7c5e32629fd4d927fbf51e26"
+    },
+    "adjust-mix-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/adjust-mix-r96000.json",
+      "sha256": "55e858a1e2ad4c3b9c6eaa0a13823418dd4901323d6bf40725d6d7ebc11d1527"
+    },
+    "unseen-01-bell-unity-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-01-bell-unity-r44100.json",
+      "sha256": "6a97c3163d57f3e5acdcd1277e9daab170a4eb7dd7b7e3b6035a9a1c5bde71fd"
+    },
+    "unseen-02-tilt-shelf-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-02-tilt-shelf-r48000.json",
+      "sha256": "794b408cf3378eaece470ab8ce1aa175c433d7c149ebd118bb36750528026d55"
+    },
+    "unseen-03-frequency-enable-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-03-frequency-enable-r88200.json",
+      "sha256": "c4c6b4a9fc2d0cbf68f5786a9efe61c11289858435b3bb6a52b33a41ce9d8a8f"
+    },
+    "unseen-04-joint-shapes-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-04-joint-shapes-r96000.json",
+      "sha256": "28e7bb07053af36058fa89e64cf4ff6d076370a28209f872e25b998beaeafaf3"
+    },
+    "unseen-05-threshold-return-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-05-threshold-return-r44100.json",
+      "sha256": "3f76f174f55abd58b94ac806ab38667c7f6daffbe30f0f52d865e40b89acb041"
+    },
+    "unseen-07-bypass-mix-state-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-07-bypass-mix-state-r88200.json",
+      "sha256": "263a9303977f625169b934b31784fbcfbb670e833acb3b211456aced78185611"
+    },
+    "unseen-08-knee-auto-range-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/unseen-08-knee-auto-range-r96000.json",
+      "sha256": "0f468226ba05546b3d5af1e0a2a96ffcbbae2bd856f8562ec2f775a7a01e5daf"
+    },
+    "fresh-gn01-neutral-priority-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn01-neutral-priority-r44100.json",
+      "sha256": "9cc94bb5c8d336b5e10cb615da953cc837438e110fa9063a0d5169ca0f9474e3"
+    },
+    "fresh-gn02-low-priority-shapes-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn02-low-priority-shapes-r48000.json",
+      "sha256": "3fcc1f1e4c8c74edfb97584385957cbe6366c288dbf8c86ee255ffcc44955376"
+    },
+    "fresh-gn03-frequency-enable-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn03-frequency-enable-r96000.json",
+      "sha256": "04f877c50ba06eb20df3c0a52fb0e084e71896d591af63ea64a6c9558230bfb2"
+    },
+    "fresh-gn04-dc-threshold-neutral-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn04-dc-threshold-neutral-r88200.json",
+      "sha256": "4c8f37fcdd5b356f73a9333cd3552e092dd59b602f6307ad335cb4a2f002267d"
+    },
+    "fresh-gn05-transient-threshold-cold-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn05-transient-threshold-cold-r48000.json",
+      "sha256": "eefe6a42146f5f44123afbfce6b3d8f30681f25141ac8d9297ae16cdb8e7af23"
+    },
+    "fresh-gn06-mix-bypass-clip-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn06-mix-bypass-clip-r44100.json",
+      "sha256": "1216bf0916db68a8038774e212f3a8e9a3b7dd30555b459c64f81c8c6ba26a42"
+    },
+    "fresh-gn07-high-priority-tilt-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn07-high-priority-tilt-r96000.json",
+      "sha256": "cb7a8d0c6d90e485361a319c73e64e046f08f97da3534064469163545ecca7c3"
+    },
+    "fresh-gn08-soft-knee-auto-state-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-gn08-soft-knee-auto-state-r88200.json",
+      "sha256": "d6855f2005b8ed6fd9cd163931bf67488f107b17152a444f9f79822c71b58be7"
+    },
+    "cold-repro01-soft-auto-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-repro01-soft-auto-r44100.json",
+      "sha256": "8154b276a879628194c92bf000ccd64756672f2d8aa4cc7bd16c0724deb8fd49"
+    },
+    "cold-repro02-soft-manual-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-repro02-soft-manual-r48000.json",
+      "sha256": "999c5bf6853d81aa2020189e3d1818902c6d367880c5c558012fd241d026b9dd"
+    },
+    "cold-repro03-soft-auto-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-repro03-soft-auto-r96000.json",
+      "sha256": "9abbfb26e42e3845bacc9b517392a5e9579a083844aff73d3140aba6c18bc066"
+    },
+    "cold-repro04-nearneutral-control-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-repro04-nearneutral-control-r88200.json",
+      "sha256": "fc253129f9f0de79014e558aaa4782cb0da72d21c49dae0cb0585d626733c8ce"
+    },
+    "soft-neutral-dc-a0125-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/soft-neutral-dc-a0125-r48000.json",
+      "sha256": "fa42c2103cd678cf0d1e8bccc50302b0ca0c7d1470961d8d6e89881b2bf694ea"
+    },
+    "soft-neutral-dc-a0500-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/soft-neutral-dc-a0500-r48000.json",
+      "sha256": "4a2d3b3cc0bf1ead4c8479c6947314abcddbe374224257ee6730fe6de61aeaf5"
+    },
+    "soft-neutral-nyquist-a0125-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/soft-neutral-nyquist-a0125-r48000.json",
+      "sha256": "571cc66da4e75179369866031933efb5e37019198ab265eb5f93bd33f18b0e6c"
+    },
+    "soft-neutral-nyquist-a0500-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/soft-neutral-nyquist-a0500-r48000.json",
+      "sha256": "1c89c206aa751545d2c2ed66d5ff9ba11ff6edf3c020a5552e0d327aeba25b2f"
+    },
+    "first-side-step-offset0000-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0000-a0250-r48000.json",
+      "sha256": "15437219c4a9a853cc11b137991d38d1cacd87134f3a6a48929c6316c7190eb9"
+    },
+    "first-side-step-offset0060-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0060-a0250-r48000.json",
+      "sha256": "cec3b344851eee3110d6329e0727d8629cdbdf923e6e7a8b4c69e4d7d60ed4dd"
+    },
+    "first-side-step-offset0084-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0084-a0250-r48000.json",
+      "sha256": "007c1333c4e4f754ebff9e5d82697c65bbfc5ffd158f8f5098b716d1baf3f915"
+    },
+    "first-side-step-offset0085-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0085-a0250-r48000.json",
+      "sha256": "876c7ef66174c1eb275d7bb0d7af2f2a656290c0097c5815c1c876d96efa52a8"
+    },
+    "first-side-step-offset0086-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0086-a0250-r48000.json",
+      "sha256": "df60ed84bf039cacab8b82d62c3f2ae1a28205b35f975606f18d695ce85399b3"
+    },
+    "first-side-step-offset0090-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0090-a0250-r48000.json",
+      "sha256": "59a1e9a4ced48819ebed6bf91f8309765792e79e87fb4e2800d3ecb5b699cab3"
+    },
+    "first-side-step-offset0128-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0128-a0250-r48000.json",
+      "sha256": "df5b91b96ccf311180c8755dbe804f36fb2c41d0636b77e20f08105e37c69059"
+    },
+    "first-side-step-offset0256-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0256-a0250-r48000.json",
+      "sha256": "354aadb99e27761fee7421303c2a087a04688a53ff02c7985aef147785844fb2"
+    },
+    "first-side-step-offset0512-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset0512-a0250-r48000.json",
+      "sha256": "4a198035d50081f7cc34084b3821ebef835cf9980ac7dd8f84cfdb94ed22c88e"
+    },
+    "first-side-step-offset1024-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset1024-a0250-r48000.json",
+      "sha256": "6b2591ce2018e4b0d25c3e223010fcb7840e52ec187bf8c38aa4119b48d90ab8"
+    },
+    "first-side-step-offset2048-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset2048-a0250-r48000.json",
+      "sha256": "eb79ab41c58729c450cccb2aada227e06297fdb0544e7a41450a1a222c59767d"
+    },
+    "first-side-step-offset4096-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-step-offset4096-a0250-r48000.json",
+      "sha256": "4ceedb1b202fa9c3cf651764a58be93ddee8624fbe1a2bdd6d4005a6572c3c83"
+    },
+    "first-side-steady-initial-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-steady-initial-a0250-r48000.json",
+      "sha256": "74df0f28f7cd393a51ee1b40c3b9da77f73ed65947d85ac027347dc2ae988953"
+    },
+    "first-side-steady-final-a0250-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-steady-final-a0250-r48000.json",
+      "sha256": "3a99d1ab47101bcc470fe1996323d9ca1654724e37b3d25a29085b902784d7c8"
+    },
+    "first-side-linearity-offset0085-a0125-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/first-side-linearity-offset0085-a0125-r48000.json",
+      "sha256": "4200cae5e3235ba83f4aa0eaf57b7857ea5ba2f103f67f188c178b8a53adde6c"
+    },
+    "live-analysis-band-f8500-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f8500-r44100.json",
+      "sha256": "bfb7d21b77b67afa7a60ebbc5a831186b37da51ea893d52e1562233a2be87d89"
+    },
+    "live-analysis-band-f10000-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f10000-r44100.json",
+      "sha256": "6f1cdddff71d7c32b93b97e08cb08131960375144f24c41408dcbaa71840e391"
+    },
+    "live-analysis-band-f11500-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f11500-r44100.json",
+      "sha256": "3373f3486a3db9e5cefcaf9c447abe580857f0c442dd585e3adf142baefae302"
+    },
+    "live-analysis-band-f8500-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f8500-r48000.json",
+      "sha256": "3acb9fc9004003d643086c88d0f1a870a505e2dde892d3e1c8b663b0ef8ccbe4"
+    },
+    "live-analysis-band-f10000-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f10000-r48000.json",
+      "sha256": "3209dbc68866780e0f09a81a5c9489d383b148cdab000c1837cb69dd84e36a4f"
+    },
+    "live-analysis-band-f11500-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f11500-r48000.json",
+      "sha256": "06f8454b5bfe0b9739ff295393768f111a1d5d1de1cf348c6cf704f6ea35ef69"
+    },
+    "live-analysis-band-f8500-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f8500-r96000.json",
+      "sha256": "b3ccc52ee301eb4ffa63f8656ea7ae496325ed506217c38ecc709e67a869eea0"
+    },
+    "live-analysis-band-f10000-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f10000-r96000.json",
+      "sha256": "f77a9a5c65bccf67b0621ec6d776888fe5538fc7bdeca73a4e94c6be794bdd91"
+    },
+    "live-analysis-band-f11500-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/live-analysis-band-f11500-r96000.json",
+      "sha256": "61efe0c6aba753233051589be229f4f8f0ecdf2479a2ba6ebf967eb24afde23d"
+    },
+    "audio-endpoint-dc-t24-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-dc-t24-r48000.json",
+      "sha256": "bb06a12fa14888366c23bfac17b715a01389ee9c601a8540234611ebc27da703"
+    },
+    "audio-endpoint-dc-t36-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-dc-t36-r48000.json",
+      "sha256": "61e43485afe6fe3720e5ed612d9caba6fbadd83fc11683a1990152f67ccf001a"
+    },
+    "audio-endpoint-nyquist-t24-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-nyquist-t24-r48000.json",
+      "sha256": "c6f0e8bfc7f663b62781b28109a0ebee204a7bd1d98ddc3d6403b4201af93394"
+    },
+    "audio-endpoint-nyquist-t36-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-nyquist-t36-r48000.json",
+      "sha256": "db87b25bb31ff3418fd823c34f4e6abf9cd5a1d9f11b040afcd5ab8e49302e09"
+    },
+    "audio-endpoint-dc-t24-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-dc-t24-r96000.json",
+      "sha256": "288b798b619d6beacb027c7d7b6222ae0616cbc4fc058f97a134e798ffde5808"
+    },
+    "audio-endpoint-dc-t36-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-dc-t36-r96000.json",
+      "sha256": "b2392da1c01a24dfba62e2479513c84b69502728b48e85687864ab6a2cf9b58a"
+    },
+    "audio-endpoint-nyquist-t24-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-nyquist-t24-r96000.json",
+      "sha256": "1cefe75113d33be4772c30fdc8b2107a9da45dde8f4c04dad11f3d3b7c2b4740"
+    },
+    "audio-endpoint-nyquist-t36-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/audio-endpoint-nyquist-t36-r96000.json",
+      "sha256": "4f8a3e832fc2917ed5e1b8bed9de105612cad03e1e513b56350abe7c3b9943d5"
+    },
+    "accept-end01-dc-t27p3-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/accept-end01-dc-t27p3-r44100.json",
+      "sha256": "8c175645908f1d158a08dbb149e47c4695f8d10fc861a487250c44d5c5cd2c97"
+    },
+    "accept-end02-nyquist-t39p1-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/accept-end02-nyquist-t39p1-r88200.json",
+      "sha256": "bf147fcb5611fe8c974a677513da212ef000640643edb1b84e1104a76ddefc31"
+    },
+    "accept-end03-mixed-low-high-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/accept-end03-mixed-low-high-r48000.json",
+      "sha256": "cce9a594e2102aaf16aa57c00e072a90f3e9c6d5b2b6954a2d500164f88f0a51"
+    },
+    "accept-end04-mixed-automation-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/accept-end04-mixed-automation-r96000.json",
+      "sha256": "579274e7f4ee6f573a97e07dcf13e38ad91fb08c46b6fc940b77d28580127174"
+    },
+    "pt-dev-bell-dc-neutral-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-dc-neutral-r48000.json",
+      "sha256": "92f9866cc11f508126f3ce6af263dfe940e2b4ca4cb156ea11704a8dd954decb"
+    },
+    "pt-dev-bell-dc-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-dc-priority-r48000.json",
+      "sha256": "660d74b80897da708222e2556318ef878e5fb15567bb4e543fe7dd69e9f56330"
+    },
+    "pt-dev-bell-dc-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-dc-tilt-r48000.json",
+      "sha256": "c448dffe95d8cab4e1cb3c06efea40a760be1833bf26d3f56b95eb32bb10d1c0"
+    },
+    "pt-dev-bell-dc-joint-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-dc-joint-r48000.json",
+      "sha256": "8d79af0abad1d254d7bda4f8c1f1e781a88b96646687548fb14339d658ee4df4"
+    },
+    "pt-dev-bell-nyquist-neutral-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-nyquist-neutral-r48000.json",
+      "sha256": "8632ac9d26340c2c17e53e2e34bf9d84c31cb6b316ee6411930884a717727043"
+    },
+    "pt-dev-bell-nyquist-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-nyquist-priority-r48000.json",
+      "sha256": "680c655e720fcca77d19a892483099b31316fed159e43193957e54f05ac2f959"
+    },
+    "pt-dev-bell-nyquist-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-nyquist-tilt-r48000.json",
+      "sha256": "2d042a86b9e48f2ad84a191c89431657f33dc1d8c03aed3f93670f672c0dd99b"
+    },
+    "pt-dev-bell-nyquist-joint-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-bell-nyquist-joint-r48000.json",
+      "sha256": "5ffa89a187ab170092580f5e66a298571788d856a645a5c580a5efa3fe7c39a2"
+    },
+    "pt-dev-low-dc-neutral-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-dc-neutral-r48000.json",
+      "sha256": "e387a36122fb64ab58cbe0b370bd89d15a8001bc2cd7ce765f317a3c1bca5d27"
+    },
+    "pt-dev-low-dc-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-dc-priority-r48000.json",
+      "sha256": "7eaa1dd9529c5ea5fd31139b01f9f1a28fc0af62cb8982c9aed271afe85064d1"
+    },
+    "pt-dev-low-dc-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-dc-tilt-r48000.json",
+      "sha256": "5f3b522226f71b98a42a4a403a10f9c12072e02c92a9ebc79de9d3cdbbc43265"
+    },
+    "pt-dev-low-dc-joint-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-dc-joint-r48000.json",
+      "sha256": "71c027d3209d640ebb2641e5201cea014631ca2c51bc0ba6d2c09a552e257c1c"
+    },
+    "pt-dev-low-nyquist-neutral-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-nyquist-neutral-r48000.json",
+      "sha256": "22a665e3e1c8a9287f993c090eb092b8910e167b7e9393a280638e3488a5cb08"
+    },
+    "pt-dev-low-nyquist-priority-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-nyquist-priority-r48000.json",
+      "sha256": "7e77dffa4f8b513556b12cd37cd5a20cc75cde111ac9233a3a5c03749b444077"
+    },
+    "pt-dev-low-nyquist-tilt-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-nyquist-tilt-r48000.json",
+      "sha256": "965813e029e22d6da8091f378d04e98e224fd312a29bb8a09102c38a0da8ca88"
+    },
+    "pt-dev-low-nyquist-joint-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/pt-dev-low-nyquist-joint-r48000.json",
+      "sha256": "74105c5922773d4d0f4a98b495a54d9ac1aaa0ec6360cd878d79d4c55729d3dd"
+    },
+    "speed-dev-hard-clean-r48000-q1p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q1p0.json",
+      "sha256": "2ce98c278ea21a96418391f2b5b6eb7f883cbfb252471e9b1c84e6ef9f3bd8b8"
+    },
+    "speed-dev-hard-clean-r48000-q2p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q2p0.json",
+      "sha256": "e77cdecfa1dd2326e8f8fd220b6bc0d95469da722e6ce7df71241ecca0a19e61"
+    },
+    "speed-dev-hard-clean-r48000-q3p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q3p0.json",
+      "sha256": "ed431fff27b13164d550a8778481b22ca140385aff2e93d0b123a5227592d0fb"
+    },
+    "speed-dev-hard-clean-r48000-q4p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q4p0.json",
+      "sha256": "3df2acc78f536d5cad31502060ac5c27defe085283152525fce9ccbccb7fb904"
+    },
+    "speed-dev-hard-clean-r48000-q1p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q1p499.json",
+      "sha256": "f83d463f0d25a2951545860a39751dfb22c9a7bf950bd7ceebebaefbf2ba8f75"
+    },
+    "speed-dev-hard-clean-r48000-q1p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q1p5.json",
+      "sha256": "bbef51d2582763fb26daa2473b73151bef39db3ad12e8e1a3328e0ffb6a5a387"
+    },
+    "speed-dev-hard-clean-r48000-q1p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q1p501.json",
+      "sha256": "df02368f6b8c6dfb102fe52cd4cc6881eb4547a863b1867ddc9cb341848dbe5e"
+    },
+    "speed-dev-hard-clean-r48000-q2p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q2p499.json",
+      "sha256": "57b5d597ef4a1950a75328d88a3cf12f4e85d8b5cbb223201ef4b063e491f9d5"
+    },
+    "speed-dev-hard-clean-r48000-q2p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q2p5.json",
+      "sha256": "0fb03ea60d1eb73dc9280d61cdac71cfebeff67d268a31cc4c8ff8432ebf739f"
+    },
+    "speed-dev-hard-clean-r48000-q2p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q2p501.json",
+      "sha256": "65b52e90688ef036a8a99e3522b5174166526c02f336139523b80f7ed2c66d43"
+    },
+    "speed-dev-hard-clean-r48000-q3p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q3p499.json",
+      "sha256": "53d19dd5483423111f2cbf106a08238c511c2db35f5be5ec2f6cdb9424cebae6"
+    },
+    "speed-dev-hard-clean-r48000-q3p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q3p5.json",
+      "sha256": "129fe60542d09916d971665af6fc88fb317062e74a8dfc57ac7424bcb9cc07e5"
+    },
+    "speed-dev-hard-clean-r48000-q3p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-hard-clean-r48000-q3p501.json",
+      "sha256": "24fa8d7c575f3c122d3ebab5935ae8e6c570692491ec640b0ec006b7bf906c36"
+    },
+    "speed-dev-soft-combined-r96000-q1p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q1p0.json",
+      "sha256": "5bf3b7558378e844e6b63ff4f455ad51168620c917b36fe83763eb4956bee502"
+    },
+    "speed-dev-soft-combined-r96000-q3p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q3p0.json",
+      "sha256": "3fb5d176cd472b861305745c244fcebec88696e8546a0c87e591b549d30e3644"
+    },
+    "speed-dev-soft-combined-r96000-q4p0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q4p0.json",
+      "sha256": "930e401464979b20afd319070d0f8066a1854e0c1d4603faf0e8b8dadca49431"
+    },
+    "speed-dev-soft-combined-r96000-q1p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q1p499.json",
+      "sha256": "5431090f83ad25170430a838597a47d943df728376e2876c972e7ca239fa3a9f"
+    },
+    "speed-dev-soft-combined-r96000-q1p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q1p5.json",
+      "sha256": "0b2647856013b7a1e4c56fa2c4df4611a4820d533d5e779b810936214af10723"
+    },
+    "speed-dev-soft-combined-r96000-q1p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q1p501.json",
+      "sha256": "856b787ac1e3041d2fb0dd00beb4e9b93d52c39cdfa60227e58505e4fd93d057"
+    },
+    "speed-dev-soft-combined-r96000-q2p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q2p499.json",
+      "sha256": "d516bd09b0fa8b7702a09174ac6caa8816235dd7bb984fb70dbe07dcd4c7f09b"
+    },
+    "speed-dev-soft-combined-r96000-q2p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q2p5.json",
+      "sha256": "7d9255f7ecc9141cada7fd54c1931d081d41702cfb09ef8c928639f79ed7990c"
+    },
+    "speed-dev-soft-combined-r96000-q2p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q2p501.json",
+      "sha256": "4ae5083bad2a59c967e327891ccd3b6da7811f2bef6b6fe577f071c512b2ba60"
+    },
+    "speed-dev-soft-combined-r96000-q3p499": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q3p499.json",
+      "sha256": "b5c39fafadbad59c309f223a03a20ef55c05b5e67b4da75440d4657661811de3"
+    },
+    "speed-dev-soft-combined-r96000-q3p5": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q3p5.json",
+      "sha256": "7ca2f3674c6e7af24efebec9f36153712add2b22cb5c19dccb6f682c5900b9e9"
+    },
+    "speed-dev-soft-combined-r96000-q3p501": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/speed-dev-soft-combined-r96000-q3p501.json",
+      "sha256": "454838345e6d8811e5b5f3ef34a4612e2df693251fa27e80edc82866727a2991"
+    },
+    "fresh-knee01-cold-weak-hard-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee01-cold-weak-hard-r44100.json",
+      "sha256": "99d3c18c91b800ad06ce0663b0b80bad898521d9589d66fdeb9754e46781e8d9"
+    },
+    "fresh-knee02-cold-active-hard-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee02-cold-active-hard-r48000.json",
+      "sha256": "e7388b967c4884ca555318a292d62c620342e952fd147cc4ecce15481b9064d2"
+    },
+    "fresh-knee03-settled-two-knees-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee03-settled-two-knees-r88200.json",
+      "sha256": "9d746dc50ca7f77022538c307f45d2d83d66fdf8ad7413c65e76cc9f27150c03"
+    },
+    "fresh-knee04-fast-knees-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee04-fast-knees-r96000.json",
+      "sha256": "5c43443d9bc8d940ac957ad130c94fb3b1aadee2b20ed249869d3d971795b07f"
+    },
+    "fresh-knee05-cold-auto-bell-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee05-cold-auto-bell-r44100.json",
+      "sha256": "64b5a41f67ceb25fcb27a3c1e96af4086ff3540bbeaf91bebfee6772133da2e0"
+    },
+    "fresh-knee06-early-repeated-knees-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee06-early-repeated-knees-r48000.json",
+      "sha256": "c83007c380b52166a803ba73d687c4a763a1dfb5c0f78d88a33879d72d8c54a3"
+    },
+    "fresh-knee07-fully-soft-control-guard-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee07-fully-soft-control-guard-r88200.json",
+      "sha256": "4ac062019023961beb4c40b79bffdcbceeb7d1c5d8a924a68f6062afc45b96fc"
+    },
+    "fresh-knee08-fully-bypassed-guard-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee08-fully-bypassed-guard-r48000.json",
+      "sha256": "c17997f15fadf9844360c1314795a49ed1a42ea461ec3b0864f260ca95d2312a"
+    },
+    "fresh-knee10-silent-preroll-mixed-guard-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-knee10-silent-preroll-mixed-guard-r44100.json",
+      "sha256": "6bad9473b3ffe58575a9b09b258e7f8787080596f419a30e797d88a086cb69c4"
+    },
+    "new-reset01-fast-soft-bursts-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset01-fast-soft-bursts-r44100.json",
+      "sha256": "9feea01389f48db44b43992edb84a969ed43cdaabf1b0a37166b7fdeb2d36e45"
+    },
+    "new-reset02-fast-soft-bursts-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset02-fast-soft-bursts-r48000.json",
+      "sha256": "23720a327f5e8e590fcedd83f7768fce204daf556f07e0509873be0f2c1074b5"
+    },
+    "new-reset03-fast-soft-bursts-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset03-fast-soft-bursts-r88200.json",
+      "sha256": "cc65eaf529182d7e3e2075248c1424572fbcc1ec3d0144202a6f9dde29786afb"
+    },
+    "new-reset04-fast-soft-bursts-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset04-fast-soft-bursts-r96000.json",
+      "sha256": "ca892846ed600152cd6270f3d0a0fdc97b919a58b7e4c03def64e108f14efdfe"
+    },
+    "new-reset05-near-unity-bell-events-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset05-near-unity-bell-events-r48000.json",
+      "sha256": "36a2ff89eacd64b75fcbc3b905e3e63ec649790e56e73e51ad1948cd52be1c57"
+    },
+    "new-reset06-near-unity-shelf-events-r88200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset06-near-unity-shelf-events-r88200.json",
+      "sha256": "185a40c682b9cf76dddeaa28190b1b4671c9d6075aea968adf1407965f04f51e"
+    },
+    "new-reset07-cold-hard-then-neutral-r44100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/new-reset07-cold-hard-then-neutral-r44100.json",
+      "sha256": "75c70a3c536b4c9282e8f2a63224a1b0ae7b62d0f1c4c855163c440e9f4437d7"
+    },
+    "gain-composition-a-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-a-r48000.json",
+      "sha256": "1ba588f0aa32d6582abe2e5857de9734cb53a81c7efcfb34ffd1374d3021ab82"
+    },
+    "gain-composition-b-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-b-r48000.json",
+      "sha256": "aae0155e99a267c76aa345ed8f0eedbd8d04813b3259b38ba07f9c75b8ecc422"
+    },
+    "gain-composition-c-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-c-r48000.json",
+      "sha256": "594779ad49807af37ac445c3a0c5010717dba4394c45383944013421cc7711c1"
+    },
+    "gain-composition-a-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-a-r96000.json",
+      "sha256": "5f69fd5d97dddbd2ff3150fcee51adf85cbdd29988e4409daa61e52e22ef20c4"
+    },
+    "gain-composition-b-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-b-r96000.json",
+      "sha256": "a06346e92b902857feff33d5cfe1479cb1146d94fce3ea6574d7f224b8f23ca4"
+    },
+    "gain-composition-c-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/gain-composition-c-r96000.json",
+      "sha256": "e361ebef698f74c721b2ca9b6e5e81a90c88343971b5ad43230d45dd59f37c37"
+    },
+    "cold-auto-init-a-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-a-r48000.json",
+      "sha256": "22ace248217a6f2222fba35b01010cacc1b0dbf265335056849964294bea8336"
+    },
+    "cold-auto-init-b-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-b-r48000.json",
+      "sha256": "09480af0c564d836156053a42867a67532343523261600445c0e01ca7e87cf39"
+    },
+    "cold-auto-init-c-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-c-r48000.json",
+      "sha256": "67d300d64a0b70d226d3ca74e95866afbb2c2fa2b162b0ca613f91eadf23eed4"
+    },
+    "cold-auto-init-a-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-a-r96000.json",
+      "sha256": "d38696959e305a9f26e10cb6041a9579b9ce5e36a0a9c3d7428cc2f77fa64fb4"
+    },
+    "cold-auto-init-b-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-b-r96000.json",
+      "sha256": "8fdd004c7474feeaf6fc85dc3a96898402ee29d5faae68efff468e5cb1567c6a"
+    },
+    "cold-auto-init-c-r96000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/cold-auto-init-c-r96000.json",
+      "sha256": "8726662a5a260618ed2676d6e9c7868c4844a731de495d7b4cc37bf32209877b"
+    },
+    "warm-threshold-speed10-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-threshold-speed10-r48000.json",
+      "sha256": "0e11d26b1d6a3f45522ace7daf86194eeaeb5ee6faa8c509df1a800df58c2ddf"
+    },
+    "warm-threshold-speed40-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-threshold-speed40-r48000.json",
+      "sha256": "3e6bbec3bf4034de9aef71bc543a7c9cbe6026b0af88b9381df1fa3eadfbb09c"
+    },
+    "warm-amplitude-rise-speed10-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-amplitude-rise-speed10-r48000.json",
+      "sha256": "ccfdfe3fba0bb23e99ac9b16e75be5bff34e1cb6e9cf2c769fea8fbac5161c73"
+    },
+    "warm-amplitude-rise-speed40-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-amplitude-rise-speed40-r48000.json",
+      "sha256": "d736bdf05b857583d298eee86392bd54fa4affacba1632f6f8653cef8777815c"
+    },
+    "warm-amplitude-fall-speed10-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-amplitude-fall-speed10-r48000.json",
+      "sha256": "b4341854525f57f727902c0a86896642392a3e45673ff71d21d5a234b1e00127"
+    },
+    "warm-amplitude-fall-speed40-r48000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/warm-amplitude-fall-speed40-r48000.json",
+      "sha256": "d3d04e28b5ffca5e78891a287d239daa1c025765997b6bd07bfa2543a136fc0b"
+    },
+    "stress-f2-r096000-s0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/stress-f2-r096000-s0.json",
+      "sha256": "4aea8df2a8d6fb1dd963dc8f73a0aa042c46a38c23b75af232a73affd638ffcd"
+    },
+    "stress-f3-r096000-s0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/stress-f3-r096000-s0.json",
+      "sha256": "a527c1845664ce37c88e3aeafde9ee268029fbb0adad81c370da8e7cf2e8f4f4"
+    },
+    "stress-f3-r096000-s1": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/stress-f3-r096000-s1.json",
+      "sha256": "0abb74d1c8b9aca7f6ebef6eb3f86753d4ac6080edc73f79a7fa6ba843352841"
+    },
+    "stress-f3-r192000-s0": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/stress-f3-r192000-s0.json",
+      "sha256": "542826b053f3692072a71d50b2d90e4511883a7436bb641691bafc69674499d7"
+    },
+    "stress-f3-r192000-s1": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/stress-f3-r192000-s1.json",
+      "sha256": "6173b890eebba1f3c5d73a3a8b75b54036026df9ca5f66f47aa3b2e82e5b947e"
+    },
+    "guard-knee-s2h-005ms-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-s2h-005ms-r048000.json",
+      "sha256": "27bec66400dfa9d4749bbc9d13c066b74da5a9d9cba3da03cd355b0c4939cf51"
+    },
+    "guard-knee-h2s-005ms-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-h2s-005ms-r048000.json",
+      "sha256": "83ce22c378e6c0c2bd58ff8d7b2e3858896f27c084f6b4244a463068c7a58b7e"
+    },
+    "guard-knee-s2h-020ms-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-s2h-020ms-r096000.json",
+      "sha256": "b62e000aa0eef78893186aefca2e3dd71b4a0d9b606bbc79734293d99be91471"
+    },
+    "guard-knee-h2s-020ms-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-h2s-020ms-r096000.json",
+      "sha256": "dc6e68551d0c58c99978423f37bafe235710b6b818c32f69c077fa5894577396"
+    },
+    "guard-knee-s2h-050ms-r192000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-s2h-050ms-r192000.json",
+      "sha256": "7900b958b18de3f3e3edc9c484c04b2a4dba3aa86b13f68661dff85444697e2d"
+    },
+    "guard-knee-h2s-050ms-r192000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-knee-h2s-050ms-r192000.json",
+      "sha256": "fa1e2c31d5c954e4e8daaeb799f82c5e56197b8546a3b3b30d2d4716575da7a6"
+    },
+    "guard-cold-hard-r044100": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-cold-hard-r044100.json",
+      "sha256": "d30cd0eccb5846eb54595de2b435a0307daeec69d6f6b909a906561274f488c7"
+    },
+    "guard-cold-hard-r088200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-cold-hard-r088200.json",
+      "sha256": "eae30379e1477f822b4c6fa9cf317f33d8090df822168360dc11e9cda07da406"
+    },
+    "guard-cold-soft-r088200": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/guard-cold-soft-r088200.json",
+      "sha256": "d29b2aaad3484776d99ee317fa0bae41c85273f1b926f87f73b47a9aee7d1b2a"
+    },
+    "auto-active-hard-auto-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-hard-auto-r048000.json",
+      "sha256": "6a8b7866b2bc14215005e654143c179f34b4ec7aa31dfbc7a12343019a5d26c6"
+    },
+    "auto-active-soft-auto-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-soft-auto-r048000.json",
+      "sha256": "c79be7c025d58b38c953f4e9ac47050096aabe9810a07eb2be5c170c1ed5d3ef"
+    },
+    "auto-active-hard-auto-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-hard-auto-r096000.json",
+      "sha256": "f2bdae2a77629a90de633473322b30555b24f5a4ff2291e90eaa5f43e37c06ce"
+    },
+    "auto-active-soft-auto-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/auto-active-soft-auto-r096000.json",
+      "sha256": "95cdfed9f1500ebc1a450253fedc7b3deb53fbe96870d4aebf762e217d63351f"
+    },
+    "fresh-bootstrap-01-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-01-r048000.json",
+      "sha256": "f535baba37577eb937ce2d0b9433bbf38f6fbcc94b56d8eb3bec8e29cbbeae37"
+    },
+    "fresh-bootstrap-02-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-02-r048000.json",
+      "sha256": "152eca9bcedb22bdac7c56a8da12e152847589d34015daa7f4e85d7485e5706f"
+    },
+    "fresh-bootstrap-03-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-03-r048000.json",
+      "sha256": "037b9dc6b14497c2befa2baa9510d2c564acb6949515815247b53cfbced6546e"
+    },
+    "fresh-bootstrap-04-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-04-r048000.json",
+      "sha256": "b50f4f253834ad98851a13c8221c36729ecce9388185799e0bc364e6dc8d6ef7"
+    },
+    "fresh-bootstrap-05-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-05-r048000.json",
+      "sha256": "95ecf77b43a2f9e8a4ce13d9f21290d8a2bc42e0d22185c0c76fc0c0bfac1ecd"
+    },
+    "fresh-bootstrap-06-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-06-r048000.json",
+      "sha256": "b07208629ecb1301c6ae968a581bf45d98e6536e8b4d920d62d4aaeb142c54de"
+    },
+    "fresh-bootstrap-01-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-01-r096000.json",
+      "sha256": "48dabf167fae1b23d06f7a1ada62bb6043a798f9bb89cd8f074664aedddcca96"
+    },
+    "fresh-bootstrap-02-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-02-r096000.json",
+      "sha256": "1165c8e11c32c847cbaa3bc16085876fe2c0bd339078a9d761436184a037322d"
+    },
+    "fresh-bootstrap-03-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-03-r096000.json",
+      "sha256": "e65e2925b16535be73be6d60fbdc6dfb90aa88f9729301d8f16dff733a878359"
+    },
+    "fresh-bootstrap-04-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-04-r096000.json",
+      "sha256": "2c342d25aab79709fdc348d1c3beaa73c57a0cb4be1719c9140645869ec737a6"
+    },
+    "fresh-bootstrap-05-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-05-r096000.json",
+      "sha256": "38555a761887a7aca8a48bcfccbff51ab9772287ce87d8fd2a17eef1160fd426"
+    },
+    "fresh-bootstrap-06-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-bootstrap-06-r096000.json",
+      "sha256": "2b0ed67d8959bab5c15f5afce8ef65cc5febfd6a08ac3e83ed6f4a9b0ca713f3"
+    },
+    "fresh-fractional-01-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-01-r048000.json",
+      "sha256": "519b73c30796b90df55df068174615c4c955a8266d66ac1cbb26e9b175eaab3c"
+    },
+    "fresh-fractional-02-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-02-r048000.json",
+      "sha256": "4b3e3b414eeb9ae602620766feffc863599f2e158b71fb83505a532203954571"
+    },
+    "fresh-fractional-03-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-03-r048000.json",
+      "sha256": "1396a6f4de8c71e701ec1e058ee469415804f569ec0aa0024cf3be2d4e5453d1"
+    },
+    "fresh-fractional-04-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-04-r048000.json",
+      "sha256": "2aa7d1ced1350683c0d6e1e026b1bff5f05b930d86afdad44dcb784ac438e714"
+    },
+    "fresh-fractional-05-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-05-r048000.json",
+      "sha256": "073097a268f8ac140937203ca2e56b3d099ffdd8fe55f0ba0c9ce24bfbae6bb6"
+    },
+    "fresh-fractional-06-r048000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-06-r048000.json",
+      "sha256": "4a553d8e176f8090ce80c87cc2e9765f67a9001e2e10b1777ddc4682dc4870f3"
+    },
+    "fresh-fractional-01-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-01-r096000.json",
+      "sha256": "6decd16b69b7568431854c128fe8fad06ae11491babd5370671594f0bf5052c9"
+    },
+    "fresh-fractional-02-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-02-r096000.json",
+      "sha256": "e89ccda063fe8d295008bb8a7aa95b432361835109f042b2e9281a8932ea2478"
+    },
+    "fresh-fractional-03-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-03-r096000.json",
+      "sha256": "feceed1db4bb1a829ff56450ee88cc2c40df7695d92883c9f95dfe12b798ff43"
+    },
+    "fresh-fractional-04-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-04-r096000.json",
+      "sha256": "7bc0780b9a9a86bb608c94e569b09bd4ea1a1ebaaaa117a7af22933eadc53532"
+    },
+    "fresh-fractional-05-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-05-r096000.json",
+      "sha256": "9da0f1a6a79cb48f1cce60d4081f07422ecfc8b13603c9579d46afb51bc82823"
+    },
+    "fresh-fractional-06-r096000": {
+      "path": "PRIVATE-RESEARCH/workers100e/W008-quickmatch-signbit/nonclick248/cases/fresh-fractional-06-r096000.json",
+      "sha256": "88754f7636ab154ac5d6ef0ba9e7c0990bf1a9fe91590e73919cdfd44eaaa276"
+    }
+  },
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "no_new_audio_FIFO_or_alignment_claimed": true,
+  "raw_source_interface_scope": "Nominal canonical controls; readbackmatched oldfresh24 asfrozenbaseline. NativeFPscope validationseparate."
+}

@@ -1,0 +1,185 @@
+{
+  "complete": true,
+  "worker": "W014",
+  "verdict": "REJECT_FIXED_NESTED_CEILING_CANDIDATE",
+  "scientific_outcome": "FAIL_CURRENTMAIN_REGRESSION_GATES",
+  "setup_failure": false,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "hypothesis": "W010 gain target latch plus two requestedBypass blend stages with ceiling between them.",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "exact_model": "PLAN-FREEZE.json",
+  "candidate_library_sha256": "ba9b9ac5ad31d85e39f0c1d733edc86de3c3f892a8c2a12132a21d8494f41b1f",
+  "candidate_dynamics_sha256": "bd97a39a8ef301162f7b61193f04364c17c55e5c07114fee2c3d2d2ce55a3f1b",
+  "candidate_patch_sha256": "938888147ffdfecf72da46ee8fac7dedcdf40748f854741a76cd40cb763df8da",
+  "from_W010_patch_sha256": "76d526f642d4ef0773b643076c1d79e0a74a16314ba54c51042d42384c3f615c",
+  "coverage": {
+    "oracle_full": 10,
+    "oracle_full_named": 750,
+    "canonical_full": 19,
+    "canonical_original_named": 825,
+    "canonical_supplemental_aliases": 2,
+    "combined_full": 29,
+    "combined_full_named_alias": 1596,
+    "full248_evaluated": false
+  },
+  "oracle": {
+    "pass_gate": true,
+    "target1percent": true,
+    "means": {
+      "baseline": {
+        "absolute_rms": 0.0002685694322114442,
+        "relative_rms": 0.010815201682028663,
+        "peak_error": 0.0047572551295161246
+      },
+      "candidate": {
+        "absolute_rms": 7.388155198194223e-08,
+        "relative_rms": 2.8804975436361394e-06,
+        "peak_error": 1.154467463493347e-06
+      }
+    },
+    "fractional_reduction": {
+      "absolute_rms": 0.9997249070701248,
+      "relative_rms": 0.9997336621518189,
+      "peak_error": 0.999757324879145
+    },
+    "strict_losses": 0,
+    "material_regressions": 0,
+    "clipping_count_increases": 0
+  },
+  "canonical": {
+    "panel_regression_gates_pass": false,
+    "target_live_bypass_nonincrease_pass": true,
+    "panel_means": {
+      "baseline": {
+        "absolute_rms": 0.03486327366724416,
+        "relative_rms": 0.1116918668415789,
+        "peak_error": 0.4581690945809609
+      },
+      "candidate": {
+        "absolute_rms": 0.034851237366563946,
+        "relative_rms": 0.11166871200613192,
+        "peak_error": 0.4581690945809609
+      }
+    },
+    "target_means": {
+      "baseline": {
+        "absolute_rms": 0.002608561981133965,
+        "relative_rms": 0.04111508805053803,
+        "peak_error": 0.03675730526447296
+      },
+      "candidate": {
+        "absolute_rms": 0.002608561981133965,
+        "relative_rms": 0.04111508805053803,
+        "peak_error": 0.03675730526447296
+      }
+    },
+    "strict_losses": [],
+    "material_regressions": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "record": 20,
+        "window": {
+          "kind": "event",
+          "label": "control-3-post20ms",
+          "bounds": [
+            184992,
+            186912
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.3162141068033436,
+          "absolute_rms": 0.18315324067373862,
+          "peak_error": 0.4693235009908676,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.380775362441692,
+          "absolute_rms": 0.22054753440612743,
+          "peak_error": 0.5947454273700714,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.06456125563834841,
+          "peak_error": 0.1254219263792038
+        }
+      }
+    ],
+    "clipping_count_increases": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.989999",
+        "baseline": 4292,
+        "candidate": 4761
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.99",
+        "baseline": 4292,
+        "candidate": 4761
+      }
+    ],
+    "reason_full248_not_released": "Default19 contains one material record and469 more unexpectedlyclipped channel samples; means cannot override them.",
+    "nested_means_unevaluated": [
+      "all193",
+      "excluding_q2_192",
+      "all195",
+      "excluding_q2_194",
+      "all199",
+      "excluding_q2_198",
+      "canonical224",
+      "seen_broad12",
+      "seen_fractional12",
+      "all248"
+    ]
+  },
+  "engineering": {
+    "pass_gate": true,
+    "executables": 8,
+    "normal_and_ASanUBSan": true,
+    "existing_core_controls_stability_pass": true,
+    "independent_formula": {
+      "checks": 227216,
+      "failures": 0,
+      "max_formula_error": 0,
+      "nonlinear_witnesses": 9256,
+      "api_zero_latency_readbacks": 156960
+    },
+    "sanitized_independent_formula": {
+      "checks": 227216,
+      "failures": 0,
+      "max_formula_error": 0,
+      "nonlinear_witnesses": 9256,
+      "api_zero_latency_readbacks": 156960
+    },
+    "mechanism_block1_37_vs128_bitexact_comparisons": 20,
+    "mechanism_reset_vsfresh_bitexact_comparisons": 10,
+    "mechanism_allfinite": true,
+    "API_latency0_verified_directly_in_independent_CAPI_test": true,
+    "no_input_relative_dynamic_phase_or_hardware_latency_claim": true
+  },
+  "W010_comparison": {
+    "bitexact_full_streams": 28,
+    "full_streams_compared": 29,
+    "only_changed_stream": [
+      "fresh-knee09-limiting-mixed-guard-r96000"
+    ],
+    "failure_record_exactly_unchanged": true,
+    "chronology_correction": "CHRONOLOGY-CORRECTION.json"
+  },
+  "interpretation": "Nested ceiling changes one scientific waveform but cannot repair the surviving postBypassexit failure while inherited audio state policy is unchanged. No vendor-internal architecture is proved or disproved by these data.",
+  "scope_limits": [
+    "All oracle10 and canonical data are SEEN; no genuinelyfresh reference acceptance.",
+    "Canonical coverage19/248; unvisited groups unevaluated after frozen gate failure.",
+    "No native387/ARM/state/UI/hardwareCPU/roundtrip/listening acceptance.",
+    "No Waves/plugin/reference load, Git/device/production/wrapper edit or install.",
+    "No audioFIFO/staging/addedlatency/alignment/gainfit/mask/clippedframe omission.",
+    "ScalarJSON/sourcepatches/headers/privatebinaries only; no candidateaudio files."
+  ],
+  "new_reference_calls": 0,
+  "candidate_audio_arrays_saved": 0,
+  "production_edits": 0,
+  "source_unchanged_pins_verified": true
+}

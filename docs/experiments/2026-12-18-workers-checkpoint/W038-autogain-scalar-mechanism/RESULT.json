@@ -1,0 +1,191 @@
+{
+  "complete": true,
+  "worker": "W038",
+  "outcome": "PREPARATION_PASS_NEW_REFERENCE_HYPOTHESIS_NOT_EVALUATED",
+  "scientific_hypothesis_status": "PENDING_ROOT_ONLY_CAPTURE",
+  "prior_restricted_cancellation_result": "Previously not falsified; not a new W038 result",
+  "development_eligible": false,
+  "true_acceptance": false,
+  "no_candidate_patch": true,
+  "novelty_verified": true,
+  "prior_exact_matched_groups": 12,
+  "prior_selected_streams": 24,
+  "cached_E056_uint32_exact": true,
+  "proposed_reference_budget": 8,
+  "proposed_pairs": 4,
+  "proposed_E056_streams": 8,
+  "proposed_E056_records": 108,
+  "proposed_E056_forward_all_strict": true,
+  "E056_full_RR_range": [
+    7.366228890546587e-08,
+    7.750434963313045e-08
+  ],
+  "E056_full_peak_error_max": 1.4901161193847656e-08,
+  "schema_and_materializer_all8_pass": true,
+  "synthetic_classifier_decisions": {
+    "scalar": {
+      "status": "NOT_REJECTED_ON_REGISTERED_PANEL",
+      "interpretation_guards_pass": true,
+      "paired_two_rate_strong_windows": [],
+      "source_or_architecture_identified": false,
+      "sonic_candidate_acceptance": false
+    },
+    "detector": {
+      "status": "FALSIFIED_RESTRICTED_KNOWN_LAW_POSTSCALAR",
+      "interpretation_guards_pass": true,
+      "paired_two_rate_strong_windows": [
+        {
+          "knee": "hard",
+          "label": "full"
+        },
+        {
+          "knee": "hard",
+          "label": "active_all"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first20ms"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first100ms"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first_level_settled"
+        },
+        {
+          "knee": "hard",
+          "label": "rise_first100ms"
+        },
+        {
+          "knee": "hard",
+          "label": "fall_first100ms"
+        },
+        {
+          "knee": "hard",
+          "label": "mid_off_tail"
+        },
+        {
+          "knee": "soft",
+          "label": "full"
+        },
+        {
+          "knee": "soft",
+          "label": "active_all"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first20ms"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first_level_settled"
+        },
+        {
+          "knee": "soft",
+          "label": "rise_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "fall_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "mid_off_tail"
+        }
+      ],
+      "source_or_architecture_identified": false,
+      "sonic_candidate_acceptance": false
+    },
+    "active_profile": {
+      "status": "FALSIFIED_RESTRICTED_KNOWN_LAW_POSTSCALAR",
+      "interpretation_guards_pass": true,
+      "paired_two_rate_strong_windows": [
+        {
+          "knee": "hard",
+          "label": "full"
+        },
+        {
+          "knee": "hard",
+          "label": "active_all"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first20ms"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first100ms"
+        },
+        {
+          "knee": "hard",
+          "label": "active_first_level_settled"
+        },
+        {
+          "knee": "hard",
+          "label": "rise_first100ms"
+        },
+        {
+          "knee": "hard",
+          "label": "fall_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "full"
+        },
+        {
+          "knee": "soft",
+          "label": "active_all"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first20ms"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "active_first_level_settled"
+        },
+        {
+          "knee": "soft",
+          "label": "rise_first100ms"
+        },
+        {
+          "knee": "soft",
+          "label": "fall_first100ms"
+        }
+      ],
+      "source_or_architecture_identified": false,
+      "sonic_candidate_acceptance": false
+    },
+    "commuting_upstream": {
+      "status": "NOT_REJECTED_ON_REGISTERED_PANEL",
+      "interpretation_guards_pass": true,
+      "paired_two_rate_strong_windows": [],
+      "source_or_architecture_identified": false,
+      "sonic_candidate_acceptance": false
+    }
+  },
+  "reference_calls": 0,
+  "generated_audio_arrays_saved": 0,
+  "temporary_audio_files_remaining": [],
+  "production_Git_device_SDK_edits": 0,
+  "plan_sha256": "dff18479889396cba4a3acf5cee46fad51dc620f9ff9766b3c141a6d80794cf4",
+  "classifier_addition_sha256": "381243f83af3ca725d8ce6aedd1d7c064046be6fb7d0641435b463e03fb60272",
+  "root_capture_proposal": "PRIVATE-RESEARCH/workers100e/W038-autogain-scalar-mechanism/CAPTURE-PROPOSAL.json",
+  "root_generator_and_classifier": "PRIVATE-RESEARCH/workers100e/W038-autogain-scalar-mechanism/root_protocol.py",
+  "limits": [
+    "No new installed IDX reference output; hypothesis neither falsified nor newly supported by W038 yet.",
+    "32 E056 renders and synthetic fixtures are engineering, not independent acceptance.",
+    "A passing transformed-reference relation cannot identify architecture or establish original-waveform/audible identity.",
+    "Full-waveform and zero/clipping flags retained; masks only diagnostic; no gain/time/phase fit or audio FIFO."
+  ]
+}

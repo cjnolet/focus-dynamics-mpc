@@ -1,0 +1,11 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -50,7 +50,7 @@
+         sr=std::clamp(sampleRate,8000.f,192000.f);
+         for(std::size_t b=0;b<bands;++b) {
+             frequency[b]=float(801.8715932750625*std::pow(2.,(double(b)-7.)*.5760075835274948));
+-            timeFactor[b]=std::max(1.f,std::sqrt(500.f/frequency[b]));
++            timeFactor[b]=std::min(std::sqrt(500.f/frequency[0]),std::max(1.f,float(std::pow(500.f/frequency[b],1.5))));
+         }
+         for(std::size_t b=0;b+1<bands;++b)crossovers[b]=std::sqrt(double(frequency[b])*frequency[b+1]);
+         for(std::size_t b=0;b<bands;++b) {

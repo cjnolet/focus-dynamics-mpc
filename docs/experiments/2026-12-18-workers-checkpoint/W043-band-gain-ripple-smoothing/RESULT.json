@@ -1,0 +1,319 @@
+{
+  "complete": true,
+  "worker": "W043",
+  "experiment_count": 1,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "outcome_type": "COMPLETED_SCIENTIFIC_REJECTION",
+  "scientific_outcome": "Fast3 target passes; material regression veto fails, so no model promotion.",
+  "setup_failure": false,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": false,
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2,
+    "total_records": 850
+  },
+  "strict_losses": 0,
+  "material_records": 43,
+  "clipping_count_increases": 0,
+  "material_cases": [
+    "adjust-knee-r48000",
+    "adjust-priority-tilt-r48000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-hard-r088200",
+    "guard-auto-soft-r192000",
+    "new-reset08-strong-limiting-mix-output-r96000"
+  ],
+  "strict_record_counts": {
+    "baseline": 73,
+    "candidate": 73
+  },
+  "positive_delta_record_count": 172,
+  "reference_zero_record_count": 16,
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03359791085410077,
+      "relative_rms": 0.13152521357562388,
+      "peak_error": 0.4376213562541774
+    },
+    "candidate": {
+      "absolute_rms": 0.032274349071523004,
+      "relative_rms": 0.12655502272112665,
+      "peak_error": 0.43564005258182686
+    }
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.02157281588448305,
+      "relative_rms": 0.31988525453648337,
+      "peak_error": 0.2420969953139623
+    },
+    "candidate": {
+      "absolute_rms": 0.02085843240226111,
+      "relative_rms": 0.3092922595698362,
+      "peak_error": 0.2347730447848638
+    }
+  },
+  "target_fractional_improvements": {
+    "absolute_rms": 0.033114985361544114,
+    "relative_rms": 0.03311498362747767,
+    "peak_error": 0.030252133115491464
+  },
+  "target_cases": [
+    {
+      "case": "live-active-bus-hard-fast-r44100",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          88200
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.319725242458822,
+        "absolute_rms": 0.02156206373520146,
+        "peak_error": 0.24090124666690826,
+        "reference_rms": 0.06743935376944292,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 28.324528583166032,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          88200
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.3091670966031439,
+        "absolute_rms": 0.02085002920169101,
+        "peak_error": 0.23395259864628315,
+        "reference_rms": 0.06743935376944292,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 28.324528583166032,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r48000",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          96000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.31977174851134765,
+        "absolute_rms": 0.021564519394971986,
+        "peak_error": 0.2414553016424179,
+        "reference_rms": 0.06743722513124606,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.549511535950202,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          96000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.30919798647056757,
+        "absolute_rms": 0.020851454223743685,
+        "peak_error": 0.2341385167092085,
+        "reference_rms": 0.06743722513124606,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.549511535950202,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r96000",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          192000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.32015877263928044,
+        "absolute_rms": 0.021591864523275703,
+        "peak_error": 0.24393443763256073,
+        "reference_rms": 0.06744111474840905,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 41.79173028324037,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          192000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.30951169563579706,
+        "absolute_rms": 0.02087381378134863,
+        "peak_error": 0.23622801899909973,
+        "reference_rms": 0.06744111474840905,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 41.79173028324037,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    }
+  ],
+  "q2": {
+    "baseline": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.22060072341445686,
+      "absolute_rms": 0.01212561498493106,
+      "peak_error": 0.12818677723407745,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.21479799945493436,
+      "absolute_rms": 0.011806660470603322,
+      "peak_error": 0.1254660189151764,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "baseline_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    },
+    "candidate_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    }
+  },
+  "minimal_engineering": {
+    "all_pass": true,
+    "failures": 0,
+    "coefficient_expm1_oracle_checks": 96,
+    "coefficient_max_error": 1.1102230246251565e-16,
+    "actual_process_recurrence_checks": 393216,
+    "recurrence_max_error": 0,
+    "unity_target_and_reset_checks": 288,
+    "finite_convex_domain_checks": 393312,
+    "neutral_impulse_onset_and_API0_cases": 6
+  },
+  "baseline_identity": {
+    "all_pass": true,
+    "cases": 21,
+    "full_and_named_scalars_exact": true
+  },
+  "scalar_gate_and_source_audit": {
+    "all_pass": true,
+    "scope": "Separate same-worker saved-scalar gate/metadata/source audit; no rerender or independently recomputed waveform metrics",
+    "independent_fsum_mean_max_delta": 2.7755575615628914e-17
+  },
+  "model": {
+    "target": "Original float(std::clamp(std::max(minimumGain,shaped),1e-20,1.)) unchanged",
+    "coefficient": "c_b=1-exp(-2*pi*f_b/sr), double, f_b=unchanged stored physical band center",
+    "reset": "g_b=1 double",
+    "update": "if target==1.f: g_b=1 exactly, output=1.f; else g_b += (double(target)-g_b)*c_b, bandGain=float(g_b); update before audio",
+    "free_parameters": 0,
+    "fitted_parameters": 0,
+    "alternatives": 0
+  },
+  "source_scope": {
+    "changed_headers": [
+      "dynamics.hpp"
+    ],
+    "other_headers_unchanged": 7,
+    "core_transport_unchanged": true
+  },
+  "full248_evaluated": false,
+  "seen_W037_eight_spectrum_diagnostic_evaluated": false,
+  "conditional_block_sanitizer_CPU_evaluated": false,
+  "conditional_extensions_skipped_reason": "Initial21 regression veto as predeclared; no retune or fallback.",
+  "unevaluated_groups": [
+    "all193",
+    "excluding_q2_192",
+    "all195",
+    "excluding_q2_194",
+    "all199",
+    "excluding_q2_198",
+    "canonical224",
+    "seen_broad12",
+    "seen_fractional12",
+    "all248"
+  ],
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "Git_mutations": 0,
+  "device_actions": 0,
+  "latency": {
+    "API_reported": 0,
+    "neutral_impulse_rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "input_and_output_nonzero_frame": 17,
+    "added_audio_FIFO": false,
+    "scope": "Neutral unit/onset tests andAPI readbacks; causal attenuation response is separate. No active-signal delay fit or hardware/format latency test."
+  },
+  "limits": [
+    "Seen-development21/248 only, original raw128 controls and windows. No fresh reference acceptance.",
+    "No spectrum rerender: improvement does not establish reduced W037 modulation-bin error or vendor architecture.",
+    "No actual native387/ARM/state/UI/hardwareCPU/listening/ABX or audible-identity result.",
+    "Same-worker saved-scalar gate/source audit, not a second reviewer or independent waveform metric rerender."
+  ],
+  "interruption_record": "Root reported prior transport disconnect before lane creation. Lane absent; no W043 executor or outputs had launched. Process enumeration unavailable (sysmond absent); no variant/replay/model change.",
+  "pins": {
+    "plan_sha256": "d5a216e4682fd602ee746e4783fc19a744c05e622c8d9d5659694a05fb3c0a28",
+    "candidate_library_sha256": "359056802fccfcf69c56a1afc4ed63d5b57b4cea254d92f4a87f5d3e1ee649ca",
+    "candidate_dynamics_sha256": "d242dbcbdc4ad33eb43bb57013a9823d8895d95027ecc6a9dfe16433b640c548",
+    "patch_sha256": "c1d44fabec4a88e7f1165d2bf3602eb76357ce26d31b39b5207453a13066b482",
+    "science_result_sha256": "a18a5170504f67631ac846b113c3bb1500a5930085ae2821fbb1b055fa723b9a",
+    "audit_sha256": "9749ad435656603c221b5138ed0f43015c6367751888694a62465e1907382906"
+  }
+}

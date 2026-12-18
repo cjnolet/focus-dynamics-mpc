@@ -1,0 +1,751 @@
+{
+  "complete": true,
+  "worker": "W017",
+  "created_utc": "2026-12-18T03:51:02.357877+00:00",
+  "primary_hypothesis": "A fixed deferred normalized-value snapshot mailbox makes exact QuickMatch reset-zero and click Output snapshot host publication explicit despite concurrent later SDK parameter writes.",
+  "candidate": "NEW wrapper algorithm, exact W008 headers. No sonic model edit or reuse of source-identical two-bit prior candidate.",
+  "algorithm": {
+    "atomic": "One std::atomic<uint64_t>, required always lock-free on native/ARM32/ARM64.",
+    "packing": "bits0..31 latest click normalized Output float representation; bit32 pending reset; bit33 sticky Output-change event since last drain; remaining bits zero.",
+    "publisher": "After audio-click Output normalized store and QuickMatch reset0, CAS release publishes latest exact normalized Output bits and reset flag, ORing current changed predicate with any prior pending changed flag. Single audio producer; worker consumer. CAS retries, no host calls/locks/allocations.",
+    "worker": "Existing joined33ms worker acquire-exchanges0. For pending batch: if changed flag, direct SDK ABI host_(effect_,audioMasterAutomate,Output,0,nullptr,savedOutput); then host_(...,QuickMatch,...,0.f). No SDK mutation or current getter in callback payload.",
+    "coalescing": "Latest click value wins within each undrained batch. Any changed click keeps Output event pending through later unchanged clicks. Exactly one reset0 per drained nonempty batch; Output iff sticky change. No per-click event-count guarantee and no global transaction with later host/state writes.",
+    "lifecycle": "Existing worker stop/join before AEffect free. Normal host lifetime rules; no self-close inside callback guarantee. Pending click notifications may be discarded at close.",
+    "live_getter": "Callback event values are historical click snapshots. Later getter divergence during concurrent host/audio writes is explicitly valid and recorded diagnostically. Quiescent final real click must leave Output getter equal final published snapshot and trigger0."
+  },
+  "cases": [
+    {
+      "name": "stationary-r44100-m35-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m35-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m35-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m35-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m35-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m35-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m35-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m35-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m100-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m100-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m100-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m100-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m100-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m100-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r44100-m100-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r44100-m100-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m35-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m35-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m35-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m35-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m35-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m35-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m35-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m35-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m100-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m100-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m100-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m100-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m100-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m100-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r48000-m100-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r48000-m100-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m35-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m35-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m35-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m35-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m35-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m35-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m35-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m35-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m100-a0-k0-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m100-a0-k0-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m100-a0-k1-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m100-a0-k1-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m100-a1-k0-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m100-a1-k0-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 0,
+      "pattern": 1
+    },
+    {
+      "name": "stationary-r96000-m100-a1-k1-p0",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 0
+    },
+    {
+      "name": "stationary-r96000-m100-a1-k1-p1",
+      "kind": "stationary",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r44100-m35-a0",
+      "kind": "strong_limiting",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r44100-m35-a1",
+      "kind": "strong_limiting",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r44100-m100-a0",
+      "kind": "strong_limiting",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r44100-m100-a1",
+      "kind": "strong_limiting",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r48000-m35-a0",
+      "kind": "strong_limiting",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r48000-m35-a1",
+      "kind": "strong_limiting",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r48000-m100-a0",
+      "kind": "strong_limiting",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r48000-m100-a1",
+      "kind": "strong_limiting",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r96000-m35-a0",
+      "kind": "strong_limiting",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r96000-m35-a1",
+      "kind": "strong_limiting",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r96000-m100-a0",
+      "kind": "strong_limiting",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "limiting-r96000-m100-a1",
+      "kind": "strong_limiting",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "guard-r44100-g1",
+      "kind": "requested_guard",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 1
+    },
+    {
+      "name": "guard-r44100-g2",
+      "kind": "requested_guard",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 2
+    },
+    {
+      "name": "guard-r44100-g3",
+      "kind": "requested_guard",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 3
+    },
+    {
+      "name": "guard-r44100-g4",
+      "kind": "requested_guard",
+      "rate": 44100,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 4
+    },
+    {
+      "name": "guard-r48000-g1",
+      "kind": "requested_guard",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 1
+    },
+    {
+      "name": "guard-r48000-g2",
+      "kind": "requested_guard",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 2
+    },
+    {
+      "name": "guard-r48000-g3",
+      "kind": "requested_guard",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 3
+    },
+    {
+      "name": "guard-r48000-g4",
+      "kind": "requested_guard",
+      "rate": 48000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 4
+    },
+    {
+      "name": "guard-r96000-g1",
+      "kind": "requested_guard",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 1
+    },
+    {
+      "name": "guard-r96000-g2",
+      "kind": "requested_guard",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 2
+    },
+    {
+      "name": "guard-r96000-g3",
+      "kind": "requested_guard",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 3
+    },
+    {
+      "name": "guard-r96000-g4",
+      "kind": "requested_guard",
+      "rate": 96000,
+      "mix": 35,
+      "auto_gain": true,
+      "knee": 1,
+      "pattern": 1,
+      "guard": 4
+    },
+    {
+      "name": "silence-r44100",
+      "kind": "silence",
+      "rate": 44100,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "silence-r48000",
+      "kind": "silence",
+      "rate": 48000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    },
+    {
+      "name": "silence-r96000",
+      "kind": "silence",
+      "rate": 96000,
+      "mix": 100,
+      "auto_gain": false,
+      "knee": 1,
+      "pattern": 1
+    }
+  ],
+  "case_count": 75,
+  "clicks": 225,
+  "native_protocol": "Exact W012 actual387 helper and procedural cases/windows/blocks/actions/core matching; add exact reset0 callback gate to each of225 clicks. No effIdle or audio files.",
+  "focused": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "deterministic": "40 batches/rate x20 publications; earlier changed plus latest unchanged retains Output flag; known latest snapshot exact; manually differing SDK getters before drain; additional unchanged-only reset; empty drain no callbacks.",
+    "concurrent": "2400 actual128frame process blocks/rate, concurrent atomic Priority/Output/QuickMatch writes; same exact private drain method executes on owned background thread after stopping original worker. Every drain return records exact packed snapshot for equality against ALL emitted callbacks, not subsequent getter. Serialized state/reset every200 blocks after writer pause. Final writes stopped, actual click processed/drained, quiescent getter equals snapshot/reset0.",
+    "actual_joined_worker": "Gate existing worker before exchange at meter callback;20 actual clicks coalesce/rate. Snapshot captured before releasing worker; emitted sequence compared exactly. Normal existingworker final values checked. Joined close +4 pending-close cycles/rate; after-close callbacks must be zero.",
+    "test_seam": "White-box helper includes exact candidate wrapper with private exposed only during test compilation, stops original worker only for direct method stress. No test hooks/macros added to candidate. Actual75-case helper loads unmodified SDK-built dylib and tests real existing worker.",
+    "realtime": "Interposed new/new[] count and host callback counter around all focused actual process calls; zero allocations and zero host calls required. Source review: only lock-free CAS added."
+  },
+  "gates": {
+    "logical": "All focused exact snapshot/reset0/count/order/coalescing/empty/quiescent-state/close/finite/RT assertions pass.",
+    "sanitizers": "Repeat exact focused helper normal, ASan+UBSan (leak detection unsupported disabled) and TSan when available. Any sanitizer finding or logical failure rejects. Environment unavailable gives partial coverage, never claimed pass.",
+    "conditional_build": "Native+ARM32+ARM64 only after logical/sanitizer focused tests pass; lock-free static assert must pass each target. Native source-only build intentionally --no-ui; unchanged hand-authored UI hash identity is source-only, no new UI runtime claim.",
+    "actual_native": "All W012 gates retained plus225 exactzero reset notifications; native/core bitexact, metadata387/15/4/FQsg/FreqHeads/505/8944v2, latency0, unchanged Output-only behavior,75 state recalls and150 reset comparisons.",
+    "overall": "Conjunction of logical/sanitizer/build/actual-native gates, development workflow engineering eligibility only. W008 sonic/button fresh acceptance remains root-owned."
+  },
+  "limits": [
+    "No new Waves/reference/plugin/device loads",
+    "No fresh IDX-button or sonic/audible identity acceptance",
+    "No candidate audio files/corpus; scratch128/512 frames only",
+    "No hardware CPU/roundtrip/device UI acceptance",
+    "No all224 replay; exact W008 headers and prior sealed248 unusedbutton evidence are reused honestly",
+    "Historical callback snapshot differs from later concurrent getter by design; not a transactional promise",
+    "Potential CAS retries are lock-free, not a wait-free upper bound"
+  ],
+  "prospective_order": [
+    "freeze",
+    "focused normal",
+    "focused ASan+UBSan",
+    "focused TSan",
+    "conditional SDK native+ARM32+ARM64 +native helper compile",
+    "actual75 native",
+    "scalar analysis/report/final pins"
+  ],
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "6802b2a253c17d3d056e34b644220a1391a5315cfac165c52cec51c5ec2a724f"
+  }
+}

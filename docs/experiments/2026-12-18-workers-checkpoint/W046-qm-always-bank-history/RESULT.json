@@ -1,0 +1,337 @@
+{
+  "complete": true,
+  "worker": "W046",
+  "new_model_count": 1,
+  "verdict": "REJECT_ALWAYS_BANK_HISTORY",
+  "scientific_failure": false,
+  "setup_failure": false,
+  "partial_coverage": false,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "gates": {
+    "history8_complete": true,
+    "history_all24_reachable_past_within_0p1_db": true,
+    "history_no_E056_reachable_past_pass_lost": true,
+    "history_no_E056_future_first_third_pass_lost": true,
+    "DC16_all_recent_first_third_within_0p1_db": true,
+    "strong8_all_recent_first_third_within_0p1_db": true,
+    "known40_complete": true,
+    "quiet_first_third_passes_preserved": true,
+    "quiet_no_degradation_gt0p02_db": true
+  },
+  "engineering": {
+    "all_selection_reconstructions": true,
+    "all_only_Output_changed": true,
+    "all_paired_preclick_hashes": true,
+    "all_nonbutton_endpoint_hashes": true,
+    "all_past_CAPI_review_bitexact": true,
+    "compared_channel_samples": 88704000,
+    "all_API0": true,
+    "all_FP_scopes_restored": true,
+    "all_raw_closedform_power_errors_le1e12": false,
+    "all_raw_core_power_errors_le1e7": true,
+    "all_audio_finite": true
+  },
+  "panels": {
+    "history8": {
+      "cases": 8,
+      "clicks": [
+        {
+          "click": 1,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.009333576279671095,
+          "recent_mean_abs_db": 0.004743994168475898,
+          "future_passes": 0,
+          "future_mean_abs_db": 1.9801168565123863,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 2,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.009008306856740594,
+          "recent_mean_abs_db": 0.006360118644315343,
+          "future_passes": 8,
+          "future_mean_abs_db": 0.007582670572892069,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 3,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.009097409290964522,
+          "recent_mean_abs_db": 0.006361687735977865,
+          "future_passes": 8,
+          "future_mean_abs_db": 0.0050671739011661,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        }
+      ],
+      "recent_failures": [],
+      "future_failures": [
+        {
+          "case": "history-00-threshold_step-lead50ms-r48000",
+          "click": 1,
+          "candidate_db": -4.6326887111037145
+        },
+        {
+          "case": "history-01-threshold_step-lead600ms-r48000",
+          "click": 1,
+          "candidate_db": -1.170046618487039
+        },
+        {
+          "case": "history-02-auto_gain_toggle-lead50ms-r48000",
+          "click": 1,
+          "candidate_db": 4.283610458877424
+        },
+        {
+          "case": "history-03-auto_gain_toggle-lead600ms-r48000",
+          "click": 1,
+          "candidate_db": 0.44015532534336826
+        },
+        {
+          "case": "history-04-knee_paired_threshold-lead50ms-r48000",
+          "click": 1,
+          "candidate_db": -3.0071570435539035
+        },
+        {
+          "case": "history-05-knee_paired_threshold-lead600ms-r48000",
+          "click": 1,
+          "candidate_db": -0.6560597936359035
+        },
+        {
+          "case": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+          "click": 1,
+          "candidate_db": -1.492144948539248
+        },
+        {
+          "case": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+          "click": 1,
+          "candidate_db": -0.15907195255848955
+        }
+      ],
+      "E056_past_pass_losses": [],
+      "E056_future_first_third_pass_losses": [],
+      "W031_future_first_third_pass_losses": [
+        {
+          "case": "history-02-auto_gain_toggle-lead50ms-r48000",
+          "click": 1,
+          "candidate_db": 4.283610458877424,
+          "baseline_db": -0.017264321330405816
+        },
+        {
+          "case": "history-03-auto_gain_toggle-lead600ms-r48000",
+          "click": 1,
+          "candidate_db": 0.44015532534336826,
+          "baseline_db": -0.017264321330405816
+        }
+      ],
+      "quiet_first_third_pass_losses": [],
+      "quiet_degradation_gt_0p02_db": [],
+      "all_selection_reconstructions": true
+    },
+    "kink16": {
+      "cases": 16,
+      "clicks": [
+        {
+          "click": 1,
+          "recent_cases": 16,
+          "recent_passes": 16,
+          "recent_max_abs_db": 0.010190651431054673,
+          "recent_mean_abs_db": 0.0074889062478151625,
+          "future_passes": 16,
+          "future_mean_abs_db": 0.007488924081489324,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 2,
+          "recent_cases": 16,
+          "recent_passes": 16,
+          "recent_max_abs_db": 0.010190666407016932,
+          "recent_mean_abs_db": 0.0074889240588567356,
+          "future_passes": 16,
+          "future_mean_abs_db": 0.007488924081489324,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 3,
+          "recent_cases": 16,
+          "recent_passes": 16,
+          "recent_max_abs_db": 0.010190666426111007,
+          "recent_mean_abs_db": 0.007488924081540448,
+          "future_passes": 16,
+          "future_mean_abs_db": 0.007488924081489324,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        }
+      ],
+      "recent_failures": [],
+      "future_failures": [],
+      "E056_past_pass_losses": [],
+      "E056_future_first_third_pass_losses": [],
+      "W031_future_first_third_pass_losses": [],
+      "quiet_first_third_pass_losses": [],
+      "quiet_degradation_gt_0p02_db": [],
+      "all_selection_reconstructions": true
+    },
+    "strong8": {
+      "cases": 8,
+      "clicks": [
+        {
+          "click": 1,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.004963882824190074,
+          "recent_mean_abs_db": 0.00166610431365996,
+          "future_passes": 6,
+          "future_mean_abs_db": 0.07622733699072834,
+          "future_clipped_ge_0p989999": 138934,
+          "future_clipped_ge_0p99": 138934
+        },
+        {
+          "click": 2,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.00468231540690812,
+          "recent_mean_abs_db": 0.0014599296058700605,
+          "future_passes": 7,
+          "future_mean_abs_db": 0.04532245613215922,
+          "future_clipped_ge_0p989999": 139013,
+          "future_clipped_ge_0p99": 139012
+        },
+        {
+          "click": 3,
+          "recent_cases": 8,
+          "recent_passes": 8,
+          "recent_max_abs_db": 0.004324413032545983,
+          "recent_mean_abs_db": 0.0014948568670730838,
+          "future_passes": 6,
+          "future_mean_abs_db": 0.06702982785314779,
+          "future_clipped_ge_0p989999": 138970,
+          "future_clipped_ge_0p99": 138970
+        }
+      ],
+      "recent_failures": [],
+      "future_failures": [
+        {
+          "case": "strong-05-r96000-m35-sparseburst_plus_noise",
+          "click": 1,
+          "candidate_db": -0.15380066442535228
+        },
+        {
+          "case": "strong-05-r96000-m35-sparseburst_plus_noise",
+          "click": 3,
+          "candidate_db": 0.2130368118187984
+        },
+        {
+          "case": "strong-07-r96000-m100-sparseburst_plus_noise",
+          "click": 1,
+          "candidate_db": 0.29777754671949774
+        },
+        {
+          "case": "strong-07-r96000-m100-sparseburst_plus_noise",
+          "click": 2,
+          "candidate_db": 0.15827768289901176
+        },
+        {
+          "case": "strong-07-r96000-m100-sparseburst_plus_noise",
+          "click": 3,
+          "candidate_db": -0.22252461167706156
+        }
+      ],
+      "E056_past_pass_losses": [],
+      "E056_future_first_third_pass_losses": [],
+      "W031_future_first_third_pass_losses": [],
+      "quiet_first_third_pass_losses": [],
+      "quiet_degradation_gt_0p02_db": [],
+      "all_selection_reconstructions": true
+    },
+    "known40": {
+      "cases": 40,
+      "clicks": [
+        {
+          "click": 1,
+          "recent_cases": 0,
+          "recent_passes": 0,
+          "recent_max_abs_db": null,
+          "recent_mean_abs_db": null,
+          "future_passes": 38,
+          "future_mean_abs_db": 0.0322974391688441,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 2,
+          "recent_cases": 0,
+          "recent_passes": 0,
+          "recent_max_abs_db": null,
+          "recent_mean_abs_db": null,
+          "future_passes": 40,
+          "future_mean_abs_db": 0.0045396903250117665,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        },
+        {
+          "click": 3,
+          "recent_cases": 0,
+          "recent_passes": 0,
+          "recent_max_abs_db": null,
+          "recent_mean_abs_db": null,
+          "future_passes": 40,
+          "future_mean_abs_db": 0.00430606197086252,
+          "future_clipped_ge_0p989999": 0,
+          "future_clipped_ge_0p99": 0
+        }
+      ],
+      "recent_failures": [],
+      "future_failures": [
+        {
+          "case": "diagnostic-02-r44100-threshold_step_at_click1",
+          "click": 1,
+          "candidate_db": -0.5592650632606844
+        },
+        {
+          "case": "diagnostic-06-r96000-threshold_step_at_click1",
+          "click": 1,
+          "candidate_db": -0.5698006162465181
+        }
+      ],
+      "E056_past_pass_losses": [],
+      "E056_future_first_third_pass_losses": [],
+      "W031_future_first_third_pass_losses": [],
+      "quiet_first_third_pass_losses": [],
+      "quiet_degradation_gt_0p02_db": [],
+      "all_selection_reconstructions": true
+    }
+  },
+  "conditional": {
+    "run": false,
+    "reason": "Qualification gates failed; no W03632/248/sanitizer extension."
+  },
+  "coverage": {
+    "history8": 8,
+    "DC16": 16,
+    "strong8": 8,
+    "known40": 40,
+    "candidate_button_streams": 72,
+    "candidate_endpoint_streams": 16,
+    "candidate_past_CAPI_streams": 96,
+    "independent_review_parity_streams": 96,
+    "clicks": 216
+  },
+  "exact_W031_prior_future_failures_retained": true,
+  "W042_history_semantics_not_resolved": true,
+  "no_vendor_button_or_future_identity_claim": true,
+  "no_retuning": true,
+  "all_frozen_pins_unchanged": true,
+  "audio_files_written": 0,
+  "retained_audio_arrays": 0,
+  "Waves_reference_calls": 0,
+  "production_Git_UI_device_changes": 0,
+  "source_promotion": false
+}

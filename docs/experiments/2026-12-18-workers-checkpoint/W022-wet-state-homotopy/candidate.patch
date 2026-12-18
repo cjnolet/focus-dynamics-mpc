@@ -1,0 +1,134 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -8,6 +8,8 @@
+ #include <limits>
+ #include "live_analysis.hpp"
+ #include "live_shelf.hpp"
++#include "physical_shelf.hpp"
++#include "homotopy_alpha.hpp"
+ 
+ // PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
+ // replace the delayed FFT path. Existing curve/envelope laws remain approximate.
+@@ -61,7 +63,7 @@
+                 releaseTable[b][k]=float(1.-std::exp(-1./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
+             }
+         }
+-        for(std::size_t b=0;b+1<bands;++b)shelves[b].prepare(crossovers[b],sr);
++        for(std::size_t b=0;b+1<bands;++b){shelves[b].prepare(crossovers[b],sr);physicalShelves[b].prepare(crossovers[b],sr);}
+         sixthRoot.prepare();
+         for(std::size_t i=0;i<amplitudeTable.size();++i)amplitudeTable[i]=float(std::pow(10.,(-120.+.005*double(i))/20.));
+         for(std::size_t i=0;i<logMantissa.size();++i)logMantissa[i]=float(std::log2(1.+double(i)/1024.));
+@@ -75,6 +77,7 @@
+     void reset() noexcept {
+         for(auto& filter:analysis)filter.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
++        for(auto& shelf:physicalShelves) {shelf.reset();shelf.setPoleRatio(1.);}
+         energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+@@ -136,13 +139,20 @@
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+             double wet[2]={input[0],input[1]};
++            double physicalWet[2]={input[0],input[1]};
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+                 const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
++                physicalShelves[edge].setPoleRatio(ratio);
++                physicalWet[0]=physicalShelves[edge].process(physicalWet[0],0);physicalWet[1]=physicalShelves[edge].process(physicalWet[1],1);
+             }
+             wet[0]*=bandGain.back();wet[1]*=bandGain.back();
++            physicalWet[0]*=bandGain.back();physicalWet[1]*=bandGain.back();
++            if constexpr (homotopyAlpha!=0.) {
++                for(std::size_t c=0;c<2;++c)wet[c]=(1.-homotopyAlpha)*wet[c]+homotopyAlpha*physicalWet[c];
++            }
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+             gain+=(gainTarget-gain)*controlSmoothing;
+@@ -245,6 +255,7 @@
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
+     std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
++    std::array<physical::Shelf,bands-1> physicalShelves{};
+     std::array<double,bands> energy{};
+     std::array<double,bands-1> crossovers{};
+     std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
+--- a/include/focus/homotopy_alpha.hpp
++++ b/include/focus/homotopy_alpha.hpp
+@@ -0,0 +1,2 @@
++#pragma once
++namespace focus {inline constexpr double homotopyAlpha=0.28677106875998937;}
+--- a/include/focus/physical_shelf.hpp
++++ b/include/focus/physical_shelf.hpp
+@@ -0,0 +1,69 @@
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstdint>
++#include <cstring>
++
++namespace focus::physical {
++// Preparation builds the tables; the audio path uses float bit decomposition.
++class SixthRoot {
++public:
++    void prepare() noexcept {
++        for (int i=0;i<=512;++i) mantissa[std::size_t(i)]=float(std::pow(1.+double(i)/512.,1./6.));
++        for (int i=0;i<255;++i) exponent[std::size_t(i)]=float(std::exp2(double(i-127)/6.));
++    }
++    float operator()(float value) const noexcept {
++        value=std::clamp(value,1e-24f,1e24f);
++        std::uint32_t bits;std::memcpy(&bits,&value,sizeof(bits));
++        const auto m=bits&0x7fffffu;const auto i=m>>14;
++        const float t=float(m&0x3fffu)*(1.f/16384.f);
++        return exponent[(bits>>23)&255u]*(mantissa[i]+t*(mantissa[i+1]-mantissa[i]));
++    }
++private:
++    std::array<float,513> mantissa{};
++    std::array<float,255> exponent{};
++};
++
++// Physical bandpass/lowpass states, transported by the current pole's Cayley map.
++// Static transfer equals the existing analog prototype's bilinear transform.
++class ShelfSection {
++public:
++    void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
++    void reset() noexcept {v1={};v2={};previousInput={};}
++    void setPoleRatio(double ratio) noexcept {
++        const double g=zero*ratio,g2=g*g,den=1.+g*k+g2;
++        m11=(1.-g*k-g2)/den;m12=-2.*g/den;
++        m21=2.*g/den;m22=(1.+g*k-g2)/den;
++        f1=g/den;f2=g2/den;
++        const double h=1./ratio;
++        out1=k*(h-1.);out2=(h-1.)*(h+1.);
++    }
++    double process(double x,std::size_t c) noexcept {
++        const double sum=previousInput[c]+x;
++        const double n1=m11*v1[c]+m12*v2[c]+f1*sum;
++        const double n2=m21*v1[c]+m22*v2[c]+f2*sum;
++        v1[c]=n1;v2[c]=n2;previousInput[c]=x;
++        return x+out1*n1+out2*n2;
++    }
++private:
++    double zero=0.,k=1.,m11=1.,m12=0.,m21=0.,m22=1.,f1=0.,f2=0.,out1=0.,out2=0.;
++    std::array<double,2> v1{},v2{},previousInput{};
++};
++
++class Shelf {
++public:
++    void prepare(double analogCrossoverHz,double sampleRate) noexcept {
++        constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
++        for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
++    }
++    void reset() noexcept {for(auto& section:sections)section.reset();}
++    void setPoleRatio(double ratio) noexcept {for(auto& section:sections)section.setPoleRatio(ratio);}
++    double process(double x,std::size_t channel) noexcept {
++        for(auto& section:sections)x=section.process(x,channel);
++        return x;
++    }
++private:
++    std::array<ShelfSection,3> sections{};
++};
++}

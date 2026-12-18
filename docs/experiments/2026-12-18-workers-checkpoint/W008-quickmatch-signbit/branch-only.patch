@@ -1,0 +1,11 @@
+--- a/W005/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -94,7 +94,7 @@
+         const double discriminant=B*B-4.*A*C;
+         if(!(A>0.) || !(discriminant>=0.) || !std::isfinite(discriminant))return;
+         const double q=-.5*(B+std::copysign(std::sqrt(discriminant),B));
+-        const double a=B>=0.?(q!=0.?C/q:0.):q/A;
++        const double a=!std::signbit(B)?(q!=0.?C/q:0.):q/A;
+         if(!(a>0.) || !std::isfinite(a))return;
+         const float threshold=quantizeThresholdDb(finite(p.threshold,0.f));
+         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?

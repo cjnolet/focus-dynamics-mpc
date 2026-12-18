@@ -1,0 +1,42 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -51,6 +51,7 @@
+         for(std::size_t b=0;b<bands;++b) {
+             frequency[b]=float(801.8715932750625*std::pow(2.,(double(b)-7.)*.5760075835274948));
+             timeFactor[b]=std::max(1.f,std::sqrt(500.f/frequency[b]));
++            bandGainSmoothing[b]=1.-std::exp(-6.283185307179586476925286766559*double(frequency[b])/double(sr));
+         }
+         for(std::size_t b=0;b+1<bands;++b)crossovers[b]=std::sqrt(double(frequency[b])*frequency[b+1]);
+         for(std::size_t b=0;b<bands;++b) {
+@@ -75,7 +76,7 @@
+     void reset() noexcept {
+         for(auto& filter:analysis)filter.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+-        energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
++        energy={};reduction={};bandGain.fill(1.f);logGainState.fill(0.);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+@@ -131,7 +132,12 @@
+                 const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
+                 const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
+                     oldGain+0.0625*(reciprocalGain-oldGain);
+-                bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
++                const float target=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
++                if(target==1.f) {logGainState[b]=0.;bandGain[b]=1.f;}
++                else {
++                    logGainState[b]+=(std::log(double(target))-logGainState[b])*bandGainSmoothing[b];
++                    bandGain[b]=float(std::exp(logGainState[b]));
++                }
+             }
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+@@ -245,7 +251,7 @@
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
+     std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+-    std::array<double,bands> energy{};
++    std::array<double,bands> energy{},logGainState{},bandGainSmoothing{};
+     std::array<double,bands-1> crossovers{};
+     std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
+     std::array<std::array<float,400>,bands> attackTable{},releaseTable{};

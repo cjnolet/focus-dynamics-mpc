@@ -1,0 +1,96 @@
+{
+  "complete": true,
+  "worker": "W006",
+  "created_utc": "2026-12-18T03:19:08.870141+00:00",
+  "hypothesis": "One shared neutrality-floor exponent can improve fast/heavy waveform accuracy without changing other DSP laws or regressing protected cases.",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "novelty": "Prior threshold-dB and silence-clock studies retained floor power8. No prior global exponent calibration found in the published study reports.",
+  "model": {
+    "equation": "minimumGain=A^p; A=unchanged20ms linear-amplitude Threshold smoother, reset1.",
+    "parameter": "One global double p in [1,16]. No per-case values.",
+    "exact_baseline": "At p==8 use existing sq=A*A;four=sq*sq;minimumGain=four*four arithmetic exactly.",
+    "implementation": "Compile one constant-exponent header/library per trial; retain every source/library. Copy the selected exact trial source/library as candidate, avoiding dynamic-to-constant compiler differences.",
+    "scope": "Only neutrality-floor expression changes. E056 shelf, detector, curve, gain, Mix, control clocks, wrappers and no-FIFO topology retained."
+  },
+  "training_cases": [
+    "cold-repro01-soft-auto-r44100",
+    "cold-repro02-soft-manual-r48000",
+    "heldout-active-05-threshold-speed-events-r44100",
+    "adjust-threshold-r48000"
+  ],
+  "reserved_target_cases": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "reserved_panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "training_objective": "Arithmetic mean across four cases of full-array mean((candidate-reference)^2), double reduction, every original frame/channel retained.",
+  "optimizer": {
+    "method": "Fixed golden-section minimization; unimodality is a heuristic, no global optimum claim.",
+    "bounds": [
+      1.0,
+      16.0
+    ],
+    "evaluations": 24,
+    "order": "p8 baseline, p1 endpoint, p16 endpoint; golden interior c,d then19 updates (<= chooses lower interval on ties).",
+    "choose": "Minimum observed loss including p8; retain p8 if best loss is not below baseline*(1-1e-12).",
+    "identifiability": "Report training loss range divided by baseline; <1e-5 is weak identification. No early adaptive budget change."
+  },
+  "candidate_freeze": "After24training evaluations, freeze ONE selected constant header/library/patch and engineering executables before ANY reserved render. No after-failure fallback.",
+  "prospective_target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01,
+    "reference": "Seven reserved heavy/Hard-fast cases; peak mean nonincreasing."
+  },
+  "gates": "Current baseline strict/material/clip/nested-mean rules. Complete fixed21 panel despite finite scientific failure; conditional248 only after engineering and target/regression pass.",
+  "engineering": {
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "tests": "Threshold0 exact neutrality; reset/fresh identity; fixed/irregular block parity; finite legal-control stress; neutral input-relative onset/API0; original three Live C++ tests; normal+ASan/UBSan.",
+    "static_proof": "For A in[0,1],p in[1,16],0<=A^p<=1 and monotone inA; A=1 produces1 exactly. No new state, allocation or audio FIFO.",
+    "veto": "Any engineering failure bars248 extension; fixed21 diagnostic still completes through own common.py runner."
+  },
+  "protocol": "Fresh core per stream, raw128 shortened only at frozen original bounds. No extra resets/priming/gain/time/phase fit/alignment/resampling/clipped-sample omissions.",
+  "storage": "Casewise in-memory audio discarded after scoring; scalar traces/hashes only.",
+  "reference_calls": 0,
+  "production_edits": 0,
+  "device_actions": 0,
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "01b7f8fb0dc8cfd2e3f5f606a9ef173f9348538d1a1a2d0b116ca74949855c6b"
+  }
+}

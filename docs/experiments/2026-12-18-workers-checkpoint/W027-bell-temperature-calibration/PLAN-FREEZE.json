@@ -1,0 +1,2402 @@
+{
+  "complete": true,
+  "worker": "W027",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T04:27:36.455667+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "baseline_temperature": 22.235610575870407,
+  "hypothesis": "One global Bell softmax normalization temperature may improve joint Priority/Tilt compression without altering the empirically fitted Gaussian, filters or detector.",
+  "equation": "N(T)=T*log10Approx(sum_b power10((shape_b+tilt_b)/T)/sum_b power10(tilt_b/T)) + original .45191603584026113f *10*log10Approx(sum_b power10(tilt_b/10)/16). Curve amplitude remains original amplitudeFromDb(shape_b+tilt_b-N).",
+  "model_scope": "Replace ALL THREE Bell occurrences of22.235610575870407f with one candidate T literal, represented as binary32 as before. Gaussian width, shift/gain/shape, Tilt .4519 term, shelf-mode20dB normalization, threshold/detector/synthesis and all other source bytes unchanged. One global T for all rates/controls/signals.",
+  "priority_zero_proof": "At Priority0 or Off, shape_b=0, so curve_b=tilt_b. Combined and tiltReference use identical float operands, summation order and positive terms. Their quotient is exactly1; log10Approx(1)=0. Multiplication by finite positiveT yields0, so the original Tilt-only curve is preserved exactly. Shelf modes are byte-identical.",
+  "novelty": "PRIVATE-RESEARCH/workers100e/W027-bell-temperature-calibration/NOVELTY-INVENTORY.json",
+  "bell_joint_metadata_predicate": "Any original process_controls segment: priority_type.strip()==Bell, priority_on_off.strip()==On, priority!=0 and tilt!=0. No waveform/reference/outcome information used.",
+  "all_bell_joint_cases": [
+    "accept-end03-mixed-low-high-r48000",
+    "adjust-priority-tilt-r48000",
+    "adjust-priority-tilt-r96000",
+    "cold-auto-init-a-r48000",
+    "cold-auto-init-a-r96000",
+    "cold-auto-init-b-r48000",
+    "cold-auto-init-b-r96000",
+    "cold-auto-init-c-r48000",
+    "cold-auto-init-c-r96000",
+    "fresh-bootstrap-01-r048000",
+    "fresh-bootstrap-01-r096000",
+    "fresh-bootstrap-03-r048000",
+    "fresh-bootstrap-03-r096000",
+    "fresh-bootstrap-05-r048000",
+    "fresh-bootstrap-05-r096000",
+    "fresh-bootstrap-06-r048000",
+    "fresh-bootstrap-06-r096000",
+    "fresh-fractional-01-r048000",
+    "fresh-fractional-01-r096000",
+    "fresh-fractional-03-r048000",
+    "fresh-fractional-03-r096000",
+    "fresh-fractional-05-r048000",
+    "fresh-fractional-05-r096000",
+    "fresh-fractional-06-r048000",
+    "fresh-fractional-06-r096000",
+    "fresh-gn03-frequency-enable-r96000",
+    "fresh-gn05-transient-threshold-cold-r48000",
+    "fresh-knee01-cold-weak-hard-r44100",
+    "fresh-knee05-cold-auto-bell-r44100",
+    "fresh-knee07-fully-soft-control-guard-r88200",
+    "fresh-knee08-fully-bypassed-guard-r48000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "fresh-knee10-silent-preroll-mixed-guard-r44100",
+    "guard-cold-hard-r088200",
+    "guard-cold-soft-r088200",
+    "guard-knee-h2s-005ms-r048000",
+    "guard-knee-h2s-020ms-r096000",
+    "guard-knee-h2s-050ms-r192000",
+    "guard-knee-s2h-005ms-r048000",
+    "guard-knee-s2h-020ms-r096000",
+    "guard-knee-s2h-050ms-r192000",
+    "heldout-active-02-soft-bell-auto-r48000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "new-reset01-fast-soft-bursts-r44100",
+    "new-reset02-fast-soft-bursts-r48000",
+    "new-reset03-fast-soft-bursts-r88200",
+    "new-reset04-fast-soft-bursts-r96000",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "pt-dev-bell-dc-joint-r48000",
+    "pt-dev-bell-nyquist-joint-r48000",
+    "speed-dev-soft-combined-r96000-q1p0",
+    "speed-dev-soft-combined-r96000-q1p499",
+    "speed-dev-soft-combined-r96000-q1p5",
+    "speed-dev-soft-combined-r96000-q1p501",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "speed-dev-soft-combined-r96000-q2p499",
+    "speed-dev-soft-combined-r96000-q2p5",
+    "speed-dev-soft-combined-r96000-q2p501",
+    "speed-dev-soft-combined-r96000-q3p0",
+    "speed-dev-soft-combined-r96000-q3p499",
+    "speed-dev-soft-combined-r96000-q3p5",
+    "speed-dev-soft-combined-r96000-q3p501",
+    "speed-dev-soft-combined-r96000-q4p0",
+    "stress-f2-r096000-s0",
+    "stress-f3-r096000-s0",
+    "stress-f3-r096000-s1",
+    "stress-f3-r192000-s0",
+    "stress-f3-r192000-s1",
+    "unseen-03-frequency-enable-r88200",
+    "unseen-04-joint-shapes-r96000",
+    "unseen-08-knee-auto-range-r96000"
+  ],
+  "training_selection": {
+    "required": "pt-dev-bell-dc-joint-r48000",
+    "other48_candidates_lexicographic": [
+      "accept-end03-mixed-low-high-r48000",
+      "adjust-priority-tilt-r48000",
+      "cold-auto-init-a-r48000",
+      "cold-auto-init-b-r48000",
+      "cold-auto-init-c-r48000",
+      "fresh-bootstrap-01-r048000",
+      "fresh-bootstrap-03-r048000",
+      "fresh-bootstrap-05-r048000",
+      "fresh-bootstrap-06-r048000",
+      "fresh-fractional-01-r048000",
+      "fresh-fractional-03-r048000",
+      "fresh-fractional-05-r048000",
+      "fresh-fractional-06-r048000",
+      "fresh-gn05-transient-threshold-cold-r48000",
+      "fresh-knee08-fully-bypassed-guard-r48000",
+      "guard-knee-h2s-005ms-r048000",
+      "guard-knee-s2h-005ms-r048000",
+      "heldout-active-02-soft-bell-auto-r48000",
+      "heldout-active-06-priority-shape-events-r48000",
+      "new-reset02-fast-soft-bursts-r48000",
+      "pt-dev-bell-nyquist-joint-r48000"
+    ],
+    "selected": [
+      "pt-dev-bell-dc-joint-r48000",
+      "accept-end03-mixed-low-high-r48000"
+    ],
+    "waveform_data_used": false
+  },
+  "training_cases": [
+    {
+      "name": "pt-dev-bell-dc-joint-r48000",
+      "rate": 48000,
+      "frames": 48000,
+      "input": "PRIVATE-WORKSPACE/focus-dynamics-mpc/measurements/live-combinations-052-20261216/reference-lane/priority-tilt-development16/inputs/pt-dev-bell-dc-joint-r48000-input.npy",
+      "reference": "PRIVATE-WORKSPACE/focus-dynamics-mpc/measurements/live-combinations-052-20261216/reference-lane/priority-tilt-capture16/pt-dev-bell-dc-joint-r48000-reference.npy",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 12.0,
+          "tilt": 6.0,
+          "mix": 100.0,
+          "priority_freq": 1700.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        }
+      ],
+      "bounds": [
+        0,
+        48000
+      ],
+      "windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            48000
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "cold",
+          "frame": 0,
+          "label": "cold200ms",
+          "bounds": [
+            0,
+            9600
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "cold",
+          "frame": 0,
+          "label": "cold500ms",
+          "bounds": [
+            0,
+            24000
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 43200,
+          "label": "late0",
+          "bounds": [
+            43200,
+            48000
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "side",
+          "frame": 38400,
+          "label": "side_tail_windows.first128frames",
+          "bounds": [
+            38400,
+            38528
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "side",
+          "frame": 38400,
+          "label": "side_tail_windows.first512frames",
+          "bounds": [
+            38400,
+            38912
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "side",
+          "frame": 38400,
+          "label": "side_tail_windows.first2048frames",
+          "bounds": [
+            38400,
+            40448
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "side",
+          "frame": 38400,
+          "label": "side_tail_windows.first8192frames",
+          "bounds": [
+            38400,
+            46592
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "side",
+          "frame": 38400,
+          "label": "first_side_measurement_window",
+          "bounds": [
+            38400,
+            38401
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "side",
+          "frame": 0,
+          "label": "pre_side_zero_window",
+          "bounds": [
+            0,
+            38400
+          ],
+          "status": "pending",
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.125,
+          "normalization": "(L-R)/(2*original_side_amplitude)"
+        },
+        {
+          "kind": "probe",
+          "frame": 28800,
+          "label": "steady_mid_measurement_window",
+          "bounds": [
+            28800,
+            38400
+          ],
+          "status": "pending",
+          "quantity": "mid"
+        }
+      ],
+      "group": "canonical224",
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 12.0,
+          "tilt": 6.0,
+          "mix": 100.0,
+          "priority_freq": 1700.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        }
+      ],
+      "controls_mode": "original_canonical_physical_requests",
+      "baseline_output": "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/outputs/pt-dev-bell-dc-joint-r48000.npy",
+      "baseline": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              48000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.6324790186179822,
+            "absolute_rms": 0.04704288743283145,
+            "peak_error": 0.4886179696768522,
+            "reference_rms": 0.07437857391004449,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 23.04535824546167,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 0,
+            "label": "segment",
+            "bounds": [
+              0,
+              48000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.6324790186179822,
+            "absolute_rms": 0.04704288743283145,
+            "peak_error": 0.4886179696768522,
+            "reference_rms": 0.07437857391004449,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 23.04535824546167,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "cold",
+            "frame": 0,
+            "label": "cold200ms",
+            "bounds": [
+              0,
+              9600
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.6327436192648036,
+            "absolute_rms": 0.10519104218809446,
+            "peak_error": 0.4886179696768522,
+            "reference_rms": 0.16624591538405056,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 23.035709759677765,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "cold",
+            "frame": 0,
+            "label": "cold500ms",
+            "bounds": [
+              0,
+              24000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.6326512476434575,
+            "absolute_rms": 0.06652866894693743,
+            "peak_error": 0.4886179696768522,
+            "reference_rms": 0.10515852010842817,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 23.03907743089893,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 43200,
+            "label": "late0",
+            "bounds": [
+              43200,
+              48000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.022494079792297495,
+            "absolute_rms": 5.218992009758949e-05,
+            "peak_error": 5.218992009758949e-05,
+            "reference_rms": 0.0023201624862849712,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.22732856846981414,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "side",
+            "frame": 38400,
+            "label": "side_tail_windows.first128frames",
+            "bounds": [
+              38400,
+              38528
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 0.0006710626549944546,
+            "absolute_rms": 5.908110060521227e-05,
+            "peak_error": 0.00015960726886987686,
+            "reference_rms": 0.08804110937405762,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9960714473853226,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "side",
+            "frame": 38400,
+            "label": "side_tail_windows.first512frames",
+            "bounds": [
+              38400,
+              38912
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 0.0007752199424540147,
+            "absolute_rms": 3.415350205469687e-05,
+            "peak_error": 0.00015960726886987686,
+            "reference_rms": 0.044056531810290504,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9968855167557521,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "side",
+            "frame": 38400,
+            "label": "side_tail_windows.first2048frames",
+            "bounds": [
+              38400,
+              40448
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 0.000784733577464093,
+            "absolute_rms": 1.7286530463675796e-05,
+            "peak_error": 0.00015960726886987686,
+            "reference_rms": 0.022028534218630116,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9968976592379686,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "side",
+            "frame": 38400,
+            "label": "side_tail_windows.first8192frames",
+            "bounds": [
+              38400,
+              46592
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 0.0007847335928998546,
+            "absolute_rms": 8.643265401878732e-06,
+            "peak_error": 0.00015960726886987686,
+            "reference_rms": 0.01101426710934976,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9968976592411095,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "side",
+            "frame": 38400,
+            "label": "first_side_measurement_window",
+            "bounds": [
+              38400,
+              38401
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 8.249820152092807e-05,
+            "absolute_rms": 8.07046890258789e-05,
+            "peak_error": 8.07046890258789e-05,
+            "reference_rms": 0.9782599806785583,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9782599806785583,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "side",
+            "frame": 0,
+            "label": "pre_side_zero_window",
+            "bounds": [
+              0,
+              38400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.125,
+            "normalization": "(L-R)/(2*original_side_amplitude)",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "probe",
+            "frame": 28800,
+            "label": "steady_mid_measurement_window",
+            "bounds": [
+              28800,
+              38400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.022494079792297495,
+            "absolute_rms": 5.218992009758949e-05,
+            "peak_error": 5.218992009758949e-05,
+            "reference_rms": 0.0023201624862849712,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.22732856846981414,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.500006914138794
+      },
+      "baseline_latencies": [
+        {
+          "frame": 0,
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "input_sha256": "f395367b9c40b0d4b78517cfe5352fff6101cfdfe28aaf5193c3c8bcefd64f55",
+      "reference_sha256": "6325a6f9b9b8713fff241dad41f25e1e6a44e100dd7a8e9d405733f0f4226fb0",
+      "baseline_output_sha256": "bb6fead2cf68087d2e4e289a70e669ac920da3ce69686b43bbcb46328f7ea176"
+    },
+    {
+      "name": "accept-end03-mixed-low-high-r48000",
+      "rate": 48000,
+      "frames": 236971,
+      "input": "/tmp/focus-live-audio-endpoint-acceptance-review-20261216/holdout/inputs/accept-end03-mixed-low-high-r48000-input.npy",
+      "reference": "PRIVATE-TMP/focus-live-audio-endpoint-acceptance-capture-20261216/accept-end03-mixed-low-high-r48000-reference.npy",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -27.8,
+          "auto_gain": "Manual ",
+          "output": -1.9,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Manual ",
+          "output": -1.9,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 100.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 37.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": true,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": 8.7,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 37.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Auto ",
+          "output": 8.7,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 83.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        }
+      ],
+      "bounds": [
+        0,
+        28507,
+        57073,
+        85507,
+        114169,
+        142639,
+        171421,
+        199877,
+        236971
+      ],
+      "windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            28507
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 28507,
+          "label": "segment",
+          "bounds": [
+            28507,
+            57073
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 57073,
+          "label": "segment",
+          "bounds": [
+            57073,
+            85507
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 85507,
+          "label": "segment",
+          "bounds": [
+            85507,
+            114169
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 114169,
+          "label": "segment",
+          "bounds": [
+            114169,
+            142639
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 142639,
+          "label": "segment",
+          "bounds": [
+            142639,
+            171421
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 171421,
+          "label": "segment",
+          "bounds": [
+            171421,
+            199877
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "frame": 199877,
+          "label": "segment",
+          "bounds": [
+            199877,
+            236971
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 28507,
+          "label": "post5ms",
+          "bounds": [
+            28507,
+            28747
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 28507,
+          "label": "post20ms",
+          "bounds": [
+            28507,
+            29467
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 28507,
+          "label": "post200ms",
+          "bounds": [
+            28507,
+            38107
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 57073,
+          "label": "post5ms",
+          "bounds": [
+            57073,
+            57313
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 57073,
+          "label": "post20ms",
+          "bounds": [
+            57073,
+            58033
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 57073,
+          "label": "post200ms",
+          "bounds": [
+            57073,
+            66673
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 85507,
+          "label": "post5ms",
+          "bounds": [
+            85507,
+            85747
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 85507,
+          "label": "post20ms",
+          "bounds": [
+            85507,
+            86467
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 85507,
+          "label": "post200ms",
+          "bounds": [
+            85507,
+            95107
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 114169,
+          "label": "post5ms",
+          "bounds": [
+            114169,
+            114409
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 114169,
+          "label": "post20ms",
+          "bounds": [
+            114169,
+            115129
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 114169,
+          "label": "post200ms",
+          "bounds": [
+            114169,
+            123769
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 142639,
+          "label": "post5ms",
+          "bounds": [
+            142639,
+            142879
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 142639,
+          "label": "post20ms",
+          "bounds": [
+            142639,
+            143599
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 142639,
+          "label": "post200ms",
+          "bounds": [
+            142639,
+            152239
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 171421,
+          "label": "post5ms",
+          "bounds": [
+            171421,
+            171661
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 171421,
+          "label": "post20ms",
+          "bounds": [
+            171421,
+            172381
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 171421,
+          "label": "post200ms",
+          "bounds": [
+            171421,
+            181021
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 199877,
+          "label": "post5ms",
+          "bounds": [
+            199877,
+            200117
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 199877,
+          "label": "post20ms",
+          "bounds": [
+            199877,
+            200837
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "frame": 199877,
+          "label": "post200ms",
+          "bounds": [
+            199877,
+            209477
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "cold",
+          "frame": 0,
+          "label": "cold200ms",
+          "bounds": [
+            0,
+            9600
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "cold",
+          "frame": 0,
+          "label": "cold500ms",
+          "bounds": [
+            0,
+            24000
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 23707,
+          "label": "late0",
+          "bounds": [
+            23707,
+            28507
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 52273,
+          "label": "late1",
+          "bounds": [
+            52273,
+            57073
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 80707,
+          "label": "late2",
+          "bounds": [
+            80707,
+            85507
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 109369,
+          "label": "late3",
+          "bounds": [
+            109369,
+            114169
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 137839,
+          "label": "late4",
+          "bounds": [
+            137839,
+            142639
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 166621,
+          "label": "late5",
+          "bounds": [
+            166621,
+            171421
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 195077,
+          "label": "late6",
+          "bounds": [
+            195077,
+            199877
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        },
+        {
+          "kind": "late",
+          "frame": 232171,
+          "label": "late7",
+          "bounds": [
+            232171,
+            236971
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        }
+      ],
+      "group": "canonical224",
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -27.8,
+          "auto_gain": "Manual ",
+          "output": -1.9,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Manual ",
+          "output": -1.9,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 17.0,
+          "knee": "Hard ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": 4.7,
+          "tilt": -2.1,
+          "mix": 100.0,
+          "priority_freq": 2830.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 100.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": -4.3,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 37.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": true,
+          "threshold": -38.2,
+          "auto_gain": "Auto ",
+          "output": 8.7,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 37.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        },
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Auto ",
+          "output": 8.7,
+          "speed": 73.0,
+          "knee": "Soft ",
+          "priority": -6.9,
+          "tilt": 3.7,
+          "mix": 83.0,
+          "priority_freq": 6110.0,
+          "priority_type": "Hi-Shelf ",
+          "priority_on_off": "On "
+        }
+      ],
+      "controls_mode": "original_canonical_physical_requests",
+      "baseline_output": "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/outputs/accept-end03-mixed-low-high-r48000.npy",
+      "baseline": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              236971
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09480296082886666,
+            "absolute_rms": 0.006863146863651969,
+            "peak_error": 0.1348067820072174,
+            "reference_rms": 0.0723938029323883,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 49.838388328592835,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 0,
+            "label": "segment",
+            "bounds": [
+              0,
+              28507
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.014277424943379996,
+            "absolute_rms": 0.0007039203465239715,
+            "peak_error": 0.0070792436599731445,
+            "reference_rms": 0.049303032536715065,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.772383150121998,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 28507,
+            "label": "segment",
+            "bounds": [
+              28507,
+              57073
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.1749529527275441,
+            "absolute_rms": 0.007010755322357604,
+            "peak_error": 0.037443798035383224,
+            "reference_rms": 0.04007223206615729,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 9.578185583755978,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 57073,
+            "label": "segment",
+            "bounds": [
+              57073,
+              85507
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.1886197104436781,
+            "absolute_rms": 0.013213905796756978,
+            "peak_error": 0.06741349771618843,
+            "reference_rms": 0.0700558057568572,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 16.706216679797695,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 85507,
+            "label": "segment",
+            "bounds": [
+              85507,
+              114169
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.06436456328900116,
+            "absolute_rms": 0.002898345069813328,
+            "peak_error": 0.015601612627506256,
+            "reference_rms": 0.045030136486742964,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.781309336952104,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 114169,
+            "label": "segment",
+            "bounds": [
+              114169,
+              142639
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.05825334267755986,
+            "absolute_rms": 0.0025104903281533354,
+            "peak_error": 0.015087664127349854,
+            "reference_rms": 0.043096073336928296,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.283629773591844,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 142639,
+            "label": "segment",
+            "bounds": [
+              142639,
+              171421
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.042335813456650086,
+            "absolute_rms": 0.002218395184512455,
+            "peak_error": 0.009963229298591614,
+            "reference_rms": 0.05239996597169413,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 12.572061221504638,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 171421,
+            "label": "segment",
+            "bounds": [
+              171421,
+              199877
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.020398075844076723,
+            "absolute_rms": 0.0011382442368404694,
+            "peak_error": 0.01610502600669861,
+            "reference_rms": 0.05580154939815058,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 13.31214936183526,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 199877,
+            "label": "segment",
+            "bounds": [
+              199877,
+              236971
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0768082966431382,
+            "absolute_rms": 0.010615814888730033,
+            "peak_error": 0.1348067820072174,
+            "reference_rms": 0.13821182544969757,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 37.64541027802307,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 28507,
+            "label": "post5ms",
+            "bounds": [
+              28507,
+              28747
+            ],
+            "quantity": "stereo",
+            "relative_rms": 2.8174220232991024e-06,
+            "absolute_rms": 5.997879544062009e-08,
+            "peak_error": 1.5273690223693848e-07,
+            "reference_rms": 0.0212885378706549,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.46640849632242737,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "frame": 28507,
+            "label": "post20ms",
+            "bounds": [
+              28507,
+              29467
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.002819369955664457,
+            "absolute_rms": 5.443688351731057e-05,
+            "peak_error": 0.00028245244175195694,
+            "reference_rms": 0.019308173234924442,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.8460417619988488,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 28507,
+            "label": "post200ms",
+            "bounds": [
+              28507,
+              38107
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.1413476582257109,
+            "absolute_rms": 0.0065447706984402745,
+            "peak_error": 0.027171486988663673,
+            "reference_rms": 0.046302646825526185,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 6.41588294613833,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 57073,
+            "label": "post5ms",
+            "bounds": [
+              57073,
+              57313
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09835361152325443,
+            "absolute_rms": 0.0017351881834760257,
+            "peak_error": 0.0029220804572105408,
+            "reference_rms": 0.017642343342580392,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3865243766392949,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 57073,
+            "label": "post20ms",
+            "bounds": [
+              57073,
+              58033
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10028125288002535,
+            "absolute_rms": 0.002150441184625684,
+            "peak_error": 0.0040888711810112,
+            "reference_rms": 0.02144409969825998,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9396333704101372,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 57073,
+            "label": "post200ms",
+            "bounds": [
+              57073,
+              66673
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.1984045111531571,
+            "absolute_rms": 0.016109807619928675,
+            "peak_error": 0.06400910764932632,
+            "reference_rms": 0.08119678089120066,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.25095599316778,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 85507,
+            "label": "post5ms",
+            "bounds": [
+              85507,
+              85747
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.08244047033203174,
+            "absolute_rms": 0.0029650317097295264,
+            "peak_error": 0.008381590247154236,
+            "reference_rms": 0.03596573015398581,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.7879696680992712,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 85507,
+            "label": "post20ms",
+            "bounds": [
+              85507,
+              86467
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.11623399976290909,
+            "absolute_rms": 0.0038313228948316613,
+            "peak_error": 0.010443907231092453,
+            "reference_rms": 0.032962153093300486,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4443291834511491,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 85507,
+            "label": "post200ms",
+            "bounds": [
+              85507,
+              95107
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.06464095822421338,
+            "absolute_rms": 0.0031585140519161245,
+            "peak_error": 0.015601612627506256,
+            "reference_rms": 0.04886242621838177,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 6.7705763833058255,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 114169,
+            "label": "post5ms",
+            "bounds": [
+              114169,
+              114409
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.06113920129757071,
+            "absolute_rms": 0.0017081724002757557,
+            "peak_error": 0.004310455173254013,
+            "reference_rms": 0.027939069598928962,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6121143462016082,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 114169,
+            "label": "post20ms",
+            "bounds": [
+              114169,
+              115129
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.05935822417681109,
+            "absolute_rms": 0.0016037739454999064,
+            "peak_error": 0.004330271854996681,
+            "reference_rms": 0.027018563438197283,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.1838941333187993,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 114169,
+            "label": "post200ms",
+            "bounds": [
+              114169,
+              123769
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.04082221645491251,
+            "absolute_rms": 0.0015667936614171976,
+            "peak_error": 0.007896482944488525,
+            "reference_rms": 0.03838090621923228,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 5.318214368979728,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 142639,
+            "label": "post5ms",
+            "bounds": [
+              142639,
+              142879
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0797426425426169,
+            "absolute_rms": 0.0029776074506417285,
+            "peak_error": 0.007547415792942047,
+            "reference_rms": 0.03734021541925206,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.818083131489063,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 142639,
+            "label": "post20ms",
+            "bounds": [
+              142639,
+              143599
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.07627254070583832,
+            "absolute_rms": 0.0029350870247134534,
+            "peak_error": 0.008663475513458252,
+            "reference_rms": 0.03848156882610291,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.6861778635395326,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 142639,
+            "label": "post200ms",
+            "bounds": [
+              142639,
+              152239
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.04533567468427993,
+            "absolute_rms": 0.001381300112390452,
+            "peak_error": 0.008663475513458252,
+            "reference_rms": 0.030468281811396887,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 4.221808969333288,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 171421,
+            "label": "post5ms",
+            "bounds": [
+              171421,
+              171661
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.08173439014957569,
+            "absolute_rms": 0.006045849136997969,
+            "peak_error": 0.0146631496027112,
+            "reference_rms": 0.07396946531238485,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.6205897887275642,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 171421,
+            "label": "post20ms",
+            "bounds": [
+              171421,
+              172381
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.08313302591857187,
+            "absolute_rms": 0.0058289170209557825,
+            "peak_error": 0.01610502600669861,
+            "reference_rms": 0.0701155402025804,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.07230904004909,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 171421,
+            "label": "post200ms",
+            "bounds": [
+              171421,
+              181021
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.045347337774156594,
+            "absolute_rms": 0.0019596872616538057,
+            "peak_error": 0.01610502600669861,
+            "reference_rms": 0.043215045421489545,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 5.988052345713332,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 199877,
+            "label": "post5ms",
+            "bounds": [
+              199877,
+              200117
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.18863595791565696,
+            "absolute_rms": 0.01732762475098115,
+            "peak_error": 0.05664198100566864,
+            "reference_rms": 0.09185748540439298,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.0124966732675036,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 199877,
+            "label": "post20ms",
+            "bounds": [
+              199877,
+              200837
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.43880440846172303,
+            "absolute_rms": 0.04430331471570039,
+            "peak_error": 0.1348067820072174,
+            "reference_rms": 0.10096369558138787,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 4.424007484720865,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "frame": 199877,
+            "label": "post200ms",
+            "bounds": [
+              199877,
+              209477
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.19506959501143256,
+            "absolute_rms": 0.020867458141087505,
+            "peak_error": 0.1348067820072174,
+            "reference_rms": 0.10697442694677511,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 14.82281140659037,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "cold",
+            "frame": 0,
+            "label": "cold200ms",
+            "bounds": [
+              0,
+              9600
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.020472285904332775,
+            "absolute_rms": 0.0012130079690898623,
+            "peak_error": 0.0070792436599731445,
+            "reference_rms": 0.05925122259225289,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 8.210090235228392,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "cold",
+            "frame": 0,
+            "label": "cold500ms",
+            "bounds": [
+              0,
+              24000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.014544646152310624,
+            "absolute_rms": 0.0007671736099724173,
+            "peak_error": 0.0070792436599731445,
+            "reference_rms": 0.052746117158067866,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.55609527531362,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 23707,
+            "label": "late0",
+            "bounds": [
+              23707,
+              28507
+            ],
+            "quantity": "stereo",
+            "relative_rms": 3.123462022691629e-06,
+            "absolute_rms": 7.542259048302224e-08,
+            "peak_error": 2.1606683731079102e-07,
+            "reference_rms": 0.024147113022372265,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.3659242266450784,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "late",
+            "frame": 52273,
+            "label": "late1",
+            "bounds": [
+              52273,
+              57073
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.07976349002104673,
+            "absolute_rms": 0.0016496465579963922,
+            "peak_error": 0.005264704115688801,
+            "reference_rms": 0.020681724903976868,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.0263869206141893,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 80707,
+            "label": "late2",
+            "bounds": [
+              80707,
+              85507
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.05670486205520895,
+            "absolute_rms": 0.0026087036705937775,
+            "peak_error": 0.008432803675532341,
+            "reference_rms": 0.04600493813129981,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 4.507544962799742,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 109369,
+            "label": "late3",
+            "bounds": [
+              109369,
+              114169
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.07384042445247722,
+            "absolute_rms": 0.003362175271781234,
+            "peak_error": 0.012986071407794952,
+            "reference_rms": 0.04553298950692095,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 4.461303630218277,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 137839,
+            "label": "late4",
+            "bounds": [
+              137839,
+              142639
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.06335416903669912,
+            "absolute_rms": 0.0037140909784247832,
+            "peak_error": 0.011587932705879211,
+            "reference_rms": 0.058624255276291684,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 5.743980479103162,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 166621,
+            "label": "late5",
+            "bounds": [
+              166621,
+              171421
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.04025339900102961,
+            "absolute_rms": 0.0030979501464636567,
+            "peak_error": 0.009551182389259338,
+            "reference_rms": 0.0769612063414674,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.540627421025762,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "late",
+            "frame": 195077,
+            "label": "late6",
+            "bounds": [
+              195077,
+              199877
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0631386907081281,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 6.186303010492772,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "late",
+            "frame": 232171,
+            "label": "late7",
+            "bounds": [
+              232171,
+              236971
+            ],
+            "quantity": "stereo",
+            "relative_rms": 2.9641381747899865e-06,
+            "absolute_rms": 4.001581909798478e-07,
+            "peak_error": 1.2814998626708984e-06,
+            "reference_rms": 0.13499984392873307,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 13.22722931923046,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.5419485569000244
+      },
+      "baseline_latencies": [
+        {
+          "frame": 0,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 28507,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 57073,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 85507,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 114169,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 142639,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 171421,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "frame": 199877,
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "input_sha256": "c72a80309678075f546b693a98d82b51babce398febdfc5f12ab89c8011688f1",
+      "reference_sha256": "ad8b1698bb57cfe07824648452d48fa06ff29127b4232cfab46490cff3e87a96",
+      "baseline_output_sha256": "63a0090f28e3931e2637b4de1d333567b7083858ba72f5f217d2c1b667e7ea16"
+    }
+  ],
+  "training_objective": "Equal-case mean FULL relative MSE: binary64 sum((Y-R)^2)/sum(R^2), all original frames/channels, no fit/alignment/window substitution. Original named windows are retained for validation; training does not select their subsets.",
+  "optimizer": {
+    "bounds": [
+      10.0,
+      40.0
+    ],
+    "evaluations": 16,
+    "order": "OriginalT baseline,10lower,40upper;2initial golden interiors+11updates=13golden evaluations;16total.",
+    "method": "Fixed golden section; fc<=fd retains lower interval on ties; heuristic with no global optimum guarantee.",
+    "selection": "Minimum finite observed objective; ties prefer abs(T-baselineT), then trial index; freeze one T before reserved output. No fallback after reserved outcomes.",
+    "weak_identifiability": "(maxloss-minloss)/baselineLoss<1e-5 flagged."
+  },
+  "reserved_panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "adjust-priority-tilt-r96000",
+    "cold-auto-init-a-r48000",
+    "cold-auto-init-a-r96000",
+    "cold-auto-init-b-r48000",
+    "cold-auto-init-b-r96000",
+    "cold-auto-init-c-r48000",
+    "cold-auto-init-c-r96000",
+    "fresh-bootstrap-01-r048000",
+    "fresh-bootstrap-01-r096000",
+    "fresh-bootstrap-03-r048000",
+    "fresh-bootstrap-03-r096000",
+    "fresh-bootstrap-05-r048000",
+    "fresh-bootstrap-05-r096000",
+    "fresh-bootstrap-06-r048000",
+    "fresh-bootstrap-06-r096000",
+    "fresh-fractional-01-r048000",
+    "fresh-fractional-01-r096000",
+    "fresh-fractional-03-r048000",
+    "fresh-fractional-03-r096000",
+    "fresh-fractional-05-r048000",
+    "fresh-fractional-05-r096000",
+    "fresh-fractional-06-r048000",
+    "fresh-fractional-06-r096000",
+    "fresh-gn03-frequency-enable-r96000",
+    "fresh-gn05-transient-threshold-cold-r48000",
+    "fresh-knee01-cold-weak-hard-r44100",
+    "fresh-knee05-cold-auto-bell-r44100",
+    "fresh-knee07-fully-soft-control-guard-r88200",
+    "fresh-knee08-fully-bypassed-guard-r48000",
+    "fresh-knee10-silent-preroll-mixed-guard-r44100",
+    "guard-cold-hard-r088200",
+    "guard-cold-soft-r088200",
+    "guard-knee-h2s-005ms-r048000",
+    "guard-knee-h2s-020ms-r096000",
+    "guard-knee-h2s-050ms-r192000",
+    "guard-knee-s2h-005ms-r048000",
+    "guard-knee-s2h-020ms-r096000",
+    "guard-knee-s2h-050ms-r192000",
+    "heldout-active-02-soft-bell-auto-r48000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "new-reset01-fast-soft-bursts-r44100",
+    "new-reset02-fast-soft-bursts-r48000",
+    "new-reset03-fast-soft-bursts-r88200",
+    "new-reset04-fast-soft-bursts-r96000",
+    "pt-dev-bell-nyquist-joint-r48000",
+    "speed-dev-soft-combined-r96000-q1p0",
+    "speed-dev-soft-combined-r96000-q1p499",
+    "speed-dev-soft-combined-r96000-q1p5",
+    "speed-dev-soft-combined-r96000-q1p501",
+    "speed-dev-soft-combined-r96000-q2p499",
+    "speed-dev-soft-combined-r96000-q2p5",
+    "speed-dev-soft-combined-r96000-q2p501",
+    "speed-dev-soft-combined-r96000-q3p0",
+    "speed-dev-soft-combined-r96000-q3p499",
+    "speed-dev-soft-combined-r96000-q3p5",
+    "speed-dev-soft-combined-r96000-q3p501",
+    "speed-dev-soft-combined-r96000-q4p0",
+    "stress-f2-r096000-s0",
+    "stress-f3-r096000-s0",
+    "stress-f3-r096000-s1",
+    "stress-f3-r192000-s0",
+    "stress-f3-r192000-s1",
+    "unseen-03-frequency-enable-r88200",
+    "unseen-04-joint-shapes-r96000",
+    "unseen-08-knee-auto-range-r96000"
+  ],
+  "reserved_target_cases": [
+    "adjust-priority-tilt-r48000",
+    "adjust-priority-tilt-r96000",
+    "cold-auto-init-a-r48000",
+    "cold-auto-init-a-r96000",
+    "cold-auto-init-b-r48000",
+    "cold-auto-init-b-r96000",
+    "cold-auto-init-c-r48000",
+    "cold-auto-init-c-r96000",
+    "fresh-bootstrap-01-r048000",
+    "fresh-bootstrap-01-r096000",
+    "fresh-bootstrap-03-r048000",
+    "fresh-bootstrap-03-r096000",
+    "fresh-bootstrap-05-r048000",
+    "fresh-bootstrap-05-r096000",
+    "fresh-bootstrap-06-r048000",
+    "fresh-bootstrap-06-r096000",
+    "fresh-fractional-01-r048000",
+    "fresh-fractional-01-r096000",
+    "fresh-fractional-03-r048000",
+    "fresh-fractional-03-r096000",
+    "fresh-fractional-05-r048000",
+    "fresh-fractional-05-r096000",
+    "fresh-fractional-06-r048000",
+    "fresh-fractional-06-r096000",
+    "fresh-gn03-frequency-enable-r96000",
+    "fresh-gn05-transient-threshold-cold-r48000",
+    "fresh-knee01-cold-weak-hard-r44100",
+    "fresh-knee05-cold-auto-bell-r44100",
+    "fresh-knee07-fully-soft-control-guard-r88200",
+    "fresh-knee08-fully-bypassed-guard-r48000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "fresh-knee10-silent-preroll-mixed-guard-r44100",
+    "guard-cold-hard-r088200",
+    "guard-cold-soft-r088200",
+    "guard-knee-h2s-005ms-r048000",
+    "guard-knee-h2s-020ms-r096000",
+    "guard-knee-h2s-050ms-r192000",
+    "guard-knee-s2h-005ms-r048000",
+    "guard-knee-s2h-020ms-r096000",
+    "guard-knee-s2h-050ms-r192000",
+    "heldout-active-02-soft-bell-auto-r48000",
+    "heldout-active-06-priority-shape-events-r48000",
+    "new-reset01-fast-soft-bursts-r44100",
+    "new-reset02-fast-soft-bursts-r48000",
+    "new-reset03-fast-soft-bursts-r88200",
+    "new-reset04-fast-soft-bursts-r96000",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "pt-dev-bell-nyquist-joint-r48000",
+    "speed-dev-soft-combined-r96000-q1p0",
+    "speed-dev-soft-combined-r96000-q1p499",
+    "speed-dev-soft-combined-r96000-q1p5",
+    "speed-dev-soft-combined-r96000-q1p501",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "speed-dev-soft-combined-r96000-q2p499",
+    "speed-dev-soft-combined-r96000-q2p5",
+    "speed-dev-soft-combined-r96000-q2p501",
+    "speed-dev-soft-combined-r96000-q3p0",
+    "speed-dev-soft-combined-r96000-q3p499",
+    "speed-dev-soft-combined-r96000-q3p5",
+    "speed-dev-soft-combined-r96000-q3p501",
+    "speed-dev-soft-combined-r96000-q4p0",
+    "stress-f2-r096000-s0",
+    "stress-f3-r096000-s0",
+    "stress-f3-r096000-s1",
+    "stress-f3-r192000-s0",
+    "stress-f3-r192000-s1",
+    "unseen-03-frequency-enable-r88200",
+    "unseen-04-joint-shapes-r96000",
+    "unseen-08-knee-auto-range-r96000"
+  ],
+  "panel_overlap": {
+    "default19": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000"
+    ],
+    "all_bell_joint_count": 71,
+    "union_deduplicated": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000",
+      "accept-end03-mixed-low-high-r48000",
+      "adjust-priority-tilt-r96000",
+      "cold-auto-init-a-r48000",
+      "cold-auto-init-a-r96000",
+      "cold-auto-init-b-r48000",
+      "cold-auto-init-b-r96000",
+      "cold-auto-init-c-r48000",
+      "cold-auto-init-c-r96000",
+      "fresh-bootstrap-01-r048000",
+      "fresh-bootstrap-01-r096000",
+      "fresh-bootstrap-03-r048000",
+      "fresh-bootstrap-03-r096000",
+      "fresh-bootstrap-05-r048000",
+      "fresh-bootstrap-05-r096000",
+      "fresh-bootstrap-06-r048000",
+      "fresh-bootstrap-06-r096000",
+      "fresh-fractional-01-r048000",
+      "fresh-fractional-01-r096000",
+      "fresh-fractional-03-r048000",
+      "fresh-fractional-03-r096000",
+      "fresh-fractional-05-r048000",
+      "fresh-fractional-05-r096000",
+      "fresh-fractional-06-r048000",
+      "fresh-fractional-06-r096000",
+      "fresh-gn03-frequency-enable-r96000",
+      "fresh-gn05-transient-threshold-cold-r48000",
+      "fresh-knee01-cold-weak-hard-r44100",
+      "fresh-knee05-cold-auto-bell-r44100",
+      "fresh-knee07-fully-soft-control-guard-r88200",
+      "fresh-knee08-fully-bypassed-guard-r48000",
+      "fresh-knee10-silent-preroll-mixed-guard-r44100",
+      "guard-cold-hard-r088200",
+      "guard-cold-soft-r088200",
+      "guard-knee-h2s-005ms-r048000",
+      "guard-knee-h2s-020ms-r096000",
+      "guard-knee-h2s-050ms-r192000",
+      "guard-knee-s2h-005ms-r048000",
+      "guard-knee-s2h-020ms-r096000",
+      "guard-knee-s2h-050ms-r192000",
+      "heldout-active-02-soft-bell-auto-r48000",
+      "heldout-active-06-priority-shape-events-r48000",
+      "new-reset01-fast-soft-bursts-r44100",
+      "new-reset02-fast-soft-bursts-r48000",
+      "new-reset03-fast-soft-bursts-r88200",
+      "new-reset04-fast-soft-bursts-r96000",
+      "pt-dev-bell-dc-joint-r48000",
+      "pt-dev-bell-nyquist-joint-r48000",
+      "speed-dev-soft-combined-r96000-q1p0",
+      "speed-dev-soft-combined-r96000-q1p499",
+      "speed-dev-soft-combined-r96000-q1p5",
+      "speed-dev-soft-combined-r96000-q1p501",
+      "speed-dev-soft-combined-r96000-q2p499",
+      "speed-dev-soft-combined-r96000-q2p5",
+      "speed-dev-soft-combined-r96000-q2p501",
+      "speed-dev-soft-combined-r96000-q3p0",
+      "speed-dev-soft-combined-r96000-q3p499",
+      "speed-dev-soft-combined-r96000-q3p5",
+      "speed-dev-soft-combined-r96000-q3p501",
+      "speed-dev-soft-combined-r96000-q4p0",
+      "stress-f2-r096000-s0",
+      "stress-f3-r096000-s0",
+      "stress-f3-r096000-s1",
+      "stress-f3-r192000-s0",
+      "stress-f3-r192000-s1",
+      "unseen-03-frequency-enable-r88200",
+      "unseen-04-joint-shapes-r96000",
+      "unseen-08-knee-auto-range-r96000"
+    ],
+    "removed_training": [
+      "pt-dev-bell-dc-joint-r48000",
+      "accept-end03-mixed-low-high-r48000"
+    ],
+    "unique_reserved_count": 84,
+    "reserved_target_count": 69
+  },
+  "prospective_target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01
+  },
+  "gates": "Original strict RR AND peak<=1e-4 preserved; per-record RR/peak increase<=max(.001,.05baseline)+1e-10RR/1e-8peak; no clipping count increase under.989999 or.99; primary panel/target/nested means nonincreasing within1e-10ABS/RR,1e-8peak. Target reservedBelljoint ABS and RR each>=1% improvement, peak nonincreasing. mandatoryq2 retains all safeguards. Finish fixed panel even finite failure; conditional all248 only if panel+target qualify; no waived gates.",
+  "engineering": {
+    "minimal": "Every candidate compiles; selected finite positive curve domain grid, exact unchanged Priority0/Off/shelf paths compared with baseline, synthetic onset/finite/API0 at44.1/48/96/192k. Source change only three scalar literals, no state/FIFO/latency topology change.",
+    "grid": {
+      "rates": [
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "types": [
+        0,
+        1,
+        2
+      ],
+      "on": [
+        0,
+        1
+      ],
+      "priority": [
+        -18.0,
+        -7.3,
+        0.0,
+        6.7,
+        18.0
+      ],
+      "tilt": [
+        -12.0,
+        -3.1,
+        0.0,
+        4.7,
+        12.0
+      ],
+      "frequency": [
+        20.0,
+        75.0,
+        700.0,
+        1700.0,
+        5000.0,
+        20000.0
+      ]
+    },
+    "conditional": "Only if scientific qualifier: independent Python analytic curve/LUT oracle, block1/37/128/irregular reset identity and original Live tests normal+ASan/UBSan. No full engineering required for scientific rejection."
+  },
+  "static_domain": "T in[10,40] positive; raw shape bounded[-17.535,17.535] and Tilt[-12,12]. Exponent inputs bounded about[-2.954,2.954], all16 positive power terms finite, denominator positive well above1e-15. Bell rawshape/finalgain and shelf topology unchanged; envelope/filter phase not calibrated or shifted.",
+  "protocol": "Freshcoreperstream; originalraw128 shortened only at declared control boundaries. No resets/priming/gain/time/phase fit/resampling/omission. Same unscoped CAPI FP context as frozen baseline; native scoped validation separate.",
+  "storage": "Casewise arrays in memory only; discard after scalar scoring; no audio outputs or dense sample vectors saved.",
+  "data_scope": "Seen cached development data; no new reference calls or fresh/native acceptance.",
+  "candidate_freeze": "After16training evaluations freeze exact T/source/library/patch before any reserved candidate output.",
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "git_actions": 0,
+  "device_actions": 0,
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "21f09c7fcc4914bcfa45bc42a92e08c3ca536368850091bea050d4155140f376"
+  }
+}

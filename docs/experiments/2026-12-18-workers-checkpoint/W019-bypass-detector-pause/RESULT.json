@@ -1,0 +1,442 @@
+{
+  "complete": true,
+  "worker": "W019",
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "development_eligible": false,
+  "true_acceptance": false,
+  "hypothesis": "W010 combined-target latch plus paused analysis/envelope/bandGain during requestedBypass; continuous wet audio/control states.",
+  "oracle": {
+    "complete": true,
+    "cases": 18,
+    "records": 1118,
+    "pass_gate": true,
+    "oracle01": {
+      "complete": true,
+      "cases": 10,
+      "records": 750,
+      "means": {
+        "baseline": {
+          "absolute_rms": 0.0002685694322114442,
+          "relative_rms": 0.010815201682028663,
+          "peak_error": 0.0047572551295161246
+        },
+        "candidate": {
+          "absolute_rms": 7.388155198194223e-08,
+          "relative_rms": 2.8804975436361394e-06,
+          "peak_error": 1.154467463493347e-06
+        }
+      },
+      "target1percent": true,
+      "strict_losses": [],
+      "material_regressions": [],
+      "clipping_count_increases": [],
+      "all_records_strict": true,
+      "regression_gates_pass": true,
+      "block_pass": true,
+      "candidate_audio_arrays_saved": 0,
+      "new_reference_calls": 0,
+      "pass_gate": true
+    },
+    "oracle04": {
+      "complete": true,
+      "cases": 8,
+      "records": 368,
+      "means": {
+        "baseline": {
+          "absolute_rms": 0.0011198001506988625,
+          "relative_rms": 0.03268186974383105,
+          "peak_error": 0.014382245484739542
+        },
+        "candidate": {
+          "absolute_rms": 2.0815279589475383e-07,
+          "relative_rms": 5.96733889930489e-06,
+          "peak_error": 2.57883220911026e-06
+        }
+      },
+      "target1percent": true,
+      "strict_losses": [],
+      "material_regressions": [],
+      "clipping_count_increases": [],
+      "all_records_strict": true,
+      "regression_gates_pass": true,
+      "block_pass": true,
+      "candidate_audio_arrays_saved": 0,
+      "new_reference_calls": 0,
+      "pass_gate": true
+    }
+  },
+  "engineering": {
+    "complete": true,
+    "tests": [
+      {
+        "name": "core",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "3700c8da2875198ecd13f6e75bcaa2be6f5df74bf4d7dcff146e66a3e34831f1"
+      },
+      {
+        "name": "controls",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "4e9b3a3225904632fc176a4e27075aea6a5ceca60444e0543d53ea699093d3d2"
+      },
+      {
+        "name": "stability",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "e75728b0b7a1233caf4a4bc598e4f34bc71622a996101578fee99aa1a47bc31d"
+      },
+      {
+        "name": "detector-engineering",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "63598479f019fb4dffc8ea3b29fb744be0ac85764d7340b03f78086f8b8f2675"
+      },
+      {
+        "name": "core-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "de2a518bf6f95dbff100dd815aad05590f3e0a975de7652f5bdbb4a4ca5f3b95"
+      },
+      {
+        "name": "controls-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "b2467124335a69c0c1d916df4ec8a8af2d9aedac71142e297aa2629c0844a9b0"
+      },
+      {
+        "name": "stability-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "158bf463b05773baa78a493e118d1fd3125c9eba509e1f097f955014f11a1f89"
+      },
+      {
+        "name": "detector-engineering-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "72e9857d0a2a04f9a2bd5983c5f90d214727e727503f30895c496bdd625964f7"
+      }
+    ],
+    "pass_gate": true
+  },
+  "active_identity": {
+    "complete": true,
+    "rows": [
+      {
+        "name": "live-active-bus-hard-fast-r48000",
+        "channel_samples": 192000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "live-output-steps-r48000",
+        "channel_samples": 202160,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "live-mix-steps-r48000",
+        "channel_samples": 202160,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "heldout-active-01-hard-fast-cold-r44100",
+        "channel_samples": 188260,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-speed-r48000",
+        "channel_samples": 540826,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-knee-r48000",
+        "channel_samples": 339226,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-priority-tilt-r48000",
+        "channel_samples": 1382400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "unseen-06-near-unity-fractional-priority-r48000",
+        "channel_samples": 458342,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "speed-dev-soft-combined-r96000-q2p0",
+        "channel_samples": 230400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "new-reset08-strong-limiting-mix-output-r96000",
+        "channel_samples": 364800,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-cold-soft-r044100",
+        "channel_samples": 105840,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-auto-hard-r088200",
+        "channel_samples": 282240,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-auto-soft-r192000",
+        "channel_samples": 614400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-hard-manual-r048000",
+        "channel_samples": 288000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-soft-manual-r048000",
+        "channel_samples": 288000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-hard-manual-r096000",
+        "channel_samples": 576000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-soft-manual-r096000",
+        "channel_samples": 576000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r44100-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r44100-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r48000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r48000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r96000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r96000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r192000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r192000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      }
+    ],
+    "cases": 25,
+    "channel_samples": 6896590,
+    "pass_gate": true,
+    "arrays_saved": 0,
+    "new_reference_calls": 0
+  },
+  "canonical": {
+    "complete": true,
+    "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+    "verdict": "REJECT_PROSPECTIVE_TEST",
+    "development_eligible": false,
+    "primary_target_pass": true,
+    "panel_regression_gates_pass": false,
+    "full248_evaluated": false,
+    "coverage": {
+      "full": 19,
+      "original_named": 825,
+      "supplemental_prefix_aliases": 2
+    },
+    "strict_losses": [],
+    "material_regressions": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "record": 20,
+        "window": {
+          "kind": "event",
+          "label": "control-3-post20ms",
+          "bounds": [
+            184992,
+            186912
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.3162141068033436,
+          "absolute_rms": 0.18315324067373862,
+          "peak_error": 0.4693235009908676,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.38862381603327956,
+          "absolute_rms": 0.2250934091114285,
+          "peak_error": 0.6014730036258698,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.07240970922993595,
+          "peak_error": 0.13214950263500214
+        }
+      }
+    ],
+    "clipping_count_increases": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.989999",
+        "baseline": 4292,
+        "candidate": 4429
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.99",
+        "baseline": 4292,
+        "candidate": 4429
+      }
+    ],
+    "invalid_cases": [],
+    "nested_means": {},
+    "unevaluated_groups": [
+      "all193",
+      "excluding_q2_192",
+      "all195",
+      "excluding_q2_194",
+      "all199",
+      "excluding_q2_198",
+      "canonical224",
+      "seen_broad12",
+      "seen_fractional12",
+      "all248"
+    ],
+    "cases": {
+      "guard-auto-hard-r088200": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/guard-auto-hard-r088200.json",
+        "sha256": "8bb8f41f3e617fbec3c6bb5bc679a662a57cc023035f1e21cebe5cb0f8a3ba74"
+      },
+      "new-reset08-strong-limiting-mix-output-r96000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/new-reset08-strong-limiting-mix-output-r96000.json",
+        "sha256": "bdab2a50ec13313144270d0390e886e21986f5d08b35332147dec176b0ba388f"
+      },
+      "fresh-knee09-limiting-mixed-guard-r96000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/fresh-knee09-limiting-mixed-guard-r96000.json",
+        "sha256": "addf7b7efff11ad0ae15867dca1ab2a5b3d4b8d41367f89572f82897ab2fccba"
+      },
+      "guard-auto-soft-r192000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/guard-auto-soft-r192000.json",
+        "sha256": "6187b86e0ada211247693ef70973f8feb70d5ccf1939190370192c3924e5cede"
+      },
+      "live-active-bus-hard-fast-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/live-active-bus-hard-fast-r48000.json",
+        "sha256": "8bb7d749ecc973e1dc4c8b01fcaa8f48f3b680c9b523c502c2ad58a7fbeed1e3"
+      },
+      "heldout-active-01-hard-fast-cold-r44100": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/heldout-active-01-hard-fast-cold-r44100.json",
+        "sha256": "526e2e8faa45ba43b55b4f2911258e906c7f9a1dbc21cefb90e53a96edfc888d"
+      },
+      "adjust-priority-tilt-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/adjust-priority-tilt-r48000.json",
+        "sha256": "10a3e6ddcf6f7ef3fc403150dec0a52a6bc6cc9bdae056d2c55e94a7775b4adb"
+      },
+      "adjust-speed-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/adjust-speed-r48000.json",
+        "sha256": "8f9570b9ca9bd954ee7dc9c47d2d4179062770909a9dbd9a747e1a3092b88207"
+      },
+      "adjust-knee-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/adjust-knee-r48000.json",
+        "sha256": "bb295c433cf9e6b713a2fce92bdc600d94e316d885e17d7450976023c22a75cf"
+      },
+      "live-bypass-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/live-bypass-steps-r48000.json",
+        "sha256": "8380971d8da8d6de276466899b0951e671f43ac69fade3dd1f8409f903e813f1"
+      },
+      "live-output-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/live-output-steps-r48000.json",
+        "sha256": "697e1fe50d3f0ca658d98a155b57a78d35802b0f73cb5e2bf984fc9a3fc0c2c6"
+      },
+      "live-mix-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/live-mix-steps-r48000.json",
+        "sha256": "70b558a5709b1f6b9bf3f9f33fb0d92cc4e5d93d1caaa8463321f051735473be"
+      },
+      "speed-dev-soft-combined-r96000-q2p0": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/speed-dev-soft-combined-r96000-q2p0.json",
+        "sha256": "c22da77fa768c3f369edfa26758f5c4a80df0500becce80745d8cf4a18cee6ae"
+      },
+      "guard-cold-soft-r044100": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/guard-cold-soft-r044100.json",
+        "sha256": "222dc2f00fbe942691dcf902df55e9d4ac4accd972ecff7989734c86f941b2ad"
+      },
+      "auto-active-soft-manual-r096000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/auto-active-soft-manual-r096000.json",
+        "sha256": "9c810f5f5480dcc86649d6cacfaaeced0d53ebf88a93e516519a12e478ab9520"
+      },
+      "auto-active-hard-manual-r048000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/auto-active-hard-manual-r048000.json",
+        "sha256": "f7563e48a6b8baa7372461aa2a29dd6e569c81fc772978e7b804fc0ea710df27"
+      },
+      "auto-active-soft-manual-r048000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/auto-active-soft-manual-r048000.json",
+        "sha256": "cded4da77fb481e925b39674abc8d2c6ee910eefdf29aabfb7a1f069296e7834"
+      },
+      "auto-active-hard-manual-r096000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/auto-active-hard-manual-r096000.json",
+        "sha256": "f48746927bdc694eb4a4574d85479dcad5d628ead2321b715542917645f3322d"
+      },
+      "unseen-06-near-unity-fractional-priority-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W019-bypass-detector-pause/currentmain-scoring/cases/unseen-06-near-unity-fractional-priority-r48000.json",
+        "sha256": "47c852845b263de50a09cf4e6d5c28467cdb2c8b109c726b9b86bca3778a2149"
+      }
+    },
+    "candidate_audio_arrays_saved": 0,
+    "new_reference_calls": 0,
+    "no_new_audio_FIFO_or_alignment_claimed": true,
+    "raw_source_interface_scope": "Nominal canonical controls; readbackmatched oldfresh24 asfrozenbaseline. NativeFPscope validationseparate."
+  },
+  "coverage_limits": "Seen development only; no W018 references/new oracle/native387/ARM/UI/state/hardware/listening acceptance.",
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "production_git_device_changes": 0
+}

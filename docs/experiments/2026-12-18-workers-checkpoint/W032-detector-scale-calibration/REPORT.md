@@ -1,0 +1,19 @@
+# W032 — global detector-scale calibration
+
+The registered single-parameter model is **REJECT_PROSPECTIVE_TEST**. The selected search coordinate is **0.90000000000000002**, actual binary32 detectorScale **0.89999997615814209** (bits `3f666666`), trial 1 of16. No source promotion or true acceptance is claimed.
+
+Only `static constexpr float detectorScale` changes from original `1.00953175f`. All analysis filters, transient/envelope law, coefficient tables/interpolation, curves, gain expressions, shelves, controls, routing and state remain exact source. There is no added FIFO, allocation or latency. The original literal and immutable library are reused for trial0 and reproduce all four original baseline full/named scores exactly.
+
+The plan froze one global scalar in[.9,1.1], four48k full-stereo streams and equal-case relative MSE: two root oracle02 MID-only Threshold−42 at Speed1/25, canonical Hard/fast and Hard Manual. Sixteen evaluations are baseline, bounds, then13 golden-section evaluations. Actual float values/bits/literals/source/library hashes are retained, and exact objective ties select the earliest trial. Training objective changes 0.140346631468→0.133658157958 (4.765682% reduction). This finite-budget search does not prove global optimality or vendor architecture. No per-case gain/time/phase/alignment/resampling/trimming or clipped-sample omission is used.
+
+The frozen19 reserved streams complete 19 full, 721 original named and 2 supplemental prefix aliases (742 total records). All original bounds, projections, reference-zero flags and both clipping conventions remain. Target44.1/96k Hard/fast mean ABS/RR reductions are 2.790897% / 2.790897%; prospective target pass=True.
+
+Unchanged protection gates find **3 strict losses, 481 material records and 8 increased clipping entries**. Panel regression pass=False. All 525 records with any positive ABS/RR/peak delta are retained. Panel full means: ABS 0.0359793703344→0.0369297550532, RR 0.127101654922→0.135564066365, peak 0.469272614065→0.467236788159. Means never override record/clipping vetoes. Full248 evaluated=False; advanced engineering evaluated=False.
+
+Minimal preflight baseline/bound constants and the selected constant pass finite positive-domain/coefficients, procedural finite output, envelope/gain bounds and Threshold0 neutral onset/API0 over six rates. Scale is applied to causal detector amplitude; this can change gain trajectory/composite phase without adding signal latency. The expensive engineering suite was prospectively deferred until scientific qualification.
+
+Novelty inventory scans 511 prior headers and finds no identical current-E056 scalar-only calibration. Prior20d16 analytic per-band center/energy/overlap normalization, detector-frequency timing and whole-bank vector projection change different mechanisms; timing-only W015/W025 retain the original scale. This experiment neither repeats nor accepts those candidates.
+
+Independent saved-scalar/source audit reconstructs all16 optimizer positions, earliest-argmin selection, binary32 identities, every single-constant source change, all reserved gate/clip decisions and fsum means (max roundoff 6.94e-18); other 112 header comparisons are exact. This is a same-worker audit, not a second reference capture or independent-person review. Source/data/helper pins remain unchanged.
+
+No Waves load/new reference query, Git/index action, production/UI/native-wrapper edit or device action occurred. Candidate output was discarded casewise after scalar scoring; no candidate audio or dense sample vectors were saved. These are seen development references. Fresh/native387/ARM/state/UI/hardwareCPU/listening/audible identity acceptance remains untested. RESULT.json and reserved-validation/RESULT.json retain all vetoes; FINAL-PINS.json seals writers after completion.

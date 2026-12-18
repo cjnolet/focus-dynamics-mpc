@@ -1,0 +1,30 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -79,6 +79,7 @@
+         inputPower=outputPower=0.;gain=blend=heldGainTarget=1.;
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
++        heldWetParameters={};wetParametersValid=false;
+     }
+     void quickMatch(Parameters& p) const noexcept {
+         // Requested dry/bypass modes have no Output matching authority.
+@@ -95,6 +96,11 @@
+         p.priority=std::clamp(finite(p.priority,0.f),-18.f,18.f);
+         p.tilt=std::clamp(finite(p.tilt,0.f),-12.f,12.f);
+         p.priority_freq=std::clamp(finite(p.priority_freq,1000.f),20.f,20000.f);
++        if(!wetParametersValid || !p.bypass) {heldWetParameters=p;wetParametersValid=true;}
++        if(p.bypass) {
++            const bool requestedBypass=p.bypass;const float requestedMix=p.mix;
++            p=heldWetParameters;p.bypass=requestedBypass;p.mix=requestedMix;
++        }
+         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
+             (-p.threshold-14.4f)/3.05f:(-p.threshold-2.4f)/4.14f):0.f;
+         const double gainTarget=amplitudeFromDb(p.output+makeup);
+@@ -239,6 +245,7 @@
+ 
+     float sr=48000.f,desiredSpeed=-1.f;
+     bool initialized=false,curveValid=false,curveEnabled=false;
++    Parameters heldWetParameters{};bool wetParametersValid=false;
+     PriorityType curveType=PriorityType::Bell;
+     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
+     std::uint64_t clock=0;

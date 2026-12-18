@@ -1,0 +1,412 @@
+{
+  "worker": "W042",
+  "created_utc": "2026-12-18T12:06:46.712692+00:00",
+  "hypothesis": "All independently reachable selected-command past300ms EMA checks remain within0.1dB when controls changed50/600ms before firstclick; future matching is separately descriptive.",
+  "exact_W031_no_model_change": true,
+  "models": {
+    "E056_ratio": {
+      "source": "PRIVATE-RESEARCH/workers100e/W005-quickmatch-quadratic/A1B0_E056_ratio",
+      "library": "PRIVATE-RESEARCH/workers100e/W005-quickmatch-quadratic/A1B0_E056_ratio/library.dylib",
+      "library_sha256": "1f101a558764797a774369659a207dcb397cb55b62b14a2077e9dd932407f10a",
+      "repaired": true,
+      "covariance": false,
+      "dynamics_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "shelf_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+      "name": "E056_ratio"
+    },
+    "W031_65": {
+      "source": "PRIVATE-RESEARCH/workers100e/W031-qm-dense-bank-boundary/candidate",
+      "library": "PRIVATE-RESEARCH/workers100e/W031-qm-dense-bank-boundary/candidate/library.dylib",
+      "library_sha256": "2251f513332fced306388bfeda7b764fa7317d178d7488bc0a67827c00d6a4f1",
+      "nodes": 65,
+      "observer": "PRIVATE-RESEARCH/workers100e/W031-qm-dense-bank-boundary/observer.dylib",
+      "name": "W031_65"
+    }
+  },
+  "scope": "PRIVATE-RESEARCH/workers100e/W031-qm-dense-bank-boundary/scope.dylib",
+  "observer": "PRIVATE-RESEARCH/workers100e/W031-qm-dense-bank-boundary/observer.dylib",
+  "cases": [
+    {
+      "id": "history-00-threshold_step-lead50ms-r48000",
+      "family": "threshold_step",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 50,
+      "parameter_events": [
+        {
+          "frame": 237600,
+          "changes": {
+            "1": -30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-01-threshold_step-lead600ms-r48000",
+      "family": "threshold_step",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 600,
+      "parameter_events": [
+        {
+          "frame": 211200,
+          "changes": {
+            "1": -30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-02-auto_gain_toggle-lead50ms-r48000",
+      "family": "auto_gain_toggle",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -30.0,
+        0.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 50,
+      "parameter_events": [
+        {
+          "frame": 237600,
+          "changes": {
+            "2": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-03-auto_gain_toggle-lead600ms-r48000",
+      "family": "auto_gain_toggle",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -30.0,
+        0.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 600,
+      "parameter_events": [
+        {
+          "frame": 211200,
+          "changes": {
+            "2": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-04-knee_paired_threshold-lead50ms-r48000",
+      "family": "knee_paired_threshold",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 50,
+      "parameter_events": [
+        {
+          "frame": 237600,
+          "changes": {
+            "1": -30.0,
+            "5": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-05-knee_paired_threshold-lead600ms-r48000",
+      "family": "knee_paired_threshold",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        -6.0,
+        23.7,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "lead_ms": 600,
+      "parameter_events": [
+        {
+          "frame": 211200,
+          "changes": {
+            "1": -30.0,
+            "5": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-06-priority_tilt_mix_joint-lead50ms-r48000",
+      "family": "priority_tilt_mix_joint",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -24.0,
+        0.0,
+        -6.0,
+        23.7,
+        1.0,
+        0.0,
+        -4.0,
+        35.0,
+        320.0,
+        0.0,
+        1.0
+      ],
+      "lead_ms": 50,
+      "parameter_events": [
+        {
+          "frame": 237600,
+          "changes": {
+            "6": 12.0,
+            "7": 6.0,
+            "8": 81.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-07-priority_tilt_mix_joint-lead600ms-r48000",
+      "family": "priority_tilt_mix_joint",
+      "rate": 48000,
+      "frames": 528000,
+      "seed": 420061337,
+      "controls": [
+        0.0,
+        -24.0,
+        0.0,
+        -6.0,
+        23.7,
+        1.0,
+        0.0,
+        -4.0,
+        35.0,
+        320.0,
+        0.0,
+        1.0
+      ],
+      "lead_ms": 600,
+      "parameter_events": [
+        {
+          "frame": 211200,
+          "changes": {
+            "6": 12.0,
+            "7": 6.0,
+            "8": 81.0
+          }
+        }
+      ]
+    }
+  ],
+  "controls_order": [
+    "Bypass",
+    "Threshold",
+    "AutoGain",
+    "Output",
+    "Speed",
+    "Knee",
+    "Priority",
+    "Tilt",
+    "Mix",
+    "PriorityFrequency",
+    "PriorityType",
+    "PriorityOnOff"
+  ],
+  "control_bounds": {
+    "Threshold": [
+      -48,
+      0
+    ],
+    "AutoGain": [
+      0,
+      1
+    ],
+    "Output": [
+      -30,
+      24
+    ],
+    "Speed": [
+      1,
+      400
+    ],
+    "Knee": [
+      0,
+      1
+    ],
+    "Priority": [
+      -18,
+      18
+    ],
+    "Tilt": [
+      -12,
+      12
+    ],
+    "Mix": [
+      0,
+      100
+    ],
+    "PriorityFrequency": [
+      20,
+      20000
+    ],
+    "PriorityType": [
+      0,
+      2
+    ],
+    "PriorityOnOff": [
+      0,
+      1
+    ]
+  },
+  "signal": {
+    "same_in_all8": true,
+    "seed": 420061337,
+    "generator": "Exact frozen generate() in run.py; absolute sample index to uint64 SplitMix-style counter uniforms using documented code constants. Uniform noise in(-1,+1); no Gaussian/unbounded samples.",
+    "left": "float32(.22*sin(2*pi*67.13*n/48000+.13)+.13*sin(2*pi*743.27*n/48000+.41)+.055*sin(2*pi*5831.19*n/48000+.73)+.025*noise(n,0))",
+    "right": "float32(.18*sin(2*pi*89.71*n/48000+.31)+.11*sin(2*pi*1291.63*n/48000+.61)+.07*sin(2*pi*9193.41*n/48000+.97)+.025*noise(n,1))",
+    "amplitudes_metadata_selected_no_fit": true,
+    "theoretical_peak_bounds": [
+      0.43,
+      0.385
+    ],
+    "gate_actual_peak_below": 0.75,
+    "no_normalization_rescale_or_audio_files": true,
+    "scratch_frames_per_channel": 128
+  },
+  "protocol": {
+    "click_seconds": [
+      5,
+      7,
+      9
+    ],
+    "future_windows_seconds": [
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "warm_window_seconds": [
+      4,
+      5
+    ],
+    "events": "Exactly one non-Output event at4.95 or4.4seconds. None at any click. Atclick onlyOutput maymutate.",
+    "blocks": "Freshcore; originalraw128 calls shortened only at declared parameter-event and5/7/9s boundaries; no priming/addedreset/resampling/alignment/fitting.",
+    "recent": "For every ACTUALLY CHOSEN float32 Output, fresh original CAPI/review cores independently replay the entire original input/control history up to the selected click with that Output constant FROMFRAMEZERO. All original nonOutput controls/events retained. Original gain resetunity and20ms smoother retained. No button calls in replay.",
+    "meter": "Independent rawfloat binary64 P+=alpha*(.5*(L*L+R*R)-P), alpha=1-exp(-1/(48000*.300)); output-minus-input=10log10(Pout/Pin). Compare separate closedform per-block weighted sum to1e-12 power.",
+    "authority": "FIRST all8x2constantOutput endpoints(-30,+24) with full original controlhistory in BOTH E056/W031. Seal allpast5/7/9s EMA and future6..7/8..9/10..11s rectangular RMS endpoint pairs before ANY button output. Reachable means endpoint low<=0<=high. No rootscan or chosenOutput gainfit.",
+    "future": "Exact fullsample rawfloat pooledstereo rectangular RMS; every clipping sample retained; both absY>=.989999 andlegacy.99 counts. Report independently ofpast; no future guarantee.",
+    "FP": "Existing sealed ARM64 wrappers setFPCR.FZ only around process/click andrestore; compare CAPI/review outputs bitexact."
+  },
+  "gates": [
+    "Exact8cases,2unchangedmodels;32endpointstreams,16buttonstreams,48chosenOutputpast+CAPIparitystreams",
+    "Allreachable24candidatepastchecks<=.1dB;first/third16primaryalsoexplicitlycounted",
+    "NoE056reachablepastpasslost",
+    "AllonlyOutputmutations,finitelegalcontrols/audio,zeroAPIlatency,FPscope restored",
+    "Inputrawpeak<.75withnofit,rescaleorreplacement",
+    "RawclosedformEMAagreement<=1e-12;rawcoreinput<=1e-12/output<=1e-7;everyfreshCAPI/reviewchanneluint32exact",
+    "Allendpoint/nonbuttonandpairedpreclickhashesexact",
+    "Allfailuresremainreported; scientificfailuredoesnotabortfixedpanel"
+  ],
+  "diagnostics": [
+    "Allfuture\u00b1.1flags/brackets/clipping/passlosses,all3clicks",
+    "Atactualclick compare65bankendpointpoweragainstindependentconstantendpointreplays",
+    "Reconstructanalyticcurrentmakeup/selectionandbankprediction; characterizehistoryvaliditywithoutautomaticbug/repairconclusion",
+    "KeeporiginaltwoThresholdstepfuturemissesexactwithoutnewrender"
+  ],
+  "prohibitions": [
+    "No model/source/Git/device/UI/Waves/reference changes",
+    "No case-specificfit/search/sweep/rescale/alignment",
+    "No audio files,densevectors orcorpus materialization",
+    "No new worker/subagents"
+  ],
+  "limits": "This is prospectivefunctionalcontrolhistorydiagnosis,not freshsonicacceptance,audibleidentity,IDXbuttonreverseengineeringorCPU/hardwarevalidation. A failedpasttest limitrequires usersemanticproofbefore labelingimplementationbug/repair.",
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "e427a717172ab251330c11706cac14fb6c4fba79268b60156ccafa307ffbeb34"
+  }
+}

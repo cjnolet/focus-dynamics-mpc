@@ -1,0 +1,66 @@
+{
+  "worker": "W029",
+  "created_utc": "2026-12-18T04:28:39.141260+00:00",
+  "hypothesis": "Exact W024 wrapper notification behavior preserves later host Output/state and newer pending click; a deterministic public regression reproduces real process publications without private flag injection.",
+  "fixtures": {
+    "rates": [
+      44100,
+      96000
+    ],
+    "hosts": [
+      "passive",
+      "mirror-through-real-SDK-setter"
+    ],
+    "cases": [
+      "later-host-Output",
+      "later-state-Output",
+      "pending-new-click",
+      "coalescing",
+      "mix-zero",
+      "bypass",
+      "silence",
+      "unchanged-Output"
+    ],
+    "total": 32,
+    "warm_frames": "rate/2",
+    "raw_block": 128,
+    "signal": "L=.08*sin(2*pi*997*n/rate),R=.06*sin(2*pi*613*n/rate+.2); silence zeros",
+    "initial": {
+      "output": -6,
+      "threshold": 0,
+      "auto_gain": 0,
+      "mix": 100,
+      "priority_on": 0
+    },
+    "newer_host_B_db": 9,
+    "coalescing_second_output_db": -9
+  },
+  "equations": {
+    "ownership": "real process consumes QuickMatch1, requires actual normalized Output change A; later host-write/state-restore B; drain emits and retains exactly current B and reset0",
+    "new_click": "real pending reset from consumed click -> hostQuickMatch1 -> drain must leave1 and emit no reset; next real process consumes1; next drain emits explicit reset0",
+    "coalescing": "two actual changed clicks plus one actual unchanged bypass click before drain -> exactly one latest Output and one reset0; empty subsequent drain produces no callbacks",
+    "guards": "mix0/bypass/silence/neutral unity each require no normalized Output change and exactly one reset0, with no Output callback",
+    "tolerance": "exact normalized callback/getter equality in these serialized tests; finite scratch audio; no per-case tuning/audio fitting"
+  },
+  "deterministic_control": "construct wrapper with no host/effect, friend stops and joins existing worker BEFORE real SDK createEffect assigns owned host/effect; helper only drains publishMatchNotifications after real processing; no sleeps or timing predicates, no direct pending-mask reads/writes",
+  "gates": [
+    "all32 public cases pass normal and ASan+UBSan with empty sanitizer stderr",
+    "all8 E056 headers byte-identical, exact W024 wrapper apart from one friend declaration",
+    "387 ordered IDs,15 persistent controls,4 programs,FreqHeads,FQsg,505,statev2/8944,latency0",
+    "independently verify all W024 final/source/SDK pins and independently reduce native75/225 audio hashes and clicked values against baseline",
+    "independently reduce larger W024 normal/ASan/TSan/ARM/lifecycle evidence; audit memory ordering/latest readpoint/new-trigger guard",
+    "appropriate existing CTest/UI suite once; retain failures and setup corrections"
+  ],
+  "controls": "No DSP/model changes, no W008, no reference loads, production/Git/SDK/device edits, no corpus/materialized audio.",
+  "limits": [
+    "no new sonic/vendor-button identity acceptance",
+    "no arbitrary concurrent mirror transaction guarantee",
+    "new public regression deterministic serialized boundaries, not independent runtime stress or hardware coverage"
+  ],
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "73d9d2ccda76801505fbf46be14ae66bf0dd192b074d965fc7450fcd1a838556"
+  }
+}

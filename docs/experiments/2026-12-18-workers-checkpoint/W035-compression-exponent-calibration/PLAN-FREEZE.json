@@ -1,0 +1,5839 @@
+{
+  "complete": true,
+  "worker": "W035",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T04:49:12.192613+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "A single global compression exponent after unchanged shaped BANDGAIN may reduce fast/deep error without altering detector law, timing, or gain floors.",
+  "model": {
+    "parameter": "constexpr double compressionExponent",
+    "bounds": [
+      0.5,
+      1.25
+    ],
+    "baseline_coordinate": 1.0,
+    "equation": "calibrated = (eta == 1) ? shaped : pow(shaped,eta); bandGain=float(clamp(max(minimumGain,calibrated),1e-20,1)).",
+    "scope": "One eta across all bands, rates, Knees, signals and controls. All envelope/Threshold/AutoGain makeup/curve/audio shelf/routing/state calculations stay original; no FIFO, allocation or latency.",
+    "numeric_identity": "Search coordinate and actual constant are binary64 with round-trip .17g literal and recorded bits; eta1 explicitly returns original shaped. Its library is rebuilt and verifies original scalar scores.",
+    "static_domain": "For finite nonoverflowing upstream processing, original shaped is in[0,1]; eta in[.5,1.25] is finite positive. pow(shaped,eta) is finite in[0,1], preserves exact zero and unity; eta1 returns shaped directly. Existing minimumGain and clamp retain [1e-20,1] bandGain. Arbitrarily huge finite input may still overflow unchanged upstream calculations."
+  },
+  "training_cases": [
+    {
+      "name": "fast-r048000-t42-s001-control",
+      "rate": 48000,
+      "frames": 100800,
+      "bounds": [
+        0,
+        100800
+      ],
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -12.0,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "input": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.npy",
+      "input_f32": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.f32",
+      "windows": {
+        "full": [
+          0,
+          100800
+        ],
+        "prefix": [
+          0,
+          14400
+        ],
+        "tone": [
+          14400,
+          91200
+        ],
+        "attack1ms": [
+          14400,
+          14448
+        ],
+        "attack20ms": [
+          14400,
+          15360
+        ],
+        "attack100ms": [
+          14400,
+          19200
+        ],
+        "late500ms": [
+          67200,
+          91200
+        ],
+        "tail": [
+          91200,
+          100800
+        ]
+      },
+      "expected_normalized_readbacks": [
+        {
+          "bypass": 0.0,
+          "threshold": 0.875,
+          "auto_gain": 0.0,
+          "output": 0.30000001192092896,
+          "speed": 0.0,
+          "knee": 0.0,
+          "priority": 0.5,
+          "tilt": 0.5,
+          "mix": 1.0,
+          "priority_freq": 0.5,
+          "priority_type": 0.0,
+          "priority_on_off": 0.0
+        }
+      ],
+      "actual_exposed_core_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "kind": "control",
+      "side_event": null,
+      "matched_control": "fast-r048000-t42-s001-control",
+      "side_amplitude": 0.0078125,
+      "tone_on": 14400,
+      "tone_off": 91200,
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "reference_raw": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/fast-r048000-t42-s001-control-reference.f32",
+      "reference_raw_sha256": "8fcd7d3ceffa01d70eb2387fc214b97e6a316e5743aecd74f2e034888d0d5826",
+      "reference_format": "raw_float32",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5899991523153517,
+            "absolute_rms": 0.001783847882188782,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.00302347533074977,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3575370566034515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5899991523153517,
+            "absolute_rms": 0.001783847882188782,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.00302347533074977,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3575370566034515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "prefix",
+            "bounds": [
+              0,
+              14400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "tone",
+            "bounds": [
+              14400,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5915165237103207,
+            "absolute_rms": 0.002043477671452229,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.0034546417378746312,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.353937520306342,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack1ms",
+            "bounds": [
+              14400,
+              14448
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009891702386645064,
+            "absolute_rms": 0.0004392336573967402,
+            "peak_error": 0.0016042543575167656,
+            "reference_rms": 0.04440425320415586,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4350710510381074,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack20ms",
+            "bounds": [
+              14400,
+              15360
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.7675892907200363,
+            "absolute_rms": 0.01824507274995679,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.023769316443748214,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.0415192634175499,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack100ms",
+            "bounds": [
+              14400,
+              19200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.7550093265991691,
+            "absolute_rms": 0.008171702500086479,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.010823313318386058,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.0604637982526088,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "late500ms",
+            "bounds": [
+              67200,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.022113866544973014,
+            "absolute_rms": 4.905381379190178e-05,
+            "peak_error": 8.80375737324357e-05,
+            "reference_rms": 0.002218237760101386,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.48599154364690367,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "tail",
+            "bounds": [
+              91200,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10664469454518398,
+            "absolute_rms": 7.60351990734162e-05,
+            "peak_error": 0.0013664057478308678,
+            "reference_rms": 0.0007129768564455031,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.09879297119874826,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.06279722601175308
+      },
+      "input_sha256": "aeda6f60deee2dff81892a038a2314235a778b3c8fe881ccddafb424bd55e44d"
+    },
+    {
+      "name": "fast-r048000-t42-s025-control",
+      "rate": 48000,
+      "frames": 100800,
+      "bounds": [
+        0,
+        100800
+      ],
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -12.0,
+          "speed": 25.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "input": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.npy",
+      "input_f32": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.f32",
+      "windows": {
+        "full": [
+          0,
+          100800
+        ],
+        "prefix": [
+          0,
+          14400
+        ],
+        "tone": [
+          14400,
+          91200
+        ],
+        "attack1ms": [
+          14400,
+          14448
+        ],
+        "attack20ms": [
+          14400,
+          15360
+        ],
+        "attack100ms": [
+          14400,
+          19200
+        ],
+        "late500ms": [
+          67200,
+          91200
+        ],
+        "tail": [
+          91200,
+          100800
+        ]
+      },
+      "expected_normalized_readbacks": [
+        {
+          "bypass": 0.0,
+          "threshold": 0.875,
+          "auto_gain": 0.0,
+          "output": 0.30000001192092896,
+          "speed": 0.5372435450553894,
+          "knee": 0.0,
+          "priority": 0.5,
+          "tilt": 0.5,
+          "mix": 1.0,
+          "priority_freq": 0.5,
+          "priority_type": 0.0,
+          "priority_on_off": 0.0
+        }
+      ],
+      "actual_exposed_core_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 24.999996185302734,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "kind": "control",
+      "side_event": null,
+      "matched_control": "fast-r048000-t42-s025-control",
+      "side_amplitude": 0.0078125,
+      "tone_on": 14400,
+      "tone_off": 91200,
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 24.999996185302734,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "reference_raw": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/fast-r048000-t42-s025-control-reference.f32",
+      "reference_raw_sha256": "9b8ff062c9f7681f4392b8b0f6371c26ff99e4cadb45b59c1e25f3db47dff1d8",
+      "reference_format": "raw_float32",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33209460805911734,
+            "absolute_rms": 0.0012958753653492295,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.003902127086383003,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7520507164274866,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33209460805911734,
+            "absolute_rms": 0.0012958753653492295,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.003902127086383003,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7520507164274866,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "prefix",
+            "bounds": [
+              0,
+              14400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "tone",
+            "bounds": [
+              14400,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33263864444793223,
+            "absolute_rms": 0.001484611484336148,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.004463135925773449,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7491849073326764,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack1ms",
+            "bounds": [
+              14400,
+              14448
+            ],
+            "quantity": "stereo",
+            "relative_rms": 4.126689207897648e-06,
+            "absolute_rms": 1.8324255248234456e-07,
+            "peak_error": 2.644956111907959e-07,
+            "reference_rms": 0.04440425320415586,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4350710510381074,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "attack20ms",
+            "bounds": [
+              14400,
+              15360
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.42141772800300853,
+            "absolute_rms": 0.013256460255468266,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.03145681677485962,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3783686507918016,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack100ms",
+            "bounds": [
+              14400,
+              19200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.4102134085985905,
+            "absolute_rms": 0.005937548601025274,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.01447429186020438,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4181851778248273,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "late500ms",
+            "bounds": [
+              67200,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009732265201739332,
+            "absolute_rms": 2.6228453494511786e-05,
+            "peak_error": 3.8500758819282055e-05,
+            "reference_rms": 0.0026949998742147193,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5904448894323945,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "tail",
+            "bounds": [
+              91200,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003397139665327543,
+            "absolute_rms": 2.4558231302945723e-06,
+            "peak_error": 4.499591886997223e-05,
+            "reference_rms": 0.0007229090859465114,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1001692212890027,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.06279722601175308
+      },
+      "input_sha256": "aeda6f60deee2dff81892a038a2314235a778b3c8fe881ccddafb424bd55e44d"
+    },
+    {
+      "name": "live-active-bus-hard-fast-r48000",
+      "rate": 48000,
+      "frames": 96000,
+      "input": "/tmp/focus-idx-live-20261216/probes/active-bus-hard-fast-r48000-input.npy",
+      "reference": "/tmp/focus-idx-live-20261216/probes/live-active-bus-hard-fast-r48000-output.npy",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -30.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "bounds": [
+        0,
+        96000
+      ],
+      "windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            96000
+          ],
+          "status": "pending",
+          "quantity": "stereo"
+        }
+      ],
+      "group": "canonical224",
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -30.0,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "controls_mode": "original_canonical_physical_requests",
+      "baseline_output": "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/outputs/live-active-bus-hard-fast-r48000.npy",
+      "baseline": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.31977174851134765,
+            "absolute_rms": 0.021564519394971986,
+            "peak_error": 0.2414553016424179,
+            "reference_rms": 0.06743722513124606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 29.549511535950202,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 0,
+            "label": "segment",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.31977174851134765,
+            "absolute_rms": 0.021564519394971986,
+            "peak_error": 0.2414553016424179,
+            "reference_rms": 0.06743722513124606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 29.549511535950202,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.545059084892273
+      },
+      "baseline_latencies": [
+        {
+          "frame": 0,
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "input_sha256": "61e1d916af0fdf750f384401bc615a426240c0292a56321355a48d4f834567ef",
+      "reference_sha256": "a489565980384338ff7c040cd1594d5890ebee4264bf30d7abe6b26af4b904fc",
+      "baseline_output_sha256": "6672976095c7e92912c8ed8cfc21a20b4a5fcb14c30964de49b9f2474c054941",
+      "reference_format": "npy",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.31977174851134765,
+            "absolute_rms": 0.021564519394971986,
+            "peak_error": 0.2414553016424179,
+            "reference_rms": 0.06743722513124606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 29.549511535950202,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "frame": 0,
+            "label": "segment",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.31977174851134765,
+            "absolute_rms": 0.021564519394971986,
+            "peak_error": 0.2414553016424179,
+            "reference_rms": 0.06743722513124606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 29.549511535950202,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.545059084892273
+      }
+    },
+    {
+      "name": "auto-active-hard-manual-r048000",
+      "rate": 48000,
+      "frames": 144000,
+      "input": "PRIVATE-RESEARCH/autogain-active-cancellation8-preparation/input-stage/shared-nyquist-r048000-input.npy",
+      "reference": "PRIVATE-RESEARCH/autogain-active-cancellation8-preparation/capture/auto-active-hard-manual-r048000-reference.npy",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -44.9,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 23.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "bounds": [
+        0,
+        144000
+      ],
+      "windows": [
+        {
+          "kind": "prefix",
+          "label": "prefix-all",
+          "bounds": [
+            0,
+            96000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-all",
+          "bounds": [
+            0,
+            96000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-all",
+          "bounds": [
+            0,
+            96000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first5ms",
+          "bounds": [
+            0,
+            240
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first5ms",
+          "bounds": [
+            0,
+            240
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first5ms",
+          "bounds": [
+            0,
+            240
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first20ms",
+          "bounds": [
+            0,
+            960
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first20ms",
+          "bounds": [
+            0,
+            960
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-first20ms",
+          "bounds": [
+            0,
+            960
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-last100ms",
+          "bounds": [
+            91200,
+            96000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-last100ms",
+          "bounds": [
+            91200,
+            96000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "prefix",
+          "label": "prefix-last100ms",
+          "bounds": [
+            91200,
+            96000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "active",
+          "label": "active-all",
+          "bounds": [
+            96000,
+            144000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "active",
+          "label": "active-all",
+          "bounds": [
+            96000,
+            144000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "active",
+          "label": "active-all",
+          "bounds": [
+            96000,
+            144000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "active",
+          "label": "active-nonzero-MID",
+          "bounds": [
+            96000,
+            132000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "active",
+          "label": "active-nonzero-MID",
+          "bounds": [
+            96000,
+            132000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "active",
+          "label": "active-nonzero-MID",
+          "bounds": [
+            96000,
+            132000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "release",
+          "label": "release-SIDE-only",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "release",
+          "label": "release-SIDE-only",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "release",
+          "label": "release-SIDE-only",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "segment",
+          "label": "step0-MID0125",
+          "bounds": [
+            96000,
+            108000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "label": "step0-MID0125",
+          "bounds": [
+            96000,
+            108000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "segment",
+          "label": "step0-MID0125",
+          "bounds": [
+            96000,
+            108000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first3samples",
+          "bounds": [
+            96000,
+            96003
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first3samples",
+          "bounds": [
+            96000,
+            96003
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first3samples",
+          "bounds": [
+            96000,
+            96003
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first512samples",
+          "bounds": [
+            96000,
+            96512
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first512samples",
+          "bounds": [
+            96000,
+            96512
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first512samples",
+          "bounds": [
+            96000,
+            96512
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first5ms",
+          "bounds": [
+            96000,
+            96240
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first5ms",
+          "bounds": [
+            96000,
+            96240
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first5ms",
+          "bounds": [
+            96000,
+            96240
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first20ms",
+          "bounds": [
+            96000,
+            96960
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first20ms",
+          "bounds": [
+            96000,
+            96960
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first20ms",
+          "bounds": [
+            96000,
+            96960
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first50ms",
+          "bounds": [
+            96000,
+            98400
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first50ms",
+          "bounds": [
+            96000,
+            98400
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first50ms",
+          "bounds": [
+            96000,
+            98400
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step0-first100ms",
+          "bounds": [
+            96000,
+            100800
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first100ms",
+          "bounds": [
+            96000,
+            100800
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step0-first100ms",
+          "bounds": [
+            96000,
+            100800
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "segment",
+          "label": "step1-MID0250",
+          "bounds": [
+            108000,
+            120000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "label": "step1-MID0250",
+          "bounds": [
+            108000,
+            120000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "segment",
+          "label": "step1-MID0250",
+          "bounds": [
+            108000,
+            120000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first3samples",
+          "bounds": [
+            108000,
+            108003
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first3samples",
+          "bounds": [
+            108000,
+            108003
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first3samples",
+          "bounds": [
+            108000,
+            108003
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first512samples",
+          "bounds": [
+            108000,
+            108512
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first512samples",
+          "bounds": [
+            108000,
+            108512
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first512samples",
+          "bounds": [
+            108000,
+            108512
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first5ms",
+          "bounds": [
+            108000,
+            108240
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first5ms",
+          "bounds": [
+            108000,
+            108240
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first5ms",
+          "bounds": [
+            108000,
+            108240
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first20ms",
+          "bounds": [
+            108000,
+            108960
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first20ms",
+          "bounds": [
+            108000,
+            108960
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first20ms",
+          "bounds": [
+            108000,
+            108960
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first50ms",
+          "bounds": [
+            108000,
+            110400
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first50ms",
+          "bounds": [
+            108000,
+            110400
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first50ms",
+          "bounds": [
+            108000,
+            110400
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step1-first100ms",
+          "bounds": [
+            108000,
+            112800
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first100ms",
+          "bounds": [
+            108000,
+            112800
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step1-first100ms",
+          "bounds": [
+            108000,
+            112800
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "segment",
+          "label": "step2-MID00625",
+          "bounds": [
+            120000,
+            132000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "label": "step2-MID00625",
+          "bounds": [
+            120000,
+            132000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "segment",
+          "label": "step2-MID00625",
+          "bounds": [
+            120000,
+            132000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first3samples",
+          "bounds": [
+            120000,
+            120003
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first3samples",
+          "bounds": [
+            120000,
+            120003
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first3samples",
+          "bounds": [
+            120000,
+            120003
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first512samples",
+          "bounds": [
+            120000,
+            120512
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first512samples",
+          "bounds": [
+            120000,
+            120512
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first512samples",
+          "bounds": [
+            120000,
+            120512
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first5ms",
+          "bounds": [
+            120000,
+            120240
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first5ms",
+          "bounds": [
+            120000,
+            120240
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first5ms",
+          "bounds": [
+            120000,
+            120240
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first20ms",
+          "bounds": [
+            120000,
+            120960
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first20ms",
+          "bounds": [
+            120000,
+            120960
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first20ms",
+          "bounds": [
+            120000,
+            120960
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first50ms",
+          "bounds": [
+            120000,
+            122400
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first50ms",
+          "bounds": [
+            120000,
+            122400
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first50ms",
+          "bounds": [
+            120000,
+            122400
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step2-first100ms",
+          "bounds": [
+            120000,
+            124800
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first100ms",
+          "bounds": [
+            120000,
+            124800
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step2-first100ms",
+          "bounds": [
+            120000,
+            124800
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "segment",
+          "label": "step3-MID0",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "segment",
+          "label": "step3-MID0",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "segment",
+          "label": "step3-MID0",
+          "bounds": [
+            132000,
+            144000
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first3samples",
+          "bounds": [
+            132000,
+            132003
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first3samples",
+          "bounds": [
+            132000,
+            132003
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first3samples",
+          "bounds": [
+            132000,
+            132003
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first512samples",
+          "bounds": [
+            132000,
+            132512
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first512samples",
+          "bounds": [
+            132000,
+            132512
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first512samples",
+          "bounds": [
+            132000,
+            132512
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first5ms",
+          "bounds": [
+            132000,
+            132240
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first5ms",
+          "bounds": [
+            132000,
+            132240
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first5ms",
+          "bounds": [
+            132000,
+            132240
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first20ms",
+          "bounds": [
+            132000,
+            132960
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first20ms",
+          "bounds": [
+            132000,
+            132960
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first20ms",
+          "bounds": [
+            132000,
+            132960
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first50ms",
+          "bounds": [
+            132000,
+            134400
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first50ms",
+          "bounds": [
+            132000,
+            134400
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first50ms",
+          "bounds": [
+            132000,
+            134400
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        },
+        {
+          "kind": "event",
+          "label": "step3-first100ms",
+          "bounds": [
+            132000,
+            136800
+          ],
+          "quantity": "stereo"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first100ms",
+          "bounds": [
+            132000,
+            136800
+          ],
+          "quantity": "mid"
+        },
+        {
+          "kind": "event",
+          "label": "step3-first100ms",
+          "bounds": [
+            132000,
+            136800
+          ],
+          "quantity": "normalized_side",
+          "original_side_amplitude": 0.015625
+        }
+      ],
+      "group": "canonical224",
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -44.9,
+          "auto_gain": "Manual ",
+          "output": 0.0,
+          "speed": 23.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "controls_mode": "original_canonical_physical_requests",
+      "baseline_output": "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/outputs/auto-active-hard-manual-r048000.npy",
+      "baseline": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.027326293064493763,
+            "absolute_rms": 0.00038357218848041925,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.014036744302461197,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.532907466340673,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 5.9168431372630545e-09,
+            "absolute_rms": 9.24506740182428e-11,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.015624999999747766,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 6.846531968704054,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 5.9168431372630545e-09,
+            "absolute_rms": 5.916843137167539e-09,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.999999999983857,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 309.83866769159164,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 1.1833686350747118e-07,
+            "absolute_rms": 1.849013480364856e-09,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.01562499989910683,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.34232659623027023,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 1.1833686350747119e-07,
+            "absolute_rms": 1.1833686274335078e-07,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.9999999935428371,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 15.49193328479573,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 5.9168431467190445e-08,
+            "absolute_rms": 9.24506740182428e-10,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.015624999974776708,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6846531957762283,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 5.9168431467190445e-08,
+            "absolute_rms": 5.916843137167539e-08,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.9999999983857093,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 30.983866719642364,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.015625,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.5309310892394863,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 1.0,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 69.2820323027551,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0655226555535262,
+            "absolute_rms": 0.0006643665188184589,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.01013949317539073,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.1416070565817678,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.08343312681975348,
+            "absolute_rms": 0.0006589890870546587,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.00789841052557357,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7304550453171512,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.013267948163640473,
+            "absolute_rms": 0.005398905287963831,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.4069133539999054,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 89.15024917433327,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.08336148793328567,
+            "absolute_rms": 0.0007668559912023431,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.009199163909071014,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.4683947004214617,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.08343891476652114,
+            "absolute_rms": 0.0007609350108217886,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.009119665721336788,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7303349107272,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.07881362604655766,
+            "absolute_rms": 0.0060870764876871045,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.07723380832765288,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 14.654084801055697,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0029040784698300625,
+            "absolute_rms": 3.643009166947968e-05,
+            "peak_error": 0.00012085586786270142,
+            "reference_rms": 0.01254445843937938,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.943379144916297,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 4.419790309015412e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00018613628122894104,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0029041844589081088,
+            "absolute_rms": 0.002331354270109051,
+            "peak_error": 0.007734775543212891,
+            "reference_rms": 0.8027569540075199,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 87.93761838081116,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09488389672186195,
+            "absolute_rms": 0.0013280435672943442,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.013996511665064791,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.168330263351752,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.09488389677022142,
+            "absolute_rms": 0.0013177882516628057,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.013888428874860264,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.521401156613412,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.09488389362684885,
+            "absolute_rms": 0.010542305740443254,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.11110743180400186,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 12.17120934110372,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 1.0446983617047261e-06,
+            "absolute_rms": 1.3160349229466688e-07,
+            "peak_error": 2.2351741790771484e-07,
+            "reference_rms": 0.12597271817284933,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3085688810349105,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "mid",
+            "relative_rms": 1.0528284403845927e-06,
+            "absolute_rms": 1.3160349229466688e-07,
+            "peak_error": 2.2351741790771484e-07,
+            "reference_rms": 0.12499994039541029,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.21650624770793192,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 1.0,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7320508075688772,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10601895721790922,
+            "absolute_rms": 0.006425946561456633,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.06061129754604993,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.9395615214735973,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10601895727904127,
+            "absolute_rms": 0.0063763246124469005,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.06014324962340886,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3608863888418457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10601895330545727,
+            "absolute_rms": 0.051010595563581035,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.4811460024191287,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.887091233643677,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10928320074106951,
+            "absolute_rms": 0.009334184614542766,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.08541280408375619,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.8713007798577048,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10928320081491677,
+            "absolute_rms": 0.00926210489480589,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.0847532358655224,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3129914841774295,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10928319601484444,
+            "absolute_rms": 0.07409683674876212,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.6780258946553613,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.503931993190395,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10421043126892796,
+            "absolute_rms": 0.004695039201115979,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.045053447567065974,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.9741431620686622,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.1042104313283214,
+            "absolute_rms": 0.004658783531426786,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.04470553928280942,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3851504730043387,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10421042746774642,
+            "absolute_rms": 0.03727026728630016,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.35764431825054616,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.081203907600566,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10205075198261056,
+            "absolute_rms": 0.002969591333095859,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.029099161695563758,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.016049060575142,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10205075203974377,
+            "absolute_rms": 0.002946659783884751,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.02887445437675138,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4145535964862674,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10205074832608302,
+            "absolute_rms": 0.02357327766107514,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.23099563744257307,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.31642889086489,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09997017150816444,
+            "absolute_rms": 0.002099821222459997,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.021004477543469124,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.0580100918098894,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.09997017156342948,
+            "absolute_rms": 0.0020836061449305433,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.02084227837509038,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.443995403646026,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.09997016797119822,
+            "absolute_rms": 0.016668848728031854,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.16673822867672103,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.551963345284745,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003525793918716556,
+            "absolute_rms": 2.1481882571923625e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.006092778837097604,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9438892387281589,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0035257760214374404,
+            "absolute_rms": 2.144009419071192e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.006080957514133554,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6661355203442978,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.003530389674267048,
+            "absolute_rms": 8.571317951336618e-05,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.024278673863717688,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.659595468293857,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0007770222683228198,
+            "absolute_rms": 2.0164180669662433e-05,
+            "peak_error": 2.7261674404144287e-05,
+            "reference_rms": 0.02595058274608556,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.0635656862557827,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.000777301954995417,
+            "absolute_rms": 2.0164006771912565e-05,
+            "peak_error": 2.7224887162446976e-05,
+            "reference_rms": 0.025941021558387112,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.04493116733936606,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00011889042016323039,
+            "absolute_rms": 5.359586774226929e-06,
+            "peak_error": 8.940696716308594e-06,
+            "reference_rms": 0.04508005579312861,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.07808094704173846,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009659777092996733,
+            "absolute_rms": 9.468600584586875e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.009802090144969846,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3136668846390351,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.00965917084624608,
+            "absolute_rms": 9.450185658904253e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.0097836406554264,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2213785168686209,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00981905183238118,
+            "absolute_rms": 0.0003777561942330505,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.03847175885020686,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.870516530148955,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.010833572160401,
+            "absolute_rms": 0.00011650490923355271,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.010754062234375734,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2356096988232799,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.010832357089357897,
+            "absolute_rms": 0.00011627844929546655,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.010734362644830346,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1662960310223157,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.011159398258917685,
+            "absolute_rms": 0.0004646774859147327,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.04164001276174548,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6450843038484182,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.008336524799091211,
+            "absolute_rms": 7.398148435243144e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.008874379448915736,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3888558246425131,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.008336189141201461,
+            "absolute_rms": 7.383757779210793e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.008857473905812317,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2744387914134229,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.008423913301560169,
+            "absolute_rms": 0.00029517902344354237,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.03504060558041036,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.085693454831616,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.006392337809906381,
+            "absolute_rms": 4.7979161963098365e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.007505730045859555,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5200122314930009,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0063921995381642695,
+            "absolute_rms": 4.788582906303251e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.007491291343008437,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3669968260979916,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.006428073049062196,
+            "absolute_rms": 0.00019143765784515596,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.029781500052038952,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.458989578043322,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.005069172380108048,
+            "absolute_rms": 3.3965353359338586e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.006700374501491041,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6564999445683296,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.00506910760982271,
+            "absolute_rms": 3.389928107155963e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.006687425811571055,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4633184510995438,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.005085854142327436,
+            "absolute_rms": 0.00013552249962096703,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.0266469497213988,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.8461548313678426,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0014385366687740553,
+            "absolute_rms": 6.5685476372825835e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.004566131527867425,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.7073820545609256,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0014399296540271356,
+            "absolute_rms": 6.381083265845864e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.004431524309537981,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.48544916569329155,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0014157585778431167,
+            "absolute_rms": 9.971673246982575e-05,
+            "peak_error": 0.00015508383512496948,
+            "reference_rms": 0.07043342984489802,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.715595665701648,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0011288344011015465,
+            "absolute_rms": 3.125139332646081e-05,
+            "peak_error": 4.279613494873047e-05,
+            "reference_rms": 0.027684657108221423,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.06781328361905778,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0011289256871054231,
+            "absolute_rms": 3.1251391475015114e-05,
+            "peak_error": 4.279427230358124e-05,
+            "reference_rms": 0.02768241686053224,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.047947352478743176,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 3.054438377044045e-05,
+            "absolute_rms": 6.884702002604278e-07,
+            "peak_error": 1.0728836059570312e-06,
+            "reference_rms": 0.022539993127204606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.039040413298571684,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0034885346177631884,
+            "absolute_rms": 1.0216879868921593e-05,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002928702446264543,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.09371847828046538,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0034582225728618144,
+            "absolute_rms": 1.0041495945255508e-05,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.002903658088422509,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.06570228238626317,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00493196596726429,
+            "absolute_rms": 0.00012063606889964409,
+            "peak_error": 0.00012836232781410217,
+            "reference_rms": 0.024460036768372037,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5534674517436209,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003125879936704478,
+            "absolute_rms": 1.2212065478593463e-05,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.003906760888413481,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.08559284261451947,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003105163643441357,
+            "absolute_rms": 1.2078138893637424e-05,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0038896948053441715,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.0602588928117099,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004944625982253437,
+            "absolute_rms": 0.00011543272704608636,
+            "peak_error": 0.00012158975005149841,
+            "reference_rms": 0.02334508766899285,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3616605430310457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0038310081935904075,
+            "absolute_rms": 9.49899306703676e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002479502153748812,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.10864634087926935,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0037997420472703205,
+            "absolute_rms": 9.289943360745335e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0024448879016456112,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.07575208101133961,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004800342006538513,
+            "absolute_rms": 0.00012683988901222268,
+            "peak_error": 0.0001384355127811432,
+            "reference_rms": 0.026423094196091648,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.8186896302138623,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003908590585798961,
+            "absolute_rms": 9.565212213321272e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002447227972168396,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.16954892741997662,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003894764805199447,
+            "absolute_rms": 9.309311308177226e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0023902114180937056,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.11709596703407534,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004184712806139723,
+            "absolute_rms": 0.0001406545816814172,
+            "peak_error": 0.00015503913164138794,
+            "reference_rms": 0.03361152561653736,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.6466217447400457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0030147205137926003,
+            "absolute_rms": 9.377148293202667e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.00311045360599811,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3047609681318127,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003013422568015581,
+            "absolute_rms": 9.112325958588502e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.003023912429443711,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2095027986174218,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0030369898823756473,
+            "absolute_rms": 0.00014161835975380258,
+            "peak_error": 0.00015508383512496948,
+            "reference_rms": 0.046631159549014825,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.230701502189772,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0029040784698300625,
+            "absolute_rms": 3.643009166947968e-05,
+            "peak_error": 0.00012085586786270142,
+            "reference_rms": 0.01254445843937938,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.943379144916297,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 4.419790309015412e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00018613628122894104,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0029041844589081088,
+            "absolute_rms": 0.002331354270109051,
+            "peak_error": 0.007734775543212891,
+            "reference_rms": 0.8027569540075199,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 87.93761838081116,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0010193127388727287,
+            "absolute_rms": 1.158214571317906e-05,
+            "peak_error": 1.3527460396289825e-05,
+            "reference_rms": 0.011362700838986776,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.027832819155411918,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.001026898452646403,
+            "absolute_rms": 1.1580657521536544e-05,
+            "peak_error": 1.3398006558418274e-05,
+            "reference_rms": 0.011277315192843288,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.019532882886972986,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00013353471687533555,
+            "absolute_rms": 1.1882421765906541e-05,
+            "peak_error": 1.621246337890625e-05,
+            "reference_rms": 0.08898376425210572,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1541244007333783,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.006612149894431553,
+            "absolute_rms": 1.1879022388020785e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0017965446303667056,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.05748942817173458,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0023744915705282005,
+            "absolute_rms": 2.1397217818228702e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0009011283966558342,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843236,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007518155494526604,
+            "absolute_rms": 0.0007478223048764662,
+            "peak_error": 0.0008480027318000793,
+            "reference_rms": 0.0994688531543274,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.250723218632761,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.005689936054815341,
+            "absolute_rms": 1.1170347619892562e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0019631763015050415,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.043011037787754954,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491568678366,
+            "absolute_rms": 3.1252636954040242e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0013161822668182963,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843157,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0073624450137368775,
+            "absolute_rms": 0.0006863515665028566,
+            "peak_error": 0.0007489696145057678,
+            "reference_rms": 0.09322331986483559,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4442094612587009,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007144664927966867,
+            "absolute_rms": 1.3286586846803234e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0018596514995118398,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.08148584603047536,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491570819917,
+            "absolute_rms": 1.5626318491113561e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0006580911334091515,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984326,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007585957563750868,
+            "absolute_rms": 0.0008444400972563784,
+            "peak_error": 0.001040443778038025,
+            "reference_rms": 0.11131621685988526,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.4490068324891907,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007567891394738712,
+            "absolute_rms": 1.998873125204453e-05,
+            "peak_error": 3.139302134513855e-05,
+            "reference_rms": 0.002641255035179407,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.18299151666711422,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0023744915712729377,
+            "absolute_rms": 9.882951576910436e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00041621337790693016,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843285,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007654268354917571,
+            "absolute_rms": 0.0012777141986245468,
+            "peak_error": 0.002009153366088867,
+            "reference_rms": 0.16692832539685717,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 8.177784416791487,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007726609847234888,
+            "absolute_rms": 4.464786791155945e-05,
+            "peak_error": 9.415019303560257e-05,
+            "reference_rms": 0.005778455078528072,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.566170657759515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 6.988302078414067e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0002943073019385496,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0077357032537939815,
+            "absolute_rms": 0.002857113505115256,
+            "peak_error": 0.0060256123542785645,
+            "reference_rms": 0.3693411460314204,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 25.58870521008545,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.140625
+      },
+      "baseline_latencies": [
+        {
+          "frame": 0,
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "input_sha256": "e45cce52c0f947898314589a1050037b5e48ff8105712de3cc303aac3df316a5",
+      "reference_sha256": "ab0eccd7526372c10fe9f249ed0663443f7f31619873e6ef2c08ce381c2bd9e5",
+      "baseline_output_sha256": "ff39dd3236535582247207a5309652e525b9257acf82b6d8e7534dd51d40c2d6",
+      "reference_format": "npy",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.027326293064493763,
+            "absolute_rms": 0.00038357218848041925,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.014036744302461197,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.532907466340673,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 5.9168431372630545e-09,
+            "absolute_rms": 9.24506740182428e-11,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.015624999999747766,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 6.846531968704054,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-all",
+            "bounds": [
+              0,
+              96000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 5.9168431372630545e-09,
+            "absolute_rms": 5.916843137167539e-09,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.999999999983857,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 309.83866769159164,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 1.1833686350747118e-07,
+            "absolute_rms": 1.849013480364856e-09,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.01562499989910683,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.34232659623027023,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first5ms",
+            "bounds": [
+              0,
+              240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 1.1833686350747119e-07,
+            "absolute_rms": 1.1833686274335078e-07,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.9999999935428371,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 15.49193328479573,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 5.9168431467190445e-08,
+            "absolute_rms": 9.24506740182428e-10,
+            "peak_error": 2.7939677238464355e-08,
+            "reference_rms": 0.015624999974776708,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6846531957762283,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-first20ms",
+            "bounds": [
+              0,
+              960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 5.9168431467190445e-08,
+            "absolute_rms": 5.916843137167539e-08,
+            "peak_error": 1.7881393432617188e-06,
+            "reference_rms": 0.9999999983857093,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 30.983866719642364,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.015625,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.5309310892394863,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "prefix",
+            "label": "prefix-last100ms",
+            "bounds": [
+              91200,
+              96000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 1.0,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 69.2820323027551,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0655226555535262,
+            "absolute_rms": 0.0006643665188184589,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.01013949317539073,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.1416070565817678,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.08343312681975348,
+            "absolute_rms": 0.0006589890870546587,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.00789841052557357,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7304550453171512,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-all",
+            "bounds": [
+              96000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.013267948163640473,
+            "absolute_rms": 0.005398905287963831,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.4069133539999054,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 89.15024917433327,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.08336148793328567,
+            "absolute_rms": 0.0007668559912023431,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.009199163909071014,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.4683947004214617,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.08343891476652114,
+            "absolute_rms": 0.0007609350108217886,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.009119665721336788,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7303349107272,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "active",
+            "label": "active-nonzero-MID",
+            "bounds": [
+              96000,
+              132000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.07881362604655766,
+            "absolute_rms": 0.0060870764876871045,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.07723380832765288,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 14.654084801055697,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0029040784698300625,
+            "absolute_rms": 3.643009166947968e-05,
+            "peak_error": 0.00012085586786270142,
+            "reference_rms": 0.01254445843937938,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.943379144916297,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 4.419790309015412e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00018613628122894104,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "release",
+            "label": "release-SIDE-only",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0029041844589081088,
+            "absolute_rms": 0.002331354270109051,
+            "peak_error": 0.007734775543212891,
+            "reference_rms": 0.8027569540075199,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 87.93761838081116,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09488389672186195,
+            "absolute_rms": 0.0013280435672943442,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.013996511665064791,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.168330263351752,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.09488389677022142,
+            "absolute_rms": 0.0013177882516628057,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.013888428874860264,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.521401156613412,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step0-MID0125",
+            "bounds": [
+              96000,
+              108000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.09488389362684885,
+            "absolute_rms": 0.010542305740443254,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.11110743180400186,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 12.17120934110372,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 1.0446983617047261e-06,
+            "absolute_rms": 1.3160349229466688e-07,
+            "peak_error": 2.2351741790771484e-07,
+            "reference_rms": 0.12597271817284933,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3085688810349105,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "mid",
+            "relative_rms": 1.0528284403845927e-06,
+            "absolute_rms": 1.3160349229466688e-07,
+            "peak_error": 2.2351741790771484e-07,
+            "reference_rms": 0.12499994039541029,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.21650624770793192,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first3samples",
+            "bounds": [
+              96000,
+              96003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 1.0,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7320508075688772,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10601895721790922,
+            "absolute_rms": 0.006425946561456633,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.06061129754604993,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.9395615214735973,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10601895727904127,
+            "absolute_rms": 0.0063763246124469005,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.06014324962340886,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3608863888418457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first512samples",
+            "bounds": [
+              96000,
+              96512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10601895330545727,
+            "absolute_rms": 0.051010595563581035,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.4811460024191287,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.887091233643677,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10928320074106951,
+            "absolute_rms": 0.009334184614542766,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.08541280408375619,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.8713007798577048,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10928320081491677,
+            "absolute_rms": 0.00926210489480589,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.0847532358655224,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3129914841774295,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first5ms",
+            "bounds": [
+              96000,
+              96240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10928319601484444,
+            "absolute_rms": 0.07409683674876212,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.6780258946553613,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.503931993190395,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10421043126892796,
+            "absolute_rms": 0.004695039201115979,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.045053447567065974,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.9741431620686622,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.1042104313283214,
+            "absolute_rms": 0.004658783531426786,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.04470553928280942,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3851504730043387,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first20ms",
+            "bounds": [
+              96000,
+              96960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10421042746774642,
+            "absolute_rms": 0.03727026728630016,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.35764431825054616,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.081203907600566,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10205075198261056,
+            "absolute_rms": 0.002969591333095859,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.029099161695563758,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.016049060575142,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.10205075203974377,
+            "absolute_rms": 0.002946659783884751,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.02887445437675138,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4145535964862674,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first50ms",
+            "bounds": [
+              96000,
+              98400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.10205074832608302,
+            "absolute_rms": 0.02357327766107514,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.23099563744257307,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.31642889086489,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.09997017150816444,
+            "absolute_rms": 0.002099821222459997,
+            "peak_error": 0.03241351246833801,
+            "reference_rms": 0.021004477543469124,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.0580100918098894,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.09997017156342948,
+            "absolute_rms": 0.0020836061449305433,
+            "peak_error": 0.028812013566493988,
+            "reference_rms": 0.02084227837509038,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.443995403646026,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step0-first100ms",
+            "bounds": [
+              96000,
+              100800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.09997016797119822,
+            "absolute_rms": 0.016668848728031854,
+            "peak_error": 0.23049592971801758,
+            "reference_rms": 0.16673822867672103,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.551963345284745,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003525793918716556,
+            "absolute_rms": 2.1481882571923625e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.006092778837097604,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.9438892387281589,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0035257760214374404,
+            "absolute_rms": 2.144009419071192e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.006080957514133554,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6661355203442978,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step1-MID0250",
+            "bounds": [
+              108000,
+              120000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.003530389674267048,
+            "absolute_rms": 8.571317951336618e-05,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.024278673863717688,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.659595468293857,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0007770222683228198,
+            "absolute_rms": 2.0164180669662433e-05,
+            "peak_error": 2.7261674404144287e-05,
+            "reference_rms": 0.02595058274608556,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.0635656862557827,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.000777301954995417,
+            "absolute_rms": 2.0164006771912565e-05,
+            "peak_error": 2.7224887162446976e-05,
+            "reference_rms": 0.025941021558387112,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.04493116733936606,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first3samples",
+            "bounds": [
+              108000,
+              108003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00011889042016323039,
+            "absolute_rms": 5.359586774226929e-06,
+            "peak_error": 8.940696716308594e-06,
+            "reference_rms": 0.04508005579312861,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.07808094704173846,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009659777092996733,
+            "absolute_rms": 9.468600584586875e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.009802090144969846,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3136668846390351,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.00965917084624608,
+            "absolute_rms": 9.450185658904253e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.0097836406554264,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2213785168686209,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first512samples",
+            "bounds": [
+              108000,
+              108512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00981905183238118,
+            "absolute_rms": 0.0003777561942330505,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.03847175885020686,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.870516530148955,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.010833572160401,
+            "absolute_rms": 0.00011650490923355271,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.010754062234375734,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2356096988232799,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.010832357089357897,
+            "absolute_rms": 0.00011627844929546655,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.010734362644830346,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1662960310223157,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first5ms",
+            "bounds": [
+              108000,
+              108240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.011159398258917685,
+            "absolute_rms": 0.0004646774859147327,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.04164001276174548,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6450843038484182,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.008336524799091211,
+            "absolute_rms": 7.398148435243144e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.008874379448915736,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3888558246425131,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.008336189141201461,
+            "absolute_rms": 7.383757779210793e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.008857473905812317,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2744387914134229,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first20ms",
+            "bounds": [
+              108000,
+              108960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.008423913301560169,
+            "absolute_rms": 0.00029517902344354237,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.03504060558041036,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.085693454831616,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.006392337809906381,
+            "absolute_rms": 4.7979161963098365e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.007505730045859555,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5200122314930009,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0063921995381642695,
+            "absolute_rms": 4.788582906303251e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.007491291343008437,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3669968260979916,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first50ms",
+            "bounds": [
+              108000,
+              110400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.006428073049062196,
+            "absolute_rms": 0.00019143765784515596,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.029781500052038952,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.458989578043322,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.005069172380108048,
+            "absolute_rms": 3.3965353359338586e-05,
+            "peak_error": 0.0001679845154285431,
+            "reference_rms": 0.006700374501491041,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.6564999445683296,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.00506910760982271,
+            "absolute_rms": 3.389928107155963e-05,
+            "peak_error": 0.0001581958495080471,
+            "reference_rms": 0.006687425811571055,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4633184510995438,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step1-first100ms",
+            "bounds": [
+              108000,
+              112800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.005085854142327436,
+            "absolute_rms": 0.00013552249962096703,
+            "peak_error": 0.0006264746189117432,
+            "reference_rms": 0.0266469497213988,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.8461548313678426,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0014385366687740553,
+            "absolute_rms": 6.5685476372825835e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.004566131527867425,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.7073820545609256,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0014399296540271356,
+            "absolute_rms": 6.381083265845864e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.004431524309537981,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.48544916569329155,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step2-MID00625",
+            "bounds": [
+              120000,
+              132000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0014157585778431167,
+            "absolute_rms": 9.971673246982575e-05,
+            "peak_error": 0.00015508383512496948,
+            "reference_rms": 0.07043342984489802,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.715595665701648,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0011288344011015465,
+            "absolute_rms": 3.125139332646081e-05,
+            "peak_error": 4.279613494873047e-05,
+            "reference_rms": 0.027684657108221423,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.06781328361905778,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0011289256871054231,
+            "absolute_rms": 3.1251391475015114e-05,
+            "peak_error": 4.279427230358124e-05,
+            "reference_rms": 0.02768241686053224,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.047947352478743176,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first3samples",
+            "bounds": [
+              120000,
+              120003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 3.054438377044045e-05,
+            "absolute_rms": 6.884702002604278e-07,
+            "peak_error": 1.0728836059570312e-06,
+            "reference_rms": 0.022539993127204606,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.039040413298571684,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0034885346177631884,
+            "absolute_rms": 1.0216879868921593e-05,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002928702446264543,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.09371847828046538,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0034582225728618144,
+            "absolute_rms": 1.0041495945255508e-05,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.002903658088422509,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.06570228238626317,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first512samples",
+            "bounds": [
+              120000,
+              120512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00493196596726429,
+            "absolute_rms": 0.00012063606889964409,
+            "peak_error": 0.00012836232781410217,
+            "reference_rms": 0.024460036768372037,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5534674517436209,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003125879936704478,
+            "absolute_rms": 1.2212065478593463e-05,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.003906760888413481,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.08559284261451947,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003105163643441357,
+            "absolute_rms": 1.2078138893637424e-05,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0038896948053441715,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.0602588928117099,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first5ms",
+            "bounds": [
+              120000,
+              120240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004944625982253437,
+            "absolute_rms": 0.00011543272704608636,
+            "peak_error": 0.00012158975005149841,
+            "reference_rms": 0.02334508766899285,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3616605430310457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0038310081935904075,
+            "absolute_rms": 9.49899306703676e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002479502153748812,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.10864634087926935,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0037997420472703205,
+            "absolute_rms": 9.289943360745335e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0024448879016456112,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.07575208101133961,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first20ms",
+            "bounds": [
+              120000,
+              120960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004800342006538513,
+            "absolute_rms": 0.00012683988901222268,
+            "peak_error": 0.0001384355127811432,
+            "reference_rms": 0.026423094196091648,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.8186896302138623,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003908590585798961,
+            "absolute_rms": 9.565212213321272e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.002447227972168396,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.16954892741997662,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003894764805199447,
+            "absolute_rms": 9.309311308177226e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.0023902114180937056,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.11709596703407534,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first50ms",
+            "bounds": [
+              120000,
+              122400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.004184712806139723,
+            "absolute_rms": 0.0001406545816814172,
+            "peak_error": 0.00015503913164138794,
+            "reference_rms": 0.03361152561653736,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.6466217447400457,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0030147205137926003,
+            "absolute_rms": 9.377148293202667e-06,
+            "peak_error": 7.106899283826351e-05,
+            "reference_rms": 0.00311045360599811,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3047609681318127,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.003013422568015581,
+            "absolute_rms": 9.112325958588502e-06,
+            "peak_error": 7.091125007718801e-05,
+            "reference_rms": 0.003023912429443711,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.2095027986174218,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step2-first100ms",
+            "bounds": [
+              120000,
+              124800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0030369898823756473,
+            "absolute_rms": 0.00014161835975380258,
+            "peak_error": 0.00015508383512496948,
+            "reference_rms": 0.046631159549014825,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.230701502189772,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0029040784698300625,
+            "absolute_rms": 3.643009166947968e-05,
+            "peak_error": 0.00012085586786270142,
+            "reference_rms": 0.01254445843937938,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.943379144916297,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 4.419790309015412e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00018613628122894104,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "segment",
+            "label": "step3-MID0",
+            "bounds": [
+              132000,
+              144000
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0029041844589081088,
+            "absolute_rms": 0.002331354270109051,
+            "peak_error": 0.007734775543212891,
+            "reference_rms": 0.8027569540075199,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 87.93761838081116,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0010193127388727287,
+            "absolute_rms": 1.158214571317906e-05,
+            "peak_error": 1.3527460396289825e-05,
+            "reference_rms": 0.011362700838986776,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.027832819155411918,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.001026898452646403,
+            "absolute_rms": 1.1580657521536544e-05,
+            "peak_error": 1.3398006558418274e-05,
+            "reference_rms": 0.011277315192843288,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.019532882886972986,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first3samples",
+            "bounds": [
+              132000,
+              132003
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.00013353471687533555,
+            "absolute_rms": 1.1882421765906541e-05,
+            "peak_error": 1.621246337890625e-05,
+            "reference_rms": 0.08898376425210572,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1541244007333783,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.006612149894431553,
+            "absolute_rms": 1.1879022388020785e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0017965446303667056,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.05748942817173458,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0023744915705282005,
+            "absolute_rms": 2.1397217818228702e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0009011283966558342,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843236,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first512samples",
+            "bounds": [
+              132000,
+              132512
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007518155494526604,
+            "absolute_rms": 0.0007478223048764662,
+            "peak_error": 0.0008480027318000793,
+            "reference_rms": 0.0994688531543274,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.250723218632761,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.005689936054815341,
+            "absolute_rms": 1.1170347619892562e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0019631763015050415,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.043011037787754954,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491568678366,
+            "absolute_rms": 3.1252636954040242e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0013161822668182963,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843157,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first5ms",
+            "bounds": [
+              132000,
+              132240
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0073624450137368775,
+            "absolute_rms": 0.0006863515665028566,
+            "peak_error": 0.0007489696145057678,
+            "reference_rms": 0.09322331986483559,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4442094612587009,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007144664927966867,
+            "absolute_rms": 1.3286586846803234e-05,
+            "peak_error": 2.4674111045897007e-05,
+            "reference_rms": 0.0018596514995118398,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.08148584603047536,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491570819917,
+            "absolute_rms": 1.5626318491113561e-06,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0006580911334091515,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984326,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first20ms",
+            "bounds": [
+              132000,
+              132960
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007585957563750868,
+            "absolute_rms": 0.0008444400972563784,
+            "peak_error": 0.001040443778038025,
+            "reference_rms": 0.11131621685988526,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.4490068324891907,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007567891394738712,
+            "absolute_rms": 1.998873125204453e-05,
+            "peak_error": 3.139302134513855e-05,
+            "reference_rms": 0.002641255035179407,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.18299151666711422,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.0023744915712729377,
+            "absolute_rms": 9.882951576910436e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.00041621337790693016,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.020390207999843285,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first50ms",
+            "bounds": [
+              132000,
+              134400
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.007654268354917571,
+            "absolute_rms": 0.0012777141986245468,
+            "peak_error": 0.002009153366088867,
+            "reference_rms": 0.16692832539685717,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 8.177784416791487,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.007726609847234888,
+            "absolute_rms": 4.464786791155945e-05,
+            "peak_error": 9.415019303560257e-05,
+            "reference_rms": 0.005778455078528072,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.566170657759515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "mid",
+            "relative_rms": 0.002374491571355305,
+            "absolute_rms": 6.988302078414067e-07,
+            "peak_error": 2.4163455236703157e-05,
+            "reference_rms": 0.0002943073019385496,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.02039020799984329,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "event",
+            "label": "step3-first100ms",
+            "bounds": [
+              132000,
+              136800
+            ],
+            "quantity": "normalized_side",
+            "original_side_amplitude": 0.015625,
+            "relative_rms": 0.0077357032537939815,
+            "absolute_rms": 0.002857113505115256,
+            "peak_error": 0.0060256123542785645,
+            "reference_rms": 0.3693411460314204,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 25.58870521008545,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.140625
+      }
+    }
+  ],
+  "training_objective": "Equal-case mean of four full stereo relative MSE values: sum((candidate-reference)^2)/sum(reference^2), binary64 reduction. Original complete frames/channels at48k; no transformed/fitted/resampled/shifted/trimmed audio or h0-only objective.",
+  "optimizer": {
+    "bounds": [
+      0.5,
+      1.25
+    ],
+    "evaluations": 16,
+    "method": "Fixed-budget golden section; no global optimality claim.",
+    "order": "eta1, lower.5, upper1.25, two golden interiors then11 golden updates =13golden evaluations,16total.",
+    "branch": "fc<=fd retains lower interval on ties.",
+    "selection": "Minimum finite observed objective; exact ties earliest trial. No fallback after reserved output.",
+    "weak_identifiability": "(maxloss-minloss)/baselineloss<1e-5 flagged."
+  },
+  "reserved_panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "reserved_target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "panel_overlap": {
+    "default19": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000"
+    ],
+    "W003_three_analogues": [
+      "live-active-bus-hard-fast-r44100",
+      "live-active-bus-hard-fast-r48000",
+      "live-active-bus-hard-fast-r96000"
+    ],
+    "union_deduplicated": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000",
+      "live-active-bus-hard-fast-r44100",
+      "live-active-bus-hard-fast-r96000"
+    ],
+    "removed_training_overlap": [
+      "live-active-bus-hard-fast-r48000",
+      "auto-active-hard-manual-r048000"
+    ],
+    "unique_union_streams": 21,
+    "unique_reserved_streams": 19,
+    "mandatory_cases": [
+      "speed-dev-soft-combined-r96000-q2p0",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000"
+    ]
+  },
+  "prospective_target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01
+  },
+  "gates": "Original strict conjunctive RR/peak<=1e-4; per-record RR/peak material delta max(.001,.05baseline)+1e-10RR/1e-8peak; no increase in per-case unexpected clipping counts under both.989999 and.99; nonincreasing panel and nested primary means within1e-10ABS/RR,1e-8peak. Reserved44.1/96k fast target ABS/RR improve>=1% and mean peak nonincreasing. Finish fixed19 even on finite scientific failure. Conditional248 only if engineering/panel/target all pass. No waived gate.",
+  "candidate_freeze": "Selected binary64 eta/source/library/patch/minimal binary frozen after16training and before any reserved output.",
+  "engineering": {
+    "required_before_science": "Minimal eta1/bound domain/unity/eta1 identity/finite/Threshold0 onset/API0; actual procedural eta1 CAPI uint32 identity to immutable baseline, no scientific references.",
+    "conditional": "Only if19reserved target+strict/material/clip/means qualify: normal+ASanUBSan full contracts/Live tests, desktop whole-CAPI pow wall time, then conditional248; root owns native387/ARM/state/UI/fresh acceptance.",
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ]
+  },
+  "protocol": "Freshcoreperstream; original raw128 shortened only at original control bounds; no resets/priming/alignment/resampling/clipped omission. Same unscoped CAPI FP context as frozen current-main baseline; actual-native scoped FP acceptance remains separate.",
+  "storage": "Onecase in memory; scalarJSON/reports/sourcepatch/libs/hashes only; discard outputs after scoring; no saved candidate audio/vectors.",
+  "data_scope": "All cached references are seen development/mechanism data, not prospective fresh acceptance.",
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "native_wrapper_edits": 0,
+  "device_actions": 0,
+  "git_actions": 0,
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "f6c49879a70564f2d15afde4fa199e0a92694bd4239571cdf7b91d7ef6c40530"
+  }
+}
