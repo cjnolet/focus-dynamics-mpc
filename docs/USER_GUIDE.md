@@ -33,4 +33,4 @@ The 0.5.0 engine reports and measures zero added plugin latency. It targets IDX 
 
 The causal detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix are smoothed; Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
 
-Mix blends dry with the gain-adjusted wet path before the final guard. Partial Mix and strong limiting can prevent one-click Quick Match. All ten tested full-wet cases below limiting match within 0.00137 dB; exact IDX LIVE Quick Match behavior remains unverified.
+Mix blends dry with the gain-adjusted wet path before the final guard. Quick Match estimates a legal Output against recent levels, including partial Mix, limiting and the preceding control history. The [procedural validation](QUICK-MATCH-RECENT-VALIDATION.md) passes 72/72 recent-level checks within ±0.1 dB. Later audio can change level; let major control changes settle before an A/B comparison. Exact IDX LIVE button behavior remains unverified.
