@@ -1,0 +1,99 @@
+{
+  "complete": true,
+  "all_pass": true,
+  "runs": [
+    {
+      "name": "contract",
+      "returncode": 0,
+      "passed": true,
+      "detail": {
+        "all_pass": true,
+        "failures": 0,
+        "table_bitexact_checks": 76800,
+        "coefficient_domain_checks": 76800,
+        "closed_form_step_samples": 3932160,
+        "max_closed_form_error": 3.3306690738754696e-15,
+        "partition_comparisons": 18,
+        "reset_comparisons": 6,
+        "threshold_zero_exact_cases": 6,
+        "onset_API_zero_cases": 6,
+        "physical_tau_ratio_checks": 38400,
+        "max_physical_tau_ratio_error": 4.440892098500626e-16,
+        "processed_channel_samples": 200046,
+        "nonfinite_samples": 0
+      }
+    },
+    {
+      "name": "contract-sanitized",
+      "returncode": 0,
+      "passed": true,
+      "detail": {
+        "all_pass": true,
+        "failures": 0,
+        "table_bitexact_checks": 76800,
+        "coefficient_domain_checks": 76800,
+        "closed_form_step_samples": 3932160,
+        "max_closed_form_error": 3.3306690738754696e-15,
+        "partition_comparisons": 18,
+        "reset_comparisons": 6,
+        "threshold_zero_exact_cases": 6,
+        "onset_API_zero_cases": 6,
+        "physical_tau_ratio_checks": 38400,
+        "max_physical_tau_ratio_error": 4.440892098500626e-16,
+        "processed_channel_samples": 200046,
+        "nonfinite_samples": 0
+      }
+    },
+    {
+      "name": "live-dynamics",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live-dynamics-sanitized",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live-controls",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live-controls-sanitized",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live-stability",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live-stability-sanitized",
+      "returncode": 0,
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "decimal": {
+    "complete": true,
+    "passed": true,
+    "checks": 1344,
+    "failures": 0,
+    "decimal_precision": 80,
+    "maximum_absolute_error": 1.725745522086496e-09,
+    "maximum_float_ulp_error": 0.4990614222107831,
+    "tolerance": ".501 coefficient floatULP +1e-15; independently evaluated real formula at stored float timeFactor.",
+    "both_physical_time_constants_scaled": true,
+    "candidate_audio_arrays_saved": 0
+  },
+  "static_domain_proof": "sr>=8000,ms>=1,timeFactor>=1,alpha>=.5 gives finite positive tau. Both table coefficients satisfy0<c<1; unchanged convex float interpolation preserves bounds; E+=(x-E)c preserves nonnegative interval for finite nonnegative input/state. Alpha outside floor preserves physical tau ratio; common scaling need not preserve rectifier steady response. No audio FIFO/new processing allocation.",
+  "only_attack_and_release_preparation_expressions_changed": true,
+  "interpolation_source_unchanged": true
+}

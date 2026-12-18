@@ -1,0 +1,5312 @@
+{
+  "complete": true,
+  "worker": "W009",
+  "experiment_count": 1,
+  "type": "fixed mechanism diagnostic",
+  "baseline": "accepted current-main E056",
+  "case_count": 3,
+  "source_family_count": 1,
+  "total_edges": 18,
+  "rising_edges": 9,
+  "falling_edges": 9,
+  "total_full_frames": 376200,
+  "total_edge_bin_records": 90,
+  "primary_hypothesis": "Rising versus falling input-amplitude edges produce a material, rate-consistent directional asymmetry in current E056 first100ms error concentration.",
+  "hypothesis_supported": false,
+  "verdict": "NOT_SUPPORTED_BY_REGISTERED_GATE",
+  "registered_dominant_direction": null,
+  "crossrate_contrasts": {
+    "rising_over_falling_relative_rms": {
+      "minimum": 1.6063366845398352,
+      "maximum": 1.6097995063049935,
+      "max_over_min_minus_one": 0.0021557260059401617
+    },
+    "rising_over_falling_error_energy": {
+      "minimum": 147.6290989227139,
+      "maximum": 148.43373125825246,
+      "max_over_min_minus_one": 0.005450364063793511
+    },
+    "rising_over_falling_reference_energy": {
+      "minimum": 57.21353918643213,
+      "maximum": 57.27815560471259,
+      "max_over_min_minus_one": 0.0011293903366107472
+    }
+  },
+  "cases": [
+    {
+      "case": "live-active-bus-hard-fast-r44100",
+      "rate": 44100,
+      "full": {
+        "frames": 88200,
+        "channel_samples": 176400,
+        "error_energy": 82.012345320685,
+        "reference_energy": 802.2789194585893,
+        "absolute_rms": 0.02156206373520146,
+        "reference_rms": 0.06743935376944292,
+        "relative_rms": 0.3197252424588228,
+        "peak_error": 0.24090124666690826,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 28.32452858316603,
+        "relative_rms_denominator_floored": false
+      },
+      "source_input_bitexact": true,
+      "original_windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            88200
+          ],
+          "quantity": "stereo",
+          "frames": 88200,
+          "channel_samples": 176400,
+          "error_energy": 82.012345320685,
+          "reference_energy": 802.2789194585893,
+          "absolute_rms": 0.02156206373520146,
+          "reference_rms": 0.06743935376944292,
+          "relative_rms": 0.3197252424588228,
+          "peak_error": 0.24090124666690826,
+          "strict": false,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 28.32452858316603,
+          "relative_rms_denominator_floored": false
+        }
+      ],
+      "unexpected_clipping": {
+        "0.989999": 0,
+        "0.99": 0
+      },
+      "edges": [
+        {
+          "frame": 8820,
+          "time_seconds": 0.2,
+          "before": 0.0,
+          "after": 1.0,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                8820,
+                13230
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 14.970992492880859,
+            "reference_energy": 101.36787184486623,
+            "absolute_rms": 0.041199410664500266,
+            "reference_rms": 0.10720520505778361,
+            "relative_rms": 0.3843042009228356,
+            "peak_error": 0.12178368866443634,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.068161294142353,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.18254559645064683,
+            "fraction_of_full_reference_energy": 0.12634991321132236,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  8820,
+                  9702
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.5130236386911663,
+              "reference_energy": 31.298975349631256,
+              "absolute_rms": 0.017053730593309703,
+              "reference_rms": 0.13320354088679334,
+              "relative_rms": 0.1280276070724222,
+              "peak_error": 0.05383101664483547,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.59454871724532,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006255444063758196,
+              "fraction_of_full_reference_energy": 0.039012586010303114,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  9702,
+                  10584
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 7.221533802480772,
+              "reference_energy": 28.702626470383468,
+              "absolute_rms": 0.06398312296287256,
+              "reference_rms": 0.12755912432527156,
+              "relative_rms": 0.5015958152841948,
+              "peak_error": 0.12178368866443634,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.357483221661405,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.08805422859501337,
+              "fraction_of_full_reference_energy": 0.035776368759325224,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  10584,
+                  11466
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 6.258512734053801,
+              "reference_energy": 20.892209478500632,
+              "absolute_rms": 0.059564332558859644,
+              "reference_rms": 0.10882856319436765,
+              "relative_rms": 0.547322603648436,
+              "peak_error": 0.1191678592003882,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.570799654163441,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.07631183707259852,
+              "fraction_of_full_reference_energy": 0.026041079943368763,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  11466,
+                  12348
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.6069168667554024,
+              "reference_energy": 9.824204806786822,
+              "absolute_rms": 0.018548778415311922,
+              "reference_rms": 0.07462758941137704,
+              "relative_rms": 0.24855122028749527,
+              "peak_error": 0.049452655017375946,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.1343587552778356,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.007400311067586637,
+              "fraction_of_full_reference_energy": 0.01224537323430684,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  12348,
+                  13230
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.3710054508997152,
+              "reference_energy": 10.649855739564064,
+              "absolute_rms": 0.014502432568250885,
+              "reference_rms": 0.07770027789972127,
+              "relative_rms": 0.18664582624746195,
+              "peak_error": 0.03174297511577606,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.2634116717882935,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.004523775651690098,
+              "fraction_of_full_reference_energy": 0.013274505264018433,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 28665,
+          "time_seconds": 0.65,
+          "before": 1.0,
+          "after": 0.2,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                28665,
+                33075
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 0.3910078680696926,
+            "reference_energy": 4.252433759661971,
+            "absolute_rms": 0.006658224825809873,
+            "reference_rms": 0.02195758062493339,
+            "relative_rms": 0.3032312593787901,
+            "peak_error": 0.020793765783309937,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.0621430017489017,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.004767670849318747,
+            "fraction_of_full_reference_energy": 0.005300443095939362,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  28665,
+                  29547
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.04289480728423162,
+              "reference_energy": 0.6537045045500598,
+              "absolute_rms": 0.004931205144255761,
+              "reference_rms": 0.019250474926409588,
+              "relative_rms": 0.25616018114392997,
+              "peak_error": 0.014820623211562634,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8085199469092026,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0005230286625325025,
+              "fraction_of_full_reference_energy": 0.0008148095240882141,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  29547,
+                  30429
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.0145576467868366,
+              "reference_energy": 0.6979939992268458,
+              "absolute_rms": 0.0028727398477586806,
+              "reference_rms": 0.01989191313520356,
+              "relative_rms": 0.14441747398718885,
+              "peak_error": 0.009075996465981007,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8354603516785496,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001775055539493869,
+              "fraction_of_full_reference_energy": 0.0008700141338599309,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  30429,
+                  31311
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.20579522208835316,
+              "reference_energy": 0.6515168546388175,
+              "absolute_rms": 0.01080110911434439,
+              "reference_rms": 0.019218236665822057,
+              "relative_rms": 0.5620239412262631,
+              "peak_error": 0.020793765783309937,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8071659399645265,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0025093200454596423,
+              "fraction_of_full_reference_energy": 0.0008120827293810584,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  31311,
+                  32193
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.11703196875343752,
+              "reference_energy": 0.9668635414240577,
+              "absolute_rms": 0.008145222740253533,
+              "reference_rms": 0.023411718936757482,
+              "relative_rms": 0.3479122042365354,
+              "peak_error": 0.017347660730592906,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.9832921953438142,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0014270042918028822,
+              "fraction_of_full_reference_energy": 0.0012051463873393768,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  32193,
+                  33075
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.010728223156833697,
+              "reference_energy": 1.2823548598221903,
+              "absolute_rms": 0.002466122292020973,
+              "reference_rms": 0.026962168631513433,
+              "relative_rms": 0.09146602136218986,
+              "peak_error": 0.005725480616092682,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.132411082523564,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001308122955743328,
+              "fraction_of_full_reference_energy": 0.001598390321270782,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 41895,
+          "time_seconds": 0.95,
+          "before": 0.2,
+          "after": 1.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                41895,
+                46305
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 56.824048317114816,
+            "reference_energy": 229.99251144157233,
+            "absolute_rms": 0.08026603181681813,
+            "reference_rms": 0.1614814183203854,
+            "relative_rms": 0.4970604831917391,
+            "peak_error": 0.24090124666690826,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 15.16550399563339,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.6928718852621663,
+            "fraction_of_full_reference_energy": 0.2866740055899521,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  41895,
+                  42777
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 4.12052947705243,
+              "reference_energy": 89.99457180854064,
+              "absolute_rms": 0.04833116038425603,
+              "reference_rms": 0.22587016393765377,
+              "relative_rms": 0.2139776212213523,
+              "peak_error": 0.13738903403282166,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 9.486546885381458,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.05024279528820105,
+              "fraction_of_full_reference_energy": 0.11217367130781981,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  42777,
+                  43659
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 34.333433742953176,
+              "reference_energy": 72.40377408133244,
+              "absolute_rms": 0.13951128202932378,
+              "reference_rms": 0.20259620776834866,
+              "relative_rms": 0.6886174404056118,
+              "peak_error": 0.24090124666690826,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.509040726270644,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.4186373845145197,
+              "fraction_of_full_reference_energy": 0.09024763374088587,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  43659,
+                  44541
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 17.302105997331374,
+              "reference_energy": 39.017293332944604,
+              "absolute_rms": 0.09903761967992697,
+              "reference_rms": 0.148723390944871,
+              "relative_rms": 0.6659182462874209,
+              "peak_error": 0.2305381279438734,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 6.246382419684581,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.2109695306197696,
+              "fraction_of_full_reference_energy": 0.048633078081217786,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  44541,
+                  45423
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.7143982132126682,
+              "reference_energy": 13.086178458755796,
+              "absolute_rms": 0.020124304937401707,
+              "reference_rms": 0.08613053183415216,
+              "relative_rms": 0.2336489106575108,
+              "peak_error": 0.053996551781892776,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.6174823370343905,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.008710861888161172,
+              "fraction_of_full_reference_energy": 0.01631125801932685,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  45423,
+                  46305
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.3535808865651724,
+              "reference_energy": 15.49069375999887,
+              "absolute_rms": 0.014157778055143911,
+              "reference_rms": 0.093710044425895,
+              "relative_rms": 0.1510806887551926,
+              "peak_error": 0.03522399812936783,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.93582186588759,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.004311312951514787,
+              "fraction_of_full_reference_energy": 0.019308364440701775,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 55125,
+          "time_seconds": 1.25,
+          "before": 1.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                55125,
+                59535
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 0.08718524181864903,
+            "reference_energy": 2.4788971115355496,
+            "absolute_rms": 0.0031440337231017457,
+            "reference_rms": 0.01676466803364764,
+            "relative_rms": 0.18753927705526238,
+            "peak_error": 0.020480871200561523,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.5744513684250618,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0010630746075817848,
+            "fraction_of_full_reference_energy": 0.003089819576972571,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  55125,
+                  56007
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.08684398756341019,
+              "reference_energy": 2.469863764662139,
+              "absolute_rms": 0.007016500941836024,
+              "reference_rms": 0.037418571945659014,
+              "relative_rms": 0.1875138621544861,
+              "peak_error": 0.020480871200561523,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.5715800217176785,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0010589135967741501,
+              "fraction_of_full_reference_energy": 0.0030785599680581218,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  56007,
+                  56889
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.0002962664089544788,
+              "reference_energy": 0.008751473693611933,
+              "absolute_rms": 0.0004098188368036999,
+              "reference_rms": 0.00222736456098572,
+              "relative_rms": 0.18399270778661156,
+              "peak_error": 0.0011449182056821883,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.09354931156140024,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 3.6124611215057524e-06,
+              "fraction_of_full_reference_energy": 1.0908268285944477e-05,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  56889,
+                  57771
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 3.427204433083835e-05,
+              "reference_energy": 0.0002711573778450459,
+              "absolute_rms": 0.00013938650063557867,
+              "reference_rms": 0.00039206802264310937,
+              "relative_rms": 0.3555161160451462,
+              "peak_error": 0.00028974982706131414,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.01646685695101059,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 4.178888458417774e-07,
+              "fraction_of_full_reference_energy": 3.3798392462815053e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  57771,
+                  58653
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 1.0491223490851634e-05,
+              "reference_energy": 1.0491223490851634e-05,
+              "absolute_rms": 7.711942431747497e-05,
+              "reference_rms": 7.711942431747497e-05,
+              "relative_rms": 1.0,
+              "peak_error": 0.00024059362476691604,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.003239015821333949,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.2792249081316733e-07,
+              "fraction_of_full_reference_energy": 1.307677820817172e-08,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  58653,
+                  59535
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 2.2457846265920005e-07,
+              "reference_energy": 2.2457846265920005e-07,
+              "absolute_rms": 1.1283264317637785e-05,
+              "reference_rms": 1.1283264317637785e-05,
+              "relative_rms": 1.0,
+              "peak_error": 3.810103953583166e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0004738971013407869,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 2.7383494738633856e-09,
+              "fraction_of_full_reference_energy": 2.7992566825855876e-10,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 70560,
+          "time_seconds": 1.6,
+          "before": 0.0,
+          "after": 0.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                70560,
+                74970
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 3.3100807864553,
+            "reference_energy": 62.2732437043366,
+            "absolute_rms": 0.019372470316768337,
+            "reference_rms": 0.08402653432029333,
+            "relative_rms": 0.2305518188209944,
+            "peak_error": 0.053974464535713196,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 7.891339791463589,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.040360762437803836,
+            "fraction_of_full_reference_energy": 0.07762044121308975,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  70560,
+                  71442
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.08729794810913452,
+              "reference_energy": 15.69941620372962,
+              "absolute_rms": 0.007034815755578029,
+              "reference_rms": 0.09433925909769993,
+              "relative_rms": 0.0745693343668579,
+              "peak_error": 0.022467590868473053,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.962248882103397,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0010644488676403747,
+              "fraction_of_full_reference_energy": 0.019568526385218037,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  71442,
+                  72324
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 1.3762003631874693,
+              "reference_energy": 15.828968401238347,
+              "absolute_rms": 0.027931325354292054,
+              "reference_rms": 0.09472770500724752,
+              "relative_rms": 0.2948590948356139,
+              "peak_error": 0.053974464535713196,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.9785636103043958,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0167804049232618,
+              "fraction_of_full_reference_energy": 0.01973000663150963,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  72324,
+                  73206
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 1.017172874980135,
+              "reference_energy": 12.497347409860573,
+              "absolute_rms": 0.024013092552487212,
+              "reference_rms": 0.08417044650319262,
+              "relative_rms": 0.2852912578000449,
+              "peak_error": 0.05156689137220383,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.53515875313409,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.012402679999002363,
+              "fraction_of_full_reference_energy": 0.015577309968825177,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  73206,
+                  74088
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.5670838326906663,
+              "reference_energy": 9.474917088552134,
+              "absolute_rms": 0.017929754477672845,
+              "reference_rms": 0.0732889363464172,
+              "relative_rms": 0.24464476320032388,
+              "peak_error": 0.04233896732330322,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.078135326549522,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006914615482257615,
+              "fraction_of_full_reference_energy": 0.011810003801354019,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  74088,
+                  74970
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.26232576748789477,
+              "reference_energy": 8.772594600955923,
+              "absolute_rms": 0.012194701822683408,
+              "reference_rms": 0.0705203955676519,
+              "relative_rms": 0.17292446709242776,
+              "peak_error": 0.025444254279136658,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 2.9618566138413795,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0031986131656416786,
+              "fraction_of_full_reference_energy": 0.010934594426182892,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 83790,
+          "time_seconds": 1.9,
+          "before": 0.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                83790,
+                88200
+              ]
+            ],
+            "frames": 4410,
+            "channel_samples": 8820,
+            "error_energy": 0.030548880305405004,
+            "reference_energy": 0.1487473862951265,
+            "absolute_rms": 0.0018610727743323503,
+            "reference_rms": 0.004106675422608699,
+            "relative_rms": 0.45318233919498174,
+            "peak_error": 0.01341947540640831,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.3856778270721905,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.00037249124123877507,
+            "fraction_of_full_reference_energy": 0.00018540607597605498,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  83790,
+                  84672
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.03042319659199653,
+              "reference_energy": 0.1484424982289576,
+              "absolute_rms": 0.0041529158534896705,
+              "reference_rms": 0.009173389564033208,
+              "relative_rms": 0.4527133427072929,
+              "peak_error": 0.01341947540640831,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.3852823616893948,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0003709587437480982,
+              "fraction_of_full_reference_energy": 0.00018502604845847465,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  84672,
+                  85554
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 0.00012314352834453667,
+              "reference_energy": 0.0003023478811049353,
+              "absolute_rms": 0.00026421441374600146,
+              "reference_rms": 0.00041400365405354963,
+              "relative_rms": 0.6381934341860336,
+              "peak_error": 0.001056819353834726,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.017388153470249086,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.501524287142629e-06,
+              "fraction_of_full_reference_energy": 3.76861305677796e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  85554,
+                  86436
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 2.4785464743097717e-06,
+              "reference_energy": 2.4785464743097717e-06,
+              "absolute_rms": 3.748428600699924e-05,
+              "reference_rms": 3.748428600699924e-05,
+              "relative_rms": 1.0,
+              "peak_error": 9.665387187851593e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0015743400122939682,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 3.0221626568758025e-08,
+              "fraction_of_full_reference_energy": 3.0893825254468813e-09,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  86436,
+                  87318
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 6.066005426176985e-08,
+              "reference_energy": 6.066005426176984e-08,
+              "absolute_rms": 5.864109980438747e-06,
+              "reference_rms": 5.864109980438747e-06,
+              "relative_rms": 1.0000000000000002,
+              "peak_error": 1.2461866390367504e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.00024629261917842734,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 7.396454036837584e-10,
+              "fraction_of_full_reference_energy": 7.560968235673665e-11,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  87318,
+                  88200
+                ]
+              ],
+              "frames": 882,
+              "channel_samples": 1764,
+              "error_energy": 9.785353700982046e-10,
+              "reference_energy": 9.785353700982044e-10,
+              "absolute_rms": 7.447988094080044e-07,
+              "reference_rms": 7.447988094080043e-07,
+              "relative_rms": 1.0000000000000002,
+              "peak_error": 2.3327536382566905e-06,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.128154999513618e-05,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.1931561843182653e-11,
+              "fraction_of_full_reference_energy": 1.219694730055428e-12,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        }
+      ],
+      "directions": {
+        "rising": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                8820,
+                13230
+              ],
+              [
+                41895,
+                46305
+              ],
+              [
+                70560,
+                74970
+              ]
+            ],
+            "frames": 13230,
+            "channel_samples": 26460,
+            "error_energy": 75.10512159645097,
+            "reference_energy": 393.6336269907752,
+            "absolute_rms": 0.053277011643217714,
+            "reference_rms": 0.12196948105178357,
+            "relative_rms": 0.43680608611098654,
+            "peak_error": 0.24090124666690826,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 19.840202292082992,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.9157782441506169,
+            "fraction_of_full_reference_energy": 0.49064436001436423,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  8820,
+                  9702
+                ],
+                [
+                  41895,
+                  42777
+                ],
+                [
+                  70560,
+                  71442
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 4.720851063852732,
+              "reference_energy": 136.9929633619015,
+              "absolute_rms": 0.029867593497260515,
+              "reference_rms": 0.160893764193546,
+              "relative_rms": 0.18563549461949008,
+              "peak_error": 0.13738903403282166,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 11.70439931657757,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.05756268821959964,
+              "fraction_of_full_reference_energy": 0.17075478370334096,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  9702,
+                  10584
+                ],
+                [
+                  42777,
+                  43659
+                ],
+                [
+                  71442,
+                  72324
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 42.93116790862141,
+              "reference_energy": 116.93536895295425,
+              "absolute_rms": 0.09006922666037663,
+              "reference_rms": 0.1486493544068121,
+              "relative_rms": 0.6059173752876325,
+              "peak_error": 0.24090124666690826,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 10.813665842486268,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.5234720180327948,
+              "fraction_of_full_reference_energy": 0.1457540091317207,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  10584,
+                  11466
+                ],
+                [
+                  43659,
+                  44541
+                ],
+                [
+                  72324,
+                  73206
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 24.577791606365306,
+              "reference_energy": 72.4068502213058,
+              "absolute_rms": 0.06814931752894424,
+              "reference_rms": 0.11697145983192966,
+              "relative_rms": 0.5826149184327913,
+              "peak_error": 0.2305381279438734,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.50922148150498,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.29968404769137047,
+              "fraction_of_full_reference_energy": 0.09025146799341172,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  11466,
+                  12348
+                ],
+                [
+                  44541,
+                  45423
+                ],
+                [
+                  73206,
+                  74088
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 1.8883989126587366,
+              "reference_energy": 32.38530035409475,
+              "absolute_rms": 0.018890217270177187,
+              "reference_rms": 0.07822832778939728,
+              "relative_rms": 0.2414754067226461,
+              "peak_error": 0.053996551781892776,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.690808409540313,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.02302578843800542,
+              "fraction_of_full_reference_energy": 0.040366635054987714,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  12348,
+                  13230
+                ],
+                [
+                  45423,
+                  46305
+                ],
+                [
+                  74088,
+                  74970
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.9869121049527824,
+              "reference_energy": 34.913144100518856,
+              "absolute_rms": 0.013656182756045415,
+              "reference_rms": 0.08122403544726406,
+              "relative_rms": 0.1681298236519152,
+              "peak_error": 0.03522399812936783,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.908734559998347,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.012033701768846565,
+              "fraction_of_full_reference_energy": 0.0435174641309031,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        },
+        "falling": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                28665,
+                33075
+              ],
+              [
+                55125,
+                59535
+              ],
+              [
+                83790,
+                88200
+              ]
+            ],
+            "frames": 13230,
+            "channel_samples": 26460,
+            "error_energy": 0.5087419901937467,
+            "reference_energy": 6.880078257492647,
+            "absolute_rms": 0.00438484122686303,
+            "reference_rms": 0.016125075960601608,
+            "relative_rms": 0.2719268571246741,
+            "peak_error": 0.020793765783309937,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.6229903273730626,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.006203236698139307,
+            "fraction_of_full_reference_energy": 0.008575668748887988,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  28665,
+                  29547
+                ],
+                [
+                  55125,
+                  56007
+                ],
+                [
+                  83790,
+                  84672
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.16016199143963838,
+              "reference_energy": 3.2720107674411567,
+              "absolute_rms": 0.00550135679409138,
+              "reference_rms": 0.024865514187580474,
+              "relative_rms": 0.22124444130092158,
+              "peak_error": 0.020480871200561523,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.8088700250269936,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0019529010030547515,
+              "fraction_of_full_reference_energy": 0.004078395540604811,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  29547,
+                  30429
+                ],
+                [
+                  56007,
+                  56889
+                ],
+                [
+                  84672,
+                  85554
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.014977056724135617,
+              "reference_energy": 0.7070478208015627,
+              "absolute_rms": 0.001682299514388054,
+              "reference_rms": 0.011558845964478011,
+              "relative_rms": 0.14554216913678072,
+              "peak_error": 0.009075996465981007,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8408613564682127,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001826195393580353,
+              "fraction_of_full_reference_energy": 0.0008812992634515532,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  30429,
+                  31311
+                ],
+                [
+                  56889,
+                  57771
+                ],
+                [
+                  85554,
+                  86436
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.20583197267915834,
+              "reference_energy": 0.6517904905631369,
+              "absolute_rms": 0.006236580039525679,
+              "reference_rms": 0.011097983945288202,
+              "relative_rms": 0.5619561237672813,
+              "peak_error": 0.020793765783309937,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8073354263025604,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.002509768155932053,
+              "fraction_of_full_reference_energy": 0.0008124238026882121,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  31311,
+                  32193
+                ],
+                [
+                  57771,
+                  58653
+                ],
+                [
+                  86436,
+                  87318
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.11704252063698264,
+              "reference_energy": 0.9668740933076029,
+              "absolute_rms": 0.0047028585378730454,
+              "reference_rms": 0.013516835987847671,
+              "relative_rms": 0.34792598963996874,
+              "peak_error": 0.017347660730592906,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.9832975609181601,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0014271329539390992,
+              "fraction_of_full_reference_energy": 0.0012051595397272674,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  32193,
+                  33075
+                ],
+                [
+                  58653,
+                  59535
+                ],
+                [
+                  87318,
+                  88200
+                ]
+              ],
+              "frames": 2646,
+              "channel_samples": 5292,
+              "error_energy": 0.010728448713831724,
+              "reference_energy": 1.282355085379188,
+              "absolute_rms": 0.0014238313366853653,
+              "reference_rms": 0.015566616686368146,
+              "relative_rms": 0.09146697483289543,
+              "peak_error": 0.005725480616092682,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.1324111821150427,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001308150458553685,
+              "fraction_of_full_reference_energy": 0.0015983906024161446,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        }
+      },
+      "direction_contrast": {
+        "rising_over_falling_relative_rms": 1.6063366845398352,
+        "rising_over_falling_error_energy": 147.6290989227139,
+        "rising_over_falling_reference_energy": 57.21353918643213,
+        "dominant_direction_under_registered_gate": null
+      },
+      "bin_contrasts": [
+        {
+          "bin_index": 0,
+          "elapsed_ms": [
+            0,
+            20
+          ],
+          "rising_over_falling_relative_rms": 0.8390515645407848,
+          "rising_over_falling_error_energy": 29.475476805818307,
+          "rising_over_falling_reference_energy": 41.86812730724461,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 1,
+          "elapsed_ms": [
+            20,
+            40
+          ],
+          "rising_over_falling_relative_rms": 4.163174005728817,
+          "rising_over_falling_error_energy": 2866.4622628715547,
+          "rising_over_falling_reference_energy": 165.38537495298056,
+          "dominant_direction_under_registered_gate": "rising"
+        },
+        {
+          "bin_index": 2,
+          "elapsed_ms": [
+            40,
+            60
+          ],
+          "rising_over_falling_relative_rms": 1.036762291203477,
+          "rising_over_falling_error_energy": 119.4070643469762,
+          "rising_over_falling_reference_energy": 111.08914792351052,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 3,
+          "elapsed_ms": [
+            60,
+            80
+          ],
+          "rising_over_falling_relative_rms": 0.6940424513055868,
+          "rising_over_falling_error_energy": 16.134298051524084,
+          "rising_over_falling_reference_energy": 33.494847548668,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 4,
+          "elapsed_ms": [
+            80,
+            100
+          ],
+          "rising_over_falling_relative_rms": 1.8381478556503932,
+          "rising_over_falling_error_energy": 91.99019646525404,
+          "rising_over_falling_reference_energy": 27.225800793073752,
+          "dominant_direction_under_registered_gate": null
+        }
+      ],
+      "all_transitions100ms": {
+        "bounds": [
+          [
+            8820,
+            13230
+          ],
+          [
+            28665,
+            33075
+          ],
+          [
+            41895,
+            46305
+          ],
+          [
+            55125,
+            59535
+          ],
+          [
+            70560,
+            74970
+          ],
+          [
+            83790,
+            88200
+          ]
+        ],
+        "frames": 26460,
+        "channel_samples": 52920,
+        "error_energy": 75.61386358664473,
+        "reference_energy": 400.51370524826785,
+        "absolute_rms": 0.03779991271297035,
+        "reference_rms": 0.08699589755493234,
+        "relative_rms": 0.4345022440753844,
+        "peak_error": 0.24090124666690826,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 20.012838510522887,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.9219814808487563,
+        "fraction_of_full_reference_energy": 0.4992200287632522,
+        "fraction_of_full_frames": 0.3
+      },
+      "fixed_interiors": {
+        "bounds": [
+          [
+            15435,
+            26460
+          ],
+          [
+            35280,
+            39690
+          ],
+          [
+            48510,
+            52920
+          ],
+          [
+            77175,
+            81585
+          ]
+        ],
+        "frames": 24255,
+        "channel_samples": 48510,
+        "error_energy": 3.836520569814307,
+        "reference_energy": 237.07343861583266,
+        "absolute_rms": 0.008893099024642456,
+        "reference_rms": 0.06990782850296122,
+        "relative_rms": 0.12721177606404632,
+        "peak_error": 0.027396008372306824,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 15.39718930895612,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.04677979339345471,
+        "fraction_of_full_reference_energy": 0.2955000223311608,
+        "fraction_of_full_frames": 0.275
+      },
+      "outside_transitions": {
+        "bounds": [
+          [
+            0,
+            8820
+          ],
+          [
+            13230,
+            28665
+          ],
+          [
+            33075,
+            41895
+          ],
+          [
+            46305,
+            55125
+          ],
+          [
+            59535,
+            70560
+          ],
+          [
+            74970,
+            83790
+          ]
+        ],
+        "frames": 61740,
+        "channel_samples": 123480,
+        "error_energy": 6.398481734040264,
+        "reference_energy": 401.76521421032146,
+        "absolute_rms": 0.007198469300427386,
+        "reference_rms": 0.05704109520366611,
+        "relative_rms": 0.12619795035009654,
+        "peak_error": 0.02796381711959839,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 20.04408177518545,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.07801851915124358,
+        "fraction_of_full_reference_energy": 0.5007799712367478,
+        "fraction_of_full_frames": 0.7
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r48000",
+      "rate": 48000,
+      "full": {
+        "frames": 96000,
+        "channel_samples": 192000,
+        "error_energy": 89.28547137333561,
+        "reference_energy": 873.1736320132541,
+        "absolute_rms": 0.021564519394971986,
+        "reference_rms": 0.06743722513124606,
+        "relative_rms": 0.31977174851134826,
+        "peak_error": 0.2414553016424179,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.549511535950202,
+        "relative_rms_denominator_floored": false
+      },
+      "source_input_bitexact": true,
+      "original_windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            96000
+          ],
+          "quantity": "stereo",
+          "frames": 96000,
+          "channel_samples": 192000,
+          "error_energy": 89.28547137333561,
+          "reference_energy": 873.1736320132541,
+          "absolute_rms": 0.021564519394971986,
+          "reference_rms": 0.06743722513124606,
+          "relative_rms": 0.31977174851134826,
+          "peak_error": 0.2414553016424179,
+          "strict": false,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 29.549511535950202,
+          "relative_rms_denominator_floored": false
+        }
+      ],
+      "unexpected_clipping": {
+        "0.989999": 0,
+        "0.99": 0
+      },
+      "edges": [
+        {
+          "frame": 9600,
+          "time_seconds": 0.2,
+          "before": 0.0,
+          "after": 1.0,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                9600,
+                14400
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 16.25288428626942,
+            "reference_energy": 110.27761661758802,
+            "absolute_rms": 0.04114618791358115,
+            "reference_rms": 0.10717859735506316,
+            "relative_rms": 0.38390302662080306,
+            "peak_error": 0.12175437808036804,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 10.50131499468462,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.18203279924804444,
+            "fraction_of_full_reference_energy": 0.1262951749508557,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  9600,
+                  10560
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.5588239982559389,
+              "reference_energy": 34.06513135682679,
+              "absolute_rms": 0.01706030966185261,
+              "reference_rms": 0.13320005974102997,
+              "relative_rms": 0.12808034542192834,
+              "peak_error": 0.0538473054766655,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.836534190495828,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006258845808399094,
+              "fraction_of_full_reference_energy": 0.03901300967859472,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  10560,
+                  11520
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 7.85733967040201,
+              "reference_energy": 31.23921796847322,
+              "absolute_rms": 0.06397159066075904,
+              "reference_rms": 0.12755558014154642,
+              "relative_rms": 0.5015193423115695,
+              "peak_error": 0.12175437808036804,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.589205486334638,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.08800244372959139,
+              "fraction_of_full_reference_energy": 0.035776639173638075,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  11520,
+                  12480
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 6.775051375873327,
+              "reference_energy": 22.693783453942963,
+              "absolute_rms": 0.05940263118415455,
+              "reference_rms": 0.10871834657619642,
+              "relative_rms": 0.5463901269186574,
+              "peak_error": 0.11882893298752606,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.763799266755786,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.07588078185245087,
+              "fraction_of_full_reference_energy": 0.025990000868004327,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  12480,
+                  13440
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.6584940065720771,
+              "reference_energy": 10.69110909735014,
+              "absolute_rms": 0.018519331208846523,
+              "reference_rms": 0.07462094872221336,
+              "relative_rms": 0.24817871557472757,
+              "peak_error": 0.04935387894511223,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.269726150207405,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00737515293858583,
+              "fraction_of_full_reference_energy": 0.012243966956148142,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  13440,
+                  14400
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.40317523516606696,
+              "reference_energy": 11.588374740994917,
+              "absolute_rms": 0.014490931703965525,
+              "reference_rms": 0.07768920030653029,
+              "relative_rms": 0.1865244029645066,
+              "peak_error": 0.03172238916158676,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.4041701985939126,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00451557491901725,
+              "fraction_of_full_reference_energy": 0.013271558274470449,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 31200,
+          "time_seconds": 0.65,
+          "before": 1.0,
+          "after": 0.2,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                31200,
+                36000
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 0.42560723098519765,
+            "reference_energy": 4.629185100612105,
+            "absolute_rms": 0.006658384681058769,
+            "reference_rms": 0.02195920721050195,
+            "relative_rms": 0.3032160777586911,
+            "peak_error": 0.020783070474863052,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.1515541128709974,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.004766813955717121,
+            "fraction_of_full_reference_energy": 0.005301563092255445,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  31200,
+                  32160
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.04678394601819729,
+              "reference_energy": 0.7122027154565698,
+              "absolute_rms": 0.004936257545058242,
+              "reference_rms": 0.01925977451322566,
+              "relative_rms": 0.256298823315326,
+              "peak_error": 0.014827976236119866,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.843921036268542,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0005239816209579752,
+              "fraction_of_full_reference_energy": 0.0008156484453320724,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  32160,
+                  33120
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.015855992960237177,
+              "reference_energy": 0.7596412076943948,
+              "absolute_rms": 0.0028737309663206465,
+              "reference_rms": 0.019890863790716345,
+              "relative_rms": 0.14447492057443484,
+              "peak_error": 0.009081354830414057,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8715739829150448,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001775876043028031,
+              "fraction_of_full_reference_energy": 0.0008699772643648314,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  33120,
+                  34080
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.223899993788721,
+              "reference_energy": 0.709124722886619,
+              "absolute_rms": 0.010798823088572763,
+              "reference_rms": 0.019218111071853915,
+              "relative_rms": 0.5619086625213803,
+              "peak_error": 0.020783070474863052,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.842095435735534,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0025076867528930013,
+              "fraction_of_full_reference_energy": 0.0008121233817512426,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  34080,
+                  35040
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.1273783949270258,
+              "reference_energy": 1.052404294866721,
+              "absolute_rms": 0.008145115961390151,
+              "reference_rms": 0.02341211730941374,
+              "relative_rms": 0.34790172344280434,
+              "peak_error": 0.017347690416499972,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.025867581545845,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0014266419045312487,
+              "fraction_of_full_reference_energy": 0.0012052634851561187,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  35040,
+                  36000
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.011688903291016394,
+              "reference_energy": 1.3958121597077997,
+              "absolute_rms": 0.0024673812968552386,
+              "reference_rms": 0.02696266863364627,
+              "relative_rms": 0.09151101956488958,
+              "peak_error": 0.005726337432861328,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.1814449456948046,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00013091607303209233,
+              "fraction_of_full_reference_energy": 0.0015985505156511785,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 45600,
+          "time_seconds": 0.95,
+          "before": 0.2,
+          "after": 1.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                45600,
+                50400
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 61.91147446849966,
+            "reference_energy": 250.400223195121,
+            "absolute_rms": 0.08030636290980964,
+            "reference_rms": 0.16150342591668174,
+            "relative_rms": 0.49724247305589053,
+            "peak_error": 0.2414553016424179,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 15.824039408290192,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.693410400552458,
+            "fraction_of_full_reference_energy": 0.286770252805023,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  45600,
+                  46560
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 4.48215549621796,
+              "reference_energy": 97.95676907263844,
+              "absolute_rms": 0.048316208332334194,
+              "reference_rms": 0.2258741918827068,
+              "relative_rms": 0.21390760905267173,
+              "peak_error": 0.13686195015907288,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 9.897311204192704,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.05020027813345363,
+              "fraction_of_full_reference_energy": 0.1121847539609986,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  46560,
+                  47520
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 37.38861304220082,
+              "reference_energy": 78.83306091031073,
+              "absolute_rms": 0.13954653689532961,
+              "reference_rms": 0.20262992348314907,
+              "relative_rms": 0.6886768474101234,
+              "peak_error": 0.2414553016424179,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.878798393381322,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.4187536053415139,
+              "fraction_of_full_reference_energy": 0.09028337322617881,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  47520,
+                  48480
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 18.87508954970777,
+              "reference_energy": 42.508801190063,
+              "absolute_rms": 0.09915026882030861,
+              "reference_rms": 0.1487951632944582,
+              "relative_rms": 0.6663541114175546,
+              "peak_error": 0.23072129487991333,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 6.519877390723156,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.21140157809980117,
+              "fraction_of_full_reference_energy": 0.048683102227963,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  48480,
+                  49440
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.7812426164121685,
+              "reference_energy": 14.245922768038987,
+              "absolute_rms": 0.020171692939562717,
+              "reference_rms": 0.08613797908987053,
+              "relative_rms": 0.23417885063819457,
+              "peak_error": 0.054326022043824196,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.7743771364344325,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.008749941109069178,
+              "fraction_of_full_reference_energy": 0.01631510875470727,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  49440,
+                  50400
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.38437376396095996,
+              "reference_energy": 16.855669254069824,
+              "absolute_rms": 0.014149016528708511,
+              "reference_rms": 0.09369628809702851,
+              "relative_rms": 0.1510093603073827,
+              "peak_error": 0.03523065894842148,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.105565643619625,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.004304997868620203,
+              "fraction_of_full_reference_energy": 0.019303914635175296,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 60000,
+          "time_seconds": 1.25,
+          "before": 1.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                60000,
+                64800
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 0.09463103774598386,
+            "reference_energy": 2.696453567725302,
+            "absolute_rms": 0.00313964962459295,
+            "reference_rms": 0.016759492234891413,
+            "relative_rms": 0.18733560543418765,
+            "peak_error": 0.0207691490650177,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.6420881729448336,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0010598705062584758,
+            "fraction_of_full_reference_energy": 0.003088106957041474,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  60000,
+                  60960
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.09426112600456149,
+              "reference_energy": 2.686622600502266,
+              "absolute_rms": 0.0070067350785304496,
+              "reference_rms": 0.037406986037747864,
+              "relative_rms": 0.18731086945790992,
+              "peak_error": 0.0207691490650177,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.639092004892424,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0010557274834829603,
+              "fraction_of_full_reference_energy": 0.0030768480654961936,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  60960,
+                  61920
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.0003209400650674454,
+              "reference_energy": 0.009524221814048706,
+              "absolute_rms": 0.000408847506888931,
+              "reference_rms": 0.0022272252231907382,
+              "relative_rms": 0.18356810197363568,
+              "peak_error": 0.0011414812179282308,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.09759211963088366,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 3.59453850812386e-06,
+              "fraction_of_full_reference_energy": 1.0907592104091545e-05,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  61920,
+                  62880
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 3.7309556551724227e-05,
+              "reference_energy": 0.00029508328918284956,
+              "absolute_rms": 0.00013939892648088447,
+              "reference_rms": 0.0003920321582677465,
+              "relative_rms": 0.3555803357990827,
+              "peak_error": 0.00028978193586226553,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.017177988508054416,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 4.1786817023924483e-07,
+              "fraction_of_full_reference_energy": 3.3794342655822484e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  62880,
+                  63840
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 1.1417683353375926e-05,
+              "reference_energy": 1.1417683353375926e-05,
+              "absolute_rms": 7.711491476934469e-05,
+              "reference_rms": 7.711491476934469e-05,
+              "relative_rms": 1.0,
+              "peak_error": 0.00024053208471741527,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.00337900626714067,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.278784014661732e-07,
+              "fraction_of_full_reference_energy": 1.307607437371931e-08,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  63840,
+                  64800
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 2.444364498450455e-07,
+              "reference_energy": 2.444364498450455e-07,
+              "absolute_rms": 1.1283202159004384e-05,
+              "reference_rms": 1.1283202159004384e-05,
+              "relative_rms": 1.0,
+              "peak_error": 3.809888949035667e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0004944051474702155,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 2.7376956864904284e-09,
+              "fraction_of_full_reference_energy": 2.799402557329344e-10,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 76800,
+          "time_seconds": 1.6,
+          "before": 0.0,
+          "after": 0.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                76800,
+                81600
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 3.60281380479318,
+            "reference_energy": 67.77950557474234,
+            "absolute_rms": 0.019372483182750637,
+            "reference_rms": 0.08402597910191621,
+            "relative_rms": 0.23055349535711447,
+            "peak_error": 0.0539756715297699,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 8.232830957498297,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.04035162439506514,
+            "fraction_of_full_reference_energy": 0.07762431558825807,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  76800,
+                  77760
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.09482153354997792,
+              "reference_energy": 17.086926317497017,
+              "absolute_rms": 0.00702753266734588,
+              "reference_rms": 0.09433684746886038,
+              "relative_rms": 0.07449403765231391,
+              "peak_error": 0.02233850210905075,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.1336335490095175,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.001062004065067809,
+              "fraction_of_full_reference_energy": 0.019568761230341014,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  77760,
+                  78720
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 1.4971162526702888,
+              "reference_energy": 17.22697846168232,
+              "absolute_rms": 0.027923969063615856,
+              "reference_rms": 0.09472267213006368,
+              "relative_rms": 0.2947971001628149,
+              "peak_error": 0.0539756715297699,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.150539538624144,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.016767747648554057,
+              "fraction_of_full_reference_energy": 0.019729155611310112,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  78720,
+                  79680
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 1.1069143791087244,
+              "reference_energy": 13.604552867277604,
+              "absolute_rms": 0.02401078727959152,
+              "reference_rms": 0.08417662750653386,
+              "relative_rms": 0.2852429230159854,
+              "peak_error": 0.05156571790575981,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.688435016003075,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.012397474774818689,
+              "fraction_of_full_reference_energy": 0.015580581419883163,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  79680,
+                  80640
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.6181174927248565,
+              "reference_energy": 10.311373135064105,
+              "absolute_rms": 0.017942580475715567,
+              "reference_rms": 0.07328374199765744,
+              "relative_rms": 0.24483712194021304,
+              "peak_error": 0.04243090748786926,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.211132687240455,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006922934753183734,
+              "fraction_of_full_reference_energy": 0.011809075259509883,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  80640,
+                  81600
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.2858441467393322,
+              "reference_energy": 9.549674793221296,
+              "absolute_rms": 0.012201522845942996,
+              "reference_rms": 0.07052509450403281,
+              "relative_rms": 0.17300966318088778,
+              "peak_error": 0.025467436760663986,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.090254810403391,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0032014631534408554,
+              "fraction_of_full_reference_energy": 0.01093674206721389,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 91200,
+          "time_seconds": 1.9,
+          "before": 0.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                91200,
+                96000
+              ]
+            ],
+            "frames": 4800,
+            "channel_samples": 9600,
+            "error_energy": 0.03313216641717221,
+            "reference_energy": 0.16190265923284763,
+            "absolute_rms": 0.0018577586859229336,
+            "reference_rms": 0.004106684835333114,
+            "relative_rms": 0.4523743020012495,
+            "peak_error": 0.013392560184001923,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.40237129523966747,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0003710812734429587,
+            "fraction_of_full_reference_energy": 0.00018541863072474236,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  91200,
+                  92160
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.03299412088041679,
+              "reference_energy": 0.16156917891901407,
+              "absolute_rms": 0.004145411675400938,
+              "reference_rms": 0.009173364378477497,
+              "relative_rms": 0.45189654573483234,
+              "peak_error": 0.013392560184001923,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.40195668786451866,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0003695351592249108,
+              "fraction_of_full_reference_energy": 0.00018503671319813924,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  92160,
+                  93120
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 0.00013528801394233975,
+              "reference_energy": 0.0003307227910204517,
+              "absolute_rms": 0.0002654477486467634,
+              "reference_rms": 0.00041503187065150223,
+              "relative_rms": 0.6395840112955014,
+              "peak_error": 0.0010623471389408223,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.018185785411151525,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.5152298785168583e-06,
+              "fraction_of_full_reference_energy": 3.7875948023981515e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  93120,
+                  94080
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 2.6902916799729934e-06,
+              "reference_energy": 2.690291679972994e-06,
+              "absolute_rms": 3.7432520397633755e-05,
+              "reference_rms": 3.743252039763376e-05,
+              "relative_rms": 0.9999999999999999,
+              "peak_error": 9.623906225897372e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.001640210864484501,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 3.013134879160673e-08,
+              "fraction_of_full_reference_energy": 3.081050069927166e-09,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  94080,
+                  95040
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 6.61648490116112e-08,
+              "reference_energy": 6.61648490116112e-08,
+              "absolute_rms": 5.870337201576598e-06,
+              "reference_rms": 5.870337201576598e-06,
+              "relative_rms": 1.0,
+              "peak_error": 1.2447077097021975e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0002572252884372203,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 7.410483250399326e-10,
+              "fraction_of_full_reference_energy": 7.577513404642854e-11,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  95040,
+                  96000
+                ]
+              ],
+              "frames": 960,
+              "channel_samples": 1920,
+              "error_energy": 1.066284102868425e-09,
+              "reference_energy": 1.066284102868425e-09,
+              "absolute_rms": 7.452223182227601e-07,
+              "reference_rms": 7.452223182227601e-07,
+              "relative_rms": 1.0,
+              "peak_error": 2.336214038223261e-06,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 3.265400592375191e-05,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.1942414442881714e-11,
+              "fraction_of_full_reference_energy": 1.2211593018560594e-12,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        }
+      ],
+      "directions": {
+        "rising": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                9600,
+                14400
+              ],
+              [
+                45600,
+                50400
+              ],
+              [
+                76800,
+                81600
+              ]
+            ],
+            "frames": 14400,
+            "channel_samples": 28800,
+            "error_energy": 81.76717255956227,
+            "reference_energy": 428.4573453874513,
+            "absolute_rms": 0.05328356159357135,
+            "reference_rms": 0.12197127186057585,
+            "relative_rms": 0.4368533735917689,
+            "peak_error": 0.2414553016424179,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 20.69921122621467,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.9157948241955676,
+            "fraction_of_full_reference_energy": 0.49068974334413673,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  9600,
+                  10560
+                ],
+                [
+                  45600,
+                  46560
+                ],
+                [
+                  76800,
+                  77760
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 5.135801028023877,
+              "reference_energy": 149.10882674696228,
+              "absolute_rms": 0.029860209693182198,
+              "reference_rms": 0.16089421707449367,
+              "relative_rms": 0.185589079807368,
+              "peak_error": 0.13686195015907288,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 12.211012519318874,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.05752112800692054,
+              "fraction_of_full_reference_energy": 0.17076652486993438,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  10560,
+                  11520
+                ],
+                [
+                  46560,
+                  47520
+                ],
+                [
+                  77760,
+                  78720
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 46.74306896527311,
+              "reference_energy": 127.29925734046627,
+              "absolute_rms": 0.090083939410998,
+              "reference_rms": 0.14866258947865,
+              "relative_rms": 0.6059623993293571,
+              "peak_error": 0.2414553016424179,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 11.282697254666823,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.5235237967196593,
+              "fraction_of_full_reference_energy": 0.14578916801112698,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  11520,
+                  12480
+                ],
+                [
+                  47520,
+                  48480
+                ],
+                [
+                  78720,
+                  79680
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 26.75705530468982,
+              "reference_energy": 78.80713751128356,
+              "absolute_rms": 0.06815659983823026,
+              "reference_rms": 0.11696920409586474,
+              "relative_rms": 0.5826884124335068,
+              "peak_error": 0.23072129487991333,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.87733842496069,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.2996798347270707,
+              "fraction_of_full_reference_energy": 0.09025368451585049,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  12480,
+                  13440
+                ],
+                [
+                  48480,
+                  49440
+                ],
+                [
+                  79680,
+                  80640
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 2.057854115709102,
+              "reference_energy": 35.24840500045323,
+              "absolute_rms": 0.018901490405066747,
+              "reference_rms": 0.07822732743116775,
+              "relative_rms": 0.24162260204655686,
+              "peak_error": 0.054326022043824196,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.937036718806212,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.02304802880083874,
+              "fraction_of_full_reference_energy": 0.040368150970365294,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  13440,
+                  14400
+                ],
+                [
+                  49440,
+                  50400
+                ],
+                [
+                  80640,
+                  81600
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 1.073393145866359,
+              "reference_energy": 37.99371878828604,
+              "absolute_rms": 0.013651116317463182,
+              "reference_rms": 0.08121657302593749,
+              "relative_rms": 0.16808289009071503,
+              "peak_error": 0.03523065894842148,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 6.163904508368542,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.012022035941078308,
+              "fraction_of_full_reference_energy": 0.043512214976859635,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        },
+        "falling": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                31200,
+                36000
+              ],
+              [
+                60000,
+                64800
+              ],
+              [
+                91200,
+                96000
+              ]
+            ],
+            "frames": 14400,
+            "channel_samples": 28800,
+            "error_energy": 0.5533704351483537,
+            "reference_energy": 7.487541327570252,
+            "absolute_rms": 0.004383406348997199,
+            "reference_rms": 0.0161240216408304,
+            "relative_rms": 0.27185564784267113,
+            "peak_error": 0.020783070474863052,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.7363372101351566,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.006197765735418555,
+            "fraction_of_full_reference_energy": 0.008575088680021659,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  31200,
+                  32160
+                ],
+                [
+                  60000,
+                  60960
+                ],
+                [
+                  91200,
+                  92160
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 0.17403919290317554,
+              "reference_energy": 3.5603944948778503,
+              "absolute_rms": 0.005496829782411068,
+              "reference_rms": 0.024862100559880834,
+              "relative_rms": 0.2210927338650188,
+              "peak_error": 0.0207691490650177,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.886900764448902,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.001949244263665846,
+              "fraction_of_full_reference_energy": 0.0040775332240264054,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  32160,
+                  33120
+                ],
+                [
+                  60960,
+                  61920
+                ],
+                [
+                  92160,
+                  93120
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 0.01631222103924696,
+              "reference_energy": 0.7694961522994641,
+              "absolute_rms": 0.0016828496128037432,
+              "reference_rms": 0.011558247358333993,
+              "relative_rms": 0.1455973004064787,
+              "peak_error": 0.009081354830414057,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8772092978870345,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001826973726894438,
+              "fraction_of_full_reference_energy": 0.000881263615949163,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  33120,
+                  34080
+                ],
+                [
+                  61920,
+                  62880
+                ],
+                [
+                  93120,
+                  94080
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 0.2239399936369527,
+              "reference_energy": 0.7094224964674818,
+              "absolute_rms": 0.0062352603087222035,
+              "reference_rms": 0.011097910968238022,
+              "relative_rms": 0.5618409020010506,
+              "peak_error": 0.020783070474863052,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.8422722223055215,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.002508134752412032,
+              "fraction_of_full_reference_energy": 0.0008124644062278707,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  34080,
+                  35040
+                ],
+                [
+                  62880,
+                  63840
+                ],
+                [
+                  94080,
+                  95040
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 0.1273898787752282,
+              "reference_energy": 1.0524157787149233,
+              "absolute_rms": 0.004702796869786863,
+              "reference_rms": 0.013517065979478056,
+              "relative_rms": 0.34791550747231426,
+              "peak_error": 0.017347690416499972,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.0258731786702113,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00142677052398104,
+              "fraction_of_full_reference_energy": 0.0012052766370056265,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  35040,
+                  36000
+                ],
+                [
+                  63840,
+                  64800
+                ],
+                [
+                  95040,
+                  96000
+                ]
+              ],
+              "frames": 2880,
+              "channel_samples": 5760,
+              "error_energy": 0.011689148793750341,
+              "reference_energy": 1.3958124052105338,
+              "absolute_rms": 0.0014245582157378128,
+              "reference_rms": 0.015566905362700488,
+              "relative_rms": 0.09151197251774681,
+              "peak_error": 0.005726337432861328,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.1814450495941544,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00013091882267019325,
+              "fraction_of_full_reference_energy": 0.0015985507968125938,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        }
+      },
+      "direction_contrast": {
+        "rising_over_falling_relative_rms": 1.606931388251259,
+        "rising_over_falling_error_energy": 147.76209093577833,
+        "rising_over_falling_reference_energy": 57.222701904803785,
+        "dominant_direction_under_registered_gate": null
+      },
+      "bin_contrasts": [
+        {
+          "bin_index": 0,
+          "elapsed_ms": [
+            0,
+            20
+          ],
+          "rising_over_falling_relative_rms": 0.8394173637595597,
+          "rising_over_falling_error_energy": 29.509450959595714,
+          "rising_over_falling_reference_energy": 41.87986105513791,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 1,
+          "elapsed_ms": [
+            20,
+            40
+          ],
+          "rising_over_falling_relative_rms": 4.1619068323219635,
+          "rising_over_falling_error_energy": 2865.524495579724,
+          "rising_over_falling_reference_energy": 165.43196084874683,
+          "dominant_direction_under_registered_gate": "rising"
+        },
+        {
+          "bin_index": 2,
+          "elapsed_ms": [
+            40,
+            60
+          ],
+          "rising_over_falling_relative_rms": 1.0371057186442028,
+          "rising_over_falling_error_energy": 119.48314756169842,
+          "rising_over_falling_reference_energy": 111.08632430420239,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 3,
+          "elapsed_ms": [
+            60,
+            80
+          ],
+          "rising_over_falling_relative_rms": 0.6944864395439005,
+          "rising_over_falling_error_energy": 16.15398440986087,
+          "rising_over_falling_reference_energy": 33.49285112723615,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 4,
+          "elapsed_ms": [
+            80,
+            100
+          ],
+          "rising_over_falling_relative_rms": 1.8367311452948838,
+          "rising_over_falling_error_energy": 91.82817028047874,
+          "rising_over_falling_reference_energy": 27.21978873841242,
+          "dominant_direction_under_registered_gate": null
+        }
+      ],
+      "all_transitions100ms": {
+        "bounds": [
+          [
+            9600,
+            14400
+          ],
+          [
+            31200,
+            36000
+          ],
+          [
+            45600,
+            50400
+          ],
+          [
+            60000,
+            64800
+          ],
+          [
+            76800,
+            81600
+          ],
+          [
+            91200,
+            96000
+          ]
+        ],
+        "frames": 28800,
+        "channel_samples": 57600,
+        "error_energy": 82.32054299471064,
+        "reference_energy": 435.94488671502165,
+        "absolute_rms": 0.037804445421909985,
+        "reference_rms": 0.08699705521786491,
+        "relative_rms": 0.43454856405469244,
+        "peak_error": 0.2414553016424179,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 20.879293252287578,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.9219925899309863,
+        "fraction_of_full_reference_energy": 0.49926483202415844,
+        "fraction_of_full_frames": 0.3
+      },
+      "fixed_interiors": {
+        "bounds": [
+          [
+            16800,
+            28800
+          ],
+          [
+            38400,
+            43200
+          ],
+          [
+            52800,
+            57600
+          ],
+          [
+            84000,
+            88800
+          ]
+        ],
+        "frames": 26400,
+        "channel_samples": 52800,
+        "error_energy": 4.176924981899598,
+        "reference_energy": 258.00271533955566,
+        "absolute_rms": 0.00889429185981056,
+        "reference_rms": 0.06990289738808514,
+        "relative_rms": 0.12723781405556703,
+        "peak_error": 0.027506232261657715,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 16.062462928814984,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.04678168707240541,
+        "fraction_of_full_reference_energy": 0.29547698863132804,
+        "fraction_of_full_frames": 0.275
+      },
+      "outside_transitions": {
+        "bounds": [
+          [
+            0,
+            9600
+          ],
+          [
+            14400,
+            31200
+          ],
+          [
+            36000,
+            45600
+          ],
+          [
+            50400,
+            60000
+          ],
+          [
+            64800,
+            76800
+          ],
+          [
+            81600,
+            91200
+          ]
+        ],
+        "frames": 67200,
+        "channel_samples": 134400,
+        "error_energy": 6.964928378625007,
+        "reference_energy": 437.2287452982324,
+        "absolute_rms": 0.007198776546714817,
+        "reference_rms": 0.057036743150212184,
+        "relative_rms": 0.12621296639880175,
+        "peak_error": 0.027980312705039978,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 20.91001543036811,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.07800741006901407,
+        "fraction_of_full_reference_energy": 0.5007351679758415,
+        "fraction_of_full_frames": 0.7
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r96000",
+      "rate": 96000,
+      "full": {
+        "frames": 192000,
+        "channel_samples": 384000,
+        "error_energy": 179.02410761913288,
+        "reference_energy": 1746.5487200671014,
+        "absolute_rms": 0.021591864523275703,
+        "reference_rms": 0.06744111474840905,
+        "relative_rms": 0.3201587726392832,
+        "peak_error": 0.24393443763256073,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 41.79173028324026,
+        "relative_rms_denominator_floored": false
+      },
+      "source_input_bitexact": true,
+      "original_windows": [
+        {
+          "kind": "segment",
+          "frame": 0,
+          "label": "segment",
+          "bounds": [
+            0,
+            192000
+          ],
+          "quantity": "stereo",
+          "frames": 192000,
+          "channel_samples": 384000,
+          "error_energy": 179.02410761913288,
+          "reference_energy": 1746.5487200671014,
+          "absolute_rms": 0.021591864523275703,
+          "reference_rms": 0.06744111474840905,
+          "relative_rms": 0.3201587726392832,
+          "peak_error": 0.24393443763256073,
+          "strict": false,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "relative_rms_denominator": 41.79173028324026,
+          "relative_rms_denominator_floored": false
+        }
+      ],
+      "unexpected_clipping": {
+        "0.989999": 0,
+        "0.99": 0
+      },
+      "edges": [
+        {
+          "frame": 19200,
+          "time_seconds": 0.2,
+          "before": 0.0,
+          "after": 1.0,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                19200,
+                28800
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 32.01871945006363,
+            "reference_energy": 219.9335778226767,
+            "absolute_rms": 0.04083676821228814,
+            "reference_rms": 0.10702744435391831,
+            "relative_rms": 0.3815541748081841,
+            "peak_error": 0.12171272933483124,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 14.830157714018982,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.1788514400428252,
+            "fraction_of_full_reference_energy": 0.12592467378420855,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  19200,
+                  21120
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 1.12241250359417,
+              "reference_energy": 68.11405934970892,
+              "absolute_rms": 0.017096634838791574,
+              "reference_rms": 0.13318421936921318,
+              "relative_rms": 0.1283683226118276,
+              "peak_error": 0.05398280639201403,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.253124217513566,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006269616525513205,
+              "fraction_of_full_reference_energy": 0.038999232352986996,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  21120,
+                  23040
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 15.68303074258084,
+              "reference_energy": 62.457869447009564,
+              "absolute_rms": 0.06390714036172922,
+              "reference_rms": 0.12753458420558744,
+              "relative_rms": 0.5010965516515117,
+              "peak_error": 0.12171272933483124,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 7.903029131099642,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.08760289857691068,
+              "fraction_of_full_reference_energy": 0.035760737006300045,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  23040,
+                  24960
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 13.117813249732535,
+              "reference_energy": 44.86745511915924,
+              "absolute_rms": 0.05844738831163614,
+              "reference_rms": 0.10809363119049946,
+              "relative_rms": 0.5407107492635809,
+              "peak_error": 0.11662707757204771,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 6.698317334910256,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.07327400440191102,
+              "fraction_of_full_reference_energy": 0.025689209011836474,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  24960,
+                  26880
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 1.2964611184082604,
+              "reference_energy": 21.356015381966717,
+              "absolute_rms": 0.01837444102330239,
+              "reference_rms": 0.07457521263163674,
+              "relative_rms": 0.24638804738060482,
+              "peak_error": 0.048783134669065475,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.621256904995297,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0072418242193751535,
+              "fraction_of_full_reference_energy": 0.012227552049705336,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  26880,
+                  28800
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.7990018357478228,
+              "reference_energy": 23.138178524832245,
+              "absolute_rms": 0.014424749381739549,
+              "reference_rms": 0.07762452785154357,
+              "relative_rms": 0.18582720927239382,
+              "peak_error": 0.0316295400261879,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.810216058019873,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.00446309631911513,
+              "fraction_of_full_reference_energy": 0.013247943363379689,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 62400,
+          "time_seconds": 0.65,
+          "before": 1.0,
+          "after": 0.2,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                62400,
+                72000
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 0.8524865913213405,
+            "reference_energy": 9.265956110766421,
+            "absolute_rms": 0.006663358259765603,
+            "reference_rms": 0.02196820158249383,
+            "relative_rms": 0.30331833194190755,
+            "peak_error": 0.020742978900671005,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.0440033033435463,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.004761853599823404,
+            "fraction_of_full_reference_energy": 0.0053052949535873405,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  62400,
+                  64320
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.09473848649457065,
+              "reference_energy": 1.4328211129685635,
+              "absolute_rms": 0.004967039445984006,
+              "reference_rms": 0.0193165860899098,
+              "relative_rms": 0.2571385762921424,
+              "peak_error": 0.014980548061430454,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.19700505970884,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0005291940161272762,
+              "fraction_of_full_reference_energy": 0.0008203728281416136,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  64320,
+                  66240
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.03184623101493286,
+              "reference_energy": 1.5185194650570863,
+              "absolute_rms": 0.0028798071683370455,
+              "reference_rms": 0.019885868785612968,
+              "relative_rms": 0.14481676407422184,
+              "peak_error": 0.009102751966565847,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.232282218104719,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001778879472628599,
+              "fraction_of_full_reference_energy": 0.0008694400835258381,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  66240,
+                  68160
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.44759624469309284,
+              "reference_energy": 1.4180957124923599,
+              "absolute_rms": 0.01079636615049216,
+              "reference_rms": 0.01921706945560514,
+              "relative_rms": 0.5618112676042356,
+              "peak_error": 0.020742978900671005,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.1908382394315191,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0025002009541940417,
+              "fraction_of_full_reference_energy": 0.0008119416860228654,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  68160,
+                  70080
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.25489617333552433,
+              "reference_energy": 2.1037951344656096,
+              "absolute_rms": 0.00814734384975411,
+              "reference_rms": 0.023406480219526512,
+              "relative_rms": 0.3480806927543642,
+              "peak_error": 0.017348724068142474,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.450446529336952,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0014238092105327315,
+              "fraction_of_full_reference_energy": 0.0012045442021135161,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  70080,
+                  72000
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.023409455783219794,
+              "reference_energy": 2.7927246857828028,
+              "absolute_rms": 0.002469050919593766,
+              "reference_rms": 0.02696798200810123,
+              "relative_rms": 0.09155490087660466,
+              "peak_error": 0.005743145942687988,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.671144723171157,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001307614717064952,
+              "fraction_of_full_reference_energy": 0.0015989961537835073,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 91200,
+          "time_seconds": 0.95,
+          "before": 0.2,
+          "after": 1.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                91200,
+                100800
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 124.79826774247424,
+            "reference_energy": 501.9889346113682,
+            "absolute_rms": 0.08062201794952709,
+            "reference_rms": 0.16169495048086308,
+            "relative_rms": 0.4986056627604389,
+            "peak_error": 0.24393443763256073,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 22.40510956481508,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.6971031410360548,
+            "fraction_of_full_reference_energy": 0.2874176533661667,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  91200,
+                  93120
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 8.92470824197605,
+              "reference_energy": 195.954874527708,
+              "absolute_rms": 0.048209363938429325,
+              "reference_rms": 0.22589801956101924,
+              "relative_rms": 0.2134120698893825,
+              "peak_error": 0.1363789141178131,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 13.998388283217036,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.04985199122434971,
+              "fraction_of_full_reference_energy": 0.11219548145223199,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  93120,
+                  95040
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 75.1174801976239,
+              "reference_energy": 158.1632337597444,
+              "absolute_rms": 0.13986366147596938,
+              "reference_rms": 0.202949112156061,
+              "relative_rms": 0.6891563111072835,
+              "peak_error": 0.24393443763256073,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 12.57629650412809,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.419594216648372,
+              "fraction_of_full_reference_energy": 0.09055758476274733,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  95040,
+                  96960
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 38.38232495923458,
+              "reference_energy": 85.65958769036983,
+              "absolute_rms": 0.09997698297508617,
+              "reference_rms": 0.14935589809032365,
+              "relative_rms": 0.6693875786185869,
+              "peak_error": 0.23170000314712524,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 9.25524649538681,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.21439752148292535,
+              "fraction_of_full_reference_energy": 0.04904506052775833,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  96960,
+                  98880
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 1.6107212169009935,
+              "reference_energy": 28.5355807123639,
+              "absolute_rms": 0.020480689691380848,
+              "reference_rms": 0.08620406493032351,
+              "relative_rms": 0.23758380428967996,
+              "peak_error": 0.056371379643678665,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.341870525608413,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.008997230810543924,
+              "fraction_of_full_reference_energy": 0.0163382677989467,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  98880,
+                  100800
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.7630331267387055,
+              "reference_energy": 33.67565792118212,
+              "absolute_rms": 0.014096330849605435,
+              "reference_rms": 0.09364669019053037,
+              "relative_rms": 0.1505267385416988,
+              "peak_error": 0.03487222641706467,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.803073144565913,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0042621808698637955,
+              "fraction_of_full_reference_energy": 0.019281258824482332,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 120000,
+          "time_seconds": 1.25,
+          "before": 1.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                120000,
+                129600
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 0.187824890052388,
+            "reference_energy": 5.378549070507489,
+            "absolute_rms": 0.0031277062453010525,
+            "reference_rms": 0.016737167146471704,
+            "relative_rms": 0.18687190119627814,
+            "peak_error": 0.02134549617767334,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 2.3191699097969276,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0010491597614997108,
+            "fraction_of_full_reference_energy": 0.003079529937361752,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  120000,
+                  121920
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.18709363658905606,
+              "reference_energy": 5.358872956278505,
+              "absolute_rms": 0.006980136187429775,
+              "reference_rms": 0.03735692482477906,
+              "relative_rms": 0.1868498603717994,
+              "peak_error": 0.02134549617767334,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 2.314923963390268,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0010450750967411094,
+              "fraction_of_full_reference_energy": 0.003068264225731201,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  121920,
+                  123840
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.0006327208425071831,
+              "reference_energy": 0.019062295577348426,
+              "absolute_rms": 0.0004059200078047959,
+              "reference_rms": 0.0022280348904960665,
+              "relative_rms": 0.18218745565264413,
+              "peak_error": 0.0011278657475486398,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.1380662724105653,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 3.534277315618705e-06,
+              "fraction_of_full_reference_energy": 1.0914265006369856e-05,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  123840,
+                  125760
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 7.518719535950017e-05,
+              "reference_energy": 0.000590473226171351,
+              "absolute_rms": 0.0001399285488795496,
+              "reference_rms": 0.00039213399408296137,
+              "relative_rms": 0.3568386087178807,
+              "peak_error": 0.00028985294920857996,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.024299654857041712,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 4.1998363437989103e-07,
+              "fraction_of_full_reference_energy": 3.3808001997714974e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  125760,
+                  127680
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 2.2855758430212243e-05,
+              "reference_energy": 2.2855758430212246e-05,
+              "absolute_rms": 7.714933845817758e-05,
+              "reference_rms": 7.714933845817758e-05,
+              "relative_rms": 0.9999999999999998,
+              "peak_error": 0.0002403662510914728,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.004780769648311059,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.2766860695005958e-07,
+              "fraction_of_full_reference_energy": 1.308624155032683e-08,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  127680,
+                  129600
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 4.896670351107587e-07,
+              "reference_energy": 4.896670351107586e-07,
+              "absolute_rms": 1.1292362775792026e-05,
+              "reference_rms": 1.1292362775792025e-05,
+              "relative_rms": 1.0000000000000002,
+              "peak_error": 3.811651549767703e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0006997621275196011,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 2.735201653134376e-09,
+              "fraction_of_full_reference_energy": 2.8036265435065897e-10,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 153600,
+          "time_seconds": 1.6,
+          "before": 0.0,
+          "after": 0.7,
+          "direction": "rising",
+          "first100ms": {
+            "bounds": [
+              [
+                153600,
+                163200
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 7.167573870860822,
+            "reference_energy": 135.44223320544262,
+            "absolute_rms": 0.019321261322888174,
+            "reference_rms": 0.08398977901774797,
+            "relative_rms": 0.2300430070045235,
+            "peak_error": 0.05393628776073456,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 11.637965166017752,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.04003691997789241,
+            "fraction_of_full_reference_energy": 0.07754849987822784,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  153600,
+                  155520
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.18747928853398327,
+              "reference_energy": 34.16955233358796,
+              "absolute_rms": 0.006987326483645812,
+              "reference_rms": 0.09433091179568444,
+              "relative_rms": 0.07407250020841499,
+              "peak_error": 0.02174849808216095,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.845472806675946,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0010472292867552704,
+              "fraction_of_full_reference_energy": 0.019564041896452326,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  155520,
+                  157440
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 2.9838228849955666,
+              "reference_energy": 34.427184460726934,
+              "absolute_rms": 0.027875387165638834,
+              "reference_rms": 0.09468586283063049,
+              "relative_rms": 0.29439861804397327,
+              "peak_error": 0.05393628776073456,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.867468317828988,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.016667156868858907,
+              "fraction_of_full_reference_energy": 0.0197115511666942,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  157440,
+                  159360
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 2.2079703506394894,
+              "reference_energy": 27.159232354765578,
+              "absolute_rms": 0.023978996618131607,
+              "reference_rms": 0.08409944565247464,
+              "relative_rms": 0.28512669057558787,
+              "peak_error": 0.05154326558113098,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 5.211452038996961,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.012333368840675157,
+              "fraction_of_full_reference_energy": 0.015550228884380698,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  159360,
+                  161280
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 1.2130770490130085,
+              "reference_energy": 20.577696340669398,
+              "absolute_rms": 0.017773730095672218,
+              "reference_rms": 0.07320365488632373,
+              "relative_rms": 0.24279839747445167,
+              "peak_error": 0.04237290471792221,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.536264580099952,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.006776054159106799,
+              "fraction_of_full_reference_energy": 0.011781919453056434,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  161280,
+                  163200
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.5752242976787743,
+              "reference_energy": 19.108567715692725,
+              "absolute_rms": 0.012239199082749687,
+              "reference_rms": 0.07054211160218399,
+              "relative_rms": 0.1735020231854069,
+              "peak_error": 0.02562788501381874,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.3713347750650176,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.003213110822496278,
+              "fraction_of_full_reference_energy": 0.010940758477644176,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        },
+        {
+          "frame": 182400,
+          "time_seconds": 1.9,
+          "before": 0.7,
+          "after": 0.0,
+          "direction": "falling",
+          "first100ms": {
+            "bounds": [
+              [
+                182400,
+                192000
+              ]
+            ],
+            "frames": 9600,
+            "channel_samples": 19200,
+            "error_energy": 0.06445466358081765,
+            "reference_energy": 0.32393674196684996,
+            "absolute_rms": 0.0018322155244860213,
+            "reference_rms": 0.004107518144911041,
+            "relative_rms": 0.4460638906138546,
+            "peak_error": 0.013197368942201138,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5691544095997587,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0003600334303463897,
+            "fraction_of_full_reference_energy": 0.0001854724911163111,
+            "fraction_of_full_frames": 0.05
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  182400,
+                  184320
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.06416293746508187,
+              "reference_energy": 0.32324961094883387,
+              "absolute_rms": 0.004087676393527062,
+              "reference_rms": 0.00917494338863146,
+              "relative_rms": 0.4455260616203956,
+              "peak_error": 0.013197368942201138,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.5685504471450479,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0003584038949747825,
+              "fraction_of_full_reference_energy": 0.0001850790689288157,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  184320,
+                  186240
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 0.00028625393896474513,
+              "reference_energy": 0.0006816588412450852,
+              "absolute_rms": 0.00027302984563121007,
+              "reference_rms": 0.00042132567360761154,
+              "relative_rms": 0.6480256550553524,
+              "peak_error": 0.001095496852940414,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.02610859707539042,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.5989686683635911e-06,
+              "fraction_of_full_reference_energy": 3.9028905029279476e-07,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  186240,
+                  188160
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 5.334789383934201e-06,
+              "reference_energy": 5.334789383934201e-06,
+              "absolute_rms": 3.727288650926924e-05,
+              "reference_rms": 3.727288650926924e-05,
+              "relative_rms": 1.0,
+              "peak_error": 9.386222518514842e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.002309716299447662,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 2.979927929753331e-08,
+              "fraction_of_full_reference_energy": 3.0544749898126186e-09,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  188160,
+                  190080
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 1.3522440440674178e-07,
+              "reference_energy": 1.3522440440674178e-07,
+              "absolute_rms": 5.934196546086842e-06,
+              "reference_rms": 5.934196546086842e-06,
+              "relative_rms": 1.0,
+              "peak_error": 1.2464238352549728e-05,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 0.0003677287103378546,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 7.553418710201124e-10,
+              "fraction_of_full_reference_energy": 7.742378031203535e-11,
+              "fraction_of_full_frames": 0.01
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  190080,
+                  192000
+                ]
+              ],
+              "frames": 1920,
+              "channel_samples": 3840,
+              "error_energy": 2.162982704909956e-09,
+              "reference_energy": 2.162982704909956e-09,
+              "absolute_rms": 7.505176520710896e-07,
+              "reference_rms": 7.505176520710896e-07,
+              "relative_rms": 1.0,
+              "peak_error": 2.3630866508028703e-06,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 4.6507877880096356e-05,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 1.2082075055006676e-11,
+              "fraction_of_full_reference_energy": 1.2384325040911859e-12,
+              "fraction_of_full_frames": 0.01
+            }
+          ]
+        }
+      ],
+      "directions": {
+        "rising": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                19200,
+                28800
+              ],
+              [
+                91200,
+                100800
+              ],
+              [
+                153600,
+                163200
+              ]
+            ],
+            "frames": 28800,
+            "channel_samples": 57600,
+            "error_energy": 163.9845610633987,
+            "reference_energy": 857.3647456394876,
+            "absolute_rms": 0.05335685696448442,
+            "reference_rms": 0.12200329754476581,
+            "relative_rms": 0.4373394657214619,
+            "peak_error": 0.24393443763256073,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 29.280791410743795,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.9159915010567725,
+            "fraction_of_full_reference_energy": 0.4908908270286031,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  19200,
+                  21120
+                ],
+                [
+                  91200,
+                  93120
+                ],
+                [
+                  153600,
+                  155520
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 10.234600034104204,
+              "reference_energy": 298.2384862110049,
+              "absolute_rms": 0.029806377536515962,
+              "reference_rms": 0.16089983680412537,
+              "relative_rms": 0.18524802839173385,
+              "peak_error": 0.1363789141178131,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 17.26958268780705,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.05716883703661819,
+              "fraction_of_full_reference_energy": 0.17075875570167132,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  21120,
+                  23040
+                ],
+                [
+                  93120,
+                  95040
+                ],
+                [
+                  155520,
+                  157440
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 93.7843338252003,
+              "reference_energy": 255.0482876674809,
+              "absolute_rms": 0.0902274969180914,
+              "reference_rms": 0.14879384498180304,
+              "relative_rms": 0.6063926698656514,
+              "peak_error": 0.24393443763256073,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 15.97023129661812,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.5238642720941415,
+              "fraction_of_full_reference_energy": 0.14602987293574157,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  23040,
+                  24960
+                ],
+                [
+                  95040,
+                  96960
+                ],
+                [
+                  157440,
+                  159360
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 53.7081085596066,
+              "reference_energy": 157.68627516429464,
+              "absolute_rms": 0.06828002783651116,
+              "reference_rms": 0.11699591753186434,
+              "relative_rms": 0.5836103453602542,
+              "peak_error": 0.23170000314712524,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 12.557319585177986,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.3000048947255115,
+              "fraction_of_full_reference_energy": 0.0902844984239755,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  24960,
+                  26880
+                ],
+                [
+                  96960,
+                  98880
+                ],
+                [
+                  159360,
+                  161280
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 4.120259384322262,
+              "reference_energy": 70.46929243500001,
+              "absolute_rms": 0.018911938157922505,
+              "reference_rms": 0.0782120584016754,
+              "relative_rms": 0.24180335544675277,
+              "peak_error": 0.056371379643678665,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.394599003823828,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.023015109189025874,
+              "fraction_of_full_reference_energy": 0.04034773930170847,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  26880,
+                  28800
+                ],
+                [
+                  98880,
+                  100800
+                ],
+                [
+                  161280,
+                  163200
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 2.1372592601653024,
+              "reference_energy": 75.92240416170709,
+              "absolute_rms": 0.013620792100494916,
+              "reference_rms": 0.08118181121637043,
+              "relative_rms": 0.16778132806364715,
+              "peak_error": 0.03487222641706467,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 8.71334632398524,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.011938388011475202,
+              "fraction_of_full_reference_energy": 0.0434699606655062,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        },
+        "falling": {
+          "edge_count": 3,
+          "first100ms": {
+            "bounds": [
+              [
+                62400,
+                72000
+              ],
+              [
+                120000,
+                129600
+              ],
+              [
+                182400,
+                192000
+              ]
+            ],
+            "frames": 28800,
+            "channel_samples": 57600,
+            "error_energy": 1.1047661449545463,
+            "reference_energy": 14.96844192324076,
+            "absolute_rms": 0.004379494011224329,
+            "reference_rms": 0.01612044612873963,
+            "relative_rms": 0.27167325123940206,
+            "peak_error": 0.02134549617767334,
+            "strict": false,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 3.8689070708975115,
+            "relative_rms_denominator_floored": false,
+            "fraction_of_full_error_energy": 0.0061710467916695055,
+            "fraction_of_full_reference_energy": 0.008570297382065403,
+            "fraction_of_full_frames": 0.15
+          },
+          "bins": [
+            {
+              "bin_index": 0,
+              "elapsed_ms": [
+                0,
+                20
+              ],
+              "bounds": [
+                [
+                  62400,
+                  64320
+                ],
+                [
+                  120000,
+                  121920
+                ],
+                [
+                  182400,
+                  184320
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 0.34599506054870854,
+              "reference_energy": 7.114943680195902,
+              "absolute_rms": 0.005480355230312058,
+              "reference_rms": 0.024851894070792555,
+              "relative_rms": 0.22052062569962833,
+              "peak_error": 0.02134549617767334,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 2.6673851765719743,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.001932673007843168,
+              "fraction_of_full_reference_energy": 0.00407371612280163,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 1,
+              "elapsed_ms": [
+                20,
+                40
+              ],
+              "bounds": [
+                [
+                  64320,
+                  66240
+                ],
+                [
+                  121920,
+                  123840
+                ],
+                [
+                  184320,
+                  186240
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 0.032765205796404795,
+              "reference_energy": 1.5382634194756797,
+              "absolute_rms": 0.0016864761759506203,
+              "reference_rms": 0.011555509972232942,
+              "relative_rms": 0.14594562940130734,
+              "peak_error": 0.009102751966565847,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.2402674790042991,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001830211932468422,
+              "fraction_of_full_reference_energy": 0.0008807446375825007,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 2,
+              "elapsed_ms": [
+                40,
+                60
+              ],
+              "bounds": [
+                [
+                  66240,
+                  68160
+                ],
+                [
+                  123840,
+                  125760
+                ],
+                [
+                  186240,
+                  188160
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 0.4476767666778362,
+              "reference_energy": 1.4186915205079154,
+              "absolute_rms": 0.006233845557983001,
+              "reference_rms": 0.011097310737275289,
+              "relative_rms": 0.5617438049241821,
+              "peak_error": 0.020742978900671005,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.191088376447321,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0025006507371077187,
+              "fraction_of_full_reference_energy": 0.0008122828205178325,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 3,
+              "elapsed_ms": [
+                60,
+                80
+              ],
+              "bounds": [
+                [
+                  68160,
+                  70080
+                ],
+                [
+                  125760,
+                  127680
+                ],
+                [
+                  188160,
+                  190080
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 0.2549191643183589,
+              "reference_energy": 2.103818125448444,
+              "absolute_rms": 0.0047040832986261095,
+              "reference_rms": 0.013513811496665168,
+              "relative_rms": 0.3480944883526714,
+              "peak_error": 0.017348724068142474,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.4504544547997513,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0014239376344815523,
+              "fraction_of_full_reference_energy": 0.0012045573657788466,
+              "fraction_of_full_frames": 0.03
+            },
+            {
+              "bin_index": 4,
+              "elapsed_ms": [
+                80,
+                100
+              ],
+              "bounds": [
+                [
+                  70080,
+                  72000
+                ],
+                [
+                  127680,
+                  129600
+                ],
+                [
+                  190080,
+                  192000
+                ]
+              ],
+              "frames": 5760,
+              "channel_samples": 11520,
+              "error_energy": 0.023409947613237614,
+              "reference_energy": 2.7927251776128204,
+              "absolute_rms": 0.0014255221878643428,
+              "reference_rms": 0.015569973042901149,
+              "relative_rms": 0.09155585458860407,
+              "peak_error": 0.005743145942687988,
+              "strict": false,
+              "reference_zero_energy": false,
+              "relative_rms_defined": true,
+              "relative_rms_denominator": 1.6711448703247784,
+              "relative_rms_denominator_floored": false,
+              "fraction_of_full_error_energy": 0.0001307642189902234,
+              "fraction_of_full_reference_energy": 0.0015989964353845941,
+              "fraction_of_full_frames": 0.03
+            }
+          ]
+        }
+      },
+      "direction_contrast": {
+        "rising_over_falling_relative_rms": 1.6097995063049935,
+        "rising_over_falling_error_energy": 148.43373125825246,
+        "rising_over_falling_reference_energy": 57.27815560471259,
+        "dominant_direction_under_registered_gate": null
+      },
+      "bin_contrasts": [
+        {
+          "bin_index": 0,
+          "elapsed_ms": [
+            0,
+            20
+          ],
+          "rising_over_falling_relative_rms": 0.840048534253937,
+          "rising_over_falling_error_energy": 29.580191167681125,
+          "rising_over_falling_reference_energy": 41.9171956400916,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 1,
+          "elapsed_ms": [
+            20,
+            40
+          ],
+          "rising_over_falling_relative_rms": 4.154921749648637,
+          "rising_over_falling_error_energy": 2862.31481065475,
+          "rising_over_falling_reference_energy": 165.80273861964073,
+          "dominant_direction_under_registered_gate": "rising"
+        },
+        {
+          "bin_index": 2,
+          "elapsed_ms": [
+            40,
+            60
+          ],
+          "rising_over_falling_relative_rms": 1.0389261799496363,
+          "rising_over_falling_error_energy": 119.97073012783089,
+          "rising_over_falling_reference_energy": 111.14909258627296,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 3,
+          "elapsed_ms": [
+            60,
+            80
+          ],
+          "rising_over_falling_relative_rms": 0.6946486185146662,
+          "rising_over_falling_error_energy": 16.163003653882317,
+          "rising_over_falling_reference_energy": 33.49590517477787,
+          "dominant_direction_under_registered_gate": null
+        },
+        {
+          "bin_index": 4,
+          "elapsed_ms": [
+            80,
+            100
+          ],
+          "rising_over_falling_relative_rms": 1.8325570638552133,
+          "rising_over_falling_error_energy": 91.29705437515577,
+          "rising_over_falling_reference_energy": 27.185777093399654,
+          "dominant_direction_under_registered_gate": null
+        }
+      ],
+      "all_transitions100ms": {
+        "bounds": [
+          [
+            19200,
+            28800
+          ],
+          [
+            62400,
+            72000
+          ],
+          [
+            91200,
+            100800
+          ],
+          [
+            120000,
+            129600
+          ],
+          [
+            153600,
+            163200
+          ],
+          [
+            182400,
+            192000
+          ]
+        ],
+        "frames": 57600,
+        "channel_samples": 115200,
+        "error_energy": 165.0893272083532,
+        "reference_energy": 872.3331875627283,
+        "absolute_rms": 0.03785587241712175,
+        "reference_rms": 0.08701917430999405,
+        "relative_rms": 0.43502909234998394,
+        "peak_error": 0.24393443763256073,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.53528715896848,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.9221625478484418,
+        "fraction_of_full_reference_energy": 0.4994611244106685,
+        "fraction_of_full_frames": 0.3
+      },
+      "fixed_interiors": {
+        "bounds": [
+          [
+            33600,
+            57600
+          ],
+          [
+            76800,
+            86400
+          ],
+          [
+            105600,
+            115200
+          ],
+          [
+            168000,
+            177600
+          ]
+        ],
+        "frames": 52800,
+        "channel_samples": 105600,
+        "error_energy": 8.36282797223488,
+        "reference_energy": 515.8441906951399,
+        "absolute_rms": 0.008899069991115347,
+        "reference_rms": 0.06989197500043587,
+        "relative_rms": 0.12732606269975702,
+        "peak_error": 0.02791108936071396,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 22.712203563175898,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.046713418005280526,
+        "fraction_of_full_reference_energy": 0.29535058757211274,
+        "fraction_of_full_frames": 0.275
+      },
+      "outside_transitions": {
+        "bounds": [
+          [
+            0,
+            19200
+          ],
+          [
+            28800,
+            62400
+          ],
+          [
+            72000,
+            91200
+          ],
+          [
+            100800,
+            120000
+          ],
+          [
+            129600,
+            153600
+          ],
+          [
+            163200,
+            182400
+          ]
+        ],
+        "frames": 134400,
+        "channel_samples": 268800,
+        "error_energy": 13.934780410779622,
+        "reference_energy": 874.2155325043728,
+        "absolute_rms": 0.007200048675735456,
+        "reference_rms": 0.057028851710968415,
+        "relative_rms": 0.12625273803909792,
+        "peak_error": 0.028062865138053894,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.56713602133918,
+        "relative_rms_denominator_floored": false,
+        "fraction_of_full_error_energy": 0.07783745215155798,
+        "fraction_of_full_reference_energy": 0.5005388755893314,
+        "fraction_of_full_frames": 0.7
+      }
+    }
+  ],
+  "engineering": true,
+  "new_plugin_calls": 0,
+  "new_core_renders": 0,
+  "audio_files_written": 0,
+  "candidate_source_edits": 0,
+  "all_original_full_streams_scored": true,
+  "original_named_windows_retained": true,
+  "gain_time_phase_fits": 0,
+  "promotion_eligible": false,
+  "fresh_acceptance": false,
+  "audible_identity_established": false,
+  "limitations": [
+    "Three rates are analogues of ONE fixed multitone source, not independent music programs.",
+    "Edge direction is confounded with jump magnitude, preceding envelope state, carrier phase, processing history and silence vs nonzero destination. Pooled normalization does not remove these confounders.",
+    "Falling edges include two transitions to silence; their small reference energy may amplify RR. All raw energy/counts and per-edge/bin metrics are retained.",
+    "Temporal concentration cannot uniquely distinguish detector attack/release, synthesis filter memory or an incorrect level law. No causal identification is claimed.",
+    "These are previously seen cached development references, not fresh acceptance. No listening/audibility/sonic identity claim.",
+    "No candidateDSP, waveform fitting/alignment, newplugin/core execution or audiofiles. Independent reducer is a separate same-worker implementation, not independent-person review."
+  ]
+}

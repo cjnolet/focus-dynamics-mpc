@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "reporting_only": true,
+  "retains_original_plan_and_W010_report": true,
+  "no_model_gate_metric_or_decision_change": true,
+  "original_inaccurate_description": "W010 REPORT and W014 PLAN primary diagnostic call control-3-post20ms184992..186912 enteringBypass.",
+  "corrected_observation": "Actual original controls: enterBypass128352; leaveBypass184992. The failing window is the first20ms AFTER LEAVING Bypass.",
+  "bypass_interval": [
+    128352,
+    184992
+  ],
+  "failure_window": [
+    184992,
+    186912
+  ],
+  "entering_controls": {
+    "bypass": true,
+    "threshold": -11.8,
+    "auto_gain": "Manual ",
+    "output": -5.6,
+    "speed": 31.0,
+    "knee": "Soft ",
+    "priority": -10.7,
+    "tilt": 0.0,
+    "mix": 14.0,
+    "priority_freq": 2933.0,
+    "priority_type": "Hi-Shelf ",
+    "priority_on_off": "Off "
+  },
+  "leaving_controls": {
+    "bypass": false,
+    "threshold": -42.6,
+    "auto_gain": "Auto ",
+    "output": 21.7,
+    "speed": 2.0,
+    "knee": "Hard ",
+    "priority": 15.3,
+    "tilt": -6.3,
+    "mix": 91.0,
+    "priority_freq": 371.0,
+    "priority_type": "Lo-Shelf ",
+    "priority_on_off": "On "
+  },
+  "pinned_original_baseline_sha256": "a905949a42f95454a5b1aed39257e6b70a64037a9cbfec90d8b3a3da67bf40bd",
+  "interpretation": "The nested-ceiling change affects output only during requestedBypass; gain/blend/wet audio states are inherited unchanged from W010. Output-power metering differs, but no QuickMatch clicks occur in these streams. Thus this output-routing change cannot alter the post-exit audio samples. This is source/control-flow reasoning, not vendor-internal architecture identification."
+}

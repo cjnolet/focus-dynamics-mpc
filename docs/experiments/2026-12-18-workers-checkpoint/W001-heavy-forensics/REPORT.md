@@ -1,0 +1,30 @@
+# W001: heavy-case final-stage versus wet-waveform forensics
+
+**Reject a final positive-gain/Mix/ceiling-only explanation in all four selected heavy cases.** Keeping the current wet waveform, even arbitrary independent nonnegative dry/wet weights at every frame/channel cannot reproduce the reference waveform. Some waveform-transforming behavior must also change. This is a mechanism result, not a DSP patch or complete identification of the defective stage.
+
+The current accepted E056 source at main24b2344 is used, including clean shelf header72bd14d7. Both the ordinary core and an owned pre-final observer reproduce every original native output SHA exactly. The observer leaves audio uint32-identical, and independent reconstruction of the current final mixing/clamping expression has zero float32 output error on every sample. SDK FPCR.FZ is scoped and restored on every call; API latency remains0. No Waves instance, device, production source, index or installed plugin is changed.
+
+| Original heavy program | Current full RR | Irreducible RR lower bound for any nonnegative post-wet recombination | Robust opposite-sign channel samples | Unexpected ceiling samples |
+| --- | ---: | ---: | ---: | ---: |
+| guard-auto-hard-r088200 | 0.345799678 | 0.053125827 | 2770 | 3622 |
+| new-reset08-strong-limiting-mix-output-r96000 | 0.157130108 | 0.037479183 | 1743 | 1273 |
+| fresh-knee09-limiting-mixed-guard-r96000 | 0.260573424 | 0.044201572 | 7584 | 4292 |
+| guard-auto-soft-r192000 | 0.251018267 | 0.057725147 | 7645 | 2978 |
+
+Every primary peak-error lower bound is0.9900000095, far above1e-4. The bounds are loose necessary bounds, not residuals achievable by a proposed model or estimates of an error component's contribution. They require no gain, phase, time, alignment or coefficient fitting.
+
+The primary proof is simple. With dry input x and current wet signal w, every final scalar recombination a*x+c*w with a,c nonnegative retains their common sign. A sign-preserving limiter retains that sign. Where IDX has the opposite sign, the closest any such output can get is zero; the error is therefore at least the reference magnitude. Allowing separate arbitrary weights per channel and sample is more permissive than the actual shared controls. Across the four complete programs there are19742 robust contradictions with |x|,|w|,|reference|>1e-4. RMS lower bounds include all original frames/channels; no acceptance samples are removed.
+
+A secondary, tighter bound uses the documented current wet-only Output/Mix topology: a=1-b in[0,1], c=b*g>=0. When w>0, preclip output cannot be below min(x,0); when w<0, it cannot exceed max(x,0). The resulting full RR lower bounds are.122907/.055513/.093457/.096606. This tighter result is conditional on that topology and the existing±.99 guard. It is not a claim that the vendor necessarily has this architecture.
+
+Only377 of the12165 unexpected clipped channel samples also satisfy the conservative robust common-sign contradiction. Therefore this experiment does not prove every clipping miss is upstream, or that gain/limiting improvements are irrelevant. It proves that final positive scalar retunes alone cannot finish the match. The source wet waveform or an additional waveform-transforming stage must also be considered; detector overlap, compression curves, modulated synthesis phase/history and a possible dynamic limiter remain distinguishable future questions.
+
+The conditional inferred-reference-wet calculation assumes FOCUS's current gain/blend states match IDX and uses only |reference|<.9 and blend*gain>1e-6. It yields relative wet residuals.58236/.25939/.87193/.69033. These are supporting diagnostics, not an independent proof of the gain law: the algebra explicitly assumes that law. All full waveforms, original windows and both clipping-count conventions are still scored without those masks.
+
+Coverage is4 complete programs,200 original named metric records,4 first5ms diagnostic prefixes and402 fixed20ms bins; aliases do not become independent failures. There are912096 original stereo frames and1824192 channel samples, processed in original raw128 calls shortened only at existing control boundaries. Both plain and observer use the actual native exposed controls, fresh cores and no additional resets/priming/delay. Every historical native raw hash, full metric and clipping count is reproduced. Detailed scalar bounds and metrics are in each case's RESULT and the aggregate RESULT.json. No diagnostic/sample arrays or new audio files were retained.
+
+The prior D06 mechanism study independently corroborates that active waveform differences can remain without ceiling masking: its Manual/Output-30 full-wet profile probes retain roughly.305–.317 full RR and.055 Hard/.090 Soft settled RR. The same study finds the existing combined-linear final gain path close on isolated SIDE gain programs. Those are pre-existing seen-development findings, not new W001 captures or evidence that every vendor interaction is already understood.
+
+The minimum next reference discriminator is proposed in PROBE-PROPOSAL.json: four new quiet full-wet programs, Hard88.2k and Soft192k, each with preserved AG events versus all-Manual AG. Set Output-30/Mix100 while retaining original inputs, dynamics/profile settings and exact bounds. This structurally preserves FOCUS's wet sequence and tests whether the vendor's wet/gain paths separate in the same way. Keep the cold start and report any initial clipping; Output-30 cannot remove a unity-reset gain instantly. Root must validate and freeze the exact payload and mandatory cached replay before any serialized capture. No worker reference load is authorized or performed here.
+
+No new model is promoted. No listening, audible-identity, global switching-stability, hardware CPU or roundtrip claim is made. If the proposed quiet-pair cancellation holds but quiet Manual waveforms still disagree, the next source experiments should focus on active wet transfer and its history rather than changing a known-close final scalar path.

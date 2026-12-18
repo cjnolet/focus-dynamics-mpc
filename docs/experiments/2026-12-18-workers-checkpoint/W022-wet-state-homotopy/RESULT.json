@@ -1,0 +1,231 @@
+{
+  "complete": true,
+  "worker": "W022",
+  "experiment_count": 1,
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "scientific_failure": true,
+  "setup_failure_resolved_before_calibration": true,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "model_class": "Parallel complete acceptedE056 and physicalCayley wet cascades, globally constant convex wet blend; exact alpha0 path.",
+  "selected_alpha": 0.28677106875998937,
+  "selected_trial": 12,
+  "optimizer_evaluations": 14,
+  "training_streams": [
+    "live-active-bus-hard-fast-r48000",
+    "auto-active-hard-manual-r048000"
+  ],
+  "training_baseline_mean_mse": 0.00023258781217994933,
+  "training_selected_mean_mse": 0.00023027773313161098,
+  "training_mse_fraction_improvement": 0.00993207265112872,
+  "reserved_panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "reserved_fast_targets": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "coverage": {
+    "full": 19,
+    "original_named": 721,
+    "supplemental_prefix_aliases": 2
+  },
+  "total_metric_records": 742,
+  "baseline_strict_records_retained": 57,
+  "strict_losses": 0,
+  "material_regression_records": 56,
+  "material_original_records": 55,
+  "material_supplemental_aliases": 1,
+  "material_records_by_case": {
+    "guard-auto-hard-r088200": 1,
+    "new-reset08-strong-limiting-mix-output-r96000": 3,
+    "fresh-knee09-limiting-mixed-guard-r96000": 5,
+    "guard-auto-soft-r192000": 3,
+    "adjust-priority-tilt-r48000": 39,
+    "adjust-speed-r48000": 3,
+    "live-bypass-steps-r48000": 2
+  },
+  "clipping_increase_cases": 2,
+  "clipping_increase_entries": [
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.989999",
+      "baseline": 4292,
+      "candidate": 4485
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.99",
+      "baseline": 4292,
+      "candidate": 4485
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.989999",
+      "baseline": 2978,
+      "candidate": 3093
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.99",
+      "baseline": 2978,
+      "candidate": 3093
+    }
+  ],
+  "positive_delta_records": 467,
+  "nonfinite_cases": 0,
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03597937033435073,
+      "relative_rms": 0.1271016549216979,
+      "peak_error": 0.4692726140645774
+    },
+    "candidate": {
+      "absolute_rms": 0.036395912058747905,
+      "relative_rms": 0.128205852494054,
+      "peak_error": 0.46926550204424483
+    }
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.021576964129238582,
+      "relative_rms": 0.3199420075490512,
+      "peak_error": 0.2424178421497345
+    },
+    "candidate": {
+      "absolute_rms": 0.02146907329625889,
+      "relative_rms": 0.3183422084908729,
+      "peak_error": 0.24036750942468643
+    }
+  },
+  "target_fraction_improvements": {
+    "absolute_rms": 0.005000278645942102,
+    "relative_rms": 0.005000278239277622,
+    "peak_error": 0.008457845787529283
+  },
+  "prospective_fast_target_pass": false,
+  "panel_regression_gates_pass": false,
+  "full248_evaluated": false,
+  "unevaluated_nested_groups": [
+    "all193",
+    "excluding_q2_192",
+    "all195",
+    "excluding_q2_194",
+    "all199",
+    "excluding_q2_198",
+    "canonical224",
+    "seen_broad12",
+    "seen_fractional12",
+    "all248"
+  ],
+  "engineering": {
+    "normal_and_asan_ubsan_pass": true,
+    "physical_static_rows_per_build": 480,
+    "physical_section_cycles_per_build": 144,
+    "domain_rows_per_build": 2025,
+    "endpoint_contract_per_build": {
+      "block": 18,
+      "reset": 6,
+      "neutrality": 6,
+      "onset": 6,
+      "api_latency_zero": true
+    },
+    "selected_contract_and_original_live_tests_normal_and_sanitized": 8,
+    "alpha0_bitexact_cached_currentE056_streams": 21
+  },
+  "source_scope": "Only owned lane; original7otherDSPheaders incl acceptedlive_shelf unchanged. Exact physical20c04 state equation in new namespace; one added physical15shelf array and blend plumbing. No production/native-wrapper changes.",
+  "resources": {
+    "complete": true,
+    "compiler_abi": "Apple arm64 clang++17 current toolchain",
+    "sizeof_rows": {
+      "accepted": {
+        "core_bytes": 245136,
+        "accepted_shelf_bytes": 432
+      },
+      "candidate": {
+        "core_bytes": 250896,
+        "accepted_shelf_bytes": 432
+      }
+    },
+    "extra_core_bytes": 5760,
+    "extra_physical_stereo_sections": 45,
+    "complete_audio_shelf_branches": 2,
+    "analysis_branches": 1,
+    "hardware_cpu_measured": false,
+    "audio_fifo_frames": 0
+  },
+  "novelty": "Complete output-parallel cascades; distinct from single physical replacement and Q-specific hybrid section replacement.",
+  "setup_correction": "Original parity predicate compared raw-output SHA against .npy-file SHA. Original failure retained; additive run_v2 compares actual cached uint32 samples/raw hashes. Correction frozen before first calibration; model/gates/budget unchanged.",
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "git_actions": 0,
+  "device_actions": 0,
+  "production_edits": 0,
+  "native387_arm_state_ui_hardwarecpu_listening_fresh_acceptance_not_performed": true,
+  "evidence": {
+    "PLAN-FREEZE.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/PLAN-FREEZE.json",
+      "sha256": "8fb34642b7e122b2b16f4387f28522f936b54401d20a2d4191b18d81a7eafd59"
+    },
+    "REPORTING-CORRECTION-FREEZE.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/REPORTING-CORRECTION-FREEZE.json",
+      "sha256": "f0e784f21c58c528d236664093b6dee1e562293c01a83e2dcf606774a8d23164"
+    },
+    "TRAINING-RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/TRAINING-RESULT.json",
+      "sha256": "311c830aa9b668312f03464b7eaa52b35d5c5055f154a7ec927b1419c38bc49f"
+    },
+    "CANDIDATE-FREEZE.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/CANDIDATE-FREEZE.json",
+      "sha256": "3f3106140944ba7f722f517f4f70114f91fda1555242f15f249da57b0ef7721d"
+    },
+    "BRANCH-PREFLIGHT-V2.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/BRANCH-PREFLIGHT-V2.json",
+      "sha256": "269f9a9e0ebf2fdfabdc28383f068b14beb2f69b0db1c4c36790dfda2bb1ef71"
+    },
+    "ALPHA0-E056-PARITY-V2.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/ALPHA0-E056-PARITY-V2.json",
+      "sha256": "15c85bdfdc8630f5d04c2f7627493c8b5d3d43154e17626677ed738a82da58c6"
+    },
+    "ENGINEERING-RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/ENGINEERING-RESULT.json",
+      "sha256": "a208dc9035f8cfe4300715748d99792bc4b4c5d0388d30c2d274f3ef4485e768"
+    },
+    "reserved-validation/RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/reserved-validation/RESULT.json",
+      "sha256": "81dcc0754c44ef4283783f7cd87f8bd82da2de675d2c884fa1d297e857f32e26"
+    },
+    "AUDIT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/AUDIT.json",
+      "sha256": "670233a6ef4dd60cd4a78abc826583acfbd2fc48a1582f2083da4bee4d39d6ba"
+    },
+    "RESOURCE-RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/RESOURCE-RESULT.json",
+      "sha256": "a27c734e778236640f5382395c41eacb6ef3d78f838c559008f994c2793b6d94"
+    },
+    "candidate.patch": {
+      "path": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/candidate.patch",
+      "sha256": "0f4664265a0bde28085e21c2b25eeda98eb18283b7c4cca2c9727a359d864b4f"
+    }
+  },
+  "final_pins": "PRIVATE-RESEARCH/workers100e/W022-wet-state-homotopy/FINAL-PINS.json"
+}

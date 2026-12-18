@@ -1,0 +1,625 @@
+{
+  "complete": true,
+  "worker": "W012",
+  "verdict": "WORKFLOW_OR_ENGINEERING_GATE_FAILURE",
+  "development_eligible": false,
+  "all_gates_pass": false,
+  "gates": {
+    "exact_75_cases_225_clicks": true,
+    "metadata": true,
+    "native_core_audio_bitexact": true,
+    "clicked_output_core_parity": true,
+    "only_output_changes_and_button_clears": true,
+    "state_and_reset": true,
+    "latency_zero": true,
+    "all_stationary_first_third_within_0p1_db": true,
+    "fixed_variable_inplace_parity": true,
+    "requested_mix0_bypass_silence_guards": true,
+    "output_host_notifications": false
+  },
+  "case_count": 75,
+  "stationary_cases": 48,
+  "clicks": 225,
+  "changed_output_clicks": 48,
+  "notification_failed_changed_clicks": 48,
+  "native_core_compared_channel_samples": 103608300,
+  "maximum_native_core_absolute_error": 0,
+  "mismatched_channel_samples": 0,
+  "stationary_first_third_mean_absolute_error_db": 0.0004928131905019181,
+  "stationary_first_third_max_absolute_error_db": 0.0018190268663763871,
+  "stationary_first_third_passes": 96,
+  "stationary_first_third_records": 96,
+  "output_notification_callbacks": 0,
+  "button_notification_callbacks": 0,
+  "display_callbacks_in_windows": 225,
+  "notification_failures": [
+    {
+      "case": "stationary-r44100-m35-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.059866428375244,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m35-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.059866428375244,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m35-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m35-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m35-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.157524585723877,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m35-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.157524585723877,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.998718738555908,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.998718738555908,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.218672513961792,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r44100-m100-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.218672513961792,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.0596508979797363,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.0596508979797363,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.1577401161193848,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m35-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.1577401161193848,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.998577117919922,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.998577117919922,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.2188141345977783,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r48000-m100-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.2188141345977783,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.057600498199463,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 3.057600498199463,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.159790515899658,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m35-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.159790515899658,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a0-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.996697425842285,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a0-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": 2.996697425842285,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a1-k0-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a1-k0-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -3.1475412845611572,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a1-k1-p0",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.220693826675415,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "stationary-r96000-m100-a1-k1-p1",
+      "click": 1,
+      "output_before_db": 1.430511474609375e-06,
+      "output_after_db": -2.220693826675415,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r44100-m35-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r44100-m35-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r44100-m100-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r44100-m100-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r48000-m35-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r48000-m35-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r48000-m100-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r48000-m100-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r96000-m35-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r96000-m35-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r96000-m100-a0",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    },
+    {
+      "case": "limiting-r96000-m100-a1",
+      "click": 1,
+      "output_before_db": 24,
+      "output_after_db": 1.430511474609375e-06,
+      "output_notifications": 0,
+      "display_updates": 1
+    }
+  ],
+  "native_core_failures": [],
+  "partition_pairs": [
+    {
+      "fixed": "stationary-r44100-m35-a0-k0-p0",
+      "variable": "stationary-r44100-m35-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m35-a0-k1-p0",
+      "variable": "stationary-r44100-m35-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m35-a1-k0-p0",
+      "variable": "stationary-r44100-m35-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m35-a1-k1-p0",
+      "variable": "stationary-r44100-m35-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m100-a0-k0-p0",
+      "variable": "stationary-r44100-m100-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m100-a0-k1-p0",
+      "variable": "stationary-r44100-m100-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m100-a1-k0-p0",
+      "variable": "stationary-r44100-m100-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r44100-m100-a1-k1-p0",
+      "variable": "stationary-r44100-m100-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m35-a0-k0-p0",
+      "variable": "stationary-r48000-m35-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m35-a0-k1-p0",
+      "variable": "stationary-r48000-m35-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m35-a1-k0-p0",
+      "variable": "stationary-r48000-m35-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m35-a1-k1-p0",
+      "variable": "stationary-r48000-m35-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m100-a0-k0-p0",
+      "variable": "stationary-r48000-m100-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m100-a0-k1-p0",
+      "variable": "stationary-r48000-m100-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m100-a1-k0-p0",
+      "variable": "stationary-r48000-m100-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r48000-m100-a1-k1-p0",
+      "variable": "stationary-r48000-m100-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m35-a0-k0-p0",
+      "variable": "stationary-r96000-m35-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m35-a0-k1-p0",
+      "variable": "stationary-r96000-m35-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m35-a1-k0-p0",
+      "variable": "stationary-r96000-m35-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m35-a1-k1-p0",
+      "variable": "stationary-r96000-m35-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m100-a0-k0-p0",
+      "variable": "stationary-r96000-m100-a0-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m100-a0-k1-p0",
+      "variable": "stationary-r96000-m100-a0-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m100-a1-k0-p0",
+      "variable": "stationary-r96000-m100-a1-k0-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    },
+    {
+      "fixed": "stationary-r96000-m100-a1-k1-p0",
+      "variable": "stationary-r96000-m100-a1-k1-p1",
+      "hash_equal": true,
+      "clicked_outputs_equal": true
+    }
+  ],
+  "metadata": [
+    {
+      "rate": 44100,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "version": 505,
+      "parameters": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "all_ordered_ids_verified": true,
+      "all_program_names_verified": true,
+      "state_version": 2,
+      "state_bytes": 8944,
+      "reported_latency": 0,
+      "impulse_onset": 0
+    },
+    {
+      "rate": 48000,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "version": 505,
+      "parameters": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "all_ordered_ids_verified": true,
+      "all_program_names_verified": true,
+      "state_version": 2,
+      "state_bytes": 8944,
+      "reported_latency": 0,
+      "impulse_onset": 0
+    },
+    {
+      "rate": 96000,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "version": 505,
+      "parameters": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "all_ordered_ids_verified": true,
+      "all_program_names_verified": true,
+      "state_version": 2,
+      "state_bytes": 8944,
+      "reported_latency": 0,
+      "impulse_onset": 0
+    }
+  ],
+  "limits": [
+    "No fresh IDX-button equality acceptance",
+    "No ARM/hardwareCPU/listening/device UI acceptance",
+    "Strong limiting is diagnostic; no standalone loudness gate without proven attainable endpoint",
+    "No all224/248 replay repeated; W008 retained its own sealed unused-button evidence"
+  ],
+  "model_unmodified": true,
+  "no_production_git_device_reference_changes": true,
+  "no_audio_files_or_corpus": true,
+  "plan_sha256": "7ccafa712be45875cc09f2b4f95a714eb9ffaaafd74b19e9ecefd6ce57d1f94e"
+}

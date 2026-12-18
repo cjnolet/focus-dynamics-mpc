@@ -1,0 +1,3109 @@
+{
+  "complete": true,
+  "worker": "W004",
+  "hypothesis": "Residual-feedback autonomous state continuity under pole modulation reduces current heavy/fast error by at least1percent without current-main regressions.",
+  "engineering_pass": true,
+  "development_eligible": false,
+  "verdict": "REJECT_FIXED_TRANSPORT",
+  "engineering": {
+    "complete": true,
+    "all_pass": true,
+    "static_domain_transport_reset_channel_prerequisites": true,
+    "runs": [
+      {
+        "name": "engineering",
+        "returncode": 0,
+        "elapsed_seconds": 0.504069333022926,
+        "passed": true,
+        "result": {
+          "static": {
+            "section": {
+              "rows": 504,
+              "failures": 0,
+              "max_error": 0
+            },
+            "shelf": {
+              "rows": 168,
+              "failures": 0,
+              "max_error": 0
+            }
+          },
+          "domain": {
+            "rows": 864,
+            "failures": 0,
+            "max_error": 0
+          },
+          "minimum_a2": 0.0173323801209992,
+          "analytic_lower_bound": 0.0173323801209992,
+          "minimum_jury_margin": 4.218847493575595e-15,
+          "transport": {
+            "rows": 3528,
+            "failures": 0,
+            "max_error": 9.093991586368023e-16
+          },
+          "setters": {
+            "rows": 7056,
+            "failures": 0,
+            "max_error": 6.684643032462096e-15
+          },
+          "reset": {
+            "rows": 72,
+            "failures": 0,
+            "max_error": 0
+          },
+          "channels": {
+            "rows": 72,
+            "failures": 0,
+            "max_error": 0
+          },
+          "cycle_records": [
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28569066572248886
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2797644239313463
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6163210469570656
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29768822060350486
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4130158401550741
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.5315891056231103
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2969284045428623
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3904488161158178
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.7923630385963751
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29559915537106113
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.33808994036666973
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 4.804231974479203e+66
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6369898586190714
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9666147125834619
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 675.0686421300841
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6405599735650227
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.095328759802666
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1091.8516681592384
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6472261688163656
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.40676383525644
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3237.0240450606852
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28385012147503197
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2784050245655581
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2839422054396565
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29658431537898905
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.40016633406040975
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.1949942759509151
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29588195724527494
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3777390149107175
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.3860847951870365
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29465421565505
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3287840049036368
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3.4858122187660103
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5868886982311808
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9356081769986933
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 562.0382290605191
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5889291537130479
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.0708855221200884
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 916.9873067157051
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5927174408072294
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.481615703904115
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 2750.2923558100665
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28228260039257647
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2840007056942359
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3.138830829136678
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.291697862432513
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3315348909926614
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4269846021880379
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29133681511277976
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3171472038381994
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.38150596280180576
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2907085736038609
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.35112063450676245
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3725204145755779
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.7264677765419024
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 80.86108722225401
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3707795695926569
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.7762850095933462
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 106.4523236813056
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.41067223279062265
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9460222258239193
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 203.68001678815736
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2858199462941621
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4188148608991843
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 4.382354263370336e+150
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.290127295265988
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2979431929730099
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3356015410312841
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.316988317604493
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4592007929032832
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3131856370074459
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5332777709734631
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 8.934551123445818
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3119042867744892
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5219916826762168
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 10.895107141185576
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3096441216369072
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4931487472742139
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 46.615297944770504
+            }
+          ],
+          "cycles": {
+            "rows": 144,
+            "failures": 0,
+            "max_error": 0
+          },
+          "prerequisite_pass": true,
+          "all_pass": true
+        }
+      },
+      {
+        "name": "engineering-sanitized",
+        "returncode": 0,
+        "elapsed_seconds": 0.6781617910019122,
+        "passed": true,
+        "result": {
+          "static": {
+            "section": {
+              "rows": 504,
+              "failures": 0,
+              "max_error": 0
+            },
+            "shelf": {
+              "rows": 168,
+              "failures": 0,
+              "max_error": 0
+            }
+          },
+          "domain": {
+            "rows": 864,
+            "failures": 0,
+            "max_error": 0
+          },
+          "minimum_a2": 0.0173323801209992,
+          "analytic_lower_bound": 0.0173323801209992,
+          "minimum_jury_margin": 4.218847493575595e-15,
+          "transport": {
+            "rows": 3528,
+            "failures": 0,
+            "max_error": 9.093991586368023e-16
+          },
+          "setters": {
+            "rows": 7056,
+            "failures": 0,
+            "max_error": 6.684643032462096e-15
+          },
+          "reset": {
+            "rows": 72,
+            "failures": 0,
+            "max_error": 0
+          },
+          "channels": {
+            "rows": 72,
+            "failures": 0,
+            "max_error": 0
+          },
+          "cycle_records": [
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28569066572248886
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2797644239313463
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6163210469570656
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29768822060350486
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4130158401550741
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.5315891056231103
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2969284045428623
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3904488161158178
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.7923630385963751
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29559915537106113
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.33808994036666973
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 4.804231974479203e+66
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6369898586190714
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9666147125834619
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 675.0686421300841
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6405599735650227
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.095328759802666
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1091.8516681592384
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.6472261688163656
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.40676383525644
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 44100,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3237.0240450606852
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28385012147503197
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2784050245655581
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2839422054396565
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29658431537898905
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.40016633406040975
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.1949942759509151
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29588195724527494
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3777390149107175
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.3860847951870365
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29465421565505
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3287840049036368
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3.4858122187660103
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5868886982311808
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9356081769986933
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 562.0382290605191
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5889291537130479
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.0708855221200884
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 916.9873067157051
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5927174408072294
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 1.481615703904115
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 48000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 2750.2923558100665
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.28228260039257647
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2840007056942359
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 3.138830829136678
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.291697862432513
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3315348909926614
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4269846021880379
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.29133681511277976
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3171472038381994
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.38150596280180576
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2907085736038609
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.35112063450676245
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3725204145755779
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.7264677765419024
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 80.86108722225401
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3707795695926569
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.7762850095933462
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 106.4523236813056
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.41067223279062265
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.9460222258239193
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 96000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 203.68001678815736
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2858199462941621
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4188148608991843
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 73,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 4.382354263370336e+150
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.290127295265988
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2979431929730099
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3356015410312841
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.316988317604493
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 1000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4592007929032832
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3131856370074459
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5332777709734631
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.5176380902050415,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 8.934551123445818
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3119042867744892
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.5219916826762168
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 0.7071067811865476,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 10.895107141185576
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 0,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.3096441216369072
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 1,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.4931487472742139
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 2,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 0.2900162672240323
+            },
+            {
+              "rate": 192000,
+              "hz": 8000,
+              "q": 1.9318516525781366,
+              "pattern": 3,
+              "first_nonfinite": -1,
+              "maximum_finite_output": 46.615297944770504
+            }
+          ],
+          "cycles": {
+            "rows": 144,
+            "failures": 0,
+            "max_error": 0
+          },
+          "prerequisite_pass": true,
+          "all_pass": true
+        }
+      },
+      {
+        "name": "core",
+        "returncode": 0,
+        "elapsed_seconds": 1.7552570000116248,
+        "passed": true
+      },
+      {
+        "name": "core-sanitized",
+        "returncode": 0,
+        "elapsed_seconds": 6.526613833004376,
+        "passed": true
+      },
+      {
+        "name": "controls",
+        "returncode": 0,
+        "elapsed_seconds": 1.8798576249973848,
+        "passed": true
+      },
+      {
+        "name": "controls-sanitized",
+        "returncode": 0,
+        "elapsed_seconds": 7.081400791008491,
+        "passed": true
+      },
+      {
+        "name": "stability",
+        "returncode": 0,
+        "elapsed_seconds": 1.654458999983035,
+        "passed": true
+      },
+      {
+        "name": "stability-sanitized",
+        "returncode": 0,
+        "elapsed_seconds": 6.220033207995584,
+        "passed": true
+      }
+    ],
+    "timing_scope": "Desktop elapsed protocol time only; not MPC realtime or CPU acceptance."
+  },
+  "audio": {
+    "complete": true,
+    "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+    "verdict": "REJECT_PROSPECTIVE_TEST",
+    "development_eligible": false,
+    "primary_target_pass": false,
+    "panel_regression_gates_pass": false,
+    "full248_evaluated": false,
+    "coverage": {
+      "full": 19,
+      "original_named": 825,
+      "supplemental_prefix_aliases": 2
+    },
+    "strict_losses": [],
+    "material_regressions": [
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 6,
+        "window": {
+          "kind": "segment",
+          "label": "segment",
+          "bounds": [
+            216096,
+            259200
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.19057029743642173,
+          "absolute_rms": 0.0010341758259395392,
+          "peak_error": 0.02642420888878405,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.19717065768111275,
+          "absolute_rms": 0.0010699942777097028,
+          "peak_error": 0.02941407449543476,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.00298986560665071
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 7,
+        "window": {
+          "kind": "segment",
+          "label": "segment",
+          "bounds": [
+            259200,
+            302448
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.12786787329829505,
+          "absolute_rms": 0.00244508754347955,
+          "peak_error": 0.03332424443215132,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.12819334155435413,
+          "absolute_rms": 0.0024513111425600686,
+          "peak_error": 0.03507633041590452,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0017520859837532043
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 15,
+        "window": {
+          "kind": "segment",
+          "label": "segment",
+          "bounds": [
+            604896,
+            648000
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.19919083715922864,
+          "absolute_rms": 0.0011009838941377565,
+          "peak_error": 0.02624800242483616,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.20608941493806746,
+          "absolute_rms": 0.0011391142777200426,
+          "peak_error": 0.030484605580568314,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.004236603155732155
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 16,
+        "window": {
+          "kind": "segment",
+          "label": "segment",
+          "bounds": [
+            648000,
+            691200
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.08400268068351356,
+          "absolute_rms": 0.0009977826621309694,
+          "peak_error": 0.01788283698260784,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.08492171005999262,
+          "absolute_rms": 0.001008698880165659,
+          "peak_error": 0.019109059125185013,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0012262221425771713
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 29,
+        "window": {
+          "kind": "event",
+          "label": "post5ms",
+          "bounds": [
+            216096,
+            216336
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.7398289186772856,
+          "absolute_rms": 0.011312398894268367,
+          "peak_error": 0.02642420888878405,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.7713346764603733,
+          "absolute_rms": 0.011794139592030888,
+          "peak_error": 0.02941407449543476,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.00298986560665071
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 30,
+        "window": {
+          "kind": "event",
+          "label": "post20ms",
+          "bounds": [
+            216096,
+            217056
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.6095297277557163,
+          "absolute_rms": 0.006646344459632017,
+          "peak_error": 0.02642420888878405,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.6289553103733786,
+          "absolute_rms": 0.006858162042149942,
+          "peak_error": 0.02941407449543476,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.00298986560665071
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 31,
+        "window": {
+          "kind": "event",
+          "label": "post200ms",
+          "bounds": [
+            216096,
+            225696
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.34927884439420576,
+          "absolute_rms": 0.002153591838242365,
+          "peak_error": 0.02642420888878405,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.3603978157986754,
+          "absolute_rms": 0.0022221494576076255,
+          "peak_error": 0.02941407449543476,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.00298986560665071
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 32,
+        "window": {
+          "kind": "event",
+          "label": "post5ms",
+          "bounds": [
+            259200,
+            259440
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 2.5967008801721208,
+          "absolute_rms": 0.014891566409275385,
+          "peak_error": 0.03332424443215132,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 2.6573020431405845,
+          "absolute_rms": 0.015239102103399838,
+          "peak_error": 0.03507633041590452,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0017520859837532043
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 33,
+        "window": {
+          "kind": "event",
+          "label": "post20ms",
+          "bounds": [
+            259200,
+            260160
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 1.6992926176082264,
+          "absolute_rms": 0.012761393763999164,
+          "peak_error": 0.03332424443215132,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 1.7126770435806955,
+          "absolute_rms": 0.012861908488991134,
+          "peak_error": 0.03507633041590452,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0017520859837532043
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 34,
+        "window": {
+          "kind": "event",
+          "label": "post200ms",
+          "bounds": [
+            259200,
+            268800
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.2858313857979672,
+          "absolute_rms": 0.004987357702919336,
+          "peak_error": 0.03332424443215132,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.28717060681944906,
+          "absolute_rms": 0.005010725235700079,
+          "peak_error": 0.03507633041590452,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0017520859837532043
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 56,
+        "window": {
+          "kind": "event",
+          "label": "post5ms",
+          "bounds": [
+            604896,
+            605136
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.7481790511920015,
+          "absolute_rms": 0.011485511980802098,
+          "peak_error": 0.02624800242483616,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.7818999056578128,
+          "absolute_rms": 0.012003170524372534,
+          "peak_error": 0.030484605580568314,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.004236603155732155
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 57,
+        "window": {
+          "kind": "event",
+          "label": "post20ms",
+          "bounds": [
+            604896,
+            605856
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.6206123002730702,
+          "absolute_rms": 0.006829234986117558,
+          "peak_error": 0.02624800242483616,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.641008779364062,
+          "absolute_rms": 0.0070536784084289225,
+          "peak_error": 0.030484605580568314,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.004236603155732155
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 58,
+        "window": {
+          "kind": "event",
+          "label": "post200ms",
+          "bounds": [
+            604896,
+            614496
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.35786026025205864,
+          "absolute_rms": 0.002242000560489644,
+          "peak_error": 0.02624800242483616,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.36939626350648963,
+          "absolute_rms": 0.002314273815262409,
+          "peak_error": 0.030484605580568314,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.004236603155732155
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 59,
+        "window": {
+          "kind": "event",
+          "label": "post5ms",
+          "bounds": [
+            648000,
+            648240
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 1.2902552608188733,
+          "absolute_rms": 0.007366268571615481,
+          "peak_error": 0.01788283698260784,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 1.3422641547417256,
+          "absolute_rms": 0.007663195460722095,
+          "peak_error": 0.019109059125185013,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0012262221425771713
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 60,
+        "window": {
+          "kind": "event",
+          "label": "post20ms",
+          "bounds": [
+            648000,
+            648960
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.8341675581366079,
+          "absolute_rms": 0.005727321972236758,
+          "peak_error": 0.01788283698260784,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.8475353739674152,
+          "absolute_rms": 0.005819104234183773,
+          "peak_error": 0.019109059125185013,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0012262221425771713
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 61,
+        "window": {
+          "kind": "event",
+          "label": "post200ms",
+          "bounds": [
+            648000,
+            657600
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.1868580934592014,
+          "absolute_rms": 0.0020933742905562126,
+          "peak_error": 0.01788283698260784,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.18895974541304916,
+          "absolute_rms": 0.002116919131919173,
+          "peak_error": 0.019109059125185013,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.0012262221425771713
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 67,
+        "window": {
+          "kind": "late",
+          "label": "late5",
+          "bounds": [
+            254400,
+            259200
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.0417472948275928,
+          "absolute_rms": 0.000216896782012978,
+          "peak_error": 0.0003722803667187691,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.0463744451610315,
+          "absolute_rms": 0.00024093699878289902,
+          "peak_error": 0.00044824182987213135,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.004627150333438704
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 76,
+        "window": {
+          "kind": "late",
+          "label": "late14",
+          "bounds": [
+            643200,
+            648000
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.06518484008765733,
+          "absolute_rms": 0.00034527338510826456,
+          "peak_error": 0.0005369246937334538,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.06930222898380893,
+          "absolute_rms": 0.00036708251741678473,
+          "peak_error": 0.0005838298238813877,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.004117388896151597
+        }
+      }
+    ],
+    "clipping_count_increases": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.989999",
+        "baseline": 4292,
+        "candidate": 4301
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.99",
+        "baseline": 4292,
+        "candidate": 4301
+      }
+    ],
+    "invalid_cases": [],
+    "nested_means": {},
+    "unevaluated_groups": [
+      "all193",
+      "excluding_q2_192",
+      "all195",
+      "excluding_q2_194",
+      "all199",
+      "excluding_q2_198",
+      "canonical224",
+      "seen_broad12",
+      "seen_fractional12",
+      "all248"
+    ],
+    "cases": {
+      "guard-auto-hard-r088200": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/guard-auto-hard-r088200.json",
+        "sha256": "a00b0562af7faebb0075d8d342a135a40e05849a4b3e97d12fcb1f2a7218483d"
+      },
+      "new-reset08-strong-limiting-mix-output-r96000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/new-reset08-strong-limiting-mix-output-r96000.json",
+        "sha256": "56636f9feb5a7bf7e5fcc35d7a6d3c59285998d82d97835f9374ddfbd2127452"
+      },
+      "fresh-knee09-limiting-mixed-guard-r96000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/fresh-knee09-limiting-mixed-guard-r96000.json",
+        "sha256": "f42ec52d78421061502bcf42e955c3830f8a89e5ea3707b880bd9a2726aba970"
+      },
+      "guard-auto-soft-r192000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/guard-auto-soft-r192000.json",
+        "sha256": "d90e3443111ad98b19bfbd33e241e63a0acc3e32c32b6bc1640ca5cdb1605570"
+      },
+      "live-active-bus-hard-fast-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/live-active-bus-hard-fast-r48000.json",
+        "sha256": "062a6d33b7f83c0b57b79c1195c9819692c9505c63d4e4b5697630f7fcc48a7a"
+      },
+      "heldout-active-01-hard-fast-cold-r44100": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/heldout-active-01-hard-fast-cold-r44100.json",
+        "sha256": "e5713006e6c4ad55b15147921bf005f5f90bf1b11c057e964ccf0a0079a15690"
+      },
+      "adjust-priority-tilt-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/adjust-priority-tilt-r48000.json",
+        "sha256": "9359e91769f43cea0458a3ec350c4061528c633d4ac2c0ce1d515a4da001f30e"
+      },
+      "adjust-speed-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/adjust-speed-r48000.json",
+        "sha256": "6ccbdf9df9ffa8f618d9bb1134cbc1941ba608102d6aa2deb28d7554a8618856"
+      },
+      "adjust-knee-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/adjust-knee-r48000.json",
+        "sha256": "95bcc623ccc0a48c20bf86562b376379d28f34fb06ea67129588150e9e7730b5"
+      },
+      "live-bypass-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/live-bypass-steps-r48000.json",
+        "sha256": "2e7de4dda10bd9ef89a1c60c8bb780f014b94310d8b595022cff22798d8828a7"
+      },
+      "live-output-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/live-output-steps-r48000.json",
+        "sha256": "697e1fe50d3f0ca658d98a155b57a78d35802b0f73cb5e2bf984fc9a3fc0c2c6"
+      },
+      "live-mix-steps-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/live-mix-steps-r48000.json",
+        "sha256": "70b558a5709b1f6b9bf3f9f33fb0d92cc4e5d93d1caaa8463321f051735473be"
+      },
+      "speed-dev-soft-combined-r96000-q2p0": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/speed-dev-soft-combined-r96000-q2p0.json",
+        "sha256": "081e0134cf111b6dec442b93a51ddbd16b516d8c7a3a2279b66a61c711f9c99a"
+      },
+      "guard-cold-soft-r044100": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/guard-cold-soft-r044100.json",
+        "sha256": "d2f7e1d8374563f49e95f1c8ffc4b03687089d1edf49c7743563740c0fdb4f9c"
+      },
+      "auto-active-soft-manual-r096000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/auto-active-soft-manual-r096000.json",
+        "sha256": "b69050c0c817126b276d9284f1e6d46dba5d77ab8ce55881bceee81acedd05c6"
+      },
+      "auto-active-hard-manual-r048000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/auto-active-hard-manual-r048000.json",
+        "sha256": "193a08466880f012a0e916d2e1543e39323d771195178000365a7eed0b210cc8"
+      },
+      "auto-active-soft-manual-r048000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/auto-active-soft-manual-r048000.json",
+        "sha256": "71beaf9d3ebf66d03107458e4d70ce1e234d3291db06174776730222b2ec73f4"
+      },
+      "auto-active-hard-manual-r096000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/auto-active-hard-manual-r096000.json",
+        "sha256": "9c01cd4c5db3295a1f94ced848e5d4dfea8990b4d4d9e8e6b85e9def7fb66e3b"
+      },
+      "unseen-06-near-unity-fractional-priority-r48000": {
+        "path": "PRIVATE-RESEARCH/workers100e/W004-state-transport/scoring/cases/unseen-06-near-unity-fractional-priority-r48000.json",
+        "sha256": "902c99fb90f990401eec507ad48690d942c06904a5a170f038353f93bdde4beb"
+      }
+    },
+    "candidate_audio_arrays_saved": 0,
+    "new_reference_calls": 0,
+    "no_new_audio_FIFO_or_alignment_claimed": true,
+    "raw_source_interface_scope": "Nominal canonical controls; readbackmatched oldfresh24 asfrozenbaseline. NativeFPscope validationseparate."
+  },
+  "new_reference_queries": 0,
+  "candidate_audio_arrays_saved": 0,
+  "source_changes_only": [
+    "include/focus/live_shelf.hpp"
+  ],
+  "production_Git_or_device_changes": 0,
+  "no_audio_FIFO_or_intentional_delay_added": true,
+  "no_listening_or_audible_identity_claim": true
+}

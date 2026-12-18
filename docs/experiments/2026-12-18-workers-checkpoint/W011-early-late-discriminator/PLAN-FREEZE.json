@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T03:34:53.031504+00:00",
+  "worker": "W011-early-late-discriminator",
+  "frozen_before_new_scientific_output_read": true,
+  "hypothesis": "Current-minus-reference normalized SIDE h0 discrepancy is physically and relatively larger early than late, consistent with a nonstationary response mismatch.",
+  "scope": "Diagnostic only; no DSP candidate, captures, plugin calls, acceptance or audibility claim.",
+  "cases": [
+    "fast-r048000-t24-s001-control",
+    "fast-r048000-t24-s001-early",
+    "fast-r048000-t24-s001-late",
+    "fast-r048000-t24-s025-control",
+    "fast-r048000-t24-s025-early",
+    "fast-r048000-t24-s025-late",
+    "fast-r048000-t42-s001-control",
+    "fast-r048000-t42-s001-early",
+    "fast-r048000-t42-s001-late",
+    "fast-r048000-t42-s025-control",
+    "fast-r048000-t42-s025-early",
+    "fast-r048000-t42-s025-late"
+  ],
+  "primary_equation": "e0(t,s,d)=h_current[0]-h_reference[0]; A=abs(e0); h[k]=((L-R)_probe-(L-R)_matched_control)/(2*(1/128)) at original event+k, k=0..63.",
+  "primary_pair_gate": "Aearly-Alate >= max(0.001, 0.5*Alate). Physical floor0.001 normalized gain corresponds7.8125e-6 output SIDE for known1/128 input; relative gate1.5x.",
+  "primary_global_gate": "At least3of4 threshold/Speed pairs pass early-dominant gate, zero pairs pass symmetric late-dominant gate, and all8 probe reference/current outputMID invariance peaks<=1e-8. This is deterministic practical significance, not a statistical confidence test.",
+  "secondary_gate": "Use same dominance rule on L2 norm of fixed64tap current-reference error; report separately, never substitute for failed h0 primary.",
+  "stationary_additive_h0_check": "abs(e0early-e0late)>0.001 rejects constant signed additive h0-error for that pair only; not a universal steady-state gain-law rejection.",
+  "ratio_diagnostic": "Unfitted h0current/h0reference where abs(reference_h0)>=1e-6; early-minus-late ratio abs>0.005 is a descriptive nonconstant multiplicative ratio flag.",
+  "factorial_contrasts": "Signed h0errors and kernel L2errors: Speed1-Speed25 at each depth/location; threshold-42 minus-24 at each Speed/location. All retained, no directional selection.",
+  "required_guards": "Exact sourceMID uint32+float64, sourceSIDE64, npy/raw bitidentity; root pins/schema/normalized readbacks/API0; reference/current outputMID invariance<=1e-8. Invalid differential interpretation retained if guard fails.",
+  "scoring": "Re-render immutable current-main CAPI freshperstream, raw128/originalbounds and actual exposed controls; original full stereo plus every declared window and both clipping conventions. No fit, offset, alignment, omission, resampling, reset or priming.",
+  "independent_reduction": "Recompute all64kernel metrics with separate Pythonfloat/math.fsum scalar loops; compare to NumPy metrics <=2e-12. Do not retain kernel vectors.",
+  "uncertainty": "Report conservative per-h0 and64tapL2 binary32 half-ULP quantization propagation. It bounds representation rounding only, not model error or plugin nondeterminism; no repeated capture was authorized.",
+  "storage": "Onecontrol+oneprobe pair at a time in memory; no derived audio/kernel arrays written. Only scalar JSON and source/report/hash artifacts.",
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "19d866e16a78706cc6926a0cc9d405053d69953febe9fa66a4026081f4fba90f"
+  }
+}

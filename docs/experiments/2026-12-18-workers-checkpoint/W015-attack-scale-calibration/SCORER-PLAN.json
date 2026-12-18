@@ -1,0 +1,43 @@
+{
+  "out": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/reserved-validation",
+  "library": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/candidate/libcandidate.dylib",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01,
+    "reference": "Three original Hard-fast rate analogues; target peak mean nonincreasing."
+  },
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "dde60933d787b4d832128e5ccf60381a9d2853ca5ba8e0b712b188a59d3bcbfc"
+  }
+}

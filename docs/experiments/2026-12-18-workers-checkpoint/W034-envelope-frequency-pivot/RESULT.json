@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "worker": "W034",
+  "experiment_count": 1,
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "selected_pivot_hz": 4000.0,
+  "selected_pivot_binary32_bits": 1165623296,
+  "selected_cpp_literal": "0x1.f400000000000p+11f",
+  "selected_trial": 2,
+  "training_evaluations": 16,
+  "training_baseline_objective": 0.1403466314683599,
+  "training_selected_objective": 0.10416069045749657,
+  "training_relative_MSE_fraction_improvement": 0.25783262934259443,
+  "reserved_coverage": {
+    "full": 19,
+    "original_named": 721,
+    "supplemental_prefix_aliases": 2
+  },
+  "target_fraction_improvements": {
+    "absolute_rms": 0.12074048061383369,
+    "relative_rms": 0.12074048045286823,
+    "peak_error": 0.0692824260501318
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.021576964129238582,
+      "relative_rms": 0.3199420075490512,
+      "peak_error": 0.2424178421497345
+    },
+    "candidate": {
+      "absolute_rms": 0.018971751110086865,
+      "relative_rms": 0.2813120558405236,
+      "peak_error": 0.22562254592776299
+    }
+  },
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03597937033435073,
+      "relative_rms": 0.1271016549216979,
+      "peak_error": 0.4692726140645774
+    },
+    "candidate": {
+      "absolute_rms": 0.03348960952391978,
+      "relative_rms": 0.11465262048091708,
+      "peak_error": 0.4607412239879762
+    }
+  },
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": false,
+  "strict_loss_count": 1,
+  "material_regression_count": 80,
+  "clipping_count_entries": 6,
+  "clipping_case_count": 3,
+  "positive_delta_record_count": 343,
+  "minimal_engineering_pass": true,
+  "advanced_engineering_evaluated": false,
+  "advanced_engineering_pass": null,
+  "full248_evaluated": false,
+  "saved_scalar_source_audit_pass": true,
+  "plan_freeze_sha256": "c6a75737fbb758d27f1ab3a2e654db2e013f6d62c05d2210dadb3cf2d696387d",
+  "candidate_freeze_sha256": "326f9908fa9ca8ae360ddb79b0c04853676247359efc85455a03c1e5c6c2c0b9",
+  "measured_result": {
+    "path": "PRIVATE-RESEARCH/workers100e/W034-envelope-frequency-pivot/MEASURED-RESULT.json",
+    "sha256": "c6f5f10b1c25541ccdea241e066f82659a3fcae6bfbdf4bb24e7ac9ed42db222"
+  },
+  "reserved_result": {
+    "path": "PRIVATE-RESEARCH/workers100e/W034-envelope-frequency-pivot/reserved-validation/RESULT.json",
+    "sha256": "010ffd5f3b6016abb3df45166d88d34e90bc3e06477aa0538452129ca0b29adb"
+  },
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "native_wrapper_edits": 0,
+  "device_actions": 0,
+  "git_actions": 0,
+  "candidate_audio_arrays_saved": 0,
+  "limits": [
+    "Seen development/mechanism references, not fresh acceptance.",
+    "One calibrated physical frequency pivot with unchanged exponent.5,16evaluations; golden section not proof of global optimum.",
+    "No actual387/ARM/state/UI/hardware CPU/listening acceptance.",
+    "Full248 and costlyengineering conditional on initial qualification; individual failures never waived by means."
+  ]
+}

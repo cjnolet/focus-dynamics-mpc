@@ -1,0 +1,1609 @@
+{
+  "complete": true,
+  "worker": "W028",
+  "created_utc": "2026-12-18T04:27:20.307189+00:00",
+  "before_any_W028_audio_or_synthetic_processing": true,
+  "experiment": "Fixed W026 bank interpolation versus counterfactual recent EMA and future windows",
+  "hypothesis": "Every one of24 constant-selected-Output counterfactual past EMAs is within0.1dB; future residuals are reported separately and never promised.",
+  "exact_model": {
+    "source": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/candidate",
+    "library": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/candidate/library.dylib",
+    "library_sha256": "87f5f9f46d7f645fc8afcc784f255cfa289b393c403fad4f53b5dbbedb06580e"
+  },
+  "model_changes": 0,
+  "cases": [
+    {
+      "id": "strong-00-r48000-m35-colored_gaussian",
+      "rate": 48000,
+      "frames": 528000,
+      "signal": "colored_gaussian",
+      "seed": 230081729,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        18.0,
+        8.6,
+        0.0,
+        0.0,
+        0.0,
+        35.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-00-r48000-m35-colored_gaussian.json",
+      "original_case_sha256": "46387ecdf8a35f084d62d63fa87ce0f7c8a0d4d2e7fc2e8802a45e344ba5c21e",
+      "original_input": {
+        "raw_sha256": "fcb5b818066ed44747a05df4d8573ec178a403838ca997cfcf5c6f2d3489e8a7",
+        "npy_sha256": "fa211d77b6f4b38dc17fa0659f63029a48bfc5d66d8ee533ae0d344970b2fee5",
+        "frames": 528000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5615650149412658,
+        "peak": 2.689565896987915,
+        "crest_factor": 4.789411422414228,
+        "input_abs_ge1_channel_samples": 79198,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 240000,
+          "selected_output_db": 2.409921407699585,
+          "original_future_window": {
+            "bounds_frames": [
+              288000,
+              336000
+            ],
+            "input_sum_squares": 30088.947095131825,
+            "output_sum_squares": 30200.46190416977,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10699,
+            "clipped_ge_0p99": 10699,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5598450966481322,
+            "output_rms": 0.5608815782632746,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.016065946656337277,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11144791666666666
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "8a0de70db728c0d497942b59cb66276a398f5ab7377a3b5568e5bf42d08a8d94"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "17b1e493d6e3e9a4f8643fd65cbfe7b6fbd8a08783857f0c5538783f5eeca981"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3157181565433235,
+            "Poutput": 0.7183002777901597,
+            "Pwet": 0.31571815618280297,
+            "Cross": 0.315718156358049,
+            "blend": 0.3500000000000267,
+            "gain": 7.943282127379945
+          }
+        },
+        {
+          "click": 2,
+          "frame": 336000,
+          "selected_output_db": 2.317858934402466,
+          "original_future_window": {
+            "bounds_frames": [
+              384000,
+              432000
+            ],
+            "input_sum_squares": 29662.960317632158,
+            "output_sum_squares": 29755.926576766804,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10273,
+            "clipped_ge_0p99": 10273,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5558679429282957,
+            "output_rms": 0.5567383303743219,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.013589876351003831,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.10701041666666666
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "457ba886884a56a0821e714a47b0fccd775f5d165ef15466e93805a94e114d15"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "aab25e5b53f57669a079ae2605545785a3d7d20c98d7cbd94ca2d90f6a81b988"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3152532516244766,
+            "Poutput": 0.31775560006300485,
+            "Pwet": 0.31525325162401757,
+            "Cross": 0.3152532516242394,
+            "blend": 0.3500000000000267,
+            "gain": 1.3197634220124357
+          }
+        },
+        {
+          "click": 3,
+          "frame": 432000,
+          "selected_output_db": 2.2961411476135254,
+          "original_future_window": {
+            "bounds_frames": [
+              480000,
+              528000
+            ],
+            "input_sum_squares": 30280.960445907902,
+            "output_sum_squares": 30034.580238689166,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10565,
+            "clipped_ge_0p99": 10565,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5616285884029949,
+            "output_rms": 0.5593390839371756,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.03548079263842314,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11005208333333333
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "199884d366a0274d92edeff5e1f0d3ff8e6930f2bc39d759787b47dc1ee695b5"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "520b16e6d05a1bfa9058d25a9bff859bdd6616e80e9c0a44e36e7c761355d092"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.31119735492231015,
+            "Poutput": 0.3117367206436058,
+            "Pwet": 0.31119735492230977,
+            "Cross": 0.31119735492230993,
+            "blend": 0.3500000000000267,
+            "gain": 1.3058490753174894
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-01-r48000-m35-sparseburst_plus_noise",
+      "rate": 48000,
+      "frames": 528000,
+      "signal": "sparseburst_plus_noise",
+      "seed": 230186458,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        18.0,
+        8.6,
+        1.0,
+        0.0,
+        0.0,
+        35.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-01-r48000-m35-sparseburst_plus_noise.json",
+      "original_case_sha256": "55bad7ed148f149c703d94aeac323e9463e8fd015c85a0197d24430f46804759",
+      "original_input": {
+        "raw_sha256": "8ac2e243632b7180932d7dc5b75250ee5b8c7fa704afd4580f169ce62f1f8524",
+        "npy_sha256": "47142c6ec9ffceda03910245c1448bef8813b94aece093b0a8648c183aebe93f",
+        "frames": 528000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5364317965812531,
+        "peak": 7.186555862426758,
+        "crest_factor": 13.396961008328695,
+        "input_abs_ge1_channel_samples": 60779,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 240000,
+          "selected_output_db": 10.628082275390625,
+          "original_future_window": {
+            "bounds_frames": [
+              288000,
+              336000
+            ],
+            "input_sum_squares": 27629.694210296213,
+            "output_sum_squares": 27604.23492948266,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 12442,
+            "clipped_ge_0p99": 12442,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5364786246353023,
+            "output_rms": 0.5362313995364106,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.004003635492098183,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.12960416666666666
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "085dbf6b540990b095c76b4a329312adfdd756198b4381e4fb8c212f7a200a44"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "421ac86352af97510a9712716ab8dd6eeb32acade92904abac1abd98068c77f5"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.28517835170313643,
+            "Poutput": 0.5041720531177213,
+            "Pwet": 0.09277411129843813,
+            "Cross": 0.161222521241421,
+            "blend": 0.3500000000000267,
+            "gain": 12.25761032104407
+          }
+        },
+        {
+          "click": 2,
+          "frame": 336000,
+          "selected_output_db": 10.263952255249023,
+          "original_future_window": {
+            "bounds_frames": [
+              384000,
+              432000
+            ],
+            "input_sum_squares": 27046.013910083093,
+            "output_sum_squares": 26611.6220693737,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 11794,
+            "clipped_ge_0p99": 11794,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5307817927956512,
+            "output_rms": 0.5265020385107507,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.07031919969044723,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.12285416666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "cdd9d3510250387763f9a17f0c507d0d8eb9a556298d31b29f5d3d4490f50741"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3a70aee76680a11f8a02f29e17c1abd7d63ccf8c49aefa7c29e790a871fbc9a9"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.27700661975513663,
+            "Poutput": 0.28565243035089094,
+            "Pwet": 0.09185974079460171,
+            "Cross": 0.15829215254183138,
+            "blend": 0.3500000000000267,
+            "gain": 5.245778083801696
+          }
+        },
+        {
+          "click": 3,
+          "frame": 432000,
+          "selected_output_db": 10.951481819152832,
+          "original_future_window": {
+            "bounds_frames": [
+              480000,
+              528000
+            ],
+            "input_sum_squares": 28159.543133476902,
+            "output_sum_squares": 28206.138097729374,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 12781,
+            "clipped_ge_0p99": 12781,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5415981668239388,
+            "output_rms": 0.5420460667858538,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.007180234506804817,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.13313541666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "4b1557e9eaba039f89a3e88e2fb674c9aa3a4d744261cbc3ce654ff1375b718d"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "1b4c5997df66cd4b89824c31f830ed4dfc15446cdd011b3990d7560957ca02aa"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.290188049343031,
+            "Poutput": 0.27452432501329543,
+            "Pwet": 0.09434437952437112,
+            "Cross": 0.16394128943808986,
+            "blend": 0.3500000000000267,
+            "gain": 5.030410289764831
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-02-r48000-m100-colored_gaussian",
+      "rate": 48000,
+      "frames": 528000,
+      "signal": "colored_gaussian",
+      "seed": 230291187,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        18.0,
+        8.6,
+        1.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-02-r48000-m100-colored_gaussian.json",
+      "original_case_sha256": "989cbbdda9e3dd257451bfe2192beea47d39c6c2a6056096a47f442e7d5bae36",
+      "original_input": {
+        "raw_sha256": "073842a369e2ea74e8c611ce9ee1277ce37bbe395aa784bddf089bc45f525b5f",
+        "npy_sha256": "fbe1081b85b774f17597ec890d4255f834e7823488521d4c10ca0cd387f962c5",
+        "frames": 528000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5599459177479017,
+        "peak": 2.762439727783203,
+        "crest_factor": 4.933404531090637,
+        "input_abs_ge1_channel_samples": 77961,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 240000,
+          "selected_output_db": 2.606222152709961,
+          "original_future_window": {
+            "bounds_frames": [
+              288000,
+              336000
+            ],
+            "input_sum_squares": 29855.244644067494,
+            "output_sum_squares": 30460.422390676737,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10917,
+            "clipped_ge_0p99": 10917,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5576666851346209,
+            "output_rms": 0.5632903927545271,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.08715287056684634,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11371875
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "1469e8a51b3d263be3740c505d3699943caffc5032fc9c9dc1396e0e139901ce"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "14268637d491d7d4e9825f8f4168d4901283d8b5415767da2fde58ca71788d3c"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.31420473938642834,
+            "Poutput": 0.8404909622689049,
+            "Pwet": 0.09019252679798234,
+            "Cross": 0.16581689424091936,
+            "blend": 1.0,
+            "gain": 12.25761032104407
+          }
+        },
+        {
+          "click": 2,
+          "frame": 336000,
+          "selected_output_db": 2.4991514682769775,
+          "original_future_window": {
+            "bounds_frames": [
+              384000,
+              432000
+            ],
+            "input_sum_squares": 29997.92793790163,
+            "output_sum_squares": 29968.75968333307,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10561,
+            "clipped_ge_0p99": 10561,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5589976887428146,
+            "output_rms": 0.5587258540954763,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.004224883350205063,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11001041666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "26232c863b8b2673f033c93b7fbc0fdd110c69e9bbc987018cb23f7354da378f"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "a00ec7e91f6afb2ea419cdfd598d485984c245ad904ed5f265af742aa9ddf3b4"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.30981419042993297,
+            "Poutput": 0.3166882648501567,
+            "Pwet": 0.08939334255560245,
+            "Cross": 0.16387228058359538,
+            "blend": 1.0,
+            "gain": 2.0831325054170833
+          }
+        },
+        {
+          "click": 3,
+          "frame": 432000,
+          "selected_output_db": 2.565849542617798,
+          "original_future_window": {
+            "bounds_frames": [
+              480000,
+              528000
+            ],
+            "input_sum_squares": 30458.374317728838,
+            "output_sum_squares": 30410.96838400551,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 10752,
+            "clipped_ge_0p99": 10752,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5632714554070196,
+            "output_rms": 0.5628329420589417,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.006764699165223939,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.112
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "54217dca053dca9b58cd5dc9ac55d0148cc4a43ffceaca184e67fba9b46770d0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "78f619d975db90bdb41392911acf550839c273f224e182d281bf31c47e0f8ee0"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "364350bce2a973e839d16b49e9768d0ff899ce867954207f9235c36baff5e6c9"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3125247445513738,
+            "Poutput": 0.3105449008941141,
+            "Pwet": 0.0898281803978955,
+            "Cross": 0.1647693480201786,
+            "blend": 1.0,
+            "gain": 2.0576114654543147
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-03-r48000-m100-sparseburst_plus_noise",
+      "rate": 48000,
+      "frames": 528000,
+      "signal": "sparseburst_plus_noise",
+      "seed": 230395916,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        18.0,
+        8.6,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-03-r48000-m100-sparseburst_plus_noise.json",
+      "original_case_sha256": "73b817c8581598bc7ca98a4f5f3cc4ccbcd63ad1531a729736967e75de02d2b7",
+      "original_input": {
+        "raw_sha256": "c88f5e3dc1acad3a353c2025707e3d8d7bbcf6d1c60506f99a8c2fd77016b4e4",
+        "npy_sha256": "b8df34f7fdef29446c39c7fbb64598d50061e9a998f1b64e82f4c2807951b478",
+        "frames": 528000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5328696104807513,
+        "peak": 7.82092809677124,
+        "crest_factor": 14.67700154586645,
+        "input_abs_ge1_channel_samples": 59920,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 240000,
+          "selected_output_db": 4.621920108795166,
+          "original_future_window": {
+            "bounds_frames": [
+              288000,
+              336000
+            ],
+            "input_sum_squares": 26663.468666950543,
+            "output_sum_squares": 26915.205142882165,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 11842,
+            "clipped_ge_0p99": 11842,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5270146727376144,
+            "output_rms": 0.5294966668812523,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.04081047891326662,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.12335416666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "88b8f947f021470c6d74ebf79139b96d9c071c3047f0c4504ed841caa5d9beec"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "d1b5a587ea3efa90a7d52a682a9d1e5f61649a9bd619241552d37a7f968eca5d"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.2881806195342305,
+            "Poutput": 0.7725378078978526,
+            "Pwet": 0.28818061923937227,
+            "Cross": 0.2881806193826566,
+            "blend": 1.0,
+            "gain": 7.943282127379945
+          }
+        },
+        {
+          "click": 2,
+          "frame": 336000,
+          "selected_output_db": 4.651059150695801,
+          "original_future_window": {
+            "bounds_frames": [
+              384000,
+              432000
+            ],
+            "input_sum_squares": 26920.24116981695,
+            "output_sum_squares": 27155.014457134563,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 12103,
+            "clipped_ge_0p99": 12103,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5295462008666099,
+            "output_rms": 0.5318502927784143,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.03771092069461651,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.12607291666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "bcfac5ebaad9271e9cc52582606a210f86b242f3347f15a6ccd1e75afb8e3652"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "072ceda7a01e1c1aafc5f7fed471fa43ff85f0b54f54d0d16338b5bcc35f3cdc"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.28252157378941745,
+            "Poutput": 0.28254780899307114,
+            "Pwet": 0.28252157378904114,
+            "Cross": 0.28252157378922355,
+            "blend": 1.0,
+            "gain": 1.7025347948075407
+          }
+        },
+        {
+          "click": 3,
+          "frame": 432000,
+          "selected_output_db": 4.521706581115723,
+          "original_future_window": {
+            "bounds_frames": [
+              480000,
+              528000
+            ],
+            "input_sum_squares": 26775.43530660929,
+            "output_sum_squares": 26775.780533633933,
+            "channel_samples": 96000,
+            "clipped_ge_0p989999": 11806,
+            "clipped_ge_0p99": 11806,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5281200473792363,
+            "output_rms": 0.5281234520059555,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 5.599506545354381e-05,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.12297916666666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "edef44c842d7edc81b0c33456b5b8eba86d28813d0da47c810c504f9d0aa93f6"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "778cf8e2fb3c49cb92be63fa92fab2446ecd670821f50d98fa3ef90d1ba4d2f2"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "6585fd74358e9ba9aee307cac7a4c7a8c187e6f0cdf3926677381e35b31b30a7"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.27950076609513325,
+            "Poutput": 0.284586069191406,
+            "Pwet": 0.27950076609513275,
+            "Cross": 0.2795007660951328,
+            "blend": 1.0,
+            "gain": 1.7082561254500277
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-04-r96000-m35-colored_gaussian",
+      "rate": 96000,
+      "frames": 1056000,
+      "signal": "colored_gaussian",
+      "seed": 230500645,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        18.0,
+        8.6,
+        1.0,
+        0.0,
+        0.0,
+        35.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-04-r96000-m35-colored_gaussian.json",
+      "original_case_sha256": "123fce662ac3c5e231f1be0c9cdb6db497a8bdfc6ce91fc3f559d6730ea7ce0c",
+      "original_input": {
+        "raw_sha256": "916c8db7183c6f6c0abb4fc20efc777f34b53f64057917daaecff8edc44f9da9",
+        "npy_sha256": "48beaf5a93b985f5828afed4567c313ce85a9518d71e9fa6775a748ae55a35f3",
+        "frames": 1056000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.560423205490208,
+        "peak": 2.974869966506958,
+        "crest_factor": 5.308256220234151,
+        "input_abs_ge1_channel_samples": 157057,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 480000,
+          "selected_output_db": 4.419594764709473,
+          "original_future_window": {
+            "bounds_frames": [
+              576000,
+              672000
+            ],
+            "input_sum_squares": 60284.929734567995,
+            "output_sum_squares": 60187.428808644465,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21111,
+            "clipped_ge_0p99": 21111,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.560342760312122,
+            "output_rms": 0.5598894459727651,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.0070296828029679514,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.109953125
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "18f4448b778b30dc6959f16812c832ac3477e2ab0fbffdaf0e7d248db7ee5956"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "c6a3b4d4226dbaae1495ccbc5cd47e7bbf1f6ae1fd400e6dcd9ac6537ecb195e"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.31460416808825337,
+            "Poutput": 0.6698734320984928,
+            "Pwet": 0.08366703116951335,
+            "Cross": 0.15866253139100198,
+            "blend": 0.3500000000000533,
+            "gain": 12.257610321043217
+          }
+        },
+        {
+          "click": 2,
+          "frame": 672000,
+          "selected_output_db": 4.486276626586914,
+          "original_future_window": {
+            "bounds_frames": [
+              768000,
+              864000
+            ],
+            "input_sum_squares": 60402.02631684401,
+            "output_sum_squares": 60529.78035349362,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21517,
+            "clipped_ge_0p99": 21517,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5608866971741225,
+            "output_rms": 0.5614795389633054,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.00917589761126644,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11206770833333334
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "03d2169f626684385e96c1af4b6d33e4b3fb4aa20d6cbca651d320677ac80063"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "a98c1a921cefe60e73bcabfef1913f9405eafbc0a888c603de5e8f65dc17a468"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.31499346381969895,
+            "Poutput": 0.314396347812139,
+            "Pwet": 0.08309208651339567,
+            "Cross": 0.15827664777301362,
+            "blend": 0.3500000000000533,
+            "gain": 2.5667617321018668
+          }
+        },
+        {
+          "click": 3,
+          "frame": 864000,
+          "selected_output_db": 4.506356716156006,
+          "original_future_window": {
+            "bounds_frames": [
+              960000,
+              1056000
+            ],
+            "input_sum_squares": 59900.62848937093,
+            "output_sum_squares": 60380.692691927274,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21307,
+            "clipped_ge_0p99": 21307,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5585538828517862,
+            "output_rms": 0.560787637557321,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.0346671185743334,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11097395833333333
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "4e0d27458287297a60e2696bd123b23f5563c470c4af74d100643f61648114f2"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "bb6c52732c584b3e5bd70a72c0ae322decde4fc691f09e212709ca827f277fe1"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3163579169576113,
+            "Poutput": 0.3162146173476985,
+            "Pwet": 0.08374946128882858,
+            "Cross": 0.15922275900797486,
+            "blend": 0.3500000000000533,
+            "gain": 2.5865428447719125
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-05-r96000-m35-sparseburst_plus_noise",
+      "rate": 96000,
+      "frames": 1056000,
+      "signal": "sparseburst_plus_noise",
+      "seed": 230605374,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        18.0,
+        8.6,
+        0.0,
+        0.0,
+        0.0,
+        35.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-05-r96000-m35-sparseburst_plus_noise.json",
+      "original_case_sha256": "080491bf8ffec28cb733b152142b3281d4e188968b0f2ba7e1fdf62c77974783",
+      "original_input": {
+        "raw_sha256": "31c169399b75200f72fea0f7100ae7ec4f72b2993a934f2803db1aec69337a5e",
+        "npy_sha256": "b1803edc153464303d95267eea5899b4f7459ff620ab375b84d5b81efc72353d",
+        "frames": 1056000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5366047410222579,
+        "peak": 7.912967205047607,
+        "crest_factor": 14.746360962023973,
+        "input_abs_ge1_channel_samples": 122164,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 480000,
+          "selected_output_db": 9.177668571472168,
+          "original_future_window": {
+            "bounds_frames": [
+              576000,
+              672000
+            ],
+            "input_sum_squares": 54174.50596524021,
+            "output_sum_squares": 52300.3852254054,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 22745,
+            "clipped_ge_0p99": 22745,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.531186299932167,
+            "output_rms": 0.5219174644669913,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.15290071806217306,
+            "within_0p1_db": false,
+            "clipped_fraction": 0.11846354166666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "e223fbbfc757495f0ea4cb66893067f89d61af390d3d198cd4b40f11e9bdfd40"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "f02e4efcee8aa7598faebbd6666d97b119acff7ae0a71012bc4e09a4ace4bbd4"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.26616766325257857,
+            "Poutput": 0.5277998785220238,
+            "Pwet": 0.26616766292140337,
+            "Cross": 0.2661676630824197,
+            "blend": 0.3500000000000533,
+            "gain": 7.943282127379518
+          }
+        },
+        {
+          "click": 2,
+          "frame": 672000,
+          "selected_output_db": 9.809383392333984,
+          "original_future_window": {
+            "bounds_frames": [
+              768000,
+              864000
+            ],
+            "input_sum_squares": 56546.65754392957,
+            "output_sum_squares": 55712.70521067009,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 25249,
+            "clipped_ge_0p99": 25249,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5426912947289952,
+            "output_rms": 0.5386746138801296,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.06452692237072429,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.13150520833333335
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "fb0dcfe855543dbe994d3ad195188794d654c7b7a93ca141f9b6d3e30f423b09"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "1d3940436177a39aca24e661aae2eb69efbc3b423b2140096c568fb6295168aa"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.28554957091365124,
+            "Poutput": 0.2717702716163946,
+            "Pwet": 0.28554957091322825,
+            "Cross": 0.2855495709134355,
+            "blend": 0.3500000000000533,
+            "gain": 2.876626253128478
+          }
+        },
+        {
+          "click": 3,
+          "frame": 864000,
+          "selected_output_db": 10.053484916687012,
+          "original_future_window": {
+            "bounds_frames": [
+              960000,
+              1056000
+            ],
+            "input_sum_squares": 53703.070942193735,
+            "output_sum_squares": 56418.62779928937,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 25359,
+            "clipped_ge_0p99": 25359,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5288700166303554,
+            "output_rms": 0.5420765811100544,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.21423398148324152,
+            "within_0p1_db": false,
+            "clipped_fraction": 0.132078125
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3795cc76b11e503423962feb455fc56ffd00cc1087de8b4e62a8f2c6527fc195"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "a87f57f96d745760b5af5c740fe440276beefe79d34ed2558e55fc062580bd68"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.29722537807427923,
+            "Poutput": 0.2915960689859251,
+            "Pwet": 0.2972253780742786,
+            "Cross": 0.29722537807427873,
+            "blend": 0.3500000000000533,
+            "gain": 3.093635797500184
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-06-r96000-m100-colored_gaussian",
+      "rate": 96000,
+      "frames": 1056000,
+      "signal": "colored_gaussian",
+      "seed": 230710103,
+      "controls": [
+        0.0,
+        -12.0,
+        0.0,
+        18.0,
+        8.6,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-06-r96000-m100-colored_gaussian.json",
+      "original_case_sha256": "d9fe2a730e41d10fb7c0df8feb60fb40b10b67a8abfca49c4d7a61a87ed209b0",
+      "original_input": {
+        "raw_sha256": "f672e9cbb6649846ddb204c7857927c0a7200506ab32c15cd73e5cb6f665a0b1",
+        "npy_sha256": "5a192d508b1c815ea54ee70f7b118ea1470bf57e57937cc2bfa0570f136a8215",
+        "frames": 1056000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.56039268523314,
+        "peak": 2.9064748287200928,
+        "crest_factor": 5.186496728648256,
+        "input_abs_ge1_channel_samples": 157194,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 480000,
+          "selected_output_db": 0.8879745602607727,
+          "original_future_window": {
+            "bounds_frames": [
+              576000,
+              672000
+            ],
+            "input_sum_squares": 60900.82971055151,
+            "output_sum_squares": 60758.621620389626,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21642,
+            "clipped_ge_0p99": 21642,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5631978528094034,
+            "output_rms": 0.5625399134931339,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.01015296654588374,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11271875
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "ef7c5e0646e10767929ad7ec21a4962e409d7df9d63f99afda5626719f957f26"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "43337085cc0de058d0a682e687860c9a3c7135551d1eaaee522d8eaea819ca00"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.31263154539231636,
+            "Poutput": 0.8655641081555802,
+            "Pwet": 0.3126315449897915,
+            "Cross": 0.3126315451848376,
+            "blend": 1.0,
+            "gain": 7.943282127379518
+          }
+        },
+        {
+          "click": 2,
+          "frame": 672000,
+          "selected_output_db": 0.909945011138916,
+          "original_future_window": {
+            "bounds_frames": [
+              768000,
+              864000
+            ],
+            "input_sum_squares": 60428.534740871975,
+            "output_sum_squares": 60582.15935932732,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21571,
+            "clipped_ge_0p99": 21571,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5610097608557046,
+            "output_rms": 0.5617224225509397,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.011026853522039248,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.11234895833333333
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3de6c01d3a299d40f64b58c08dd4be5b84909ecbb1f347c0981e59c23f10db8c"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "5936c68c37dbe507b06ca1f302bb02c88ae2498c92bcc91391ffe1b3f9983f5b"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3150494127593486,
+            "Poutput": 0.3161107930290253,
+            "Pwet": 0.31504941275883175,
+            "Cross": 0.3150494127590835,
+            "blend": 1.0,
+            "gain": 1.1076402664186702
+          }
+        },
+        {
+          "click": 3,
+          "frame": 864000,
+          "selected_output_db": 0.9173578023910522,
+          "original_future_window": {
+            "bounds_frames": [
+              960000,
+              1056000
+            ],
+            "input_sum_squares": 60374.67894337175,
+            "output_sum_squares": 60599.917093490556,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 21564,
+            "clipped_ge_0p99": 21564,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5607597104197672,
+            "output_rms": 0.5618047420548026,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.016171957079798384,
+            "within_0p1_db": true,
+            "clipped_fraction": 0.1123125
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ec195873e6b6c275149d5d5d690bdcb6768cd7c9f2897dbde1ec239b7880c6e"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "5230a7e34e3b9bf428971aa826e9603029098e0e0062a9dfdd46254ada4d63f0"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "105cae2aeb3cda9f4a31899f349623543b6ce819ab1b63513364998eadf68998"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3185ed76a845772a2d595492e77e5158e7e283430b6ffce85304d924ca559c58"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3132152331761127,
+            "Poutput": 0.31413513443039076,
+            "Pwet": 0.31321523317611205,
+            "Cross": 0.31321523317611244,
+            "blend": 1.0,
+            "gain": 1.1104454994199529
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-07-r96000-m100-sparseburst_plus_noise",
+      "rate": 96000,
+      "frames": 1056000,
+      "signal": "sparseburst_plus_noise",
+      "seed": 230814832,
+      "controls": [
+        0.0,
+        -18.0,
+        1.0,
+        18.0,
+        8.6,
+        1.0,
+        0.0,
+        0.0,
+        100.0,
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "parameter_events": [],
+      "original_case_file": "PRIVATE-RESEARCH/workers100e/W026-qm-clipped-counterfactual-bank/functional-cases/strong-07-r96000-m100-sparseburst_plus_noise.json",
+      "original_case_sha256": "13e96473ffe0a613a9732d9d3509e3425c122c06b7ec94f6b49a1a5c9654f26d",
+      "original_input": {
+        "raw_sha256": "131568b0c572138ca86fd215bcabb37160db48b070f228d09a627ee05e1c8660",
+        "npy_sha256": "b93d9597ba9ec4c15d3d767b47bb3d6f3ec0d991e6f936a7f5960a57e5028892",
+        "frames": 1056000,
+        "channels": 2,
+        "dtype": "float32",
+        "pooled_rms": 0.5376263354790701,
+        "peak": 7.577009677886963,
+        "crest_factor": 14.093449628235216,
+        "input_abs_ge1_channel_samples": 122708,
+        "valid_fixed_level_and_crest": true,
+        "amplitude_rescaled": false
+      },
+      "clicks": [
+        {
+          "click": 1,
+          "frame": 480000,
+          "selected_output_db": 6.609213829040527,
+          "original_future_window": {
+            "bounds_frames": [
+              576000,
+              672000
+            ],
+            "input_sum_squares": 54325.05409598737,
+            "output_sum_squares": 58229.91787496359,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 27875,
+            "clipped_ge_0p99": 27875,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5319238574112535,
+            "output_rms": 0.5507093809491858,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.3014601014170062,
+            "within_0p1_db": false,
+            "clipped_fraction": 0.14518229166666666
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "a3763c6c98a245f9fc577c52cf1f73360acaf57c141c3d65c7ff808b964722a4"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "09295e314ac0ce76fc96698d1b06e01758b7bf3c76a5ca0512560e40a73a22f0"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.3028088984358468,
+            "Poutput": 0.7312364903565334,
+            "Pwet": 0.09017004019438993,
+            "Cross": 0.1625060444848605,
+            "blend": 1.0,
+            "gain": 12.257610321043217
+          }
+        },
+        {
+          "click": 2,
+          "frame": 672000,
+          "selected_output_db": 6.339048385620117,
+          "original_future_window": {
+            "bounds_frames": [
+              768000,
+              864000
+            ],
+            "input_sum_squares": 53870.17152002885,
+            "output_sum_squares": 55955.451723107704,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 26309,
+            "clipped_ge_0p99": 26309,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.529692184197719,
+            "output_rms": 0.5398468712433053,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": 0.16494047787826968,
+            "within_0p1_db": false,
+            "clipped_fraction": 0.13702604166666665
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "d943fbc21e76f719c29f779948c978483f7547390b9393906588170cb52646bc"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "20edabbfe16f7da8d35271963e93bbb7867e206b59f2c0a960f38e8fde6021f3"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.2938320856101299,
+            "Poutput": 0.30482243158042915,
+            "Pwet": 0.08950532732575096,
+            "Cross": 0.1584741736481897,
+            "blend": 1.0,
+            "gain": 3.3026802539829703
+          }
+        },
+        {
+          "click": 3,
+          "frame": 864000,
+          "selected_output_db": 6.107700347900391,
+          "original_future_window": {
+            "bounds_frames": [
+              960000,
+              1056000
+            ],
+            "input_sum_squares": 56732.99630973666,
+            "output_sum_squares": 53964.545626821695,
+            "channel_samples": 192000,
+            "clipped_ge_0p989999": 25169,
+            "clipped_ge_0p99": 25169,
+            "output_peak": 0.9900000095367432,
+            "input_rms": 0.5435847273239733,
+            "output_rms": 0.5301559598895055,
+            "input_zero": false,
+            "output_zero": false,
+            "output_minus_input_db": -0.21727196381504765,
+            "within_0p1_db": false,
+            "clipped_fraction": 0.13108854166666667
+          },
+          "original_bank": {
+            "authority": 2,
+            "virtual_gain": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "64ac5eda3738e369e3341255ad3ac045b85aaf88a3e2718ae32cc96c4222a9a0"
+            },
+            "clipped_power": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "728f88fa716510601d25cb787a2721a132404d26b3c48a4230d9c883114eb6b8"
+            },
+            "clip_loss": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "3d667bda6917eaba0c0fbf403853b7b59403dd856aeb9e7af856ee80b77b3133"
+            },
+            "gain_target": {
+              "omitted_numeric_vector_length": 33,
+              "original_json_sha256": "2ff3a422404d0ab98b2c1642e3f085352768acb45431232ba26b2762b436d6a7"
+            }
+          },
+          "original_statistics": {
+            "Pdry": 0.28367917528386694,
+            "Poutput": 0.29240312215101494,
+            "Pwet": 0.0866029870637742,
+            "Cross": 0.15415105708501745,
+            "blend": 1.0,
+            "gain": 3.201534986496398
+          }
+        }
+      ]
+    }
+  ],
+  "equations": {
+    "alpha": "1-exp(-1/(sampleRate*0.300)); all EMA states reset0",
+    "input": "i_n=(float32(xL)^2+float32(xR)^2)/2 in binary64; Pi_n=Pi_previous+alpha*(i_n-Pi_previous)",
+    "output": "o_n=(actual raw float32(yL)^2+actual raw float32(yR)^2)/2 in binary64; Po_n=Po_previous+alpha*(o_n-Po_previous)",
+    "recent_error_db": "E=10log10(Po_at_click/Pi_at_click), no fitted gain or alignment",
+    "bank": "Original first upward bracket j of inputPower in P_j..P_j+1. Reconstruct f=(10^(selected_float32_Output/20)-10^(G_j/20))/(10^(G_j+1/20)-10^(G_j/20)), Pbank=P_j+f*(P_j+1-P_j). Bank prediction10log10(Pbank/Pinput). All33original nodes unchanged.",
+    "interpolation_residual": "E minus reconstructed bank prediction in dB; exact core unrounded outputPower and independently metered rawfloat outputPower both reported",
+    "future_residual": "D=F-E; F is original full one-second future pooled-stereo RMS dB, verified from saved sum squares. D includes meter weighting, later content/dynamics and any original command-path history; no pure-cause identity or future guarantee.",
+    "clipping": "Actual raw absY>=0.989999 counts and energy, no omission; legacyabsY>=0.99 count also retained. EMA clipped-outputenergy and outputclipfraction; no claim to know exact unobserved preclip lostenergy.",
+    "burst": "absinput>=1 channel fraction and share of input energy; recent EMA, past1s and originalfuture1s; crest and framepower variation retained."
+  },
+  "protocol": {
+    "order": "Original8case order, three fresh core streams percase in original5/7/9s click order. Each stops immediately before its click. No actual QuickMatch call.",
+    "controls": "Original AG/Threshold/Mix/allother controls; manualOutput replaced by exact selectedW026float32 command CONSTANT from frame0; gainreset1,20mssmoother; no priming or extrareset.",
+    "processing": "Exact alreadybuiltW026 focus_core_new/process/free CAPI; raw128 shortened ONLY at original5/7/9s boundaries, stop at frozenprefixendpoint. FZonlyaroundCAPIprocess, restored everycall.",
+    "independent_meter": "Lane-local C++meter consumes actual input/output rawfloat buffers and owns separate recurrence; no core state used. IndependentPythonmath.fsum weighted-sum synthetic clipped fixture before cases.",
+    "readonly_observer": "Separate observer.dylib includes exactW026headers with private access only, reads input/output/wet/cross/gain/blend; audio processor/header/library untouched. Every output uint32 compared against originalW026review_process API replay on its ownfreshcore.",
+    "storage": "One generated input case in ownedTemporaryDirectory; delete casewise on success/failure. Two128-frame output buffers only; retain scalarJSON/source/libs/hashes, no outputaudio.",
+    "reused": "Only existing8W026strongoutcomes and auditedbankpowers/commands; originalfuturewindows verified independently from saved power sums and regeneratedinput."
+  },
+  "gates": {
+    "complete8cases24streams": true,
+    "every_exact_recent_EMA_abs_db_le_0p1": true,
+    "source_and_library_pins_unchanged": true,
+    "every_raw_output_uint32_matches_original_API": true,
+    "all_independent_input_EMAs_match_core_and_original_within": "1e-12absolute+1e-12relative",
+    "raw_vs_core_output_EMA_absolute_le": 1e-07,
+    "synthetic_fsum_absolute_le": 5e-15,
+    "API_latency_samples": 0,
+    "all_FP_scopes_restored": true,
+    "all_audio_finite": true,
+    "all_transient_inputs_removed": true
+  },
+  "no_tuning_scan_bisection": true,
+  "no_Waves_or_new_reference": true,
+  "no_Git_device_production_edits": true,
+  "waveform_or_vendor_button_acceptance": false,
+  "synthetic_fixture": {
+    "rate": 48000,
+    "first5frames": [
+      2.0,
+      -2.0
+    ],
+    "last7frames": [
+      0.5,
+      -0.5
+    ],
+    "output": "float32 clip each channel to[-0.99,+0.99]",
+    "independently_known_clipped_channel_samples": 10,
+    "check": "Compare independent rawmeter Pi/Po/clipEMA to binary64math.fsum(alpha*(1-alpha)^(N-1-n)*knownframepower[n]); also directPythonrecurrence."
+  },
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "d185fb7bae07d206d6248a5d464c525d993924463d4136603011ba81c92a6246"
+  }
+}

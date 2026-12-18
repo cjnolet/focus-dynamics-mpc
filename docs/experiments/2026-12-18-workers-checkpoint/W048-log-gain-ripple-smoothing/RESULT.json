@@ -1,0 +1,1117 @@
+{
+  "complete": true,
+  "worker": "W048",
+  "experiment_count": 1,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "outcome_type": "COMPLETED_SCIENTIFIC_REJECTION",
+  "scientific_outcome": "Fast3 target and panel means pass; material regressions and one per-case unexpected clipped-sample count increase veto promotion.",
+  "setup_failure": false,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": false,
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2,
+    "total_records": 850
+  },
+  "strict_losses": 0,
+  "material_records": 50,
+  "material_cases": {
+    "adjust-knee-r48000": 6,
+    "adjust-priority-tilt-r48000": 34,
+    "fresh-knee09-limiting-mixed-guard-r96000": 4,
+    "guard-auto-hard-r088200": 2,
+    "guard-auto-soft-r192000": 1,
+    "new-reset08-strong-limiting-mix-output-r96000": 3
+  },
+  "clipping_count_increase_records": 2,
+  "clipping_count_increase_case_count": 1,
+  "clipping_count_increases": [
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.989999",
+      "baseline": 1273,
+      "candidate": 1274
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.99",
+      "baseline": 1273,
+      "candidate": 1274
+    }
+  ],
+  "strict_record_counts": {
+    "baseline": 73,
+    "candidate": 73
+  },
+  "positive_delta_record_count": 169,
+  "reference_zero_record_count": 16,
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03359791085410077,
+      "relative_rms": 0.13152521357562388,
+      "peak_error": 0.4376213562541774
+    },
+    "candidate": {
+      "absolute_rms": 0.032359955407960425,
+      "relative_rms": 0.1268764710749806,
+      "peak_error": 0.43570725961277884
+    }
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.02157281588448305,
+      "relative_rms": 0.31988525453648337,
+      "peak_error": 0.2420969953139623
+    },
+    "candidate": {
+      "absolute_rms": 0.020919266659933225,
+      "relative_rms": 0.3101943199589298,
+      "peak_error": 0.23501217365264893
+    }
+  },
+  "target_fractional_improvements": {
+    "absolute_rms": 0.030295035569274598,
+    "relative_rms": 0.030295033735130428,
+    "peak_error": 0.029264393191354876
+  },
+  "target_cases": [
+    {
+      "case": "live-active-bus-hard-fast-r44100",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          88200
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.319725242458822,
+        "absolute_rms": 0.02156206373520146,
+        "peak_error": 0.24090124666690826,
+        "reference_rms": 0.06743935376944292,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 28.324528583166032,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          88200
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.3100700208981325,
+        "absolute_rms": 0.02091092183264777,
+        "peak_error": 0.2337409108877182,
+        "reference_rms": 0.06743935376944292,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 28.324528583166032,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r48000",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          96000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.31977174851134765,
+        "absolute_rms": 0.021564519394971986,
+        "peak_error": 0.2414553016424179,
+        "reference_rms": 0.06743722513124606,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.549511535950202,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          96000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.31010079653691996,
+        "absolute_rms": 0.020912337229439047,
+        "peak_error": 0.23434388637542725,
+        "reference_rms": 0.06743722513124606,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 29.549511535950202,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    {
+      "case": "live-active-bus-hard-fast-r96000",
+      "baseline": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          192000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.32015877263928044,
+        "absolute_rms": 0.021591864523275703,
+        "peak_error": 0.24393443763256073,
+        "reference_rms": 0.06744111474840905,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 41.79173028324037,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "label": "full",
+        "kind": "primary_full",
+        "bounds": [
+          0,
+          192000
+        ],
+        "quantity": "stereo",
+        "relative_rms": 0.3104121424417369,
+        "absolute_rms": 0.020934540917712855,
+        "peak_error": 0.23695172369480133,
+        "reference_rms": 0.06744111474840905,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 41.79173028324037,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    }
+  ],
+  "q2": {
+    "baseline": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.22060072341445686,
+      "absolute_rms": 0.01212561498493106,
+      "peak_error": 0.12818677723407745,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.21500307807451763,
+      "absolute_rms": 0.011817932892308107,
+      "peak_error": 0.12551070749759674,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "baseline_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    },
+    "candidate_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    }
+  },
+  "minimal_engineering": {
+    "causal_log_reduction_step_response": [
+      {
+        "rate": 8000,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.03776531396828808,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 25
+      },
+      {
+        "rate": 8000,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.05577239686781876,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 17
+      },
+      {
+        "rate": 8000,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.0819921979998175,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 11
+      },
+      {
+        "rate": 8000,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.11973302202282488,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 7
+      },
+      {
+        "rate": 8000,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.17313293813517616,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 5
+      },
+      {
+        "rate": 8000,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.24678340307419,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 3
+      },
+      {
+        "rate": 8000,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.34457616050900763,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 8000,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.46729552676548647,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 8000,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.608917670702446,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 8000,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.7532899841656661,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.8758571312057838,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.9554043352471516,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.9903066038656265,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.9990036704760825,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.9999664675881388,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 8000,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.9999997863373762,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 44100,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.006959236509734179,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 143
+      },
+      {
+        "rate": 44100,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.010356526242914166,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 96
+      },
+      {
+        "rate": 44100,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.015399361947193158,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 64
+      },
+      {
+        "rate": 44100,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.02286914456590039,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 43
+      },
+      {
+        "rate": 44100,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.033899408977789425,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 28
+      },
+      {
+        "rate": 44100,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.05011169480608291,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 19
+      },
+      {
+        "rate": 44100,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.07377595439599327,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 13
+      },
+      {
+        "rate": 44100,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.10796270889008597,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 8
+      },
+      {
+        "rate": 44100,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.15659718466783823,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 5
+      },
+      {
+        "rate": 44100,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.22421907193486768,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 3
+      },
+      {
+        "rate": 44100,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.31509226896387266,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 44100,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.4311814880125615,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 44100,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.5687442801855571,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 44100,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.7145746070175054,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 44100,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.8457259315365033,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 44100,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.9383442713778434,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 48000,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.0063956107420176656,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 155
+      },
+      {
+        "rate": 48000,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.009519076817183558,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 104
+      },
+      {
+        "rate": 48000,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.014157064389746954,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 70
+      },
+      {
+        "rate": 48000,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.021030709891177946,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 47
+      },
+      {
+        "rate": 48000,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.031188507358237638,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 31
+      },
+      {
+        "rate": 48000,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.04613558588550237,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 21
+      },
+      {
+        "rate": 48000,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.0679904288767832,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 14
+      },
+      {
+        "rate": 48000,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.0996437355842329,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 9
+      },
+      {
+        "rate": 48000,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.14484527660579027,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 6
+      },
+      {
+        "rate": 48000,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.20804993851581177,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 4
+      },
+      {
+        "rate": 48000,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.29370364844373953,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 48000,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.40449953217609413,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 48000,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.5382438799866931,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 48000,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.6839659815811319,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 48000,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.8204257207678459,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 48000,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.9226806680714739,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 88200,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.0034856932837010746,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 286
+      },
+      {
+        "rate": 88200,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.0051917402046333105,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 192
+      },
+      {
+        "rate": 88200,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.007729553975930004,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 128
+      },
+      {
+        "rate": 88200,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.011500705395244282,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 86
+      },
+      {
+        "rate": 88200,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.017095838333049618,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 57
+      },
+      {
+        "rate": 88200,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.025377865429931368,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 38
+      },
+      {
+        "rate": 88200,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.03759465628873049,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 26
+      },
+      {
+        "rate": 88200,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.05552274187786077,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 17
+      },
+      {
+        "rate": 88200,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.08163034929710267,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 11
+      },
+      {
+        "rate": 88200,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.11921573125700502,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 7
+      },
+      {
+        "rate": 88200,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.1724084757344797,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 5
+      },
+      {
+        "rate": 88200,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.24579942191255344,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 3
+      },
+      {
+        "rate": 88200,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.343299368193967,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 88200,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.4657478189258424,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 88200,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.6072226222610362,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 88200,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.7516942839519063,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 96000,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.0032029347665682995,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 311
+      },
+      {
+        "rate": 96000,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.004770919243807237,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 209
+      },
+      {
+        "rate": 96000,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.007103763925830453,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 140
+      },
+      {
+        "rate": 96000,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.010571230401691833,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 94
+      },
+      {
+        "rate": 96000,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.015717777950976952,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 63
+      },
+      {
+        "rate": 96000,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.02334017482313855,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 42
+      },
+      {
+        "rate": 96000,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.034593572052051824,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 28
+      },
+      {
+        "rate": 96000,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.05112895269390427,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 19
+      },
+      {
+        "rate": 96000,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.07525423850973523,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 12
+      },
+      {
+        "rate": 96000,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.11008423910788712,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 8
+      },
+      {
+        "rate": 96000,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.1595856072411298,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 5
+      },
+      {
+        "rate": 96000,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.2283132320533765,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 3
+      },
+      {
+        "rate": 96000,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.3204736060951665,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 96000,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.4378309698863979,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 96000,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.576237945030287,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      },
+      {
+        "rate": 96000,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.7219364606272046,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 0
+      },
+      {
+        "rate": 192000,
+        "band": 0,
+        "frequency": 49.015777587890625,
+        "coefficient": 0.001602751789934187,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 623
+      },
+      {
+        "rate": 192000,
+        "band": 1,
+        "frequency": 73.06871795654297,
+        "coefficient": 0.002388311638144014,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 418
+      },
+      {
+        "rate": 192000,
+        "band": 2,
+        "frequency": 108.92486572265625,
+        "coefficient": 0.003558212400659344,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 280
+      },
+      {
+        "rate": 192000,
+        "band": 3,
+        "frequency": 162.37628173828125,
+        "coefficient": 0.005299658390373274,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 188
+      },
+      {
+        "rate": 192000,
+        "band": 4,
+        "frequency": 242.05728149414062,
+        "coefficient": 0.007890015144982443,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 126
+      },
+      {
+        "rate": 192000,
+        "band": 5,
+        "frequency": 360.8392028808594,
+        "coefficient": 0.011738989347013895,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 84
+      },
+      {
+        "rate": 192000,
+        "band": 6,
+        "frequency": 537.9095458984375,
+        "coefficient": 0.01744902017862293,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 56
+      },
+      {
+        "rate": 192000,
+        "band": 7,
+        "frequency": 801.87158203125,
+        "coefficient": 0.025899878192135795,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 38
+      },
+      {
+        "rate": 192000,
+        "band": 8,
+        "frequency": 1195.3646240234375,
+        "coefficient": 0.03836297830716562,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 25
+      },
+      {
+        "rate": 192000,
+        "band": 9,
+        "frequency": 1781.9517822265625,
+        "coefficient": 0.056646534488735245,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 17
+      },
+      {
+        "rate": 192000,
+        "band": 10,
+        "frequency": 2656.387939453125,
+        "coefficient": 0.08325881909948529,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 11
+      },
+      {
+        "rate": 192000,
+        "band": 11,
+        "frequency": 3959.926025390625,
+        "coefficient": 0.1215429618093874,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 7
+      },
+      {
+        "rate": 192000,
+        "band": 12,
+        "frequency": 5903.1337890625,
+        "coefficient": 0.17566609077095863,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 5
+      },
+      {
+        "rate": 192000,
+        "band": 13,
+        "frequency": 8799.9091796875,
+        "coefficient": 0.2502206790570961,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 3
+      },
+      {
+        "rate": 192000,
+        "band": 14,
+        "frequency": 13118.1845703125,
+        "coefficient": 0.3490299123848216,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 2
+      },
+      {
+        "rate": 192000,
+        "band": 15,
+        "frequency": 19555.517578125,
+        "coefficient": 0.47268269573927757,
+        "first_changed_gain_sample": 0,
+        "log_reduction_63p2_crossing_sample": 1
+      }
+    ],
+    "all_pass": true,
+    "failures": 0,
+    "coefficient_expm1_oracle_checks": 96,
+    "coefficient_max_error": 1.1102230246251565e-16,
+    "actual_process_affine_recurrence_checks": 393216,
+    "recurrence_max_error": 4.440892098500626e-16,
+    "closed_form_geometric_gain_checks": 393216,
+    "closed_form_max_error": 2.886579864025407e-15,
+    "nonunity_target_checks": 374180,
+    "unity_target_and_reset_checks": 288,
+    "finite_log_gain_domain_checks": 393312,
+    "neutral_impulse_onset_and_API0_cases": 6,
+    "active_impulse_onset_and_API0_cases": 6
+  },
+  "baseline_identity": {
+    "all_pass": true,
+    "cases": 21,
+    "full_and_named_scalars_exact": true
+  },
+  "scalar_gate_and_source_audit": {
+    "all_pass": true,
+    "scope": "Separately frozen same-worker saved-scalar gate/metadata/source audit; not a second reviewer, waveform rerender, or independently recomputed waveform metrics",
+    "independent_fsum_mean_max_delta": 1.3877787807814457e-17
+  },
+  "model": {
+    "target": "Original float(std::clamp(std::max(minimumGain,shaped),1e-20,1.)) unchanged",
+    "coefficient": "c_b=1-exp(-2*pi*f_b/sr), double, f_b=unchanged stored physical band center; identical to W043",
+    "reset": "ell_b=0 double, bandGain=1 float",
+    "update": "if target==1.f: ell_b=0 and bandGain=1.f exactly; else ell_b += (std::log(double(target))-ell_b)*c_b; bandGain=float(std::exp(ell_b)); before audio",
+    "math": "Natural log/exp exactly from std library, no lookup/approximation. Equivalent geometric EMA in real arithmetic, distinct from W043 arithmetic EMA.",
+    "free_parameters": 0,
+    "fitted_parameters": 0,
+    "alternatives": 0
+  },
+  "source_scope": {
+    "changed_headers": [
+      "dynamics.hpp"
+    ],
+    "other_headers_unchanged": 7,
+    "core_transport_unchanged": true,
+    "source_edits_reversed_exact": true
+  },
+  "novelty": {
+    "cached_dynamics_headers_checked": 629,
+    "exact_duplicates": [],
+    "log_gain_search_hits": [],
+    "distinction": "Same fixed physical-center coefficient as W043, but exact natural-log gain state and exp conversion: a geometric rather than arithmetic EMA. Its different Jensen mean/transient strength is the only new domain. Not W045 energy filtering, asymmetric attack/release ballistics, curve/control smoothing, new constants, lookup approximations or staging. No semantic identity claim follows merely from header hashes."
+  },
+  "full248_evaluated": false,
+  "conditional_block_sanitizer_CPU_evaluated": false,
+  "conditional_extensions_skipped_reason": "Initial21 material and clip vetoes as prospectively declared; no retune, new constant, approximation or fallback.",
+  "unevaluated_groups": [
+    "all193",
+    "excluding_q2_192",
+    "all195",
+    "excluding_q2_194",
+    "all199",
+    "excluding_q2_198",
+    "canonical224",
+    "seen_broad12",
+    "seen_fractional12",
+    "all248"
+  ],
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "Git_mutations": 0,
+  "device_actions": 0,
+  "latency": {
+    "API_reported": 0,
+    "neutral_impulse_rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "neutral_and_active_input_and_output_nonzero_frame": 17,
+    "added_audio_FIFO": false,
+    "added_control_staging": false,
+    "causal_response": "MINIMAL-ENGINEERING.json separately records 96 physical-band constant-target log-reduction first-sample and63.2percent crossings; attenuation timing is not audio/API latency.",
+    "scope": "Unit impulse andAPI tests; no hardware/format roundtrip or active-frequency phase equivalence claim."
+  },
+  "limits": [
+    "Seen-development21/248 only, original raw128 controls/windows. No fresh acceptance.",
+    "Exact std::log/std::exp per nonunity band per sample has no measured real-timeCPU result: conditional cost study was skipped after scientific rejection.",
+    "No W037 spectrum replay: target improvement alone does not establish reduced modulation-bin error or vendor architecture.",
+    "No actual native387/ARM/state/UI/hardwareCPU/listening/ABX or audible identity result.",
+    "Audit independently reconstructs saved scalar decisions/source, not waveform metrics or a second reviewer."
+  ],
+  "pins": {
+    "plan_sha256": "2da3ca76a266b500372e47e597cc51ba55704b7933ce07f2c85665f3ff3b5aa2",
+    "candidate_library_sha256": "99cb68dec939f2a5a00a6aa456082e8366944c1d0e6bde465d82f384f8a3db98",
+    "candidate_dynamics_sha256": "b1d40b0170b150a650b963c810c0a1a6f5927bc6c1b381de9713486b1ecfd27e",
+    "patch_sha256": "169e06d51e752eb7b82955bba7680bc8e760676250ce8e8405d87aa2025f7c61",
+    "science_result_sha256": "30e3e8fde96c9ef243cd25b35ecf0359dacce7e375882a4d62dd95addf75dd07",
+    "audit_sha256": "94fb45ca6bb8fbf520a9575aa03b72b41e9348ea129fb5f15788e138bda70f6b"
+  }
+}

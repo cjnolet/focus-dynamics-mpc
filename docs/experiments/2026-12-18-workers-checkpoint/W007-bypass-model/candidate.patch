@@ -1,0 +1,17 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -145,10 +145,11 @@
+             wet[0]*=bandGain.back();wet[1]*=bandGain.back();
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+-            gain+=(gainTarget-gain)*controlSmoothing;
+-            blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
++            if(!p.bypass)gain+=(gainTarget-gain)*controlSmoothing;
++            blend+=(blendTarget-blend)*controlSmoothing;
++            const double outputBlend=p.bypass?blend*blend:blend;
+             double output[2];
+-            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
++            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+outputBlend*(gain*wet[c]-input[c]),-.99,.99);
+             left[i]=float(output[0]);right[i]=float(output[1]);
+             inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
+             outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);

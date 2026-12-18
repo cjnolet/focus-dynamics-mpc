@@ -1,0 +1,85 @@
+{
+  "complete": true,
+  "worker": "W014",
+  "before_first_candidate_output": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "readonly_source": "PRIVATE-WORKTREES/idx-workers100e/focus-dynamics-mpc",
+  "hypothesis": "The effective bypass m-squared law is two blend applications with a hard ceiling between them.",
+  "exact_model": {
+    "inherited": "EXACT W010 final gain TARGET latch and continuously running gain state; all W010 reset/control/DSP state updates retained.",
+    "gain_target": "heldGainTarget starts1; only requested active process entry replaces it with existing amplitudeFromDb(Output+AutoGain makeup).",
+    "gain_state": "gain += (heldGainTarget-gain)*controlSmoothing every sample.",
+    "blend_state": "blend += ((requestedBypass?0:requestedMix*.01)-blend)*controlSmoothing every sample; existing initialized-bypass blend0 retained.",
+    "alpha": "controlSmoothing=1-exp(-1/(sampleRate*.020)); no constant changes.",
+    "requested_bypass": "a=clamp(input+blend*(gain*wet-input),-.99,.99); output=clamp(input+blend*(a-input),-.99,.99).",
+    "requested_active": "EXACT current expression output=clamp(input+blend*(gain*wet-input),-.99,.99).",
+    "unchanged": "No other wet-control latch, changed target, coefficient, blend time, skipped frame, audioFIFO, delay, staging or allocation."
+  },
+  "distinct_from_old20c13": "20c13 clipped gain*wet globally BEFORE a single Mix blend, including active output. W014 clips AFTER the first blend, and applies a second blend only during requestedBypass. Active expression remains current; W010 gain-target and clock policy is retained.",
+  "no_sweep_or_fallback": true,
+  "data_status": "All10 oracle01 mechanism streams and canonical248 are now SEEN DEVELOPMENT; no new reference acceptance.",
+  "execution_order": {
+    "mechanism": [
+      "w002-bypass-r048000-m17",
+      "w002-bypass-r048000-m63",
+      "w002-bypass-r048000-m100",
+      "w002-bypass-r048000-mix-history",
+      "w002-bypass-r048000-output-history",
+      "w002-bypass-r096000-m17",
+      "w002-bypass-r096000-m63",
+      "w002-bypass-r096000-m100",
+      "w002-bypass-r096000-mix-history",
+      "w002-bypass-r096000-output-history"
+    ],
+    "canonical_initial": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000"
+    ],
+    "conditional248": "Only when oracle10 gates and >=1percent fullmeanABS/RR improvement vsE056 pass AND default19 sharedSCORER gates pass. SharedSCORER target live-bypass-steps fractions0.",
+    "if_oracle_failure": "Still score all default19 using frozen panel-only common scorer, never full248.",
+    "engineering": "Independent closed-form unity-wet antiphase routing, block1/37/128/reset/CAPI0 normally and ASanUBSan; existing core/controls/stability normal+ASanUBSan; 10 mechanismstreams block1/37/128 and reset parity."
+  },
+  "primary_diagnostic": {
+    "case": "fresh-knee09-limiting-mixed-guard-r96000",
+    "label": "control-3-post20ms",
+    "bounds": [
+      184992,
+      186912
+    ],
+    "purpose": "First W010 strong-limiter entering-Bypass failure; inspect first, retain every record and clipping sample."
+  },
+  "gates": {
+    "strict": "Every baseline RR AND peak<=1e-4 record retained.",
+    "material": "RR/peak per-record increases<=max(.001,.05baseline)+1e-10RR/1e-8peak.",
+    "clipping": "No case increased unexpected absY>=.989999 or legacy.99 count with absRef<.9.",
+    "means": "Primary and available nested ABS/RR/peak nonincreasing within1e-10/1e-10/1e-8.",
+    "useful_oracle": "10stream fullmeanABS AND RR reduced>=1percent vsE056.",
+    "canonical_target": "live-bypass fullABS/RR/peak nonincreasing; min fractions0."
+  },
+  "protocol": "Freshcore originalraw128 shortened only original control bounds; no alignment, gains, masks, resampling, added resets/priming or clippedsample exclusion. Engineering changes blocks/reset only in separate tests.",
+  "limits": "No Waves/reference loads, native387/ARM/UI/state/hardware/listening tests, production/Git/device changes or candidateaudio files.",
+  "candidate_audio_arrays_saved": 0,
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "37d5c70a28f2d9920e40da3b3549dbd8de6afe4cb653af490e0ca9c24c64497f"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "complete": true,
+  "primary_target_pass": true,
+  "regression_gates_pass": false,
+  "primary_means": {
+    "baseline": {
+      "absolute_rms": 0.022728303148838506,
+      "relative_rms": 0.11247068568473749,
+      "peak_error": 0.29153997818117633
+    },
+    "candidate": {
+      "absolute_rms": 0.02230225352237279,
+      "relative_rms": 0.1101776305144852,
+      "peak_error": 0.2905804776750943
+    }
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.021576964129238582,
+      "relative_rms": 0.3199420075490512,
+      "peak_error": 0.2424178421497345
+    },
+    "candidate": {
+      "absolute_rms": 0.0211147590155154,
+      "relative_rms": 0.31308845671198604,
+      "peak_error": 0.238754004240036
+    }
+  },
+  "nested_means": {},
+  "strict_losses": [],
+  "material_regressions": [
+    {
+      "case": "guard-auto-soft-r192000",
+      "record": 17,
+      "window": {
+        "kind": "onset",
+        "label": "frame0-first20ms",
+        "bounds": [
+          0,
+          3840
+        ],
+        "quantity": "mid"
+      },
+      "baseline": {
+        "relative_rms": 0.20060624446880015,
+        "absolute_rms": 0.17971572878580855,
+        "peak_error": 0.9465762823820114,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.21034035429918382,
+        "absolute_rms": 0.1884361584358466,
+        "peak_error": 1.0341321913292632,
+        "strict": false
+      },
+      "deltas": {
+        "peak_error": 0.08755590894725174
+      }
+    },
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "record": 77,
+      "window": {
+        "kind": "late",
+        "label": "late15",
+        "bounds": [
+          686400,
+          691200
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.013859223059965332,
+        "absolute_rms": 0.00016719545165003736,
+        "peak_error": 0.00028547830879688263,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.015081120208799837,
+        "absolute_rms": 0.00018193622353785113,
+        "peak_error": 0.0002902429550886154,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.001221897148834505
+      }
+    }
+  ],
+  "clipping_count_increases": [],
+  "coverage": {
+    "full": 17,
+    "original_named": 625,
+    "supplemental_prefix_aliases": 1
+  }
+}

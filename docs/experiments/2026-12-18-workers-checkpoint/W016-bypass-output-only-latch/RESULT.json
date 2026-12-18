@@ -1,0 +1,578 @@
+{
+  "complete": true,
+  "worker": "W016",
+  "verdict": "REJECT_CLIPPING_REGRESSION_AND_ROOT_MECHANISM_CONTRADICTION",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "accepted": false,
+  "fresh_acceptance": false,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "Bypass holds only the manual Output requested dB. AutoGain makeup remains derived from current requested Threshold/Knee/AutoGain, and the existing gain state follows their amplitude sum continuously.",
+  "exact_model": {
+    "held_output": "One float heldOutputDb initialized0 onreset. After existing request sanitization, if requestedBypass=false set heldOutputDb=requestedOutput; otherwise retain. InitialBypass retains reset0dB, matching W010 unity manual target.",
+    "makeup": "EXACT existing makeup=max(0, Hard?(-currentThreshold-14.4)/3.05:(-currentThreshold-2.4)/4.14) if currentAutoGain, else0; no wet-control latch.",
+    "gain_target": "amplitudeFromDb(heldOutputDb+currentMakeup).",
+    "gain_state": "gain+=(gainTarget-gain)*controlSmoothing EVERYsample, includingBypass.",
+    "blend": "EXACT W010: blend+=( (bypass?0:requestedMix*.01)-blend)*controlSmoothing; outputBlend=bypass?blend*blend:blend; initialBypass blend0.",
+    "alpha": "1-exp(-1/(sampleRate*.020)); unchanged coefficient.",
+    "output": "EXACT W010 clamp(input+outputBlend*(gain*wet-input),-.99,.99).",
+    "unchanged": "All other exactE056 controls/curves/envelope/filter state, no nested ceiling/newconstant/wetcontrollatch/audioFIFO/staging/allocation/delay."
+  },
+  "chronology_correction": {
+    "prior_reports": "W010 REPORT.md and W013 PLAN-FREEZE describe frames184992..186912 as entry. Those frozen original reports remain untouched; that description is incorrect.",
+    "bypass_interval": [
+      128352,
+      184992
+    ],
+    "entry_requested_control_index": 3,
+    "exit_requested_control_index": 4,
+    "entry": "At128352: active->Bypass; Auto->Manual; Output18.4->-5.6.",
+    "exit": "At184992: Bypass->active; Manual->Auto; Output-5.6->21.7. control-3-post20ms184992..186912 is LEAVING bypass.",
+    "discriminator": "W010 holds old Output+makeup through bypass; W016 retains Output18.4 but lets AutoGain makeup become0 during bypass, changing the gain state carried into the leave event."
+  },
+  "frozen_candidate": {
+    "library": "PRIVATE-RESEARCH/workers100e/W016-bypass-output-only-latch/libcandidate.dylib",
+    "sha256": "0e52265a53eb51eea765c6154c2f24c188d9b6d3e51bb74074e3e0e5f0518950",
+    "plan_sha256": "788f1acb8327111eb21106235b3c53e3e42cace7b0bf4b5dd21cf57349c29a18",
+    "source_freeze_sha256": "09149c8b4553c39ef32a80bc35b3d762a9c0921d56d00ff8f83149a99fd79ffe"
+  },
+  "initial_oracle": {
+    "complete": true,
+    "cases": 10,
+    "records": 750,
+    "seen_development": true,
+    "means": {
+      "baseline": {
+        "absolute_rms": 0.0002685694322114442,
+        "relative_rms": 0.010815201682028663,
+        "peak_error": 0.0047572551295161246
+      },
+      "candidate": {
+        "absolute_rms": 7.388155198194223e-08,
+        "relative_rms": 2.8804975436361394e-06,
+        "peak_error": 1.154467463493347e-06
+      }
+    },
+    "target1percent": true,
+    "strict_losses": [],
+    "material_regressions": [],
+    "clip_count_increases": [],
+    "W010_neutral_and_block_compatibility": true,
+    "pass_gate": true,
+    "new_reference_calls": 0,
+    "candidate_audio_arrays_saved": 0
+  },
+  "canonical": {
+    "coverage": {
+      "full": 19,
+      "original_named": 825,
+      "supplemental_prefix_aliases": 2
+    },
+    "full248_evaluated": false,
+    "strict_losses": [],
+    "material_regressions": [],
+    "clipping_count_increases": [
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.989999",
+        "baseline": 4292,
+        "candidate": 4447
+      },
+      {
+        "case": "fresh-knee09-limiting-mixed-guard-r96000",
+        "convention": "0.99",
+        "baseline": 4292,
+        "candidate": 4447
+      }
+    ],
+    "invalid_cases": [],
+    "panel_regression_gates_pass": false,
+    "primary_target_pass": true,
+    "means": {
+      "baseline": {
+        "absolute_rms": 0.03486327366724416,
+        "relative_rms": 0.1116918668415789,
+        "peak_error": 0.4581690945809609
+      },
+      "candidate": {
+        "absolute_rms": 0.034845038604925944,
+        "relative_rms": 0.11165678713739388,
+        "peak_error": 0.4581690945809609
+      }
+    },
+    "target": {
+      "baseline": {
+        "absolute_rms": 0.002608561981133965,
+        "relative_rms": 0.04111508805053803,
+        "peak_error": 0.03675730526447296
+      },
+      "candidate": {
+        "absolute_rms": 0.002608561981133965,
+        "relative_rms": 0.04111508805053803,
+        "peak_error": 0.03675730526447296
+      }
+    },
+    "bypass_entry_20ms": {
+      "baseline": {
+        "kind": "event",
+        "label": "control-2-post20ms",
+        "bounds": [
+          128352,
+          130272
+        ],
+        "material_guard": false,
+        "frame": 128352,
+        "quantity": "stereo",
+        "relative_rms": 0.3107874209040293,
+        "absolute_rms": 0.05354947206544197,
+        "peak_error": 0.3332107663154602,
+        "reference_rms": 0.1723025723167154,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 10.677199889461404,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "kind": "event",
+        "label": "control-2-post20ms",
+        "bounds": [
+          128352,
+          130272
+        ],
+        "material_guard": false,
+        "frame": 128352,
+        "quantity": "stereo",
+        "relative_rms": 0.0755796725631783,
+        "absolute_rms": 0.013022571997490696,
+        "peak_error": 0.0531359335873276,
+        "reference_rms": 0.1723025723167154,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 10.677199889461404,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    "bypass_exit_20ms": {
+      "baseline": {
+        "kind": "event",
+        "label": "control-3-post20ms",
+        "bounds": [
+          184992,
+          186912
+        ],
+        "material_guard": false,
+        "frame": 184992,
+        "quantity": "stereo",
+        "relative_rms": 0.3162141068033436,
+        "absolute_rms": 0.18315324067373862,
+        "peak_error": 0.4693235009908676,
+        "reference_rms": 0.5792064197428208,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 35.89210908288589,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "kind": "event",
+        "label": "control-3-post20ms",
+        "bounds": [
+          184992,
+          186912
+        ],
+        "material_guard": false,
+        "frame": 184992,
+        "quantity": "stereo",
+        "relative_rms": 0.3177807532657201,
+        "absolute_rms": 0.18406065236221447,
+        "peak_error": 0.4372738301753998,
+        "reference_rms": 0.5792064197428208,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 35.89210908288589,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    "bypass_segment": {
+      "baseline": {
+        "kind": "segment",
+        "label": "segment-3",
+        "bounds": [
+          128352,
+          184992
+        ],
+        "frame": 128352,
+        "quantity": "stereo",
+        "relative_rms": 0.09497407022192628,
+        "absolute_rms": 0.009882448256445651,
+        "peak_error": 0.3332107663154602,
+        "reference_rms": 0.10405417218987528,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 35.02161090774695,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "kind": "segment",
+        "label": "segment-3",
+        "bounds": [
+          128352,
+          184992
+        ],
+        "frame": 128352,
+        "quantity": "stereo",
+        "relative_rms": 0.023453971653665317,
+        "absolute_rms": 0.0024404836049869484,
+        "peak_error": 0.0531359335873276,
+        "reference_rms": 0.10405417218987528,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 35.02161090774695,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    "postexit_segment": {
+      "baseline": {
+        "kind": "segment",
+        "label": "segment-4",
+        "bounds": [
+          184992,
+          231648
+        ],
+        "frame": 184992,
+        "quantity": "stereo",
+        "relative_rms": 0.2587108789479498,
+        "absolute_rms": 0.180815847427506,
+        "peak_error": 0.8915981948375702,
+        "reference_rms": 0.6989108775123628,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 213.4963962435012,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      },
+      "candidate": {
+        "kind": "segment",
+        "label": "segment-4",
+        "bounds": [
+          184992,
+          231648
+        ],
+        "frame": 184992,
+        "quantity": "stereo",
+        "relative_rms": 0.2569083826152645,
+        "absolute_rms": 0.17955606313391612,
+        "peak_error": 0.8915981948375702,
+        "reference_rms": 0.6989108775123628,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "relative_rms_denominator": 213.4963962435012,
+        "relative_rms_denominator_floored": false,
+        "strict": false
+      }
+    },
+    "conditional_stop": "Full248 not earned: percase unexpectedclipcount4292->4447, +155 at both reporting conventions."
+  },
+  "engineering": {
+    "complete": true,
+    "tests": [
+      {
+        "name": "core",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "10eafd9b195444d5e88c89ecfe468699c0bffaabe19bbdc1ab64526a4f31a574"
+      },
+      {
+        "name": "controls",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "e84b1d871303de1f1665b6ad3d94bb9de79afc7864c91bce628400cfe19f9a31"
+      },
+      {
+        "name": "stability",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "13917352db871633684ea346ec0eb6daa8864a51a0d027d7f373c0b6d89659e7"
+      },
+      {
+        "name": "output-latch",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "0a885487b7ea8a41b0cc6b14bf841948024fd64b876d94c0a8ce9c61c71679ca"
+      },
+      {
+        "name": "core-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "3a4aa41531200b822f244971a1b8673ab87dae286ed60b9088cb160231097d08"
+      },
+      {
+        "name": "controls-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "d5e263e82d564aabfba9fcb52170a7ca1d27167267ff6964d1a78db4a016ff0b"
+      },
+      {
+        "name": "stability-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "a84f5cd26038ae560d5a936c6f8ad4c557a6c301f22bcaeb541b106aaf2f8caa"
+      },
+      {
+        "name": "output-latch-sanitized",
+        "returncode": 0,
+        "pass_gate": true,
+        "sha256": "328446a8f7da990c31c831c0a9a8c65f9c49befe6cdf031beef7a509ff930e9e"
+      }
+    ],
+    "pass_gate": true
+  },
+  "nonbypass_compatibility": {
+    "complete": true,
+    "rows": [
+      {
+        "name": "live-active-bus-hard-fast-r48000",
+        "channel_samples": 192000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "live-output-steps-r48000",
+        "channel_samples": 202160,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "live-mix-steps-r48000",
+        "channel_samples": 202160,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "heldout-active-01-hard-fast-cold-r44100",
+        "channel_samples": 188260,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-speed-r48000",
+        "channel_samples": 540826,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-knee-r48000",
+        "channel_samples": 339226,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "adjust-priority-tilt-r48000",
+        "channel_samples": 1382400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "unseen-06-near-unity-fractional-priority-r48000",
+        "channel_samples": 458342,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "speed-dev-soft-combined-r96000-q2p0",
+        "channel_samples": 230400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "new-reset08-strong-limiting-mix-output-r96000",
+        "channel_samples": 364800,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-cold-soft-r044100",
+        "channel_samples": 105840,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-auto-hard-r088200",
+        "channel_samples": 282240,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "guard-auto-soft-r192000",
+        "channel_samples": 614400,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-hard-manual-r048000",
+        "channel_samples": 288000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-soft-manual-r048000",
+        "channel_samples": 288000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-hard-manual-r096000",
+        "channel_samples": 576000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "auto-active-soft-manual-r096000",
+        "channel_samples": 576000,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r44100-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r44100-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r48000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r48000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r96000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r96000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r192000-mode0",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "procedural-r192000-mode1",
+        "channel_samples": 8192,
+        "bitexact": true,
+        "max_error": 0.0
+      }
+    ],
+    "cases": 25,
+    "channel_samples": 6896590,
+    "pass_gate": true,
+    "arrays_saved": 0,
+    "new_reference_calls": 0
+  },
+  "independent_root_mechanism": {
+    "outside_original_initial_gates": true,
+    "read_only_after_candidate_freeze": true,
+    "owner": "root",
+    "interpretation": "New8 SIDE-only AG/Threshold/Knee-duringBypass programs contradict pureOutput-only target gating: W016 improves E056 but is not allstrict; exactW010 combinedtarget gating is allstrict on SAME8. This does not accept W010, which retains its canonical limiting failure, or prove vendor internals.",
+    "W016": {
+      "complete": true,
+      "coverage": {
+        "full": 8,
+        "records": 368
+      },
+      "strict_losses": [],
+      "material_regressions": [],
+      "clipping_increases": [],
+      "full_means": {
+        "baseline": {
+          "absolute_rms": 0.0011198001506988625,
+          "relative_rms": 0.03268186974383105,
+          "peak_error": 0.014382245484739542
+        },
+        "candidate": {
+          "absolute_rms": 0.0006715039542753239,
+          "relative_rms": 0.02019940185034717,
+          "peak_error": 0.0055171402636915445
+        }
+      },
+      "all_candidate_records_strict": false,
+      "regression_gates_pass": true,
+      "candidate_audio_saved": false,
+      "new_reference_calls": 0,
+      "source_or_device_changes": 0,
+      "root_mechanism_replay_only": true
+    },
+    "W010": {
+      "complete": true,
+      "coverage": {
+        "full": 8,
+        "records": 368
+      },
+      "strict_losses": [],
+      "material_regressions": [],
+      "clipping_increases": [],
+      "full_means": {
+        "baseline": {
+          "absolute_rms": 0.0011198001506988625,
+          "relative_rms": 0.03268186974383105,
+          "peak_error": 0.014382245484739542
+        },
+        "candidate": {
+          "absolute_rms": 2.0815279589475383e-07,
+          "relative_rms": 5.96733889930489e-06,
+          "peak_error": 2.57883220911026e-06
+        }
+      },
+      "all_candidate_records_strict": true,
+      "regression_gates_pass": true,
+      "candidate_audio_saved": false,
+      "new_reference_calls": 0,
+      "source_or_device_changes": 0,
+      "root_mechanism_replay_only": true
+    },
+    "pins": {
+      "PRIVATE-RESEARCH/workers100e/oracle04-W016-replay/EXECUTION-FREEZE.json": "a867ca6a9ecfaf1ee1b18d0eae038cf573b059c483296ea31e944f3581a26354",
+      "PRIVATE-RESEARCH/workers100e/oracle04-W016-replay/RESULT.json": "14664d3ccd45e6ce5b404d36e545a5ac53f2b283c1837cbdcd52be3314ee53f1",
+      "PRIVATE-RESEARCH/workers100e/oracle04-W010-replay/EXECUTION-FREEZE.json": "f335074b4cfef79c6c1ed6c592f8049832be46f6845d9ad5f1bf1072960cd97b",
+      "PRIVATE-RESEARCH/workers100e/oracle04-W010-replay/RESULT.json": "6a21330cda295986de699c16e95a5635d68692dff0b022ef433d953685f59c83"
+    }
+  },
+  "original_failures_preserved": [
+    "W007",
+    "W010",
+    "W013",
+    "W014"
+  ],
+  "next_scope": "Root owns subsequent active-MID/strong-limiter and setter-delivery identification. No fallback model tested here.",
+  "source_api_limits": "Nominal CAPI only; no native387/ARM/state/UI/hardwareCPU/roundtrip/listening acceptance. Public wrapper/UID/IDs/state/version unchanged because no wrapper/production edits.",
+  "new_reference_calls": 0,
+  "candidate_audio_arrays_saved": 0,
+  "production_source_changes": 0,
+  "git_mutations": 0,
+  "device_changes": 0
+}

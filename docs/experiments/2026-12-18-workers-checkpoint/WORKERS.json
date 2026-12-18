@@ -1,0 +1,444 @@
+{
+  "complete_checkpoint": true,
+  "campaign_complete": false,
+  "completed_distinct_workers": 48,
+  "registered_total": 100,
+  "source_baseline": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "main_at_review": "8dcd8399369bc1130ed9a6d25e66e0d51d0cc7d0",
+  "new_runtime_changes": 0,
+  "broad_sonic_identity": false,
+  "workers": [
+    {
+      "worker": "W001",
+      "lane": "W001-heavy-forensics",
+      "report": "W001-heavy-forensics/REPORT.md",
+      "study_verdict": "See complete study result",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "411eae646d9baa98d3cc9e561aa24ae03ad324c3637c392833354c4168ad48b7",
+      "result_sha256": "a81d72321f7d4d5006648cb77dc6aaba0adff91852702f40d83902fbb1d440e9"
+    },
+    {
+      "worker": "W002",
+      "lane": "W002-bypass-identify",
+      "report": "W002-bypass-identify/REPORT.md",
+      "study_verdict": "See complete study result",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "36b227b84df8920b475002abe9e9f27206fccca70c943fa602e7c1dc28038c01",
+      "result_sha256": "a60e67af9bf76c826d17bf9d3144796038592d133374ba6d983de9b5cac3cc96"
+    },
+    {
+      "worker": "W003",
+      "lane": "W003-fast-dynamics",
+      "report": "W003-fast-dynamics/REPORT.md",
+      "study_verdict": "SUPPORTED_FIXED_DIAGNOSTIC",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "52eb031f2fcf7e1162ca3de6946821cd36f9aa6fcf203129917ed0aad704bd45",
+      "result_sha256": "5d979663d1a81427c164ffdb6463395748c0fe1e4fff88dea10c135c96d4e2ca"
+    },
+    {
+      "worker": "W004",
+      "lane": "W004-state-transport",
+      "report": "W004-state-transport/REPORT.md",
+      "study_verdict": "REJECT_FIXED_TRANSPORT",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "124b9bd87e8a95c34e84e99759fbccf9460f3a3b994f94c9ef12b5a55aebd08c",
+      "result_sha256": "a357634c2fef0df4861bb0842ac32845f8abbcdf0b758b3ac6651b93b2503467"
+    },
+    {
+      "worker": "W005",
+      "lane": "W005-quickmatch-quadratic",
+      "report": "W005-quickmatch-quadratic/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_FUNCTIONAL_GATES",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "8af29aa7f2b6db9f0e8d83dc7e78b010dc94355194162fd4c85eb038c4676f69",
+      "result_sha256": "fd763d6d323a802c9bb431a2842c32aa19329f60e665c29a2497c8f278b09763"
+    },
+    {
+      "worker": "W006",
+      "lane": "W006-floor-calibration",
+      "report": "W006-floor-calibration/REPORT.md",
+      "study_verdict": "REJECT_NO_USEFUL_RESERVED_IMPROVEMENT",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "613865351d291c1f28c253831e86911298a88c4a63c8ff0ebb3eddfe5f330e8d",
+      "result_sha256": "ca0b68efd129a18f1d3a45190b0845647ad8fb65347698d9d459f75d444cc8c5"
+    },
+    {
+      "worker": "W007",
+      "lane": "W007-bypass-model",
+      "report": "W007-bypass-model/REPORT.md",
+      "study_verdict": "REJECT_TRAINING_MATERIAL_REGRESSIONS",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "1a1d5a8607820723182f10a676712a0f5ddb338e2c47e8bb689cc2c7b8dc1b22",
+      "result_sha256": "8e666531733849d10e0e51e2d1e8058f2c32285ea389994a8470310f519eda47"
+    },
+    {
+      "worker": "W008",
+      "lane": "W008-quickmatch-signbit",
+      "report": "W008-quickmatch-signbit/REPORT.md",
+      "study_verdict": "DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_FRESH_IDX_BUTTON_NATIVE_REVIEW",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "961939c0206a5b7a2183069254b606171a444b7ab8b474eeb221f90c78a5319f",
+      "result_sha256": "352dde5bf2b7475839caa709175c7d47729a2f0ca4557f2235998fc9ddbfb206"
+    },
+    {
+      "worker": "W009",
+      "lane": "W009-edge-direction",
+      "report": "W009-edge-direction/REPORT.md",
+      "study_verdict": "NOT_SUPPORTED_BY_REGISTERED_GATE",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "73921e77674d38d09e32921aa64cd3c724b8fee58a3b7e7a3a2e9a7cf4695dcb",
+      "result_sha256": "b7b93dbd8305c95723e4f2fe503a0eb66d94ba59044fee02febba619b0eee03a"
+    },
+    {
+      "worker": "W010",
+      "lane": "W010-bypass-gain-clock",
+      "report": "W010-bypass-gain-clock/REPORT.md",
+      "study_verdict": "REJECT_CURRENTMAIN_MATERIAL_AND_CLIPPING_REGRESSION",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "3ff0d985b22f3d1315bb22e704d9738d1ec2d299f8dabfcc9d84ca06e2935b8a",
+      "result_sha256": "9fa71c1105fdd10c8404f43a5f2f5c0f939e537cea946e066dfca8dbdefb17b1"
+    },
+    {
+      "worker": "W011",
+      "lane": "W011-early-late-discriminator",
+      "report": "W011-early-late-discriminator/REPORT.md",
+      "study_verdict": "PRIMARY_EARLY_DOMINANCE_NOT_SUPPORTED",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "37504443b95fdda6f56e94ce534d25f26d418e188ad0eaa1ea31ca8f8f64a05f",
+      "result_sha256": "8858392371f01aaba0fa9dd97bdd12f3026bcae501da1bc9919e361c4ba5b422"
+    },
+    {
+      "worker": "W012",
+      "lane": "W012-quickmatch-native",
+      "report": "W012-quickmatch-native/REPORT.md",
+      "study_verdict": "WORKFLOW_OR_ENGINEERING_GATE_FAILURE",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "9aa4cde803efb363653bd8917438a53f07f5f7cc1e19c11368a3b8dc52eab4d0",
+      "result_sha256": "ce1ca7d6df010ee60dc2fc210135a9175897f41970aaddda5e950f79ea4efa40"
+    },
+    {
+      "worker": "W013",
+      "lane": "W013-bypass-wet-target-latch",
+      "report": "W013-bypass-wet-target-latch/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "f528c841a162e57970458861206b66e9eaad6d6f82c0cf351ac4097c5b770dc3",
+      "result_sha256": "49c585d6ef78da3fc80a6cc68c34538a2c8b9a1d70dc6c2bd30667b6a7155a36"
+    },
+    {
+      "worker": "W014",
+      "lane": "W014-bypass-nested-ceiling",
+      "report": "W014-bypass-nested-ceiling/REPORT.md",
+      "study_verdict": "REJECT_FIXED_NESTED_CEILING_CANDIDATE",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "5b0999797e156a49ccbf55d59322be029d2d1efd4c81515a4990ef0b1909cfce",
+      "result_sha256": "52d8a734ecdda1e81ece26a06a9a642bf35b6e54a44e78bfae9c4e8996b03d22"
+    },
+    {
+      "worker": "W015",
+      "lane": "W015-attack-scale-calibration",
+      "report": "W015-attack-scale-calibration/REPORT.md",
+      "study_verdict": "REJECT_GLOBAL_ATTACK_SCALE_CALIBRATION",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "a77115c9e86bff760d79edb1f58571d6cc24e8148a69bc9e8842768c81936524",
+      "result_sha256": "5888316d8bc96baa50f55c52d03a61748dd3d068c81768fdded358ee2e8b8c02"
+    },
+    {
+      "worker": "W016",
+      "lane": "W016-bypass-output-only-latch",
+      "report": "W016-bypass-output-only-latch/REPORT.md",
+      "study_verdict": "REJECT_CLIPPING_REGRESSION_AND_ROOT_MECHANISM_CONTRADICTION",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "97b3fd740004faf623cc12dfc9feef2f0df0a3b88c0bc0ed30ace05ffbafdf84",
+      "result_sha256": "f90ac10d04309254d52be0b2819275231dae18a767669abb5085c29de24984bf"
+    },
+    {
+      "worker": "W017",
+      "lane": "W017-qm-notification-snapshot",
+      "report": "W017-qm-notification-snapshot/REPORT.md",
+      "study_verdict": "DEVELOPMENT_WORKFLOW_ENGINEERING_QUALIFIER_REQUIRES_ROOT_REVIEW",
+      "root_disposition": "Superseded and blocked by deterministic stale-host-ownership failures in W020.",
+      "final_seal_sha256": "4be768b307efd3ef706f07dd2e17a390c33c8260ae9d66450253f74eeb1aa3e9",
+      "result_sha256": "2ec687abba97a79ae5c039d2db900580771f7534e46f7243685e3c840177039e"
+    },
+    {
+      "worker": "W018",
+      "lane": "W018-bypass-detector-history",
+      "report": "W018-bypass-detector-history/REPORT.md",
+      "study_verdict": "SCIENTIFIC_REJECTION_OF_REFERENCE_HISTORY_INVARIANCE",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "e717a973ae2737f037c5de3a48cfad49eb52c122b98a494256cf30c0c236fd37",
+      "result_sha256": "4129418a2ad533005d12b6cbb9ddd416bd5c7146b79ccb00d1c19faded14a48f"
+    },
+    {
+      "worker": "W019",
+      "lane": "W019-bypass-detector-pause",
+      "report": "W019-bypass-detector-pause/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "e2a69af348042b7221bba548faa127087fae57ed32ec3f9affb39019c0fcab6d",
+      "result_sha256": "4c80dafd402f21a1ee1e125adb79af94590ede745454a3e889b2c1b0f91b7428"
+    },
+    {
+      "worker": "W020",
+      "lane": "W020-quickmatch-independent-acceptance",
+      "report": "W020-quickmatch-independent-acceptance/REPORT.md",
+      "study_verdict": "REJECT_COMBINED_CANDIDATE_HOST_STATE_OWNERSHIP_BLOCKER",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "0a57cccdaa5c01cae824945d1c10cd9d1532fd2d07e7c865409e79919e31231b",
+      "result_sha256": "62a00186665ff9b37d09e0308d150ab686f5a11f906e8d3ab6f9107deac5d4de"
+    },
+    {
+      "worker": "W021",
+      "lane": "W021-bypass-pause-latch-interaction",
+      "report": "W021-bypass-pause-latch-interaction/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "3a6645614bd8cf15d5289461d2379554c37822e6b56f7d80bb8091e5c85a6d6a",
+      "result_sha256": "fa108680206d12cbd6adf96ca55c21d9b09c11145356fcfab363838313c93133"
+    },
+    {
+      "worker": "W022",
+      "lane": "W022-wet-state-homotopy",
+      "report": "W022-wet-state-homotopy/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "d7ae5afea67c27be1b589bde52bd7d01041c3432215c35ce2f36b3adcab8f54f",
+      "result_sha256": "6444d9ae60de5be26e91d34db4bb4194eaaa226ce43394935e026a5d5e600533"
+    },
+    {
+      "worker": "W023",
+      "lane": "W023-quickmatch-limiting-witness",
+      "report": "W023-quickmatch-limiting-witness/REPORT.md",
+      "study_verdict": "REJECT_STRONG_CLIPPING_FUNCTIONAL_HYPOTHESIS",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "7ff47ecfc5e6faec9d3bcfefd4ae6017413413d745af4d7710888a92b5084771",
+      "result_sha256": "93e111728974da335fa6d20b9a72c0b7b0f964f95b57359baf99c19825c5d530"
+    },
+    {
+      "worker": "W024",
+      "lane": "W024-qm-latest-notifications",
+      "report": "W024-qm-latest-notifications/REPORT.md",
+      "study_verdict": "DEVELOPMENT_WRAPPER_ONLY_ELIGIBLE_PENDING_INDEPENDENT_ROOT_REVIEW",
+      "root_disposition": "Wrapper-only notification correction already merged separately in PR10. No new DSP acceptance.",
+      "final_seal_sha256": "6503ee016291a8fb8cd5837045c99e53344ede69b990fdbde530ed8ef302696d",
+      "result_sha256": "35592b1fe5fe0728c2e48f9f12c3966c42104c9c41f33dc292dd1a1d939b480d"
+    },
+    {
+      "worker": "W025",
+      "lane": "W025-common-envelope-time-scale",
+      "report": "W025-common-envelope-time-scale/REPORT.md",
+      "study_verdict": "REJECT_COMMON_ENVELOPE_TIME_SCALE_CALIBRATION",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "9d9d36c2dec3003bbfe1e538bcca518e0f7cd7977fd90347e01ec7bd29b7143a",
+      "result_sha256": "c63f326790b832709403afdfebbb2ae1475173dbfa24c156a2f089dce6099940"
+    },
+    {
+      "worker": "W026",
+      "lane": "W026-qm-clipped-counterfactual-bank",
+      "report": "W026-qm-clipped-counterfactual-bank/REPORT.md",
+      "study_verdict": "REJECT_FIXED_COUNTERFACTUAL_BANK",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "f7ee040beb4b34a3908c6070e4d8110320c2db79200229dd3e314aad4800fd85",
+      "result_sha256": "cb4f1396de5a29bd1be4df01edd2311f74d6c218606108cabcc9dac804ff66a1"
+    },
+    {
+      "worker": "W027",
+      "lane": "W027-bell-temperature-calibration",
+      "report": "W027-bell-temperature-calibration/REPORT.md",
+      "study_verdict": "REJECT_BELL_TEMPERATURE_CALIBRATION",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "18be6894ab965bd1cce57902647f4eaba5f340d9dd06438d37b5a8650b200192",
+      "result_sha256": "0daaa47ba3f7e19c2dae9767eb65d861304fe7e1eaf3b40a2e4586615a04334c"
+    },
+    {
+      "worker": "W028",
+      "lane": "W028-qm-bank-error-decomposition",
+      "report": "W028-qm-bank-error-decomposition/REPORT.md",
+      "study_verdict": "PAST_BANK_INTERPOLATION_ADEQUATE_ON_FIXED24_FUTURE_ERRORS_REMAIN",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "a6a5ee28955d13614750db19369647645a665da35f9d3723e01283ec173cded3",
+      "result_sha256": "0ec1346afaf48f428262c549d229fb5cf1e7fc6d884a27b054f9d0e45cc5bc8d"
+    },
+    {
+      "worker": "W029",
+      "lane": "W029-qm-wrapper-independent-regression",
+      "report": "W029-qm-wrapper-independent-regression/REPORT.md",
+      "study_verdict": "INDEPENDENT_WRAPPER_ONLY_ACCEPTANCE_RECOMMENDED",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "880e709171b74baf823aebabb59bb50b06f7fd88af0ee6dcdd41978808dafdca",
+      "result_sha256": "8a1905ce2494b73b585f8de452e3fdb91411a14a0f8df18bc6b57c33b6458e78"
+    },
+    {
+      "worker": "W030",
+      "lane": "W030-low-frequency-time-exponent",
+      "report": "W030-low-frequency-time-exponent/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "f9bf009aadf8595286840cdb9ca8a0f4441d150323c4446b231f83a81d9b079f",
+      "result_sha256": "632729d6ddc4b208847f387d6a75b6f6af6b84129469a767d588e757128e3838"
+    },
+    {
+      "worker": "W031",
+      "lane": "W031-qm-dense-bank-boundary",
+      "report": "W031-qm-dense-bank-boundary/REPORT.md",
+      "study_verdict": "RECENT_OBJECTIVE_DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_REVIEW",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "83e7f53a2552e245c2bce68dfbad0519da6709d2c119952f2b07b6e9360c2bb9",
+      "result_sha256": "b2db37bf3143a3a3daced3149612e5d3873c0949fa8bbcea278e89afc694563b"
+    },
+    {
+      "worker": "W032",
+      "lane": "W032-detector-scale-calibration",
+      "report": "W032-detector-scale-calibration/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "b034f1e9da49c6f0dfc9295351d98c36020fce0890c359a75ae727aff896fc7a",
+      "result_sha256": "2fb18b1ba39e474a1b7beaf802af0d8aa2243ab6f8dc79ed4b3457f39af1040a"
+    },
+    {
+      "worker": "W033",
+      "lane": "W033-capped-low-frequency-time",
+      "report": "W033-capped-low-frequency-time/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "56e4d393d938deaf4bb6dca62cd5b88fa48e853022fcf263da4b327b7baed3ab",
+      "result_sha256": "619bf8af4539b33110c55ae41b06f826035240f5f4b93a5084a86cd1dbe1c7b0"
+    },
+    {
+      "worker": "W034",
+      "lane": "W034-envelope-frequency-pivot",
+      "report": "W034-envelope-frequency-pivot/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "4a788243159803cf631f56791ad8c4560a3f82f99c1b81f1c58b6598e6bc42a2",
+      "result_sha256": "a1f4cfd36e8401949fe827190c3cc2556e9e42915ae359ef50a4c8616000195e"
+    },
+    {
+      "worker": "W035",
+      "lane": "W035-compression-exponent-calibration",
+      "report": "W035-compression-exponent-calibration/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "dff27aadb311ab31a275508427248eec6c9404460b16fe3255f4b3d71f97ec37",
+      "result_sha256": "c96004ef74d490e683cf45fd2138e499bc8360f8e8d987b1b7ed5c104c1d1d26"
+    },
+    {
+      "worker": "W036",
+      "lane": "W036-qm-recent-native-acceptance",
+      "report": "W036-qm-recent-native-acceptance/REPORT.md",
+      "study_verdict": "RECOMMEND_SCOPED_RECENT_AB_ACCEPTANCE",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "ad9e5fb0062d239f28bffb8c3b97959fad3b8f4d39c4466ccf6ecdc306bcd996",
+      "result_sha256": "396c603ebd3039d9862ed5e5238e67bcfd0049ab879c7d6827c055b1742f2879"
+    },
+    {
+      "worker": "W037",
+      "lane": "W037-steady-side-spectrum",
+      "report": "W037-steady-side-spectrum/REPORT.md",
+      "study_verdict": "ANGULAR_DOMINANCE_NOT_SUPPORTED",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "6c21079aed0608e0ce65faaa6d8efbabec5d3e1c127a40f6ac452b0a392ee446",
+      "result_sha256": "70129cf5ddb37b6bb2e39aaea78bfb036b4f20c4d8fd8ef00a6a22fece35a2ba"
+    },
+    {
+      "worker": "W038",
+      "lane": "W038-autogain-scalar-mechanism",
+      "report": "W038-autogain-scalar-mechanism/REPORT.md",
+      "study_verdict": "See complete study result",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "37fe529261526a5aa7ba305832160633b029d8edd268c292b5ac7b28f5b73624",
+      "result_sha256": "7ebab83d413e08d3ef965ef22a2c083266ef1461440006432dcabf9efbf621e1"
+    },
+    {
+      "worker": "W039",
+      "lane": "W039-qm-recent-public-regression",
+      "report": "W039-qm-recent-public-regression/REPORT.md",
+      "study_verdict": "RECOMMEND_PUBLIC_REGRESSION_AND_EXACT_W031_SCOPED_RECENT_AB_PATCH",
+      "root_disposition": "Earlier scoped qualification retained; broader clipping/control-history evidence blocks promotion of this DSP.",
+      "final_seal_sha256": "d1545eae8072255beb6b6c6275358d0fa20780e9836023ac693624913155d9ed",
+      "result_sha256": "1a90f34d9b94d6cbe6c58da0235760b34dfd18b99b4ab2a405900bda25186a41"
+    },
+    {
+      "worker": "W040",
+      "lane": "W040-interior-rms-observable",
+      "report": "W040-interior-rms-observable/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "bf58e056048853bc2edd3ca1bd3d7c460539ada4d02e3b3db9e6d8bb84714b80",
+      "result_sha256": "be6bc9deaabb0438606e1d3322ee5a5f99189d93d207d1fc2df9444d2dddc51d"
+    },
+    {
+      "worker": "W041",
+      "lane": "W041-constrained-low-release-pair",
+      "report": "W041-constrained-low-release-pair/REPORT.md",
+      "study_verdict": "NO_USEFUL_IMPROVEMENT_BASELINE_WINNER",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "26da6677211891656d6ace8993747ad1cd357772e463c8dbec839479c5012e63",
+      "result_sha256": "51675ecb82b8fb708b0577da093e01f862b99bebe8293a4e2a3a197027be9fdd"
+    },
+    {
+      "worker": "W042",
+      "lane": "W042-qm-control-history-limits",
+      "report": "W042-qm-control-history-limits/REPORT.md",
+      "study_verdict": "CONTROL_HISTORY_SCOPE_LIMIT_FOUND",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "7ef278940725452cb63fa1f966574b63db154bb68e5ab3b4d75933927ef2134c",
+      "result_sha256": "5eeac546b946e42a912da921a984d36935d50d87c9ed03a58ee310ff548efda3"
+    },
+    {
+      "worker": "W043",
+      "lane": "W043-band-gain-ripple-smoothing",
+      "report": "W043-band-gain-ripple-smoothing/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "85163f9b817c339ae2bd7c997c0313c16527effc0c584e4808adf696580f2b63",
+      "result_sha256": "b4840b43d4e34c92ca5dba008c07b052249aa8e955c0908dfff64ee50c5c885c"
+    },
+    {
+      "worker": "W044",
+      "lane": "W044-modulation-error-direction",
+      "report": "W044-modulation-error-direction/REPORT.md",
+      "study_verdict": "EXCESS_RADIAL_MODULATION_NOT_SUPPORTED",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "94daa8b4683a1118acd945de1ff45654d1bd8130df4685a2fa7d4821da897886",
+      "result_sha256": "6dedda649231e6d44127965d204d1f96a81ec7a9eb97a4929320c80a1320c631"
+    },
+    {
+      "worker": "W045",
+      "lane": "W045-detector-envelope-ripple-filter",
+      "report": "W045-detector-envelope-ripple-filter/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "30733c9fb59b6ab054ceb15509d848a9201fc905694a308f6f9dd2a652c284f5",
+      "result_sha256": "f74b5e7f5221908b4a1429a1310fb811961c2de755a2668ecf2556277294eb9b"
+    },
+    {
+      "worker": "W046",
+      "lane": "W046-qm-always-bank-history",
+      "report": "W046-qm-always-bank-history/REPORT.md",
+      "study_verdict": "REJECT_ALWAYS_BANK_HISTORY",
+      "root_disposition": "Functional panels pass, but frozen numerical validator fails; conditional full248/new32/sanitizers not run. Not merge-ready.",
+      "final_seal_sha256": "964d7018de1bc6af571d9eadbe10b1e91f1793e2f9fc1dc87364f2e7c632c0af",
+      "result_sha256": "e33fdf023c4b35bc8b9bf5d3277fa6d4f9a53b45443409704f4b7aaa46dd72e7"
+    },
+    {
+      "worker": "W047",
+      "lane": "W047-constrained-ripple-filter-strength",
+      "report": "W047-constrained-ripple-filter-strength/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "24fd63bd82736e343fe6ea473a7fab4ab71870244c168e73fa62ed3fc2308222",
+      "result_sha256": "bcf7a059048ef0a5b3ad06df0c5cf269cd7661cfe2b3e0323eaf5664d9138fe3"
+    },
+    {
+      "worker": "W048",
+      "lane": "W048-log-gain-ripple-smoothing",
+      "report": "W048-log-gain-ripple-smoothing/REPORT.md",
+      "study_verdict": "REJECT_PROSPECTIVE_TEST",
+      "root_disposition": "Research only; no production change approved by this checkpoint.",
+      "final_seal_sha256": "e52d7e86fe683f00729c910bddc91c14f9a67a3fe4d9e749dff14b7b7d042717",
+      "result_sha256": "a27b122063ac1fbeb0bb30e0c89a62ba2a81b9631aea702b3a7a25fc6c09a501"
+    }
+  ]
+}

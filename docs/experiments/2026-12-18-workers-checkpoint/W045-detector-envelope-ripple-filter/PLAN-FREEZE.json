@@ -1,0 +1,115 @@
+{
+  "complete": true,
+  "worker": "W045",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T15:58:48.192558+00:00",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "hypothesis": "W037 Hard/Speed1 modulation-bin error may be reduced by filtering ripple in the existing detector envelope before the parameter-controlled gain law. This does not identify vendor architecture.",
+  "equations": {
+    "raw": "Original e += (abs(analysis(mid))*detectorScale-e)*(inst>e?attackCoeff:releaseCoeff), unchanged",
+    "coefficient": "c_b=1-exp(-2*pi*f_b/sr), double; unchanged stored physical band center, no Nyquist remapping",
+    "reset": "filteredEnergy_b=0 double; original raw energy reset unchanged",
+    "update": "After raw asymmetric update, z_b += (e_b-z_b)*c_b before gain; replace e_b by z_b in hard, soft and reciprocal terms only",
+    "gain": "Original law, threshold floor, clamp and float cast unchanged; no gain state, unity snap, FIFO or control staging",
+    "public_getter": "detectorEnvelopes returns original raw energy unchanged",
+    "free_parameters": 0,
+    "fitted_parameters": 0,
+    "alternatives": 0
+  },
+  "scope": "Only a per-band pre-gain-law detector-envelope pole. Rectifier, raw asymmetric update/tables, curves, gain laws/floor/roots/shelves/master and control mapping unchanged. Threshold/Priority/Knee enter the gain law directly without a new gain smoother; their existing smoothing remains. No W043 post-gain filter or W031 bank.",
+  "out": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/science",
+  "library": "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/libcandidate.dylib",
+  "panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01,
+    "peak_nonincrease_tolerance": 1e-08
+  },
+  "diagnostic_full248": false,
+  "gates": {
+    "strict": "Every baseline RR AND peak<=1e-4 record remains strict",
+    "material": "Per-record RR/peak increase <= max(.001,.05*baseline)+1e-10 RR/1e-8 peak",
+    "clipping": "No increased percase absY>=.989999 with absRef<.9 count; retain legacy .99",
+    "means": "Initial panel and all complete nested primary ABS/RR/peak means nonincrease within1e-10/1e-10/1e-8",
+    "q2": "Retain all baseline strict/material/clip/mean protections; inherited E056 fix receives no W045 credit"
+  },
+  "conditional_extension": "Only if target and every initial21 regression gate pass: unchanged candidate all248 with unchanged nested means; seen W037eight spectrum diagnostic using original bins/windows. Full engineering/sanitizers/CPU conditional on science qualification; no fallback/retune.",
+  "engineering": "Before candidate science: expm1 independent coefficients at six rates, independent affine scalar pole versus actual process, direct unchanged gain-law checks through Threshold/Priority/Knee/Speed steps, finite nonnegative convex domain, zero reset, raw getter, neutral and active impulse onset/API0. Verify all21 baseline arrays uint32-exact and full/named scalars before candidate output.",
+  "processing": "Fresh core, original raw128/event bounds/windows/projections. No fitted gain/phase/time, alignment, resampling, extra reset/preroll or clipped omission. One case in memory; discard output after scalar scoring.",
+  "permissions": {
+    "reference_calls": 0,
+    "Git_mutations": 0,
+    "device_actions": 0,
+    "production_edits": 0,
+    "audio_files_created": 0
+  },
+  "all248_data_order_and_group_metadata": "Pinned BASELINE.json defines every path/hash/order/group, scored conditionally only",
+  "builds": [
+    {
+      "name": "library",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/candidate/include",
+        "-dynamiclib",
+        "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/candidate/tools/core_stream.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/libcandidate.dylib"
+      ]
+    },
+    {
+      "name": "minimal",
+      "argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-isysroot",
+        "SDKROOT",
+        "-isystem",
+        "SDKROOT/usr/include/c++/v1",
+        "-IPRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/candidate/include",
+        "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/minimal.cpp",
+        "-o",
+        "PRIVATE-RESEARCH/workers100e/W045-detector-envelope-ripple-filter/minimal"
+      ]
+    }
+  ],
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "58c937ac4b54211bd02f876624632b95f488175e6c1f7e48059861652e566540"
+  }
+}

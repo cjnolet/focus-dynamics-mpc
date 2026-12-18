@@ -1,0 +1,68 @@
+{
+  "complete": true,
+  "tests": [
+    {
+      "name": "core",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "5d5eb47f65b72df43fc013e6c03eca9adcf3680603fdc2bf1c16611beabe7699"
+    },
+    {
+      "name": "controls",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "e93fc4b85725ec487fdcf1a631949d2c9bdca687f51b3f15b73a22ab6fbb924f"
+    },
+    {
+      "name": "stability",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "c1a0786dfd02a9f887865e8a103b965164a4e0ffc4b6fc4c78af9b49efa098c1"
+    },
+    {
+      "name": "routing-formula",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "409e8b6b25e61ccd9b96422866c633f457871a699553c782f4c94027bf1287a2",
+      "observations": {
+        "checks": 227216,
+        "failures": 0,
+        "max_formula_error": 0,
+        "nonlinear_witnesses": 9256,
+        "api_zero_latency_readbacks": 156960
+      }
+    },
+    {
+      "name": "core-sanitized",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "ac456cef66643e2b1c499a00e6b00f25deb1b917bee53a08c7cf427afc4bc2a3"
+    },
+    {
+      "name": "controls-sanitized",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "c17c55fd5dbd6a5d331eaec8e582c20ff9b3ebacc1f82dc87e16d2bfd48ec023"
+    },
+    {
+      "name": "stability-sanitized",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "c3585b1fc39735215ea0e8f80a0dd791abb291c72e37fd3bdd54afb12d26e3ad"
+    },
+    {
+      "name": "routing-formula-sanitized",
+      "returncode": 0,
+      "pass_gate": true,
+      "sha256": "f341051e82a062434bb679f4850fd046116442092ac1c4dfb59e52d4698efa59",
+      "observations": {
+        "checks": 227216,
+        "failures": 0,
+        "max_formula_error": 0,
+        "nonlinear_witnesses": 9256,
+        "api_zero_latency_readbacks": 156960
+      }
+    }
+  ],
+  "pass_gate": true
+}

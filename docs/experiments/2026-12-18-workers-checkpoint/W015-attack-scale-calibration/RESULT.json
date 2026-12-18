@@ -1,0 +1,256 @@
+{
+  "complete": true,
+  "worker": "W015",
+  "experiment_count": 1,
+  "verdict": "REJECT_GLOBAL_ATTACK_SCALE_CALIBRATION",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "partial_coverage": true,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "model": "One global preparation attack tau multiplier; original single absolute-amplitude tracker, table interpolation and release unchanged.",
+  "calibration": {
+    "trials": 16,
+    "selected_trial": 13,
+    "selected_alpha": 2.2906098262109884,
+    "baseline_mse": 2.4307031146542008e-06,
+    "selected_mse": 1.6222355718571112e-06,
+    "mse_improvement_fraction": 0.33260645363187624,
+    "train_streams": 2,
+    "train_original_stereo_frames": 201600,
+    "weak_identifiability": false,
+    "no_heldout_output_used_for_selection": true,
+    "global_optimum_claim": false
+  },
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2,
+    "total_records": 850,
+    "full248_evaluated": false,
+    "remaining_248_not_evaluated": 227,
+    "panel_overlap": {
+      "default19": 19,
+      "hard_fast3": 3,
+      "overlap": [
+        "live-active-bus-hard-fast-r48000"
+      ],
+      "unique_streams": 21
+    }
+  },
+  "reserved_target": {
+    "cases": [
+      "live-active-bus-hard-fast-r44100",
+      "live-active-bus-hard-fast-r48000",
+      "live-active-bus-hard-fast-r96000"
+    ],
+    "gate_pass": true,
+    "means": {
+      "baseline": {
+        "absolute_rms": 0.02157281588448305,
+        "relative_rms": 0.31988525453648337,
+        "peak_error": 0.2420969953139623
+      },
+      "candidate": {
+        "absolute_rms": 0.020088413175798615,
+        "relative_rms": 0.29787428725194237,
+        "peak_error": 0.23832508673270544
+      }
+    },
+    "improvement_fractions": {
+      "absolute_rms": 0.06880894532420045,
+      "relative_rms": 0.06880894624678802,
+      "peak_error": 0.01558015445984895
+    },
+    "target_minimum_abs_and_rr_improvement_fraction": 0.01
+  },
+  "panel": {
+    "regression_gates_pass": false,
+    "means": {
+      "baseline": {
+        "absolute_rms": 0.03359791085410077,
+        "relative_rms": 0.13152521357562388,
+        "peak_error": 0.4376213562541774
+      },
+      "candidate": {
+        "absolute_rms": 0.033422263365847,
+        "relative_rms": 0.15645284510502358,
+        "peak_error": 0.43736165371679125
+      }
+    },
+    "strict_losses": 1,
+    "material_records": 486,
+    "material_original_records": 485,
+    "material_supplemental_aliases": 1,
+    "clipping_count_cases": 4,
+    "clipping_count_convention_entries": 8,
+    "positive_delta_records": 620,
+    "nonfinite_cases": 0,
+    "failures_retained": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/reserved-validation/RESULT.json"
+  },
+  "strict_losses": [
+    {
+      "case": "auto-active-hard-manual-r048000",
+      "record": 69,
+      "window": {
+        "kind": "event",
+        "label": "step2-first3samples",
+        "bounds": [
+          120000,
+          120003
+        ],
+        "quantity": "normalized_side"
+      },
+      "baseline": {
+        "relative_rms": 3.054438377044045e-05,
+        "absolute_rms": 6.884702002604278e-07,
+        "peak_error": 1.0728836059570312e-06,
+        "strict": true
+      },
+      "candidate": {
+        "relative_rms": 0.004402572262774135,
+        "absolute_rms": 9.923394854495065e-05,
+        "peak_error": 0.00010013580322265625,
+        "strict": false
+      }
+    }
+  ],
+  "clipping_count_increases": [
+    {
+      "case": "guard-auto-hard-r088200",
+      "convention": "0.989999",
+      "baseline": 3622,
+      "candidate": 6822
+    },
+    {
+      "case": "guard-auto-hard-r088200",
+      "convention": "0.99",
+      "baseline": 3622,
+      "candidate": 6822
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.989999",
+      "baseline": 1273,
+      "candidate": 3364
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.99",
+      "baseline": 1273,
+      "candidate": 3364
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.989999",
+      "baseline": 4292,
+      "candidate": 6525
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.99",
+      "baseline": 4292,
+      "candidate": 6525
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.989999",
+      "baseline": 2978,
+      "candidate": 7213
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.99",
+      "baseline": 2978,
+      "candidate": 7213
+    }
+  ],
+  "engineering": {
+    "all_pass": true,
+    "normal_and_asan_ubsan": true,
+    "contract": {
+      "all_pass": true,
+      "failures": 0,
+      "table_bitexact_checks": 76800,
+      "coefficient_domain_checks": 76800,
+      "closed_form_step_samples": 3932160,
+      "max_closed_form_error": 3.552713678800501e-15,
+      "partition_comparisons": 18,
+      "reset_comparisons": 6,
+      "threshold_zero_exact_cases": 6,
+      "onset_API_zero_cases": 6,
+      "processed_channel_samples": 200046,
+      "nonfinite_samples": 0
+    },
+    "decimal": {
+      "complete": true,
+      "passed": true,
+      "checks": 1344,
+      "failures": 0,
+      "decimal_precision": 80,
+      "maximum_absolute_error": 1.2534917495499551e-09,
+      "maximum_float_ulp_error": 0.49946640397824854,
+      "tolerance": ".501 coefficient floatULP +1e-15; independently evaluated real formula at stored float timeFactor.",
+      "release_formula_unchanged": true,
+      "candidate_audio_arrays_saved": 0
+    },
+    "original_live_tests": "live_dynamics/live_controls_observed/live_stability all pass normal and ASan+UBSan.",
+    "alpha1_original_source_and_library_exact": true,
+    "release_source_exact": true,
+    "interpolation_source_exact": true
+  },
+  "independent_audit": {
+    "passed": true,
+    "scope": "Independent saved-scalar/source/budget/gate audit; no waveform rerender or new oracle.",
+    "records": 850,
+    "maximum_mean_reduction_difference": 2.7755575615628914e-17
+  },
+  "boundaries": {
+    "no_new_reference_calls": true,
+    "oracle_data_seen_mechanism": true,
+    "no_fresh_acceptance": true,
+    "no_audible_identity_or_listening_claim": true,
+    "actual_native387_arm_state_ui_not_tested": true,
+    "production_source_edits": 0,
+    "native_wrapper_edits": 0,
+    "git_actions": 0,
+    "device_actions": 0,
+    "saved_candidate_audio_arrays": 0,
+    "no_after_rejection_candidate": true
+  },
+  "files": {
+    "PLAN-FREEZE.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/PLAN-FREEZE.json",
+      "sha256": "b0783c11854514bdfcb2d34397d25944b01925d66801b1beb11cf71c3be16210"
+    },
+    "NOVELTY-INVENTORY.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/NOVELTY-INVENTORY.json",
+      "sha256": "282ce149b297753d50095e51bad645f6860fb10666bd2421d1c2d6ab0fa00c7a"
+    },
+    "TRAINING-RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/TRAINING-RESULT.json",
+      "sha256": "8f4b8720e313cb310c43b80ff154c92bb1ff21f710f8e3b96ab463775ccacd13"
+    },
+    "CANDIDATE-FREEZE.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/CANDIDATE-FREEZE.json",
+      "sha256": "0c61306c8f964e9bc32935c4198cf4b5ff9dc6ee256cd37b02afbbe78e27fa75"
+    },
+    "candidate.patch": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/candidate.patch",
+      "sha256": "4cabdeb6987ee7648beb93932675728035297b2bbd358aa8725ae377e891f976"
+    },
+    "ENGINEERING-RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/ENGINEERING-RESULT.json",
+      "sha256": "e3dabf192d822e5082566bf6ecaf7c634858657d2197cc082a1b81c98f50d673"
+    },
+    "AUDIT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/AUDIT.json",
+      "sha256": "8f7d95514d99d9f081a415ac345d1a732e45aace4e3c275c8b05563335af9739"
+    },
+    "reserved-validation/RESULT.json": {
+      "path": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/reserved-validation/RESULT.json",
+      "sha256": "b53c99965d23592ae54cf883c509365e505d0bb9ad16befc5ea7aa3b2fdb65a9"
+    }
+  }
+}

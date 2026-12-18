@@ -1,0 +1,232 @@
+{
+  "complete": true,
+  "worker": "W047",
+  "experiment_count": 1,
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "selected_trial": 10,
+  "selected_alpha": 0.625,
+  "training_objective": 0.11434442794955994,
+  "training_feasible": true,
+  "reserved_evaluated": true,
+  "full248_evaluated": false,
+  "engineering_all_pass": null,
+  "science": {
+    "complete": true,
+    "primary_target_pass": true,
+    "regression_gates_pass": false,
+    "primary_means": {
+      "baseline": {
+        "absolute_rms": 0.022728303148838506,
+        "relative_rms": 0.11247068568473749,
+        "peak_error": 0.29153997818117633
+      },
+      "candidate": {
+        "absolute_rms": 0.02230225352237279,
+        "relative_rms": 0.1101776305144852,
+        "peak_error": 0.2905804776750943
+      }
+    },
+    "target_means": {
+      "baseline": {
+        "absolute_rms": 0.021576964129238582,
+        "relative_rms": 0.3199420075490512,
+        "peak_error": 0.2424178421497345
+      },
+      "candidate": {
+        "absolute_rms": 0.0211147590155154,
+        "relative_rms": 0.31308845671198604,
+        "peak_error": 0.238754004240036
+      }
+    },
+    "nested_means": {},
+    "strict_losses": [],
+    "material_regressions": [
+      {
+        "case": "guard-auto-soft-r192000",
+        "record": 17,
+        "window": {
+          "kind": "onset",
+          "label": "frame0-first20ms",
+          "bounds": [
+            0,
+            3840
+          ],
+          "quantity": "mid"
+        },
+        "baseline": {
+          "relative_rms": 0.20060624446880015,
+          "absolute_rms": 0.17971572878580855,
+          "peak_error": 0.9465762823820114,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.21034035429918382,
+          "absolute_rms": 0.1884361584358466,
+          "peak_error": 1.0341321913292632,
+          "strict": false
+        },
+        "deltas": {
+          "peak_error": 0.08755590894725174
+        }
+      },
+      {
+        "case": "adjust-priority-tilt-r48000",
+        "record": 77,
+        "window": {
+          "kind": "late",
+          "label": "late15",
+          "bounds": [
+            686400,
+            691200
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.013859223059965332,
+          "absolute_rms": 0.00016719545165003736,
+          "peak_error": 0.00028547830879688263,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.015081120208799837,
+          "absolute_rms": 0.00018193622353785113,
+          "peak_error": 0.0002902429550886154,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.001221897148834505
+        }
+      }
+    ],
+    "clipping_count_increases": [],
+    "coverage": {
+      "full": 17,
+      "original_named": 625,
+      "supplemental_prefix_aliases": 1
+    }
+  },
+  "development_eligible": false,
+  "true_acceptance": false,
+  "setup_failure": false,
+  "partial_coverage": true,
+  "new_reference_calls": 0,
+  "Waves_loads": 0,
+  "candidate_audio_arrays_saved": 0,
+  "production_edits": 0,
+  "device_actions": 0,
+  "Git_actions": 0,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "outcome_type": "COMPLETED_SCIENTIFIC_REJECTION",
+  "training_evaluations": 17,
+  "training_feasible_trials": [
+    0,
+    10
+  ],
+  "baseline_training_objective": 0.11760896913158785,
+  "training_fractional_objective_reduction": 0.027757586909679888,
+  "reserved_coverage": {
+    "full": 17,
+    "original_named": 625,
+    "supplemental_prefix_aliases": 1
+  },
+  "scalar_source_audit_pass": true,
+  "source_scope": {
+    "changed_headers": [
+      "dynamics.hpp"
+    ],
+    "unchanged_headers": [
+      "synthesis_kernels.hpp",
+      "wet_mix.hpp",
+      "synthesis_geometry.hpp",
+      "live_analysis.hpp",
+      "spectrum_analyzer.hpp",
+      "peak_limiter.hpp",
+      "live_shelf.hpp"
+    ]
+  },
+  "positive_delta_records": 152,
+  "zero_reference_records": 12,
+  "strict_counts": {
+    "baseline": 57,
+    "candidate": 57
+  },
+  "minimal_engineering": {
+    "all_pass": true,
+    "strengths": 17,
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "coefficient_checks": 1536,
+    "recurrence_checks": 6291456,
+    "direct_law_checks": 6684672,
+    "raw_getter_checks": 7102464,
+    "alpha0_procedural_bitexact": true,
+    "alpha0_exact_E056_source_library": true,
+    "alpha1_exact_W045_source_library": true
+  },
+  "q2": {
+    "baseline": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.22060072341445686,
+      "absolute_rms": 0.01212561498493106,
+      "peak_error": 0.12818677723407745,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.21711973833556833,
+      "absolute_rms": 0.011934277965806287,
+      "peak_error": 0.12641611695289612,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "baseline_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    },
+    "candidate_clipping": {
+      "0.989999": 0,
+      "0.99": 0
+    }
+  },
+  "limits": [
+    "Seen cached development calibration and validation; no fresh references.",
+    "No actual387/native/ARM/state/UI/hardwareCPU/listening/ABX/audible-identity acceptance.",
+    "API0 and impulse onset do not establish unchanged causal-envelope phase or hardware roundtrip latency.",
+    "No vendor-architecture claim; means never waive specific vetoes."
+  ],
+  "pins": {
+    "plan_sha256": "7c6f9a64b5c77e00f2a209d0521d7ac9eee905af02b82f6507e402eceed1cb60",
+    "candidate_freeze_sha256": "6608ac847fe9ef43a64930c2af848b55064f596e98ef957eb957d2ac9d5daa98",
+    "candidate_library_sha256": "1a4a8330e592c3198111177e78021bedb96bd382d795c313882b0fd55a59e783",
+    "candidate_header_sha256": "80325915f802e95e5e79ec7c91170d2a0ab058444e4b6b0d24caa051e480e497",
+    "patch_sha256": "dba8aa0878ba8bd71f3c784fc36bcf634adf58d32e8c187dba3843ad76ee2f83",
+    "audit_sha256": "412d19c64bb26bc837828b8e3c3984bab395d7e1029f5898d8646e177dd4b4c1"
+  }
+}

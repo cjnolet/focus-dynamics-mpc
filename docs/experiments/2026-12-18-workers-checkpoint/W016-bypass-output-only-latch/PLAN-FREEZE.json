@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "worker": "W016",
+  "before_first_candidate_output": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "readonly_source": "PRIVATE-WORKTREES/idx-workers100e/focus-dynamics-mpc",
+  "hypothesis": "Bypass holds only the manual Output requested dB. AutoGain makeup remains derived from current requested Threshold/Knee/AutoGain, and the existing gain state follows their amplitude sum continuously.",
+  "exact_model": {
+    "held_output": "One float heldOutputDb initialized0 onreset. After existing request sanitization, if requestedBypass=false set heldOutputDb=requestedOutput; otherwise retain. InitialBypass retains reset0dB, matching W010 unity manual target.",
+    "makeup": "EXACT existing makeup=max(0, Hard?(-currentThreshold-14.4)/3.05:(-currentThreshold-2.4)/4.14) if currentAutoGain, else0; no wet-control latch.",
+    "gain_target": "amplitudeFromDb(heldOutputDb+currentMakeup).",
+    "gain_state": "gain+=(gainTarget-gain)*controlSmoothing EVERYsample, includingBypass.",
+    "blend": "EXACT W010: blend+=( (bypass?0:requestedMix*.01)-blend)*controlSmoothing; outputBlend=bypass?blend*blend:blend; initialBypass blend0.",
+    "alpha": "1-exp(-1/(sampleRate*.020)); unchanged coefficient.",
+    "output": "EXACT W010 clamp(input+outputBlend*(gain*wet-input),-.99,.99).",
+    "unchanged": "All other exactE056 controls/curves/envelope/filter state, no nested ceiling/newconstant/wetcontrollatch/audioFIFO/staging/allocation/delay."
+  },
+  "chronology_correction": {
+    "prior_reports": "W010 REPORT.md and W013 PLAN-FREEZE describe frames184992..186912 as entry. Those frozen original reports remain untouched; that description is incorrect.",
+    "bypass_interval": [
+      128352,
+      184992
+    ],
+    "entry_requested_control_index": 3,
+    "exit_requested_control_index": 4,
+    "entry": "At128352: active->Bypass; Auto->Manual; Output18.4->-5.6.",
+    "exit": "At184992: Bypass->active; Manual->Auto; Output-5.6->21.7. control-3-post20ms184992..186912 is LEAVING bypass.",
+    "discriminator": "W010 holds old Output+makeup through bypass; W016 retains Output18.4 but lets AutoGain makeup become0 during bypass, changing the gain state carried into the leave event."
+  },
+  "selection": "ONE exact global model; no sweep/calibration/fallback; priorW010/W013/W014 failures retained.",
+  "order": {
+    "oracle_all10": [
+      "w002-bypass-r048000-m17",
+      "w002-bypass-r048000-m63",
+      "w002-bypass-r048000-m100",
+      "w002-bypass-r048000-mix-history",
+      "w002-bypass-r048000-output-history",
+      "w002-bypass-r096000-m17",
+      "w002-bypass-r096000-m63",
+      "w002-bypass-r096000-m100",
+      "w002-bypass-r096000-mix-history",
+      "w002-bypass-r096000-output-history"
+    ],
+    "default19": [
+      "guard-auto-hard-r088200",
+      "new-reset08-strong-limiting-mix-output-r96000",
+      "fresh-knee09-limiting-mixed-guard-r96000",
+      "guard-auto-soft-r192000",
+      "live-active-bus-hard-fast-r48000",
+      "heldout-active-01-hard-fast-cold-r44100",
+      "adjust-priority-tilt-r48000",
+      "adjust-speed-r48000",
+      "adjust-knee-r48000",
+      "live-bypass-steps-r48000",
+      "live-output-steps-r48000",
+      "live-mix-steps-r48000",
+      "speed-dev-soft-combined-r96000-q2p0",
+      "guard-cold-soft-r044100",
+      "auto-active-soft-manual-r096000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-hard-manual-r096000",
+      "unseen-06-near-unity-fractional-priority-r48000"
+    ],
+    "conditional_all248": "Only after >=1percent oracle meanABS AND RR reduction vsE056, oracle unchanged strict/material/clip/means, engineering/compatibility pass, default19 unchanged strict/material/clip/means and live-bypass target fractions0.",
+    "oracle_fail": "Still evaluate all default19 via prospective panel-only scorer; never full248."
+  },
+  "gates": {
+    "strict": "Preserve every baseline strict RR AND peak<=1e-4.",
+    "material": "Per-record RR/peak increase<=max(.001,.05baseline)+1e-10RR/1e-8peak.",
+    "clipping": "No increased percase absY>=.989999 count with absRef<.9; retain legacy.99.",
+    "means": "Primary/nested ABS/RR/peak nonincreasing within1e-10/1e-10/1e-8.",
+    "useful": "All10 oracle meanABS AND RR >=1percent lower vsE056 plus nonincreasingpeak and all unchanged gates.",
+    "canonical": "live-bypass-steps-r48000 minABSfraction0/minRRfraction0; oracle is external usefulgate."
+  },
+  "engineering": "Existing core/controls/stability plus prospective output-latch algebra/blocks1,37,128,511/reset/fresh/initialBypass/zero-block/API0/process-reset-zeroalloc tests normally+ASanUBSan. All10 neutral oracle hashes exactW010 and blocks1/37 exact128. NonBypass default19 +8 procedural parity exactE056.",
+  "protocol": "Freshcore/raw128 shortened only original bounds; no fitting/alignment/masks/reset/priming/resampling/clippedsample omission. Casewise candidateaudio discarded.",
+  "no_reference_calls": true,
+  "candidate_audio_arrays_saved": 0,
+  "limits": "Seen development only; root owns fresh/native387/ARM/state/UI/hardware/listening acceptance.",
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "daf1c43b49d97690f5efd848b1d5661374ef0482775c6cac486f9c08cef533df"
+  }
+}

@@ -1,0 +1,677 @@
+{
+  "complete": true,
+  "worker": "W015",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T03:47:28.934305+00:00",
+  "hypothesis": "One global attack-time multiplier improves fast/deep full-waveform agreement while retaining current-main safeguards.",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "model": {
+    "equation": "c_attack(b,k)=float(1-exp(-1/(sr*(k+1)*.001*timeFactor[b]*alpha))); alpha in[.5,4]. Current float table interpolation in Speed remains bit-for-bit unchanged; release table/expression/interpolation unchanged.",
+    "exact_baseline": "alpha1 uses the original source expression and immutable baseline library; no added multiplication.",
+    "scope": "Only preparation attack tau multiplier; all bands, sample rates, controls and signals use the same scalar. No Threshold/Knee/rate/input selector, new state, floor/shelf/curve/routing change or audio FIFO.",
+    "implementation": "One constant-alpha header/library per evaluation; copy exact selected trial source/library as candidate."
+  },
+  "novelty": "PRIVATE-RESEARCH/workers100e/W015-attack-scale-calibration/NOVELTY-INVENTORY.json",
+  "training_cases": [
+    {
+      "name": "fast-r048000-t42-s001-control",
+      "rate": 48000,
+      "frames": 100800,
+      "bounds": [
+        0,
+        100800
+      ],
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -12.0,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "input": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.npy",
+      "input_f32": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.f32",
+      "windows": {
+        "full": [
+          0,
+          100800
+        ],
+        "prefix": [
+          0,
+          14400
+        ],
+        "tone": [
+          14400,
+          91200
+        ],
+        "attack1ms": [
+          14400,
+          14448
+        ],
+        "attack20ms": [
+          14400,
+          15360
+        ],
+        "attack100ms": [
+          14400,
+          19200
+        ],
+        "late500ms": [
+          67200,
+          91200
+        ],
+        "tail": [
+          91200,
+          100800
+        ]
+      },
+      "expected_normalized_readbacks": [
+        {
+          "bypass": 0.0,
+          "threshold": 0.875,
+          "auto_gain": 0.0,
+          "output": 0.30000001192092896,
+          "speed": 0.0,
+          "knee": 0.0,
+          "priority": 0.5,
+          "tilt": 0.5,
+          "mix": 1.0,
+          "priority_freq": 0.5,
+          "priority_type": 0.0,
+          "priority_on_off": 0.0
+        }
+      ],
+      "actual_exposed_core_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "kind": "control",
+      "side_event": null,
+      "matched_control": "fast-r048000-t42-s001-control",
+      "side_amplitude": 0.0078125,
+      "tone_on": 14400,
+      "tone_off": 91200,
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 1.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "reference_raw": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/fast-r048000-t42-s001-control-reference.f32",
+      "reference_raw_sha256": "8fcd7d3ceffa01d70eb2387fc214b97e6a316e5743aecd74f2e034888d0d5826",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5899991523153517,
+            "absolute_rms": 0.001783847882188782,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.00302347533074977,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3575370566034515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5899991523153517,
+            "absolute_rms": 0.001783847882188782,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.00302347533074977,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3575370566034515,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "prefix",
+            "bounds": [
+              0,
+              14400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "tone",
+            "bounds": [
+              14400,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.5915165237103207,
+            "absolute_rms": 0.002043477671452229,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.0034546417378746312,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.353937520306342,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack1ms",
+            "bounds": [
+              14400,
+              14448
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009891702386645064,
+            "absolute_rms": 0.0004392336573967402,
+            "peak_error": 0.0016042543575167656,
+            "reference_rms": 0.04440425320415586,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4350710510381074,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack20ms",
+            "bounds": [
+              14400,
+              15360
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.7675892907200363,
+            "absolute_rms": 0.01824507274995679,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.023769316443748214,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.0415192634175499,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack100ms",
+            "bounds": [
+              14400,
+              19200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.7550093265991691,
+            "absolute_rms": 0.008171702500086479,
+            "peak_error": 0.06175507477018982,
+            "reference_rms": 0.010823313318386058,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.0604637982526088,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "late500ms",
+            "bounds": [
+              67200,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.022113866544973014,
+            "absolute_rms": 4.905381379190178e-05,
+            "peak_error": 8.80375737324357e-05,
+            "reference_rms": 0.002218237760101386,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.48599154364690367,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "tail",
+            "bounds": [
+              91200,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.10664469454518398,
+            "absolute_rms": 7.60351990734162e-05,
+            "peak_error": 0.0013664057478308678,
+            "reference_rms": 0.0007129768564455031,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.09879297119874826,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.06279722601175308
+      },
+      "input_sha256": "aeda6f60deee2dff81892a038a2314235a778b3c8fe881ccddafb424bd55e44d"
+    },
+    {
+      "name": "fast-r048000-t42-s025-control",
+      "rate": 48000,
+      "frames": 100800,
+      "bounds": [
+        0,
+        100800
+      ],
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -12.0,
+          "speed": 25.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "input": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.npy",
+      "input_f32": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/inputs/control.f32",
+      "windows": {
+        "full": [
+          0,
+          100800
+        ],
+        "prefix": [
+          0,
+          14400
+        ],
+        "tone": [
+          14400,
+          91200
+        ],
+        "attack1ms": [
+          14400,
+          14448
+        ],
+        "attack20ms": [
+          14400,
+          15360
+        ],
+        "attack100ms": [
+          14400,
+          19200
+        ],
+        "late500ms": [
+          67200,
+          91200
+        ],
+        "tail": [
+          91200,
+          100800
+        ]
+      },
+      "expected_normalized_readbacks": [
+        {
+          "bypass": 0.0,
+          "threshold": 0.875,
+          "auto_gain": 0.0,
+          "output": 0.30000001192092896,
+          "speed": 0.5372435450553894,
+          "knee": 0.0,
+          "priority": 0.5,
+          "tilt": 0.5,
+          "mix": 1.0,
+          "priority_freq": 0.5,
+          "priority_type": 0.0,
+          "priority_on_off": 0.0
+        }
+      ],
+      "actual_exposed_core_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 24.999996185302734,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "kind": "control",
+      "side_event": null,
+      "matched_control": "fast-r048000-t42-s025-control",
+      "side_amplitude": 0.0078125,
+      "tone_on": 14400,
+      "tone_off": 91200,
+      "process_controls": [
+        {
+          "bypass": false,
+          "threshold": -42.0,
+          "auto_gain": "Manual ",
+          "output": -11.999999046325684,
+          "speed": 24.999996185302734,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 100.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ],
+      "reference_raw": "PRIVATE-RESEARCH/workers100e/oracle02-fast/reference/fast-r048000-t42-s025-control-reference.f32",
+      "reference_raw_sha256": "9b8ff062c9f7681f4392b8b0f6371c26ff99e4cadb45b59c1e25f3db47dff1d8",
+      "original_baseline_score": {
+        "records": [
+          {
+            "label": "full",
+            "kind": "primary_full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33209460805911734,
+            "absolute_rms": 0.0012958753653492295,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.003902127086383003,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7520507164274866,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "full",
+            "bounds": [
+              0,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33209460805911734,
+            "absolute_rms": 0.0012958753653492295,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.003902127086383003,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7520507164274866,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "prefix",
+            "bounds": [
+              0,
+              14400
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.0,
+            "absolute_rms": 0.0,
+            "peak_error": 0.0,
+            "reference_rms": 0.0,
+            "reference_zero_energy": true,
+            "relative_rms_defined": false,
+            "relative_rms_denominator": 1e-20,
+            "relative_rms_denominator_floored": true,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "tone",
+            "bounds": [
+              14400,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.33263864444793223,
+            "absolute_rms": 0.001484611484336148,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.004463135925773449,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.7491849073326764,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack1ms",
+            "bounds": [
+              14400,
+              14448
+            ],
+            "quantity": "stereo",
+            "relative_rms": 4.126689207897648e-06,
+            "absolute_rms": 1.8324255248234456e-07,
+            "peak_error": 2.644956111907959e-07,
+            "reference_rms": 0.04440425320415586,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.4350710510381074,
+            "relative_rms_denominator_floored": false,
+            "strict": true
+          },
+          {
+            "kind": "named",
+            "label": "attack20ms",
+            "bounds": [
+              14400,
+              15360
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.42141772800300853,
+            "absolute_rms": 0.013256460255468266,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.03145681677485962,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.3783686507918016,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "attack100ms",
+            "bounds": [
+              14400,
+              19200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.4102134085985905,
+            "absolute_rms": 0.005937548601025274,
+            "peak_error": 0.04375412315130234,
+            "reference_rms": 0.01447429186020438,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 1.4181851778248273,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "late500ms",
+            "bounds": [
+              67200,
+              91200
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.009732265201739332,
+            "absolute_rms": 2.6228453494511786e-05,
+            "peak_error": 3.8500758819282055e-05,
+            "reference_rms": 0.0026949998742147193,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.5904448894323945,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          },
+          {
+            "kind": "named",
+            "label": "tail",
+            "bounds": [
+              91200,
+              100800
+            ],
+            "quantity": "stereo",
+            "relative_rms": 0.003397139665327543,
+            "absolute_rms": 2.4558231302945723e-06,
+            "peak_error": 4.499591886997223e-05,
+            "reference_rms": 0.0007229090859465114,
+            "reference_zero_energy": false,
+            "relative_rms_defined": true,
+            "relative_rms_denominator": 0.1001692212890027,
+            "relative_rms_denominator_floored": false,
+            "strict": false
+          }
+        ],
+        "unexpected_clipped_channel_samples": {
+          "0.989999": 0,
+          "0.99": 0
+        },
+        "peak_output": 0.06279722601175308
+      },
+      "input_sha256": "aeda6f60deee2dff81892a038a2314235a778b3c8fe881ccddafb424bd55e44d"
+    }
+  ],
+  "training_objective": "Mean of the two original full-stereo waveform mean squared errors, binary64 reduction; all100800 original frames each. Original48k MID-only Threshold-42 Speed1/25 actual-exposed controls. No h0-only fit, trimming, weighting, delay/gain/phase fitting.",
+  "optimizer": {
+    "bounds": [
+      0.5,
+      4.0
+    ],
+    "evaluations": 16,
+    "method": "Fixed-budget golden section; heuristic, no global optimum guarantee.",
+    "order": "alpha1 baseline, alpha0.5 lower, alpha4 upper; c,d interior then11 additional updates =13 golden evaluations =16total.",
+    "branch": "fc<=fd retains lower interval on ties.",
+    "selection": "Minimum finite observed objective over all16; tie breaks by abs(alpha-1), then trial index. No after-result fallback.",
+    "weak_identifiability": "Report(maxloss-minloss)/baseline; <1e-5 flagged."
+  },
+  "reserved_panel": [
+    "guard-auto-hard-r088200",
+    "new-reset08-strong-limiting-mix-output-r96000",
+    "fresh-knee09-limiting-mixed-guard-r96000",
+    "guard-auto-soft-r192000",
+    "live-active-bus-hard-fast-r48000",
+    "heldout-active-01-hard-fast-cold-r44100",
+    "adjust-priority-tilt-r48000",
+    "adjust-speed-r48000",
+    "adjust-knee-r48000",
+    "live-bypass-steps-r48000",
+    "live-output-steps-r48000",
+    "live-mix-steps-r48000",
+    "speed-dev-soft-combined-r96000-q2p0",
+    "guard-cold-soft-r044100",
+    "auto-active-soft-manual-r096000",
+    "auto-active-hard-manual-r048000",
+    "auto-active-soft-manual-r048000",
+    "auto-active-hard-manual-r096000",
+    "unseen-06-near-unity-fractional-priority-r48000",
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "reserved_target_cases": [
+    "live-active-bus-hard-fast-r44100",
+    "live-active-bus-hard-fast-r48000",
+    "live-active-bus-hard-fast-r96000"
+  ],
+  "panel_overlap": {
+    "default19": 19,
+    "hard_fast3": 3,
+    "overlap": [
+      "live-active-bus-hard-fast-r48000"
+    ],
+    "unique_streams": 21
+  },
+  "prospective_target": {
+    "min_absolute_rms_fraction": 0.01,
+    "min_relative_rms_fraction": 0.01,
+    "reference": "Three original Hard-fast rate analogues; target peak mean nonincreasing."
+  },
+  "gates": "Original strict AND RR/peak1e-4, material delta max(.001,.05baseline)+tolerance, both clipping conventions, nonincreasing panel/nested primary means. Finish fixed21 even on finite scientific failure. Conditional248 only if all engineering, panel, target guards pass. No waived gate.",
+  "candidate_freeze": "After16training trials select ONE alpha; freeze exact source/library/patch + engineering binaries before reserved renders.",
+  "engineering": {
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ],
+    "checks": "Full16x400 coefficient tables vs exact implementation; release unchanged; interpolated coefficient domain; closed-form attack/release steps; 80digit Decimal sparse coefficient reference; fixed/irregular/reset render identity; Threshold0 exact neutrality; signal onset and API0; original3Live tests, normal+ASan/UBSan.",
+    "static_domain": "sr>=8000,Speed>=1,timeFactor>=1,alpha>=.5 gives positive finite tau; 0<c<1, convex interpolation preserves0<c<1; E+=(x-E)c preserves interval for finite nonnegative x,E. Release unchanged. No audio FIFO or new processing allocation."
+  },
+  "protocol": "Fresh core per stream; raw128 shortened only at original bounds; no resets/priming/alignment/resampling/clipped omission.",
+  "storage": "In-memory one case at a time; discard outputs immediately after scalar scoring; retain no candidate audio/sample vectors.",
+  "new_oracle_data": "Previously seen mechanism evidence; training/reserved cached cases are not fresh reference acceptance.",
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "native_wrapper_edits": 0,
+  "device_actions": 0,
+  "git_actions": 0,
+  "publication_omitted_private_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "7ba9dc46ceea965d9d98fe97fc152d860b782504812b08fb33d5f75e644b22d2"
+  }
+}

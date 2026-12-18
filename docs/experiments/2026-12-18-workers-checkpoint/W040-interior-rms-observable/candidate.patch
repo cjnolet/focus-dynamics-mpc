@@ -1,0 +1,20 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -123,7 +123,16 @@
+             for(std::size_t b=0;b<bands;++b) {
+                 const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
+                 const double old=energy[b];
+-                energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
++                if(b==0 || b+1==bands) {
++                    energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
++                } else {
++                    constexpr double sineMeanAbsNormalization=.9003163161571061;
++                    const double normalized=sineMeanAbsNormalization*instantaneous;
++                    const double power=normalized*normalized;
++                    const double oldPower=old*old;
++                    const double updated=oldPower+(power-oldPower)*double(power>oldPower?attackCoeff[b]:releaseCoeff[b]);
++                    energy[b]=std::sqrt(std::max(updated,0.));
++                }
+                 const double t=double(curveAmplitude[b])/thresholdDrive;
+                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                 const double soft=t/(t+energy[b]);

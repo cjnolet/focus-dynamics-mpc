@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "all_pass": true,
+  "runs": [
+    {
+      "name": "contract",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "contract-sanitized",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-dynamics",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-dynamics-sanitized",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-controls",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-controls-sanitized",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-stability",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "live-stability-sanitized",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "static_floor_bounds": "Analytic: A\u2208[0,1],p\u2208[1,16] implies0<=A^p<=1; Threshold0 A1 givesfloor1 exactly. No new state/FIFO.",
+  "raw_reports_retained": true
+}
