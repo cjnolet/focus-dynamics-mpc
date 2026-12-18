@@ -6,6 +6,7 @@
 #include "../../../../include/focus/spectrum_analyzer.hpp"
 #include <atomic>
 #include <chrono>
+#include <cstdint>
 #include <thread>
 
 class FOCUSDynamics final : public mpc::Plugin {
@@ -77,7 +78,8 @@ public:
                     notifyHostParameterChanged(InL);notifyHostParameterChanged(InR);
                     changed=true;
                 }
-                if(changed)requestDisplayUpdate();
+                const auto matchChanges=publishMatchNotifications();
+                if(changed || matchChanges)requestDisplayUpdate();
             }
         });
     }
@@ -145,11 +147,25 @@ public:
         if(!p.bypass) dsp.quickMatch(p);
         matchCorrection.store(p.output-previous,std::memory_order_relaxed);
         if(getBool(QuickMatch)) {
+            const float oldOutput=getNormalised(Output);
             set(Output,p.output);
+            const bool outputChanged=getNormalised(Output)!=oldOutput;
             set(QuickMatch,0.f);
+            matchNotifications.fetch_or(MatchReset | (outputChanged?MatchOutput:0),std::memory_order_release);
         }
     }
 private:
+    friend struct FocusQuickMatchTestAccess;
+    // Coalesce changes; the SDK reads latest Output when notifying the host.
+    static constexpr std::uint32_t MatchReset=1u,MatchOutput=2u;
+    std::uint32_t publishMatchNotifications() {
+        const auto changes=matchNotifications.exchange(0,std::memory_order_acquire);
+        if(changes & MatchOutput)notifyHostParameterChanged(Output);
+        // An older reset must not erase a newer, unconsumed host click.
+        if((changes & MatchReset) && getNormalised(QuickMatch)==0.f && host_ && effect_)
+            host_(effect_,audioMasterAutomate,QuickMatch,0,nullptr,0.f);
+        return changes;
+    }
     bool publishCurve() {
         // UI worker only. Follow the committed core's shared threshold-profile
         // law, with a fixed 1 kHz Tilt pivot even when Priority is disabled.
@@ -220,6 +236,8 @@ private:
     std::atomic<float> matchCorrection{0.f};
     double inputAmplitude=1.,inputSmoothing=0.;
     float meterLevels[2]={-60.f,-60.f},inputMeterLevels[2]={-60.f,-60.f};
+    static_assert(std::atomic<std::uint32_t>::is_always_lock_free,"Quick Match pending flags must be lock-free");
+    std::atomic<std::uint32_t> matchNotifications{0};
     std::atomic<bool> metersDirty{false},stopMeters{false};
     std::thread meterThread;
 };
