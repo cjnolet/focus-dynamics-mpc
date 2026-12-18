@@ -1,0 +1,677 @@
+{
+  "complete": true,
+  "worker": "W082",
+  "additive_postresult_audit": true,
+  "audit_design_after_observing_classifier_and_peak_magnitudes": true,
+  "no_new_model_gates_or_reference_calls": true,
+  "independent_indexwise_generator": true,
+  "independent_math_fsum_metrics": true,
+  "full_waveform_static_records": 96,
+  "memory_records": 42,
+  "audited_records": 138,
+  "maximum_scalar_absolute_difference": 0.0009765625,
+  "maximum_scalar_scale_adjusted_difference": 3.42683637028622e-16,
+  "reducer_agreement_tolerance": "absdifference/max(1,abs(original))<1e-12; only reducer audit, never scientific gate",
+  "first_audit_failure_preserved": "AUDIT-FIRST-FAILURE.json",
+  "all_frozen_decisions_agree": true,
+  "preserved_verdict": {
+    "status": "REJECT_MEMORYLESS_NEUTRAL_SIDE_BOTH_RATES",
+    "any_hidden_architecture_identified": false,
+    "exact_hardclip_full_waveform_supported": true
+  },
+  "pairs": {
+    "48000": {
+      "memory": {
+        "single2__first_sample": {
+          "absolute_rms": 3.50363552570343e-06,
+          "relative_rms": 0.0002242326736450195,
+          "peak_error": 3.50363552570343e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 3.2589287007946725e-06,
+          "above_budget_frames": 1
+        },
+        "single2__after1_to1ms": {
+          "absolute_rms": 1.4712482265985244e-07,
+          "relative_rms": 9.415988650230554e-06,
+          "peak_error": 7.022172212600708e-07,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 8.038236822778895e-08,
+          "above_budget_frames": 3
+        },
+        "single2__1to5ms": {
+          "absolute_rms": 2.099492583299674e-08,
+          "relative_rms": 1.3436752533117914e-06,
+          "peak_error": 4.0046870708465576e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__5to20ms": {
+          "absolute_rms": 4.558567937335748e-09,
+          "relative_rms": 2.9174834798948794e-07,
+          "peak_error": 1.4901161193847656e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__20to100ms": {
+          "absolute_rms": 3.4501646847767185e-10,
+          "relative_rms": 2.2081053982571e-08,
+          "peak_error": 1.862645149230957e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__all200ms": {
+          "absolute_rms": 3.735089886978219e-08,
+          "relative_rms": 2.3904575276660597e-06,
+          "peak_error": 3.50363552570343e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 3.3733481385945466e-08,
+          "above_budget_frames": 4
+        },
+        "packet2_1ms__first_sample": {
+          "absolute_rms": 3.552064299583435e-06,
+          "relative_rms": 0.00022733211517333984,
+          "peak_error": 3.552064299583435e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 3.3073574284893996e-06,
+          "above_budget_frames": 1
+        },
+        "packet2_1ms__after1_to1ms": {
+          "absolute_rms": 1.0672476698854232e-07,
+          "relative_rms": 6.8303850872667075e-06,
+          "peak_error": 6.491318345069885e-07,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 5.899202826848157e-08,
+          "above_budget_frames": 1
+        },
+        "packet2_1ms__1to5ms": {
+          "absolute_rms": 3.4762532580583584e-09,
+          "relative_rms": 2.2248020851573497e-07,
+          "peak_error": 1.1175870895385742e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__5to20ms": {
+          "absolute_rms": 1.1008619781892216e-09,
+          "relative_rms": 7.045516660411018e-08,
+          "peak_error": 3.725290298461914e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__20to100ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__all200ms": {
+          "absolute_rms": 3.7018705594976394e-08,
+          "relative_rms": 2.369197158078489e-06,
+          "peak_error": 3.552064299583435e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 3.400700900725557e-08,
+          "above_budget_frames": 2
+        },
+        "packet4_10ms__first_sample": {
+          "absolute_rms": 7.102265954017639e-06,
+          "relative_rms": 0.0004545450210571289,
+          "peak_error": 7.102265954017639e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 6.857555697187468e-06,
+          "above_budget_frames": 1
+        },
+        "packet4_10ms__after1_to1ms": {
+          "absolute_rms": 2.1919029327164984e-07,
+          "relative_rms": 1.402817876938559e-05,
+          "peak_error": 1.341104507446289e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": true,
+          "positive_excess_rms": 1.6173536253135454e-07,
+          "above_budget_frames": 4
+        },
+        "packet4_10ms__1to5ms": {
+          "absolute_rms": 2.23099670515856e-08,
+          "relative_rms": 1.4278378913014783e-06,
+          "peak_error": 4.0978193283081055e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__5to20ms": {
+          "absolute_rms": 5.4135002283442445e-09,
+          "relative_rms": 3.4646401461403165e-07,
+          "peak_error": 1.7695128917694092e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__20to100ms": {
+          "absolute_rms": 4.394582027610595e-10,
+          "relative_rms": 2.8125324976707808e-08,
+          "peak_error": 1.862645149230957e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__all200ms": {
+          "absolute_rms": 7.417439663348998e-08,
+          "relative_rms": 4.747161384543359e-06,
+          "peak_error": 7.102265954017639e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 7.089863034364501e-08,
+          "above_budget_frames": 5
+        }
+      },
+      "packets": {
+        "single2": {
+          "bounds": [
+            12001,
+            21601
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 4,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.0625,
+          "numerically_nonzero_frames": 1009,
+          "last_numerically_nonzero_offset_samples": 1689,
+          "peak_postcontext_delta": 3.50363552570343e-06,
+          "known_probe_gain_delta_min": -3.457069396972656e-05,
+          "known_probe_gain_delta_max": 0.00022423267364501953,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -3.50363552570343e-06,
+          "signed_output_delta_max": 7.022172212600708e-07,
+          "rms_first1ms": 5.262447630138811e-07,
+          "rms_1to5ms": 2.099492583299674e-08,
+          "rms_5to200ms": 1.2834869045734445e-09
+        },
+        "packet2_1ms": {
+          "bounds": [
+            36048,
+            45648
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 2,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 2,
+          "last_above_budget_offset_ms": 0.041666666666666664,
+          "numerically_nonzero_frames": 431,
+          "last_numerically_nonzero_offset_samples": 785,
+          "peak_postcontext_delta": 3.552064299583435e-06,
+          "known_probe_gain_delta_min": -4.1544437408447266e-05,
+          "known_probe_gain_delta_max": 0.00022733211517333984,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 1,
+          "signed_output_delta_min": -6.491318345069885e-07,
+          "signed_output_delta_max": 3.552064299583435e-06,
+          "rms_first1ms": 5.23460024244665e-07,
+          "rms_1to5ms": 3.4762532580583584e-09,
+          "rms_5to200ms": 3.0532417765922755e-10
+        },
+        "packet4_10ms": {
+          "bounds": [
+            60480,
+            70080
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 5,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 5,
+          "last_above_budget_offset_ms": 0.10416666666666667,
+          "numerically_nonzero_frames": 1160,
+          "last_numerically_nonzero_offset_samples": 1703,
+          "peak_postcontext_delta": 7.102265954017639e-06,
+          "known_probe_gain_delta_min": -8.58306884765625e-05,
+          "known_probe_gain_delta_max": 0.0004545450210571289,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 3,
+          "signed_output_delta_min": -1.341104507446289e-06,
+          "signed_output_delta_max": 7.102265954017639e-06,
+          "rms_first1ms": 1.0478178491595257e-06,
+          "rms_1to5ms": 2.23099670515856e-08,
+          "rms_5to200ms": 1.5275917896667496e-09
+        }
+      },
+      "unique_above_budget_frames_across_three_disjoint_200ms_contexts": 11,
+      "all_output_MID_exact_zero": true,
+      "quiet_full": {
+        "absolute_rms": 1.3040936938072674e-10,
+        "relative_rms": 8.56302015319694e-09,
+        "peak_error": 2.7939677238464355e-08,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "strict": true
+      },
+      "overload_full_vs_hardclip": {
+        "absolute_rms": 2.8753235282848572e-08,
+        "relative_rms": 3.8316033509474063e-07,
+        "peak_error": 7.102265954017639e-06,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "strict": true
+      }
+    },
+    "96000": {
+      "memory": {
+        "single2__first_sample": {
+          "absolute_rms": 3.334134817123413e-06,
+          "relative_rms": 0.0002133846282958984,
+          "peak_error": 3.334134817123413e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 3.089428153863128e-06,
+          "above_budget_frames": 1
+        },
+        "single2__after1_to1ms": {
+          "absolute_rms": 1.2892032242512694e-07,
+          "relative_rms": 8.250900635208126e-06,
+          "peak_error": 1.109205186367035e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 9.127017732712045e-08,
+          "above_budget_frames": 2
+        },
+        "single2__1to5ms": {
+          "absolute_rms": 1.0500958870758129e-08,
+          "relative_rms": 6.720613677285203e-07,
+          "peak_error": 2.0489096641540527e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__5to20ms": {
+          "absolute_rms": 2.37935754858221e-09,
+          "relative_rms": 1.522788831092614e-07,
+          "peak_error": 7.450580596923828e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__20to100ms": {
+          "absolute_rms": 1.2663789770318134e-10,
+          "relative_rms": 8.104825453003606e-09,
+          "peak_error": 9.313225746154785e-10,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "single2__all200ms": {
+          "absolute_rms": 2.576538467952656e-08,
+          "relative_rms": 1.6489846194896998e-06,
+          "peak_error": 3.334134817123413e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 2.3201943635434307e-08,
+          "above_budget_frames": 3
+        },
+        "packet2_1ms__first_sample": {
+          "absolute_rms": 2.3227185010910034e-06,
+          "relative_rms": 0.0001486539840698242,
+          "peak_error": 2.3227185010910034e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 2.078012802392482e-06,
+          "above_budget_frames": 1
+        },
+        "packet2_1ms__after1_to1ms": {
+          "absolute_rms": 1.1165928280450735e-07,
+          "relative_rms": 7.1461940994884705e-06,
+          "peak_error": 1.0272487998008728e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 8.02924221968422e-08,
+          "above_budget_frames": 2
+        },
+        "packet2_1ms__1to5ms": {
+          "absolute_rms": 1.7325948069497496e-09,
+          "relative_rms": 1.1088606764478399e-07,
+          "peak_error": 5.587935447692871e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__5to20ms": {
+          "absolute_rms": 6.011661369054604e-10,
+          "relative_rms": 3.847463276194947e-08,
+          "peak_error": 1.862645149230957e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__20to100ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet2_1ms__all200ms": {
+          "absolute_rms": 1.8513979716018294e-08,
+          "relative_rms": 1.1848947018251708e-06,
+          "peak_error": 2.3227185010910034e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 1.602502949135916e-08,
+          "above_budget_frames": 3
+        },
+        "packet4_10ms__first_sample": {
+          "absolute_rms": 4.649162292480469e-06,
+          "relative_rms": 0.00029754638671874995,
+          "peak_error": 4.649162292480469e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": false,
+          "robust_memory": true,
+          "positive_excess_rms": 4.404454375112255e-06,
+          "above_budget_frames": 1
+        },
+        "packet4_10ms__after1_to1ms": {
+          "absolute_rms": 2.2330677030572756e-07,
+          "relative_rms": 1.4291633299566564e-05,
+          "peak_error": 2.045184373855591e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": true,
+          "positive_excess_rms": 1.8753479350392251e-07,
+          "above_budget_frames": 3
+        },
+        "packet4_10ms__1to5ms": {
+          "absolute_rms": 1.11834474496812e-08,
+          "relative_rms": 7.15740636779597e-07,
+          "peak_error": 2.0489096641540527e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__5to20ms": {
+          "absolute_rms": 2.7671061916574038e-09,
+          "relative_rms": 1.7709479626607384e-07,
+          "peak_error": 9.313225746154785e-09,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__20to100ms": {
+          "absolute_rms": 1.5546277184047217e-10,
+          "relative_rms": 9.949617397790219e-09,
+          "peak_error": 9.313225746154785e-10,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__100to200ms": {
+          "absolute_rms": 0.0,
+          "relative_rms": 0.0,
+          "peak_error": 0.0,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 0.0,
+          "above_budget_frames": 0
+        },
+        "packet4_10ms__all200ms": {
+          "absolute_rms": 3.7088864305148124e-08,
+          "relative_rms": 2.3736873155294804e-06,
+          "peak_error": 4.649162292480469e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "robust_memory": false,
+          "positive_excess_rms": 3.4414978060392854e-08,
+          "above_budget_frames": 4
+        }
+      },
+      "packets": {
+        "single2": {
+          "bounds": [
+            24001,
+            43201
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 3,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.03125,
+          "numerically_nonzero_frames": 1361,
+          "last_numerically_nonzero_offset_samples": 2658,
+          "peak_postcontext_delta": 3.334134817123413e-06,
+          "known_probe_gain_delta_min": -7.098913192749023e-05,
+          "known_probe_gain_delta_max": 0.00021338462829589844,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -3.334134817123413e-06,
+          "signed_output_delta_max": 4.544854164123535e-07,
+          "rms_first1ms": 3.636533045089021e-07,
+          "rms_1to5ms": 1.0500958870758129e-08,
+          "rms_5to200ms": 6.648813571847261e-10
+        },
+        "packet2_1ms": {
+          "bounds": [
+            72096,
+            91296
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 3,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.03125,
+          "numerically_nonzero_frames": 554,
+          "last_numerically_nonzero_offset_samples": 880,
+          "peak_postcontext_delta": 2.3227185010910034e-06,
+          "known_probe_gain_delta_min": -6.574392318725586e-05,
+          "known_probe_gain_delta_max": 0.00014865398406982422,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -2.5331974029541016e-07,
+          "signed_output_delta_max": 2.3227185010910034e-06,
+          "rms_first1ms": 2.617939274221323e-07,
+          "rms_1to5ms": 1.7325948069497496e-09,
+          "rms_5to200ms": 1.6673348705271093e-10
+        },
+        "packet4_10ms": {
+          "bounds": [
+            120960,
+            140160
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 4,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 4,
+          "last_above_budget_offset_ms": 0.041666666666666664,
+          "numerically_nonzero_frames": 1563,
+          "last_numerically_nonzero_offset_samples": 2664,
+          "peak_postcontext_delta": 4.649162292480469e-06,
+          "known_probe_gain_delta_min": -0.0001308917999267578,
+          "known_probe_gain_delta_max": 0.00029754638671875,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -5.271285772323608e-07,
+          "signed_output_delta_max": 4.649162292480469e-06,
+          "rms_first1ms": 5.239271957607145e-07,
+          "rms_1to5ms": 1.11834474496812e-08,
+          "rms_5to200ms": 7.738900869844533e-10
+        }
+      },
+      "unique_above_budget_frames_across_three_disjoint_200ms_contexts": 10,
+      "all_output_MID_exact_zero": true,
+      "quiet_full": {
+        "absolute_rms": 6.523926536396008e-11,
+        "relative_rms": 4.283780734039158e-09,
+        "peak_error": 1.862645149230957e-08,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "strict": true
+      },
+      "overload_full_vs_hardclip": {
+        "absolute_rms": 1.5434535658346174e-08,
+        "relative_rms": 2.0577105010855232e-07,
+        "peak_error": 4.649162292480469e-06,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true,
+        "strict": true
+      }
+    }
+  },
+  "raw_data_stays_root_owned": true,
+  "saved_audio": 0,
+  "acquisition_sha256": "5d469836ce54264b55c9ab57b809c2fbdb310a95ad2dc5ff71d7d0c8ed900bfb",
+  "result_sha256": "33a16ea521d4162c4f5c3c83d5475602230e595ff82096fbe8a1eb3b81a3825f",
+  "script_sha256": "9863288ba168428a1ef73f242f54886d26638e2b3fe733608966f31e89025990"
+}

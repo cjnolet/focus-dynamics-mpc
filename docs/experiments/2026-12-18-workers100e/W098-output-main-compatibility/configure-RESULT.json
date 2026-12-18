@@ -1,0 +1,18 @@
+{
+  "name": "configure",
+  "arguments": [
+    "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake",
+    "-S",
+    "PRIVATE-RESEARCH/workers100e/W098-output-main-compatibility/source",
+    "-B",
+    "PRIVATE-RESEARCH/workers100e/W098-output-main-compatibility/build",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DFOCUS_BUILD_AUTOMATION_TOOLS=ON",
+    "-DFOCUS_MPC_SDK_DIR=PRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk",
+    "-DCMAKE_OSX_SYSROOT=SDKROOT",
+    "-DCMAKE_CXX_FLAGS=-isystem SDKROOT/usr/include/c++/v1"
+  ],
+  "returncode": 0,
+  "started_utc": "2026-12-18T18:39:24.507611+00:00",
+  "finished_utc": "2026-12-18T18:39:26.261292+00:00"
+}

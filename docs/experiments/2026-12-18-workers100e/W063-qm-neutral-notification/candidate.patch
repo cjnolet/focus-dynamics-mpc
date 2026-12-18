@@ -1,0 +1,42 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -78,6 +78,7 @@
+         energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=wetPower=dryWetPower=0.;gain=blend=1.;
+         virtualGain.fill(1.);virtualPower.fill(0.);
++        processedOutput=std::numeric_limits<float>::quiet_NaN();
+         virtualGainTarget.fill(1.);virtualMakeup=std::numeric_limits<float>::quiet_NaN();
+         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
+         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+@@ -101,6 +102,15 @@
+         const float threshold=quantizeThresholdDb(finite(p.threshold,0.f));
+         const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
+             (-threshold-14.4f)/3.05f:(-threshold-2.4f)/4.14f):0.f;
++        // Preserve a settled, already matched Output at float precision.
++        // One float amplitude ulp changes power by at most 2e+e^2. This also
++        // covers the SDK's normalized/plain zero-dB roundtrip. The requested
++        // Output must have been processed and its effective gain must have
++        // settled; an earlier equal-power history cannot approve a new knob.
++        constexpr double e=std::numeric_limits<float>::epsilon();
++        constexpr double powerRoundoff=2.*e+e*e;
++        if(p.output==processedOutput && float(gain)==amplitudeFromDb(p.output+makeup) &&
++           std::abs(outputPower-inputPower)<=powerRoundoff*std::max(inputPower,outputPower))return;
+         const double output=20.*std::log10(a)-double(makeup);
+         if(std::isfinite(output))p.output=float(counterfactualOutput(std::clamp(output,-30.,24.)));
+     }
+@@ -108,6 +118,7 @@
+         if(!count)return;
+         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
+         p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
++        processedOutput=p.output;
+         p.speed=std::clamp(finite(p.speed,10.f),1.f,400.f);
+         p.mix=std::clamp(finite(p.mix,100.f),0.f,100.f);
+         p.priority=std::clamp(finite(p.priority,0.f),-18.f,18.f);
+@@ -213,6 +224,7 @@
+     }
+     std::array<double,virtualNodes> virtualGain{},virtualGainTarget{},virtualPower{};
+     float virtualMakeup=std::numeric_limits<float>::quiet_NaN();
++    float processedOutput=std::numeric_limits<float>::quiet_NaN();
+     static constexpr float detectorScale=1.00953175f;
+     static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
+     float amplitudeFromDb(float db) const noexcept {

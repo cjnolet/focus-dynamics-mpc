@@ -1,0 +1,324 @@
+{
+  "complete": true,
+  "worker": "W094",
+  "experiment_count": 1,
+  "status": "DEVELOPMENT_QUALIFIER_REQUIRES_ROOT_FRESH_NATIVE_REVIEW",
+  "law": "p=f32(finitefallback0/clamp[-30,24]);z=f32(p*10.f);b=clamp(floor(double(z)+.5),-300,240);Q=f32(.1*double(b));beforemakeup",
+  "law_unchanged_after_first_freeze": true,
+  "known_data_class_discovery_only": true,
+  "new_cached_common_gate": {
+    "relative_rms": 0.0001,
+    "peak_error": 0.0001,
+    "passes": 94,
+    "failures": 0
+  },
+  "historical_W062_stronger_gate": {
+    "relative_rms": 0.0001,
+    "peak_error": 1e-06,
+    "new_law_failures": 11,
+    "old_away_failures": 17,
+    "original_W062_rejection_unchanged": true
+  },
+  "W055_four_common_prefixes_pass": true,
+  "engineering": {
+    "quantizer_binary32_bit_cases": 2212,
+    "candidate_predictor_frames": 828000,
+    "candidate_predictor_all_bitexact": true,
+    "API_onset0": true,
+    "reset_partition_prefixes_pass": true
+  },
+  "canonical_extension": {
+    "panel24_pass": true,
+    "full248_evaluated": true,
+    "strict_losses": 0,
+    "material_regressions": 0,
+    "clipping_increase_records": 0,
+    "nested_mean_gates_pass": true,
+    "all248_means": {
+      "baseline": {
+        "absolute_rms": 0.008889697523913314,
+        "relative_rms": 0.10006304703721758,
+        "peak_error": 0.12691761922378125
+      },
+      "candidate": {
+        "absolute_rms": 0.008889697417831344,
+        "relative_rms": 0.10006304580836553,
+        "peak_error": 0.12691761967723772
+      }
+    },
+    "large_corpus_change_negligible": true,
+    "original_named": 5487
+  },
+  "fresh_proposal": {
+    "path": "PRIVATE-RESEARCH/workers100e/W094-physical-output-halfup/FRESH-PROPOSAL.json",
+    "sha256": "9798a1256b1327cf549c6d23b19f914c6f33e83ae7262016908b9f54e3f469a4",
+    "root_only_new_streams": 2,
+    "worker_vendor_loads": 0,
+    "common_windows": 50
+  },
+  "limits": [
+    "No fresh acceptance; current-main bank/processedOutput/QuickMatch consistency not integrated.",
+    "No native387/ARM/state/UI/hardwareCPU/listening qualification.",
+    "Meaningful correction is specific to offgridOutput; canonical248 mostly-grid gain is negligible.",
+    "No delay/FIFO/alignment/fittedgain/time/phase or retainedcandidateaudio."
+  ],
+  "production_acceptance": false,
+  "source_Git_device_edits": 0,
+  "cases": [
+    {
+      "name": "w059-neutral-output-r048000",
+      "full_relative_rms": 6.474423390655999e-06,
+      "full_peak_error": 3.285706043243408e-06,
+      "continuous_full_relative_rms": 0.003523223052289081,
+      "old_away_full_relative_rms": 0.00044132237707872395,
+      "common_failed": 0,
+      "historical_strong_failed": 3,
+      "historical_strong_failures": [
+        {
+          "label": "full",
+          "bounds": [
+            0,
+            276000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 1.7135307195460847e-07,
+          "relative_rms": 6.474423390655999e-06,
+          "peak_error": 3.285706043243408e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 2.1337618614427837e-05,
+            "max_excess": 1.2107060172690986e-08,
+            "samples_exceeding": 2,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_01_all",
+          "bounds": [
+            12000,
+            24000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 6.895022363547381e-07,
+          "relative_rms": 5.93545473928178e-06,
+          "peak_error": 3.285706043243408e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 2.1337618614427837e-05,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_01_settled",
+          "bounds": [
+            21600,
+            24000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 1.4604183928138346e-06,
+          "relative_rms": 1.1794797414212988e-05,
+          "peak_error": 3.285706043243408e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 2.1337618614427837e-05,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        }
+      ],
+      "old_away_historical_failed": 6
+    },
+    {
+      "name": "w059-neutral-output-r096000",
+      "full_relative_rms": 1.5737568103756256e-05,
+      "full_peak_error": 7.323920726776123e-06,
+      "continuous_full_relative_rms": 0.003525544793918543,
+      "old_away_full_relative_rms": 0.00044137663403050794,
+      "common_failed": 0,
+      "historical_strong_failed": 8,
+      "historical_strong_failures": [
+        {
+          "label": "full",
+          "bounds": [
+            0,
+            552000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 4.16513906916879e-07,
+          "relative_rms": 1.5737568103756256e-05,
+          "peak_error": 7.323920726776123e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 4.2592613101808175e-05,
+            "max_excess": 7.450513939170298e-09,
+            "samples_exceeding": 4,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_01_all",
+          "bounds": [
+            24000,
+            48000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 1.488290796063047e-06,
+          "relative_rms": 1.2811782129510137e-05,
+          "peak_error": 7.323920726776123e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 4.2592613101808175e-05,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_01_settled",
+          "bounds": [
+            43200,
+            48000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 2.4998225030738555e-06,
+          "relative_rms": 2.018920107792591e-05,
+          "peak_error": 5.610287189483643e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 4.2592613101808175e-05,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_02_all",
+          "bounds": [
+            48000,
+            72000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 9.81066960143037e-07,
+          "relative_rms": 3.60694312774682e-05,
+          "peak_error": 3.643333911895752e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 4.259258174841888e-05,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_07_all",
+          "bounds": [
+            168000,
+            192000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 3.7862276400242956e-07,
+          "relative_rms": 1.9724916867142057e-05,
+          "peak_error": 1.864507794380188e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 6.987704452702677e-06,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_09_all",
+          "bounds": [
+            216000,
+            240000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 3.6337425146365574e-07,
+          "relative_rms": 2.4262777228646655e-05,
+          "peak_error": 1.7918646335601807e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 5.424187124245769e-06,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_11_all",
+          "bounds": [
+            264000,
+            288000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 3.6337643812244334e-07,
+          "relative_rms": 2.426292323352957e-05,
+          "peak_error": 1.7918646335601807e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 5.424187123953045e-06,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        },
+        {
+          "label": "level_13_all",
+          "bounds": [
+            312000,
+            336000
+          ],
+          "quantity": "stereo",
+          "absolute_rms": 3.6337643812244334e-07,
+          "relative_rms": 2.426292323352957e-05,
+          "peak_error": 1.7918646335601807e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true,
+          "historical_strong_peak1e6": false,
+          "roundoff_diagnostic": {
+            "budget_peak": 5.424187123953045e-06,
+            "max_excess": 0.0,
+            "samples_exceeding": 0,
+            "not_an_acceptance_gate": true
+          }
+        }
+      ],
+      "old_away_historical_failed": 11
+    }
+  ]
+}

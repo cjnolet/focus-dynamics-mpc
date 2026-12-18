@@ -1,0 +1,271 @@
+{
+  "complete": true,
+  "worker": "W082",
+  "experiment_count": 1,
+  "scientific_status": "COMPLETED_SCOPED_IDENTIFICATION",
+  "frozen_verdict": {
+    "status": "REJECT_MEMORYLESS_NEUTRAL_SIDE_BOTH_RATES",
+    "any_hidden_architecture_identified": false,
+    "exact_hardclip_full_waveform_supported": true
+  },
+  "interpretation": "Tiny brief bipolar post-overload history is measured at bothrates. Exactmemorylessness fails; sustained limiter gainrecovery or the cause of large activecase errors is not established.",
+  "unique_vendor_architecture_identified": false,
+  "largest_error_explanation_established": false,
+  "prospective_plan_sha256": "8f38c75b56bf0f5cb78264c12f04fb191e8899514aba7fbb8fffeda33049fedf",
+  "reference_result": "PRIVATE-RESEARCH/workers100e/oracle11-limiter-memory/REFERENCE-RESULT.json",
+  "reference_result_sha256": "33a16ea521d4162c4f5c3c83d5475602230e595ff82096fbe8a1eb3b81a3825f",
+  "acquisition_manifest": "PRIVATE-RESEARCH/workers100e/oracle11-limiter-memory/ACQUISITION-RESULT.json",
+  "acquisition_sha256": "5d469836ce54264b55c9ab57b809c2fbdb310a95ad2dc5ff71d7d0c8ed900bfb",
+  "audit_sha256": "166905204948a45cd7c7e443fc736d411e78b20b7f6c03e4e94d8cea19ff44aa",
+  "engineering_sha256": "e28ac10d4644af77dc5123036badb9bb9beb06594c7a159a58ed57a02eb3938e",
+  "static_transfer_record_count": 96,
+  "static_transfer_strict_count": 86,
+  "static_transfer_failures": "Six firstfuture single-sample RR failures; four silent-tail zero-reference/undefinedRR flags. All four fullstream static records pass strict.",
+  "original_full_waveforms_and_all_named_windows_retained": true,
+  "classifier_field_note": "exact_hardclip_full_waveform_supported is the frozen tolerancebounded strictRR/peak1e-4 check over completewaveforms, not bitexactness.",
+  "pairs": {
+    "48000": {
+      "maximum_postcontext_difference": 7.102265954017639e-06,
+      "unique_above_budget_frames": 11,
+      "latest_above_budget_offset_samples": 5,
+      "latest_above_budget_offset_ms": 0.10416666666666667,
+      "last_numerically_nonzero_offset_samples": 1703,
+      "all_packets_have_gain_deficit_and_gain_excess": true,
+      "peak_difference_in_registered_windows_starting_at_least1ms": 4.0978193283081055e-08,
+      "full_static_transfer": {
+        "quiet": {
+          "bounds": [
+            0,
+            96000
+          ],
+          "absolute_rms": 1.3040936938072674e-10,
+          "relative_rms": 8.563020153196942e-09,
+          "peak_error": 2.7939677238464355e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true
+        },
+        "overload": {
+          "bounds": [
+            0,
+            96000
+          ],
+          "absolute_rms": 2.8753235282848572e-08,
+          "relative_rms": 3.831603350947407e-07,
+          "peak_error": 7.102265954017639e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true
+        }
+      },
+      "packet_descriptive_scalars": {
+        "single2": {
+          "bounds": [
+            12001,
+            21601
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 4,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.0625,
+          "numerically_nonzero_frames": 1009,
+          "last_numerically_nonzero_offset_samples": 1689,
+          "peak_postcontext_delta": 3.50363552570343e-06,
+          "known_probe_gain_delta_min": -3.457069396972656e-05,
+          "known_probe_gain_delta_max": 0.00022423267364501953,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -3.50363552570343e-06,
+          "signed_output_delta_max": 7.022172212600708e-07,
+          "rms_first1ms": 5.262447630138811e-07,
+          "rms_1to5ms": 2.099492583299674e-08,
+          "rms_5to200ms": 1.2834869045734445e-09
+        },
+        "packet2_1ms": {
+          "bounds": [
+            36048,
+            45648
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 2,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 2,
+          "last_above_budget_offset_ms": 0.041666666666666664,
+          "numerically_nonzero_frames": 431,
+          "last_numerically_nonzero_offset_samples": 785,
+          "peak_postcontext_delta": 3.552064299583435e-06,
+          "known_probe_gain_delta_min": -4.1544437408447266e-05,
+          "known_probe_gain_delta_max": 0.00022733211517333984,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 1,
+          "signed_output_delta_min": -6.491318345069885e-07,
+          "signed_output_delta_max": 3.552064299583435e-06,
+          "rms_first1ms": 5.23460024244665e-07,
+          "rms_1to5ms": 3.4762532580583584e-09,
+          "rms_5to200ms": 3.0532417765922755e-10
+        },
+        "packet4_10ms": {
+          "bounds": [
+            60480,
+            70080
+          ],
+          "registered_200ms_frames": 9600,
+          "above_budget_unique_frames": 5,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 5,
+          "last_above_budget_offset_ms": 0.10416666666666667,
+          "numerically_nonzero_frames": 1160,
+          "last_numerically_nonzero_offset_samples": 1703,
+          "peak_postcontext_delta": 7.102265954017639e-06,
+          "known_probe_gain_delta_min": -8.58306884765625e-05,
+          "known_probe_gain_delta_max": 0.0004545450210571289,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 3,
+          "signed_output_delta_min": -1.341104507446289e-06,
+          "signed_output_delta_max": 7.102265954017639e-06,
+          "rms_first1ms": 1.0478178491595257e-06,
+          "rms_1to5ms": 2.23099670515856e-08,
+          "rms_5to200ms": 1.5275917896667496e-09
+        }
+      }
+    },
+    "96000": {
+      "maximum_postcontext_difference": 4.649162292480469e-06,
+      "unique_above_budget_frames": 10,
+      "latest_above_budget_offset_samples": 4,
+      "latest_above_budget_offset_ms": 0.041666666666666664,
+      "last_numerically_nonzero_offset_samples": 2664,
+      "all_packets_have_gain_deficit_and_gain_excess": true,
+      "peak_difference_in_registered_windows_starting_at_least1ms": 2.0489096641540527e-08,
+      "full_static_transfer": {
+        "quiet": {
+          "bounds": [
+            0,
+            192000
+          ],
+          "absolute_rms": 6.523926536396008e-11,
+          "relative_rms": 4.283780734039159e-09,
+          "peak_error": 1.862645149230957e-08,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true
+        },
+        "overload": {
+          "bounds": [
+            0,
+            192000
+          ],
+          "absolute_rms": 1.5434535658346174e-08,
+          "relative_rms": 2.057710501085522e-07,
+          "peak_error": 4.649162292480469e-06,
+          "reference_zero_energy": false,
+          "relative_rms_defined": true,
+          "strict": true
+        }
+      },
+      "packet_descriptive_scalars": {
+        "single2": {
+          "bounds": [
+            24001,
+            43201
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 3,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.03125,
+          "numerically_nonzero_frames": 1361,
+          "last_numerically_nonzero_offset_samples": 2658,
+          "peak_postcontext_delta": 3.334134817123413e-06,
+          "known_probe_gain_delta_min": -7.098913192749023e-05,
+          "known_probe_gain_delta_max": 0.00021338462829589844,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -3.334134817123413e-06,
+          "signed_output_delta_max": 4.544854164123535e-07,
+          "rms_first1ms": 3.636533045089021e-07,
+          "rms_1to5ms": 1.0500958870758129e-08,
+          "rms_5to200ms": 6.648813571847261e-10
+        },
+        "packet2_1ms": {
+          "bounds": [
+            72096,
+            91296
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 3,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 3,
+          "last_above_budget_offset_ms": 0.03125,
+          "numerically_nonzero_frames": 554,
+          "last_numerically_nonzero_offset_samples": 880,
+          "peak_postcontext_delta": 2.3227185010910034e-06,
+          "known_probe_gain_delta_min": -6.574392318725586e-05,
+          "known_probe_gain_delta_max": 0.00014865398406982422,
+          "above_budget_gain_deficit_frames": 1,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -2.5331974029541016e-07,
+          "signed_output_delta_max": 2.3227185010910034e-06,
+          "rms_first1ms": 2.617939274221323e-07,
+          "rms_1to5ms": 1.7325948069497496e-09,
+          "rms_5to200ms": 1.6673348705271093e-10
+        },
+        "packet4_10ms": {
+          "bounds": [
+            120960,
+            140160
+          ],
+          "registered_200ms_frames": 19200,
+          "above_budget_unique_frames": 4,
+          "first_above_budget_offset_samples": 0,
+          "last_above_budget_offset_samples": 4,
+          "last_above_budget_offset_ms": 0.041666666666666664,
+          "numerically_nonzero_frames": 1563,
+          "last_numerically_nonzero_offset_samples": 2664,
+          "peak_postcontext_delta": 4.649162292480469e-06,
+          "known_probe_gain_delta_min": -0.0001308917999267578,
+          "known_probe_gain_delta_max": 0.00029754638671875,
+          "above_budget_gain_deficit_frames": 2,
+          "above_budget_gain_excess_frames": 2,
+          "signed_output_delta_min": -5.271285772323608e-07,
+          "signed_output_delta_max": 4.649162292480469e-06,
+          "rms_first1ms": 5.239271957607145e-07,
+          "rms_1to5ms": 1.11834474496812e-08,
+          "rms_5to200ms": 7.738900869844533e-10
+        }
+      }
+    }
+  },
+  "independent_audit": {
+    "records": 138,
+    "all_scientific_decisions_agree": true,
+    "original_audit_failure_retained": true,
+    "correction": "Scale-aware reducercomparison only, scientific rules unchanged.",
+    "maximum_scale_adjusted_scalar_difference": 3.42683637028622e-16
+  },
+  "engineering": {
+    "all_pass": true,
+    "core_streams": 4,
+    "core_channel_samples": 1152000,
+    "scoped_calls": 4500,
+    "current_core_full_and_postcontext_error_zero": true,
+    "memoryless_positive_pass": true,
+    "fixed50ms_recovery_negative_rejected": true
+  },
+  "new_reference_streams_root": 4,
+  "cached_validation_streams_root": 1,
+  "acquisition_all_pass": true,
+  "worker_vendor_loads": 0,
+  "saved_candidate_audio": 0,
+  "source_or_git_or_device_changes": 0,
+  "subagents": 0,
+  "candidate_patch": false,
+  "development_eligible": false,
+  "production_acceptance": false,
+  "limits": [
+    "Neutral Hard/MID0/48+96k only; failure implies causal amplitude-history dependence on this input, not uniquely a limiter or vendor architecture.",
+    "No candidateDSP/sourcepromotion/full248/native387/ARM/state/UI/device/CPU/listening/sonicidentity claim.",
+    "API/firstsignal0 separate from envelope/filter phase and host/hardware roundtrip."
+  ]
+}

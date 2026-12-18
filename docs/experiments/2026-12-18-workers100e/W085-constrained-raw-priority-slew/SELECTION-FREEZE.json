@@ -1,0 +1,104 @@
+{
+  "complete": true,
+  "all17_training_complete": true,
+  "one_calibration_experiment": true,
+  "before_any_reserved224_access": true,
+  "control_exact": true,
+  "feasible_ids": [
+    "k09",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16"
+  ],
+  "selected_id": "k09",
+  "selection_rule": "Evaluate all17 finite trials on ALL fixed24 training cases. Hard feasibility: finite output, no strict loss/material record/clipping increase; alltrain ABS/RR/peak means nonincrease (1e-10/1e-10/1e-8) and EVERY nonempty root-group TRAIN INTERSECTION means nonincrease under the same tolerances, explicitly distinct from full-group coverage. Require >=1% primary3 ABS and RR improvement, primary peak nonincrease+1e-8. Among feasible finite trials choose earliest ascending-k argmin of primary3 absolute_rms. Infinity must reproduce exact E056 audio/scalar records on alltrain; it cannot be selected as fallback. If no feasible finite rate: reject, reserve224 untouched.",
+  "train_results": [
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k00/TRAIN-RESULT.json",
+      "sha256": "a64e5421a1857a6db6e37a15502cab3c0c214b117bce148f06df9104798e1c6a"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k01/TRAIN-RESULT.json",
+      "sha256": "f40c0bd8530729429ad38f9e737a72bc0b9e6c35d2be0f59fa8a527311ece715"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k02/TRAIN-RESULT.json",
+      "sha256": "da226c83a2d7549db3640d118bbdb86264aa46579c06c2161243ac5fb05789f4"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k03/TRAIN-RESULT.json",
+      "sha256": "c7c87c91532b9b050e02d40c9f2fc0d931c9173d13bd2e9459ba28c0c7d33038"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k04/TRAIN-RESULT.json",
+      "sha256": "8a21b7d0b5018af98ed218ee492212108509d4a5f7f4a145fe877c7c7c6eba90"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k05/TRAIN-RESULT.json",
+      "sha256": "67157a9d39d8e221517d7dd88760106b3980d4b28c265727b3df30499eb6591d"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k06/TRAIN-RESULT.json",
+      "sha256": "1741633b58c3a2d4938d32dbd1c9e2ba63bdb0b88abf83e9d83c2886172e452d"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k07/TRAIN-RESULT.json",
+      "sha256": "23f18754bc93eb23834e31fba95765c06f88aa537d0b132bb3241677275e3a73"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k08/TRAIN-RESULT.json",
+      "sha256": "cbf642502cf99f15e91b5fe59519e9d36908e1e1698a11f4a1ff185f797b094a"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k09/TRAIN-RESULT.json",
+      "sha256": "071cdbb1ca1146e7b956fc4350d4e47da914f12ba7e2c76394c5bf2d74897867"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k10/TRAIN-RESULT.json",
+      "sha256": "bc2ef46469c2b0b21eb49351cca8df77c406c195d85a63059585a4cde1a8012f"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k11/TRAIN-RESULT.json",
+      "sha256": "22053d014df58529beb0c053c4040041bbe6ed65269f220467099234ed31638d"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k12/TRAIN-RESULT.json",
+      "sha256": "337638f92423b8f7ceb5857adbf1ff6506e25ff140f5b81065c28dfdf292745b"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k13/TRAIN-RESULT.json",
+      "sha256": "0a5d97b22eaf108c86d45ed4774322da31168ac341f067d0726a98e2bf13ed34"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k14/TRAIN-RESULT.json",
+      "sha256": "804318cba354ca33e3530fea81fde6f0cd6f9d0ad14c4da5e2220093f5cfe9aa"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k15/TRAIN-RESULT.json",
+      "sha256": "7a728b1840f134aab24a8bfa182d24a68cacff04ebdad0e1bcde01dbafb2fc9a"
+    },
+    {
+      "path": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k16/TRAIN-RESULT.json",
+      "sha256": "ed42a5ec98ec08a8899e37659aca1f742bd2676dbbabd5a5b8d4cf6841ff9831"
+    }
+  ],
+  "chosen": {
+    "id": "k09",
+    "k": 9,
+    "alpha": 1.189207115002721,
+    "alpha_hex": "0x1.306fe0a31b715p+0",
+    "db_per_second": 2140.5728070048976,
+    "library": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k09/library.dylib",
+    "library_sha256": "7d0cbe4e5623a4322265d3edeb35a890fbe1b7c1ab9fd4145d80d8cdf0ba5dfe",
+    "source_sha256": "57c692c6f086d800f9d6a92440c075a65d5870c1dfdfb3241b2cbb0880b42b2e",
+    "patch": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k09/candidate.patch",
+    "minimal": "PRIVATE-RESEARCH/workers100e/W085-constrained-raw-priority-slew/trials/k09/minimal"
+  },
+  "candidate_patch_sha256": "60f49c97a17b5441418c7e4b7ee283932dfff519f2dc88d555ae72b6b9559c53",
+  "trials_sha256": "4f5524df12a04b926aa5f98f6341d29e34a68ac1394079fe0ddeeceaa85cd9c2",
+  "alpha1_reproduces_W084_all24_audio_and_scalars": true
+}

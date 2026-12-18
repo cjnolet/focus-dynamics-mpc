@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "worker": "W065",
+  "experiment_count": 1,
+  "verdict": "REJECT_FIXED_GEOMETRIC_WEIGHTED_BAND_MIX",
+  "scientific_failure": true,
+  "setup_failure": false,
+  "declared_panel_completed": true,
+  "development_eligible": false,
+  "production_accepted": false,
+  "primary_target_pass": false,
+  "panel_regression_gates_pass": false,
+  "coverage": {
+    "full": 26,
+    "original_named": 916,
+    "supplemental_prefix_aliases": 2,
+    "all_records": 944,
+    "fixed_partial_auto_targets": 5,
+    "full248": false
+  },
+  "strict_losses": 3,
+  "material_regression_records": 163,
+  "clipping_increased_cases": 2,
+  "clipping_increased_conventions": 4,
+  "baseline_strict_records": 84,
+  "positive_delta_records": 241,
+  "zero_energy_records": 16,
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.027625462433377383,
+      "relative_rms": 0.11401698910317523,
+      "peak_error": 0.35929755848617506
+    },
+    "candidate": {
+      "absolute_rms": 0.03350129401936237,
+      "relative_rms": 0.13278843833804027,
+      "peak_error": 0.36030955985188484
+    }
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.0025411790663390967,
+      "relative_rms": 0.04048244631889082,
+      "peak_error": 0.030337607860565184
+    },
+    "candidate": {
+      "absolute_rms": 0.004530395537638272,
+      "relative_rms": 0.06147782753512626,
+      "peak_error": 0.03116542249917984
+    }
+  },
+  "fullwet_exact": {
+    "synthetic_programs": 24,
+    "original_panel_streams": 13,
+    "all_uint32_exact": true,
+    "q2_actual_is_partial_mix": true
+  },
+  "q2": {
+    "mix": 63,
+    "baseline": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.22060072341445686,
+      "absolute_rms": 0.01212561498493106,
+      "peak_error": 0.12818677723407745,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "candidate": {
+      "label": "full",
+      "kind": "primary_full",
+      "bounds": [
+        0,
+        115200
+      ],
+      "quantity": "stereo",
+      "relative_rms": 0.35925980424303194,
+      "absolute_rms": 0.019747197553964244,
+      "peak_error": 0.1473250836133957,
+      "reference_rms": 0.05496634279911162,
+      "reference_zero_energy": false,
+      "relative_rms_defined": true,
+      "relative_rms_denominator": 26.38384454357353,
+      "relative_rms_denominator_floored": false,
+      "strict": false
+    },
+    "baseline_clips": {
+      "0.989999": 0,
+      "0.99": 0
+    },
+    "candidate_clips": {
+      "0.989999": 0,
+      "0.99": 0
+    }
+  },
+  "engineering": {
+    "minimal_pass": true,
+    "synthetic_contracts": 42,
+    "api_latency_samples": 0,
+    "onset_cases": 18,
+    "raw_gain_checks": 393216,
+    "block_sizes": [
+      1,
+      37,
+      128
+    ],
+    "rates": [
+      8000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+    ]
+  },
+  "conditional_full248_skipped_reason": "Fixed primary target and mandatory panel gates both failed.",
+  "no_extended_ARM_native_state_UI_CPU_or_listening_after_reject": true,
+  "source_change": "Only lane-local dynamics.hpp; all other8 source files unchanged. Raw compression getters unchanged; no source promotion.",
+  "allocation_and_latency": "16 stack-local effective gains, no new persistent state/FIFO/audio delay/per-sample allocation.16 std::pow calls at partialMix; runtimeCPU/MPC certification not measured.",
+  "data_policy": {
+    "new_reference_calls": 0,
+    "vendor_loads": 0,
+    "candidate_audio_arrays_saved": 0,
+    "full_corpus_materialized": false
+  },
+  "source_pins_unchanged": true,
+  "setup_correction": "SETUP-CORRECTION-FREEZE.json preserves original runner; exact C reset export replaces nonexistent Python convenience method.",
+  "coverage_note": "COVERAGE-NOTE.json preserves mistaken fullwet-q2 shorthand; canonical q2 is partialMix63 and all original outcomes remain.",
+  "audit": "SCALAR-AND-SOURCE-AUDIT.json",
+  "authoritative_common_result": "score/RESULT.json",
+  "patch": "candidate.patch",
+  "limits": "Seen development only; no fresh acceptance or internal-vendor identification. Main QuickMatch bank still assumes old routing. No Git/shared-source/production/UI/device/install changes."
+}

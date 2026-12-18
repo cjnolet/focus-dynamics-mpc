@@ -1,0 +1,82 @@
+{
+  "complete": true,
+  "worker": "W053",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T16:22:04.832600+00:00",
+  "before_new_scientific_outputs": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "live_main_audio_epoch_unchanged": [
+    {
+      "name": "dynamics.hpp",
+      "source_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "live_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855"
+    },
+    {
+      "name": "live_analysis.hpp",
+      "source_sha256": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+      "live_sha256": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55"
+    },
+    {
+      "name": "live_shelf.hpp",
+      "source_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+      "live_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d"
+    },
+    {
+      "name": "peak_limiter.hpp",
+      "source_sha256": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "live_sha256": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126"
+    },
+    {
+      "name": "spectrum_analyzer.hpp",
+      "source_sha256": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+      "live_sha256": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89"
+    },
+    {
+      "name": "synthesis_geometry.hpp",
+      "source_sha256": "c1c77e677e71073231426fca8acdc71dbfe3f4c505f53147fb93caa732690734",
+      "live_sha256": "c1c77e677e71073231426fca8acdc71dbfe3f4c505f53147fb93caa732690734"
+    },
+    {
+      "name": "synthesis_kernels.hpp",
+      "source_sha256": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2",
+      "live_sha256": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2"
+    },
+    {
+      "name": "wet_mix.hpp",
+      "source_sha256": "2cc187c4af7c17699dd2638e5d79f0238b1d30ac1fccf72d5c9a0e125a915053",
+      "live_sha256": "2cc187c4af7c17699dd2638e5d79f0238b1d30ac1fccf72d5c9a0e125a915053"
+    }
+  ],
+  "hypothesis": "AutoGain makeup is a common scalar AFTER wet/dry Mix, while manual Output retains its current wet-path role and 20ms smoothing. Manual/Auto wet dynamics and Mix are otherwise identical.",
+  "novelty": "Prior parallel20d/09 gain-placement variants relocate band gains within the BW6 cascade. W038 and W050 test a common scalar on dry-subtracted wet; W053 instead tests a common scalar on the entire mixed output and its one fixed known-law implementation.",
+  "equations": {
+    "manual": "yM=clip((1-b)*x+b*gm*wet,-.99,.99), original Manual reference",
+    "auto": "yA=clip(h*((1-b)*x+b*gm*wet),-.99,.99)",
+    "target": "hTarget=existing exact float32 makeup law/table at the actual Auto controls with manual Output replaced by exactly0dB; E.target retains quantizedThreshold, float operations and .005dB amplitude table.",
+    "smoothing": "h=1 at reset; a=1-exp(-1/(rate*.020)); h+=(hTarget-h)*a BEFORE each frame; no queue/staging or added reset",
+    "forward": "predAuto=clip(h[:,None]*ManualReference,-.99,.99); only invertibility/headroom limitation is input Manual clipping, guarded explicitly",
+    "scalar_free": "D=yM_L*yA_R-yM_R*yA_L. Any arbitrary common final scalar cancels; no scalar estimate, audio division, fitted gain/time/phase or regression.",
+    "scalar_budget": "u=2^-24, eM=16*u*abs(yM),eA=16*u*abs(yA). B=abs(mL)*eA_R+abs(aR)*eM_L+eM_L*eA_R+abs(mR)*eA_L+abs(aL)*eM_R+eM_R*eA_L+32*2^-53*(abs(mL*aR)+abs(mR*aL)+1e-30)."
+  },
+  "tests": {
+    "engineering": "Independent toy wet/dry mix with known h must satisfy <=1e-7 sample forward error and zero scalar-budget excess. Fixed channel-asymmetric active perturbation must fail scalar necessity at both rates. Decimal80 verifies target smoother selected sample indices. Same source and generated input raw hashes required.",
+    "cached_reference": "All four existing W038 pairs (Hard/Soft48/96k), all original9windows x stereo/MID/SIDE, plus fixed final0.5sec-prefix diagnostic. Entire full waves and all clipped samples retained; no new captures.",
+    "headroom": "Every full Manual/Auto reference and unclamped fixed forward prediction peak<.9 for clean interpretation.",
+    "fixed_model_falsification": "Engineering/headroom pass and same Knee full stereo RR>1e-3 AND peak>1e-5 at BOTH rates rejects this exact model. Otherwise all108originalrecords RRANDpeak<=1e-4 means not rejected; intermediate residual unresolved.",
+    "arbitrary_scalar_falsification": "Engineering/headroom pass and BOTH rates same Knee active_all RMS(max(abs(D)-B,0))>1e-7 and >=1% frames have excess. Otherwise arbitrary-final-scalar relation unresolved/notrejected.",
+    "conditional_DSP": "Only if all4pairs all108records strict AND necessity relation not rejected: implement exact fixed candidate in lane-only copied8headers/core_stream, common19+fast with unchanged CHARTER gates, then conditional248. If fixed model rejected stop before candidate DSP/scorer."
+  },
+  "exact_input": "Reuse W038 dyadic generator, assert uint32 exact against original root-owned input f32 bytes.",
+  "prohibitions": [
+    "No output-derived coefficient, level/time/phase fit, mask scoring, resampling, FIFO, copied hostdelay, vendor load, production/Git/device changes or saved generated audio."
+  ],
+  "limits": "Cached pair routing diagnostic is not independent fresh acceptance, a unique vendor architecture identification, a sonic correction or a hardware/CPU/latency/listening certificate.",
+  "new_reference_calls": 0,
+  "audio_arrays_saved": 0,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "4a61b1c877b9427d574a64189918213f3cc4cd8dea87e4aa172ae68f3616ce3e"
+  }
+}

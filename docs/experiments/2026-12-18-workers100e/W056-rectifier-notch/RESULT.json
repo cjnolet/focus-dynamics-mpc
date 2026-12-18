@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "worker": "W056-rectifier-notch",
+  "experiment_count": 1,
+  "classification": "SCOPED_SCIENTIFIC_REJECTION_WITH_PASSING_MINIMAL_ENGINEERING",
+  "verdict": "REJECT_PROSPECTIVE_TEST",
+  "development_eligible": false,
+  "true_acceptance": false,
+  "candidate_count": 1,
+  "fitted_parameters": 0,
+  "fallback_or_retune_count": 0,
+  "setup_failures": 0,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "plan_sha256": "f500e727a41b4c645b285c9dfa27ddb01536317b8b9f83b71aeed09b10271c3c",
+  "source_patch_sha256": "4ff3b41c1b9e7c0af0578b47a32a6f98783fbe4aa54aca1b92614186dd42d109",
+  "candidate_library_sha256": "e936057b7a8dfb7ef69ab4d37a0810f88399ca893dca3f3ed53e7babba764d4e",
+  "scope": "One unit-DC second-order detector rectifier notch before unchanged asymmetric EMA; original safe analysis bandwidth, alias of2physicalcenter, nonnegative forcing clamp. No audio FIFO.",
+  "primary_target_pass": true,
+  "primary_target_fractional_improvements": {
+    "absolute_rms": 0.032297409477548666,
+    "relative_rms": 0.03229740881296084,
+    "peak_error": 0.029546068230685063
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.02157281588448305,
+      "relative_rms": 0.31988525453648337,
+      "peak_error": 0.2420969953139623
+    },
+    "candidate": {
+      "absolute_rms": 0.020876069816278136,
+      "relative_rms": 0.30955378969748054,
+      "peak_error": 0.23494398097197214
+    }
+  },
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03359791085410077,
+      "relative_rms": 0.13152521357562388,
+      "peak_error": 0.4376213562541774
+    },
+    "candidate": {
+      "absolute_rms": 0.03315222324873285,
+      "relative_rms": 0.12844601259473645,
+      "peak_error": 0.43602692229407175
+    }
+  },
+  "panel_regression_gates_pass": false,
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2
+  },
+  "total_metric_records": 850,
+  "baseline_strict_records": 73,
+  "strict_losses": 0,
+  "material_regression_records": 63,
+  "material_records_by_case": {
+    "new-reset08-strong-limiting-mix-output-r96000": 5,
+    "fresh-knee09-limiting-mixed-guard-r96000": 8,
+    "guard-auto-soft-r192000": 11,
+    "adjust-priority-tilt-r48000": 12,
+    "adjust-speed-r48000": 9,
+    "adjust-knee-r48000": 16,
+    "unseen-06-near-unity-fractional-priority-r48000": 2
+  },
+  "clipping_count_increase_cases": [
+    {
+      "case": "guard-auto-hard-r088200",
+      "convention": "0.989999",
+      "baseline": 3622,
+      "candidate": 3739
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.989999",
+      "baseline": 1273,
+      "candidate": 1315
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.989999",
+      "baseline": 4292,
+      "candidate": 5507
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.989999",
+      "baseline": 2978,
+      "candidate": 4456
+    }
+  ],
+  "clipping_convention_records": 8,
+  "zero_reference_records_preserved": 16,
+  "positive_delta_records_retained": 202,
+  "invalid_cases": [],
+  "minimal_engineering": {
+    "all_pass": true,
+    "failures": 0,
+    "enabled_rate_bands": 92,
+    "disabled_rate_bands": 4,
+    "DC_and_notch_response_checks": 184,
+    "max_DC_error": 2.471911564327911e-12,
+    "max_notch_response": 4.827605370859869e-11,
+    "DF1_DF2_checks": 23644,
+    "max_recurrence_error": 2.4097390749489023e-13,
+    "negative_unclamped_forcing_samples": 613,
+    "block_comparisons": 18,
+    "reset_replays": 6,
+    "neutral_onset_API0_cases": 6,
+    "active_onset_API0_cases": 6,
+    "edge_passthrough_cases": 12
+  },
+  "baseline_identity": {
+    "cases": 21,
+    "bitexact": true,
+    "full_named_scalars_exact": true
+  },
+  "source_scope": {
+    "changed": [
+      "include/focus/dynamics.hpp"
+    ],
+    "unchanged_other_headers": 7,
+    "core_transport_unchanged": true
+  },
+  "full248_evaluated": false,
+  "skipped": "Full248, extended engineering, fresh, actual387/native/ARM/state/UI/CPU/listening after failed initial panel.",
+  "no_new_audio_FIFO": true,
+  "API_latency": 0,
+  "neutral_and_active_first_nonzero_sample": 17,
+  "latency_limit": "Causal detector filter/envelope phase is distinct from API/first-signal latency; no native or hardware roundtrip claim.",
+  "candidate_audio_arrays_saved": 0,
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "Git_mutations": 0,
+  "device_actions": 0,
+  "limits": "Seen development21 only; no W037 spectrum extension, causal identification, fresh reference, audible identity or vendor architecture claim.",
+  "authoritative_science_result": {
+    "path": "PRIVATE-RESEARCH/workers100e/W056-rectifier-notch/science/RESULT.json",
+    "sha256": "cc33f4d8225b6983dd444ab8e861925521a41328629ce06fd0d43af65babccc9"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "second_implementation_not_independent_reviewer": true,
+  "all_case_guards_recomputed": true,
+  "mean_reducer": "math.fsum; no reference or candidate audio rendered",
+  "means": {
+    "target26": {
+      "baseline": {
+        "absolute_rms": 0.01568800619081931,
+        "relative_rms": 0.22743377620131813,
+        "peak_error": 0.1402196096113095
+      },
+      "candidate": {
+        "absolute_rms": 0.015821456796888754,
+        "relative_rms": 0.22943459073379738,
+        "peak_error": 0.14146349865656632
+      }
+    },
+    "panel44": {
+      "baseline": {
+        "absolute_rms": 0.024049198764863867,
+        "relative_rms": 0.17760961199567757,
+        "peak_error": 0.2777894515840506
+      },
+      "candidate": {
+        "absolute_rms": 0.024129608815733384,
+        "relative_rms": 0.1788044947436414,
+        "peak_error": 0.2785244665150954
+      }
+    }
+  },
+  "strict_losses": 0,
+  "material_records": 64,
+  "clipping_count_increases": 0,
+  "integer_full_outputs": 23,
+  "integer_streams": [
+    {
+      "case": "speed-dev-hard-clean-r48000-q1p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q2p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q3p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q4p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q1p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q2p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q3p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q4p0",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "guard-auto-hard-r088200",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "live-active-bus-hard-fast-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "heldout-active-01-hard-fast-cold-r44100",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "adjust-knee-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "live-bypass-steps-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "live-output-steps-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "live-mix-steps-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "auto-active-soft-manual-r096000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "auto-active-hard-manual-r048000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "auto-active-soft-manual-r048000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "auto-active-hard-manual-r096000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    },
+    {
+      "case": "unseen-06-near-unity-fractional-priority-r48000",
+      "actual_candidate_hash_equals_cached_baseline": true
+    }
+  ],
+  "material_cases": {
+    "speed-dev-hard-clean-r48000-q1p499": 7,
+    "speed-dev-hard-clean-r48000-q1p5": 7,
+    "speed-dev-hard-clean-r48000-q2p499": 7,
+    "speed-dev-hard-clean-r48000-q2p5": 7,
+    "speed-dev-hard-clean-r48000-q3p499": 7,
+    "speed-dev-hard-clean-r48000-q3p5": 7,
+    "speed-dev-soft-combined-r96000-q1p499": 1,
+    "speed-dev-soft-combined-r96000-q1p5": 1,
+    "guard-auto-soft-r192000": 20
+  },
+  "all_original_plan_pins_unchanged": true
+}

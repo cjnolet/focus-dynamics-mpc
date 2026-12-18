@@ -1,0 +1,116 @@
+{
+  "complete": true,
+  "reporting_only_after_primary_verdict": true,
+  "no_new_audio_outputs": true,
+  "inputs": {
+    "PRIVATE-RESEARCH/workers100e/W089-rounded-attack-e056/RESULT.json": "041e304c5c1e8fc9a84f0986ec5cd37d7d17a0a9991dc371b7f42b0071bdf65b",
+    "PRIVATE-RESEARCH/workers100e/W089-rounded-attack-e056/run/RESULT.json": "2223f58e76357fe004637e9ea1eb4a3b3a3a01db77b086581b4ae8b5f71f9264"
+  },
+  "source": "PRIVATE-RESEARCH/workers100e/W089-rounded-attack-e056/postprocess.py",
+  "source_sha256": "51d6265d99ac5af6704c71efa52db598adaaab543fdab308b7339f971456d6e7",
+  "primary26_percent_changes": {
+    "absolute_rms": 0.8506537060620323,
+    "relative_rms": 0.8797350006219729,
+    "peak_error": 0.887100633573934
+  },
+  "material_records_per_case": {
+    "speed-dev-hard-clean-r48000-q1p499": 7,
+    "speed-dev-hard-clean-r48000-q1p5": 7,
+    "speed-dev-hard-clean-r48000-q2p499": 7,
+    "speed-dev-hard-clean-r48000-q2p5": 7,
+    "speed-dev-hard-clean-r48000-q3p499": 7,
+    "speed-dev-hard-clean-r48000-q3p5": 7,
+    "speed-dev-soft-combined-r96000-q1p499": 1,
+    "speed-dev-soft-combined-r96000-q1p5": 1,
+    "guard-auto-soft-r192000": 30
+  },
+  "all_primary_and_named_records": 1021,
+  "strict_records": {
+    "baseline": 73,
+    "candidate": 73
+  },
+  "integer_anchor_actual_array_identities": [
+    {
+      "case": "speed-dev-hard-clean-r48000-q1p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q2p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q3p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-hard-clean-r48000-q4p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q1p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q2p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q3p0",
+      "uint32_bitexact_to_baseline": true
+    },
+    {
+      "case": "speed-dev-soft-combined-r96000-q4p0",
+      "uint32_bitexact_to_baseline": true
+    }
+  ],
+  "example_plateau": {
+    "cases": [
+      "speed-dev-hard-clean-r48000-q1p0",
+      "speed-dev-hard-clean-r48000-q1p499"
+    ],
+    "candidate_raw_sha256": "9e33451822cc9f89c3368fba4d5eb5754893d62eeebc3d6dcbcb0a066127a18a",
+    "note": "Rounding reproduces this plateau but integer1 anchor remains mismatched: q1.499 RR increases .25934444 to .28548934. Identification of a plateau does not make inaccurate model anchors accurate."
+  },
+  "retained_unexpected_clipping": {
+    "guard-auto-hard-r088200": {
+      "baseline": {
+        "0.989999": 3622,
+        "0.99": 3622
+      },
+      "candidate": {
+        "0.989999": 3622,
+        "0.99": 3622
+      }
+    },
+    "new-reset08-strong-limiting-mix-output-r96000": {
+      "baseline": {
+        "0.989999": 1273,
+        "0.99": 1273
+      },
+      "candidate": {
+        "0.989999": 1273,
+        "0.99": 1273
+      }
+    },
+    "fresh-knee09-limiting-mixed-guard-r96000": {
+      "baseline": {
+        "0.989999": 4292,
+        "0.99": 4292
+      },
+      "candidate": {
+        "0.989999": 4292,
+        "0.99": 4292
+      }
+    },
+    "guard-auto-soft-r192000": {
+      "baseline": {
+        "0.989999": 2978,
+        "0.99": 2978
+      },
+      "candidate": {
+        "0.989999": 2869,
+        "0.99": 2868
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "worker": "W077",
+  "experiment_count": 1,
+  "scientific_verdict": "REJECT_PROSPECTIVE_TEST",
+  "setup_failure": false,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "model": "Fixed1800dB/s perband normalized-curve transport; first actual target snaps; exact original float endpoint; event-sample update; no FIFO.",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "engineering_pass": true,
+  "coverage": {
+    "full": 24,
+    "original_named": 992,
+    "supplemental_prefix_aliases": 2
+  },
+  "full248_evaluated": false,
+  "partial_coverage": true,
+  "primary_target_pass": true,
+  "panel_regression_gates_pass": false,
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.0007492714146217981,
+      "relative_rms": 0.06474326629308659,
+      "peak_error": 0.04050295241177082
+    },
+    "candidate": {
+      "absolute_rms": 0.0007010991476461264,
+      "relative_rms": 0.06049339616488642,
+      "peak_error": 0.03893667211135229
+    }
+  },
+  "primary_fractional_improvement": {
+    "absolute_rms": 0.06429214572397257,
+    "relative_rms": 0.06564188635404045
+  },
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.027844936693490505,
+      "relative_rms": 0.10028605874901543,
+      "peak_error": 0.3674441229765459
+    },
+    "candidate": {
+      "absolute_rms": 0.02759988980368708,
+      "relative_rms": 0.09914554277340738,
+      "peak_error": 0.3668910765942807
+    }
+  },
+  "strict_losses": [],
+  "material_regressions": [
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "record": 10,
+      "window": {
+        "kind": "event",
+        "label": "control-0-post5ms",
+        "bounds": [
+          16608,
+          17088
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.023569857814488983,
+        "absolute_rms": 0.016087313394806155,
+        "peak_error": 0.12909328937530518,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.0566191946078989,
+        "absolute_rms": 0.03864472730331303,
+        "peak_error": 0.19120094180107117,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.03304933679340992,
+        "peak_error": 0.06210765242576599
+      }
+    },
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "record": 44,
+      "window": {
+        "kind": "event",
+        "label": "post5ms",
+        "bounds": [
+          432048,
+          432288
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.0499648420479798,
+        "absolute_rms": 0.0005353345770497084,
+        "peak_error": 0.0014160256832838058,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.057153452630544804,
+        "absolute_rms": 0.0006123549707516853,
+        "peak_error": 0.0017542941495776176,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.007188610582565001
+      }
+    },
+    {
+      "case": "adjust-priority-tilt-r48000",
+      "record": 45,
+      "window": {
+        "kind": "event",
+        "label": "post20ms",
+        "bounds": [
+          432048,
+          433008
+        ],
+        "quantity": "stereo"
+      },
+      "baseline": {
+        "relative_rms": 0.04059518487473759,
+        "absolute_rms": 0.000436298995767162,
+        "peak_error": 0.0014160256832838058,
+        "strict": false
+      },
+      "candidate": {
+        "relative_rms": 0.042877064803510646,
+        "absolute_rms": 0.0004608236265689909,
+        "peak_error": 0.0017542941495776176,
+        "strict": false
+      },
+      "deltas": {
+        "relative_rms": 0.002281879928773059
+      }
+    }
+  ],
+  "clipping_count_increases": [],
+  "invalid_cases": [],
+  "no_reference_calls": true,
+  "no_production_or_git_or_device_changes": true,
+  "candidate_audio_arrays_saved": 0,
+  "latency_scope": "API0 and first impulse signal sample17 at six rates. State responds on event sample0. Rate-limited control timing is causal envelope phase, not a signal or host FIFO delay.",
+  "skipped": "Full248 and extended native387/ARM/state/UI/CPU/fresh checks conditional and skipped after panel rejection.",
+  "limitations": "Seen cached-development nominal CAPI only. No vendor architecture, listening, audible identity, hardware CPU, independent fresh acceptance or actual387 wrapper claim. Prior failures remain frozen; no fallback/sweep."
+}

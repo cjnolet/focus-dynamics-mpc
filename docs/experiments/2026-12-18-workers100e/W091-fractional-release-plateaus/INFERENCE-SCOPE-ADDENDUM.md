@@ -1,0 +1,7 @@
+# Prospective inference limit
+
+The frozen classification tests complete within-bin waveform plateaus versus resolved fractional Speed effects in fixed postfall windows. On this fixed source, both-rounded proxies plateau and attack-only/continuous proxies differ. The proxy experiment does not uniquely separate attack-only from continuous behavior. A resolved postfall difference would therefore identify fractional Speed dependence there, not prove that a particular internal release coefficient is continuous: different attack histories can also affect a subsequent release. A full-stream within-bin plateau with a cross-half jump supports the declared nearest-millisecond waveform plateau class on this 10–11 ms panel, without uniquely identifying the internal attack/release implementation.
+
+This addendum changes no cases, samples, readbacks, gates, windows, numerical budgets or classifier outcomes. It is written before reading any new reference outputs. All four families must pass their guards and agree for the scoped corroborated verdict. The original three-way attack classifier limitation remains explicit.
+
+Exact proposal metadata is authoritative: there are 12 exposed controls per stream; Manual Output request -12 maps through the public binary32 normalization to core float -11.999999046325684, the same for all 16 streams. The pairwise experiment does not fit or compensate that value.

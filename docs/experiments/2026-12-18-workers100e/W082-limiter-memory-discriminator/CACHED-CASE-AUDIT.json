@@ -1,0 +1,133 @@
+{
+  "complete": true,
+  "baseline_cases_inspected": 248,
+  "baseline_exact_neutral_control_candidates": [
+    {
+      "name": "live-neutral-impulse-r44100",
+      "input": "PRIVATE-TMP/focus-idx-live-20261216/probes/neutral-impulse-r44100-input.npy",
+      "input_sha256": "fa2634f79df85a8da01b1ec916aba823e6920c5098b1287fc21941c17d54b4b7",
+      "rate": 44100,
+      "exact_MID_zero": false,
+      "peak": 0.125,
+      "overload_channel_samples": 0
+    },
+    {
+      "name": "live-neutral-impulse-r48000",
+      "input": "PRIVATE-TMP/focus-idx-live-20261216/probes/neutral-impulse-r48000-input.npy",
+      "input_sha256": "76fd37afcab7ed3bc8226df1ca4e2545f1e7697836aa2d85a946d709ef3a8041",
+      "rate": 48000,
+      "exact_MID_zero": false,
+      "peak": 0.125,
+      "overload_channel_samples": 0
+    },
+    {
+      "name": "live-neutral-impulse-r96000",
+      "input": "PRIVATE-TMP/focus-idx-live-20261216/probes/neutral-impulse-r96000-input.npy",
+      "input_sha256": "5fee9ee324e8ea68b43a273ff7083fbb03ac6d23f3f9ec8c54422ecab645ba76",
+      "rate": 96000,
+      "exact_MID_zero": false,
+      "peak": 0.125,
+      "overload_channel_samples": 0
+    },
+    {
+      "name": "live-side-impulse-t0-a0.015625-r48000",
+      "input": "PRIVATE-TMP/focus-idx-live-20261216/probes/side-impulse-t0-a0.015625-r48000-input.npy",
+      "input_sha256": "ae035cc12cbb28f96979e7f6f9849d6bf98ad6b7a665c76118a4662d5c402e07",
+      "rate": 48000,
+      "exact_MID_zero": false,
+      "peak": 0.265625,
+      "overload_channel_samples": 0
+    },
+    {
+      "name": "live-side-impulse-t0-a0.0078125-r48000",
+      "input": "PRIVATE-TMP/focus-idx-live-20261216/probes/side-impulse-t0-a0.0078125-r48000-input.npy",
+      "input_sha256": "8711fd861767e1a44bf9705011733e791e235a518631647e8fcc2197d8c27de6",
+      "rate": 48000,
+      "exact_MID_zero": false,
+      "peak": 0.2578125,
+      "overload_channel_samples": 0
+    }
+  ],
+  "D06_E029": [
+    {
+      "name": "E029-r048000-a0p5",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Manual ",
+          "output": -30.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 63.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ]
+    },
+    {
+      "name": "E029-r048000-a2",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Manual ",
+          "output": -30.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 63.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ]
+    },
+    {
+      "name": "E029-r096000-a0p5",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Manual ",
+          "output": -30.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 63.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ]
+    },
+    {
+      "name": "E029-r096000-a2",
+      "controls": [
+        {
+          "bypass": false,
+          "threshold": 0.0,
+          "auto_gain": "Manual ",
+          "output": -30.0,
+          "speed": 10.0,
+          "knee": "Hard ",
+          "priority": 0.0,
+          "tilt": 0.0,
+          "mix": 63.0,
+          "priority_freq": 1000.0,
+          "priority_type": "Bell ",
+          "priority_on_off": "Off "
+        }
+      ]
+    }
+  ],
+  "reference_audio_samples_read": 0,
+  "existing_paired_context_answer": false,
+  "conclusion": "No baseline248 neutral Hard/Manual/Output0/Mix100/PriorityOff case contains exactMID0 overload. D06 E029 uses Output-30/Mix63 and has no ceiling contact. W001/W023 active/clipped cases confound the isolated terminal-memory question.",
+  "scope": "Scoped baseline248 metadata/input audit plus D06 headroom and W001/W023 reports; not a claim every historical private case was searched."
+}

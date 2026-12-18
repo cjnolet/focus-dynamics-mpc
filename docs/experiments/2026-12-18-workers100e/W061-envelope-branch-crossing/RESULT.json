@@ -1,0 +1,378 @@
+{
+  "complete": true,
+  "worker": "W061",
+  "experiment_count": 1,
+  "verdict": "REJECTED_SCIENTIFIC_CANDIDATE",
+  "setup_failure": false,
+  "development_eligible": false,
+  "true_acceptance": false,
+  "production_promotion": false,
+  "model": "Exact causal linear-ABS envelope ODE with analytic within-sample attack/release branch crossing; one fixed model and no fitted parameters.",
+  "novelty": "E066 uses currentAbs vs Eold to select one branch for the entire FOH interval. W061 starts at prevAbs-Eold, solves r=0 analytically and switches represented tau for the remainder. E069 signed-forcing rectification crossing is a different event.",
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "source_readonly": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+  "prospective_target": {
+    "cases": [
+      "live-active-bus-hard-fast-r44100",
+      "live-active-bus-hard-fast-r48000",
+      "live-active-bus-hard-fast-r96000"
+    ],
+    "min_ABS_and_RR_improvement_fraction": 0.01,
+    "mean_peak_must_not_increase": true,
+    "passed": false,
+    "actual": {
+      "absolute_rms": {
+        "baseline": 0.02157281588448305,
+        "candidate": 0.021575576438562435,
+        "fractional_improvement": -0.0001279644759482057
+      },
+      "relative_rms": {
+        "baseline": 0.31988525453648337,
+        "candidate": 0.3199261891650142,
+        "fractional_improvement": -0.00012796660036773488
+      },
+      "peak_error": {
+        "baseline": 0.2420969953139623,
+        "candidate": 0.2431876758734385,
+        "fractional_improvement": -0.004505138769119288
+      }
+    }
+  },
+  "fixed_panel": {
+    "default19_plus_fast3_unique": 21,
+    "all_fixed_cases_completed": true,
+    "full_streams": 21,
+    "original_named_records": 827,
+    "supplemental_prefix_aliases": 2,
+    "total_full_named_alias_records": 850,
+    "regression_gates_pass": false,
+    "primary_means": {
+      "baseline": {
+        "absolute_rms": 0.03359791085410077,
+        "relative_rms": 0.13152521357562388,
+        "peak_error": 0.4376213562541774
+      },
+      "candidate": {
+        "absolute_rms": 0.03374079257032177,
+        "relative_rms": 0.13155638660570132,
+        "peak_error": 0.43759701520736727
+      }
+    },
+    "target_means": {
+      "baseline": {
+        "absolute_rms": 0.02157281588448305,
+        "relative_rms": 0.31988525453648337,
+        "peak_error": 0.2420969953139623
+      },
+      "candidate": {
+        "absolute_rms": 0.021575576438562435,
+        "relative_rms": 0.3199261891650142,
+        "peak_error": 0.2431876758734385
+      }
+    }
+  },
+  "gates": {
+    "strict_baseline_records": 73,
+    "strict_candidate_records": 75,
+    "strict_losses": 0,
+    "material_record_count": 5,
+    "material_records": [
+      {
+        "case": "guard-auto-hard-r088200",
+        "record": 60,
+        "window": {
+          "kind": "event",
+          "label": "control-2-first5ms",
+          "bounds": [
+            110250,
+            110691
+          ],
+          "quantity": "normalized_side"
+        },
+        "baseline": {
+          "relative_rms": 0.1174599452390696,
+          "absolute_rms": 0.637528726304429,
+          "peak_error": 1.4806848019361496,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.12500819700690036,
+          "absolute_rms": 0.678497818581595,
+          "peak_error": 1.5063472092151642,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.007548251767830763
+        }
+      },
+      {
+        "case": "guard-auto-hard-r088200",
+        "record": 63,
+        "window": {
+          "kind": "event",
+          "label": "control-2-first20ms",
+          "bounds": [
+            110250,
+            112014
+          ],
+          "quantity": "normalized_side"
+        },
+        "baseline": {
+          "relative_rms": 0.11463030431826748,
+          "absolute_rms": 0.5244166129528994,
+          "peak_error": 1.4806848019361496,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.12130228239536776,
+          "absolute_rms": 0.5549399214767463,
+          "peak_error": 1.5063472092151642,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.00667197807710028
+        }
+      },
+      {
+        "case": "new-reset08-strong-limiting-mix-output-r96000",
+        "record": 5,
+        "window": {
+          "kind": "onset",
+          "label": "first-signal-post5ms",
+          "bounds": [
+            0,
+            480
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.036800200048319145,
+          "absolute_rms": 0.03207927370105466,
+          "peak_error": 0.2736123576760292,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.04350948640969179,
+          "absolute_rms": 0.03792785694904319,
+          "peak_error": 0.30226927250623703,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.006709286361372642,
+          "peak_error": 0.028656914830207825
+        }
+      },
+      {
+        "case": "new-reset08-strong-limiting-mix-output-r96000",
+        "record": 17,
+        "window": {
+          "kind": "cold",
+          "label": "frame0-first5ms",
+          "bounds": [
+            0,
+            480
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.036800200048319145,
+          "absolute_rms": 0.03207927370105466,
+          "peak_error": 0.2736123576760292,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.04350948640969179,
+          "absolute_rms": 0.03792785694904319,
+          "peak_error": 0.30226927250623703,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.006709286361372642,
+          "peak_error": 0.028656914830207825
+        }
+      },
+      {
+        "case": "new-reset08-strong-limiting-mix-output-r96000",
+        "record": 22,
+        "window": {
+          "kind": "supplemental_alias",
+          "label": "supplemental_cold480",
+          "bounds": [
+            0,
+            480
+          ],
+          "quantity": "stereo"
+        },
+        "baseline": {
+          "relative_rms": 0.036800200048319145,
+          "absolute_rms": 0.03207927370105466,
+          "peak_error": 0.2736123576760292,
+          "strict": false
+        },
+        "candidate": {
+          "relative_rms": 0.04350948640969179,
+          "absolute_rms": 0.03792785694904319,
+          "peak_error": 0.30226927250623703,
+          "strict": false
+        },
+        "deltas": {
+          "relative_rms": 0.006709286361372642,
+          "peak_error": 0.028656914830207825
+        }
+      }
+    ],
+    "clipping_cases": 3,
+    "clipping_convention_entries": 6,
+    "clipping_count_increases": [
+      {
+        "case": "guard-auto-hard-r088200",
+        "convention": "0.989999",
+        "baseline": 3622,
+        "candidate": 3833
+      },
+      {
+        "case": "guard-auto-hard-r088200",
+        "convention": "0.99",
+        "baseline": 3622,
+        "candidate": 3833
+      },
+      {
+        "case": "new-reset08-strong-limiting-mix-output-r96000",
+        "convention": "0.989999",
+        "baseline": 1273,
+        "candidate": 1298
+      },
+      {
+        "case": "new-reset08-strong-limiting-mix-output-r96000",
+        "convention": "0.99",
+        "baseline": 1273,
+        "candidate": 1298
+      },
+      {
+        "case": "guard-auto-soft-r192000",
+        "convention": "0.989999",
+        "baseline": 2978,
+        "candidate": 3338
+      },
+      {
+        "case": "guard-auto-soft-r192000",
+        "convention": "0.99",
+        "baseline": 2978,
+        "candidate": 3337
+      }
+    ],
+    "positive_RR_or_peak_delta_records": 250,
+    "all_original_records_retained_in_case_JSON": true,
+    "invalid_cases": []
+  },
+  "engineering": {
+    "complete": true,
+    "all_pass": true,
+    "independent": {
+      "complete": true,
+      "all_pass": true,
+      "failures": 0,
+      "decimal_precision_digits": 70,
+      "scalar_rows": 453,
+      "decimal_bisection_steps": 180,
+      "crossing_rows": 201,
+      "crossing_rows_changed_from_same_initial_branch_frozen_FOH": 166,
+      "constant_forcing_rows": 99,
+      "max_decimal_absolute_error": 1.942890293094024e-16,
+      "rk4_rows": 8,
+      "rk4_steps_per_row": 16384,
+      "max_rk4_absolute_error": 1.4545031845614176e-11,
+      "tolerances": {
+        "decimal": "2e-12*max(1,old,previous,current)",
+        "rk4": 5e-10
+      },
+      "scalar_validation_only": true,
+      "audio_arrays_saved": 0
+    },
+    "minimal": {
+      "complete": true,
+      "all_pass": true,
+      "failures": 0,
+      "domain_checks": 1600,
+      "constant_forcing_checks": 400,
+      "max_constant_error": 0,
+      "dynamic_band_state_checks": 393216,
+      "reset_state_checks": 384,
+      "bitexact_block_comparisons": 12,
+      "signal_onset_API0_cases": 12
+    },
+    "engineering_precedes_scientific_waveforms": true,
+    "extended_native_ARM_UI_state_CPU_not_run": true
+  },
+  "full248": {
+    "run": false,
+    "reason": "Frozen fast3 target and fixed-panel regression gates fail; stop required by prospective plan."
+  },
+  "target_case_metrics": {
+    "live-active-bus-hard-fast-r48000": {
+      "baseline": {
+        "absolute_rms": 0.021564519394971986,
+        "relative_rms": 0.31977174851134765,
+        "peak_error": 0.2414553016424179
+      },
+      "candidate": {
+        "absolute_rms": 0.02156799343346091,
+        "relative_rms": 0.319823263657206,
+        "peak_error": 0.24278856068849564
+      }
+    },
+    "live-active-bus-hard-fast-r44100": {
+      "baseline": {
+        "absolute_rms": 0.02156206373520146,
+        "relative_rms": 0.319725242458822,
+        "peak_error": 0.24090124666690826
+      },
+      "candidate": {
+        "absolute_rms": 0.02156851008965252,
+        "relative_rms": 0.31982082988798244,
+        "peak_error": 0.2425481155514717
+      }
+    },
+    "live-active-bus-hard-fast-r96000": {
+      "baseline": {
+        "absolute_rms": 0.021591864523275703,
+        "relative_rms": 0.32015877263928044,
+        "peak_error": 0.24393443763256073
+      },
+      "candidate": {
+        "absolute_rms": 0.021590225792573872,
+        "relative_rms": 0.3201344739498542,
+        "peak_error": 0.2442263513803482
+      }
+    }
+  },
+  "latency": {
+    "added_audio_FIFO": false,
+    "reported_API_samples": 0,
+    "tested_neutral_active_first_signal_sample": 17,
+    "input_event_sample": 17,
+    "causal_envelope_response_is_not_API_delay": true
+  },
+  "coverage_limits": [
+    "All reference data are previously seen development cases; no fresh reference acceptance.",
+    "Nominal CAPI controls and baseline FP context; actual387/native/ARM/UI/state/hardwareCPU/listening not tested.",
+    "Panel mean and individual regressions veto promotion; no alternate candidate, parameter sweep or fallback.",
+    "The physical piecewise ODE is verified numerically; this does not identify vendor internals."
+  ],
+  "permissions": {
+    "new_reference_calls": 0,
+    "saved_candidate_audio_arrays": 0,
+    "production_or_Git_edits": 0,
+    "device_actions": 0,
+    "subagents": 0
+  },
+  "artifacts": {
+    "frozen_plan": "PLAN-FREEZE.json",
+    "plan_sha256": "d75247d9fffce2cb5c3917b0089569869454c58c6d467a4b20cd90b7f595db35",
+    "candidate_patch": "candidate.patch",
+    "scalar_case_results": "science/cases",
+    "scorer_result": "science/RESULT.json",
+    "engineering": "ENGINEERING-RESULT.json",
+    "final_pins": "FINAL-PINS.json"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "complete": true,
+  "worker": "W059",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T16:37:12.772014+00:00",
+  "scientific_outputs_before_freeze": false,
+  "identification_question": "Does hidden 0.1dB manual Output-knob rounding explain W055 neutral-prefix errors despite continuous normalized readback?",
+  "primary_law": "v=float32(clamp(Output,-30,24)); Q(v)=float32(copysign(floor(abs(double(v))*10+0.5)/10,v)); target=existingAmplitudeTable(float32(Q(v)+existingFloat32ThresholdKneeMakeup)). Apply to Output knob in both AG modes BEFORE makeup, not solely Manual AG mode.",
+  "smoothing": "Existing unity reset, double 20ms one-pole before each sample; unchanged blend; exact actual exposed controls. No delay, alignment, resampling, extra reset, priming or gain fit.",
+  "no_fitted_parameters": true,
+  "hypothesis_origin": "Root-specified 0.1dB control metadata hypothesis after W055 failures; coefficients and rounding fixed without fitting audio.",
+  "diagnostic_only_alternative": "Quantize float32(Output+makeup) to0.1dB after addition, without Output-domain reclamp. Never selectable for promotion/fallback.",
+  "controls": "Continuous-control predictor retained as descriptive negative comparator; W038 Output-18 grid means primary prediction must remain bitidentical to its original predictor.",
+  "order": [
+    {
+      "panel": "W055_fullwet",
+      "pairs": [
+        "hard-r048000",
+        "soft-r048000",
+        "hard-r096000",
+        "soft-r096000"
+      ]
+    },
+    {
+      "panel": "W038_partialmix",
+      "pairs": [
+        "hard-r048000",
+        "soft-r048000",
+        "hard-r096000",
+        "soft-r096000"
+      ]
+    }
+  ],
+  "engineering": "Small fixed independent Python/C++ Q/target audit across2knees*2AG*2thresholds*8Outputs; actual process target within4e-12. Shared-wet mathematical positive mock all108 W055 records strict; continuous negative predictor must miss W055prefix atbothknees/rates; fixed active waveform perturbation detected. No corpus/native/ARM builds.",
+  "primary_support": "Engineering plus ALL4 W055 full neutral prefixes RR<=1e-4 ANDpeak<=1e-6 ANDheadroom<.9; report settled last0.5s separately. All4prefix RR must improve >=90% vs frozen continuous predictor. This supports only cached identification, not source promotion.",
+  "active_description": "Retain all W055 108 records and W038108 records for each of3 fixed models, allfullframes/clipping/zero flags. Fullwet active scalar relation considered descriptively only with same original strong two-rate rule; original W055/W038 verdicts never changed.",
+  "prospective_holdout": "Only if cached support, prepare additive ROOTONLY schema/request using frozen holdout_cases/generate_holdout; no capture proposal or new acquisition in initial cached phase. Allfull+level+settled stereo records primaryRR<=1e-4 ANDpeak<=1e-6; continuous diagnostic retained. Fresh architecture/production acceptance separate.",
+  "production_candidate": false,
+  "full248_required": false,
+  "root_only_capture": true,
+  "limits": [
+    "Seen cached W055/W038 only; no vendor loads or new reference by worker.",
+    "Manual-knob quantization can improve scalar prediction without explaining active waveform changes.",
+    "No production/Git/device/state/ARM/native387/listening/audible-identity acceptance."
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "ba9dc8c52a2148b611170dc128e7b5391f1f2039a7711de363da5e0be7953673"
+  }
+}

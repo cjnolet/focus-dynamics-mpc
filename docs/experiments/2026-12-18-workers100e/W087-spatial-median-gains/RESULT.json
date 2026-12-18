@@ -1,0 +1,164 @@
+{
+  "complete": true,
+  "worker": "W087-spatial-median-gains",
+  "experiment_count": 1,
+  "classification": "SCIENTIFIC_REJECTION_WITH_PASSING_MINIMAL_ENGINEERING",
+  "verdict": "REJECT_SPATIAL_MEDIAN_GAINS",
+  "development_eligible": false,
+  "true_acceptance": false,
+  "candidate_count": 1,
+  "fitted_parameters": 0,
+  "retunes": 0,
+  "setup_failures": 0,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "plan_sha256": "ec59b573f69773ede5e42ac9744d7790690e3ab7707e066b0ed5b613f6ec4005",
+  "candidate_patch_sha256": "c933d230e32427edeaef31b552d76355bd03d01d57a10a66c0b691c29cd53933",
+  "candidate_library_sha256": "f300a789b5d9c02d1249c477352a31755298d7ae31da74e888621d82a11f325c",
+  "primary_target_pass": false,
+  "target_fractional_metric_changes": {
+    "absolute_rms": 0.8509194554370925,
+    "relative_rms": 0.850919454729858,
+    "peak_error": 0.1891542984433725
+  },
+  "target_means": {
+    "baseline": {
+      "absolute_rms": 0.02157281588448305,
+      "relative_rms": 0.31988525453648337,
+      "peak_error": 0.2420969953139623
+    },
+    "candidate": {
+      "absolute_rms": 0.039929544629152026,
+      "relative_rms": 0.5920818409027896,
+      "peak_error": 0.2878906826178233
+    }
+  },
+  "panel_means": {
+    "baseline": {
+      "absolute_rms": 0.03359791085410077,
+      "relative_rms": 0.13152521357562388,
+      "peak_error": 0.4376213562541774
+    },
+    "candidate": {
+      "absolute_rms": 0.08414556185317157,
+      "relative_rms": 0.27821399466698726,
+      "peak_error": 0.4445765381678939
+    }
+  },
+  "panel_regression_gates_pass": false,
+  "coverage": {
+    "full": 21,
+    "original_named": 827,
+    "supplemental_prefix_aliases": 2
+  },
+  "total_metric_records": 850,
+  "baseline_strict_records": 73,
+  "strict_loss_count": 0,
+  "material_record_count": 288,
+  "material_records_by_case": {
+    "guard-auto-hard-r088200": 69,
+    "new-reset08-strong-limiting-mix-output-r96000": 19,
+    "fresh-knee09-limiting-mixed-guard-r96000": 18,
+    "guard-auto-soft-r192000": 57,
+    "live-active-bus-hard-fast-r48000": 2,
+    "heldout-active-01-hard-fast-cold-r44100": 2,
+    "adjust-priority-tilt-r48000": 71,
+    "adjust-speed-r48000": 18,
+    "adjust-knee-r48000": 23,
+    "guard-cold-soft-r044100": 1,
+    "unseen-06-near-unity-fractional-priority-r48000": 4,
+    "live-active-bus-hard-fast-r44100": 2,
+    "live-active-bus-hard-fast-r96000": 2
+  },
+  "clipping_increase_cases": [
+    {
+      "case": "guard-auto-hard-r088200",
+      "convention": "0.989999",
+      "baseline": 3622,
+      "candidate": 32763
+    },
+    {
+      "case": "new-reset08-strong-limiting-mix-output-r96000",
+      "convention": "0.989999",
+      "baseline": 1273,
+      "candidate": 12987
+    },
+    {
+      "case": "fresh-knee09-limiting-mixed-guard-r96000",
+      "convention": "0.989999",
+      "baseline": 4292,
+      "candidate": 89861
+    },
+    {
+      "case": "guard-auto-soft-r192000",
+      "convention": "0.989999",
+      "baseline": 2978,
+      "candidate": 50674
+    }
+  ],
+  "clipping_convention_entries": 8,
+  "invalid_cases": [],
+  "positive_delta_records_retained": 402,
+  "zero_reference_records_preserved": 16,
+  "minimal_engineering": {
+    "all_pass": true,
+    "failures": 0,
+    "independent_sorted_order_checks": 8192,
+    "uniform_exact_checks": 896,
+    "endpoint_and_domain_checks": 198144,
+    "static_repeat_checks": 130,
+    "raw_getter_baseline_exact_checks": 589824,
+    "actual_audio_route_checks": 24576,
+    "max_route_error": 0,
+    "changed_effective_band_samples": 36436,
+    "bitexact_block_comparisons": 12,
+    "bitexact_reset_replays": 6,
+    "neutral_active_onset17_API0_cases": 12
+  },
+  "scalar_source_audit": {
+    "complete": true,
+    "all_pass": true,
+    "scope": "Same-worker saved-scalar/source review, not independent waveform or second reviewer.",
+    "records": 850,
+    "metadata_equality_checks": 7650,
+    "max_fsum_mean_difference": 5.551115123125783e-17,
+    "strict_gate_lists_exact": true,
+    "material_gate_lists_exact": true,
+    "clipping_lists_exact": true,
+    "target_and_panel_verdict_exact": true,
+    "source_four_edits_reverse_exact": true,
+    "unchanged_headers": 7,
+    "unchanged_core_transport": true,
+    "test_baseline_namespace_only": true,
+    "no_saved_candidate_audio": true
+  },
+  "baseline_identity": {
+    "cases": 21,
+    "bitexact": true,
+    "all_full_named_scalar_metadata_exact": true
+  },
+  "source_scope": {
+    "changed": [
+      "include/focus/dynamics.hpp"
+    ],
+    "unchanged_other_headers": 7,
+    "unchanged_core_transport": true,
+    "research_only": true,
+    "main5315_QuickMatch_must_be_preserved_in_any_future_integration": true
+  },
+  "no_new_persistent_state_or_audio_FIFO": true,
+  "API_latency": 0,
+  "neutral_active_first_signal_sample": 17,
+  "full248_evaluated": false,
+  "skipped": "Conditional full248 and further ARM/native387/state/UI/CPU/fresh/listening after initial-panel rejection.",
+  "latency_limit": "First-signal/API zero does not assert unchanged active frequency-dependent phase or hardware roundtrip.",
+  "candidate_audio_files_saved": 0,
+  "new_reference_calls": 0,
+  "production_edits": 0,
+  "Git_mutations": 0,
+  "device_actions": 0,
+  "limits": "Seen-development21 streams only. Neighbor median rejection does not exclude every spectral coupling model or identify vendor internals.",
+  "authoritative_science": {
+    "path": "PRIVATE-RESEARCH/workers100e/W087-spatial-median-gains/science/RESULT.json",
+    "sha256": "f22f899b92b7d55e6812f384ac9fb86de84bb3715fb7bcb17e08752ffff6aac4"
+  }
+}

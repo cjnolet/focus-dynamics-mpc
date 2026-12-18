@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "worker": "W050",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T16:16:49.978606+00:00",
+  "before_new_scientific_outputs": true,
+  "baseline_commit": "24b2344c79671a05df915f083f3846def5ed91bc",
+  "novelty": "A scalar-free stereo determinant necessary relation, rather than repeating W038 known-law forward prediction or fitting a replacement gain. Exact core target/table and input-control precision are independently audited.",
+  "hypothesis": "At matched non-AG controls and unclipped output, common final WET scalar implies det(yM-d*x,yA-d*x)=0, d=1-blend. Any scalar gain law or scalar smoothing trajectory cancels, even when W038 neutral law is inaccurate.",
+  "equations": {
+    "u": "yManual-(1-b)*x",
+    "v": "yAuto-(1-b)*x",
+    "determinant": "uL*vR-uR*vL; no audio division, fitted gain, regression, lag or phase",
+    "dry_sensitivity": "B=xL*(yManual_R-yAuto_R)+xR*(yAuto_L-yManual_L); determinant is affine in dry coefficient, with derivative B",
+    "normalized_diagnostic": "det/(hypot(uL,uR)*hypot(vL,vR)), only where denominator>0; zeros and undefined counts retained",
+    "blend": "Original unity reset and before-audio b+=(Mix*.01-b)*(1-exp(-1/(fs*.020))); actual public inverse Mix, no fitting",
+    "float_output_budget": "16*u32*(abs(y)+abs(d*x)) per channel; exact determinant product error propagated by triangle inequality",
+    "float_blend_budget": "Independent binary32 subtract/multiply/add implementation class: alphaF=float(alpha), targetF=float(target). q=max(1-alpha,1-alphaF). A=4*u32*max(1,abs(target))+abs(alphaF-alpha)*abs(1-target)+alphaF*abs(targetF-target). delta_b(n)=A*(1-q**(n+1))/(1-q). This deliberately permits binary32 state stagnation, beyond actual double core state.",
+    "total_budget": "product-rounding bound + abs(B)*delta_b(n) + 32*u64*(abs(uL*vR)+abs(uR*vL)+1e-30)"
+  },
+  "prior_W038_result": "INCONCLUSIVE_GUARD_FAILURE remains immutable; no original gate is relaxed or rerun under another name",
+  "tests": {
+    "target": "Compiled actual amplitudeFromDb private access plus independent Python exact float32 formula, 2 knees x2 AG x15 Threshold x11 Output, including actual cached control targets. Exact float32 bits required; first actual process target inferred from public audio gain state within 4e-12.",
+    "blend_bound": "Six rates8000,44100,48000,88200,96000,192000 x targets0,.01,.37,.63,.99,1; 4seconds original recurrence; every float32-state difference must fit predeclared derived bound.",
+    "mock": "Shared wet with strongly arbitrary gain must pass; active-only channel/profile perturbation must fail at both rates; fixed dry coefficient error1e-5 must fit binary32 blend budget after2sec. No new model picked after outputs.",
+    "core": "Eight original W038 programs at exact public inverse controls, raw128, zero reported API latency, no retained output arrays. Exact-table forward must pass original RR<=1e-4/peak<=1e-4; determinant robust budget must have zero excess frames.",
+    "reference": "Same four original cached W038 pairs, all original9windows retained. Headroom peaks<.9 required for clean interpretation. For each knee, robust rejection requires BOTH rates active_all RMS(|D|-budget positive)>1e-7 AND >=1% active_all frames exceed budget. Otherwise unresolved/not-rejected, no forced verdict.",
+    "prefix": "Report original full prefix and fixed final0.5second prefix separately. Decompose nominal-real exponential target, actual-controls real target, exact-float-table target; report all without selecting a replacement predictor."
+  },
+  "coverage": "Four pairs x9 original windows, one invariant record perwindow. Stereo forward original full/win/quantity metrics also retained. Whole waveforms and all clips remain; no validity-mask acceptance.",
+  "reference_data": "Already-seen cached W038, not new acceptance. No new capture is necessary for this algebraic experiment.",
+  "permissions": {
+    "reference_calls": 0,
+    "Git_mutations": 0,
+    "production_edits": 0,
+    "device_actions": 0,
+    "audio_files_saved": 0
+  },
+  "limits": [
+    "Necessary common wet-scalar relation under stated dry coefficient class; cannot identify unique internal vendor architecture.",
+    "Scalar-law error is canceled by determinant, so passing determinant does not show correct gain law.",
+    "No candidate sonic correction, full248, fresh/native/ARM/UI/MPC/CPU/listening acceptance."
+  ],
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "8c284b8d85e3023e0f45e05309c936f3ba6047dc48151a6cc50948d0ab699983"
+  }
+}

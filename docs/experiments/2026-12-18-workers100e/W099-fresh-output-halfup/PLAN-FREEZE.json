@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "worker": "W099",
+  "experiment_count": 1,
+  "created_utc": "2026-12-18T18:41:28.134766+00:00",
+  "fresh_outputs_seen": false,
+  "question": "Independent four-rate prospective support test of exact frozen W094 physical Output half-up bins at new signed ties and float-biased nearby values.",
+  "law": "p=f32(clampphysical[-30,24]); z=f32(p*10.f); b=clamp(floor(double(z)+.5),-300,240); Q=f32(.1*double(b)); sourceamplitudetable; gain1reset+double20ms event-sample recurrence. No model change or fallback.",
+  "data": {
+    "rates": [
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "levels": [
+      -26.25,
+      -18.75,
+      -11.25,
+      2.25,
+      3.75,
+      5.25,
+      -11.2499,
+      -11.2501,
+      2.2499,
+      2.2501,
+      -23.65,
+      13.35
+    ],
+    "input": "Exactf32 alternatingSIDE2^-7 continuously indexed;mid0",
+    "frames_per_level": "rate/4",
+    "windows": "full plus eachsegment all and original last50ms"
+  },
+  "primary": "All100 stereo records RR<=1e-4 ANDpeak<=1e-4, all finite/headroom<.9/APIonset0/exactactualreadbacks/component/inputpins. Each fullcontinuousRR>1e-4 AND>=10x primaryRR. No waiver by mean.",
+  "diagnostics": "Originalpeak1e-6 gate retained in everyrecord and counted, not a new acceptance gate. OriginalW06217/94 rejection and W09411/94 strongmisses unchanged. MID/SIDE and oldtiesaway fixed diagnostic retained.",
+  "engineering": "Four fullstreams currentW094core against independent sourceamplitudetable recurrence, raw128 exact;1/37/512 partitions1024/reset/onset0;independent bipolarinverse12targets and schemaallchecks; no vendorcalls.",
+  "rate_extension": "Existing host passes arbitrarydouble rate to plugin prepare; original schema otherchecks reused unchanged with explicit44100/192000 admission; realcapturepayload nevermodified.",
+  "root_only": true,
+  "new_reference_stream_budget": 4,
+  "cached_validation_budget": 1,
+  "no_retries": true,
+  "no_postoutcome_retune": true,
+  "no_production_changes": true,
+  "publication_omitted_pin_maps": {
+    "fields": [
+      "pins"
+    ],
+    "original_json_sha256": "c9f89ac9e5cc2c076b9bfc1cdead49e879ff69a2f85441401e55efc172210427"
+  }
+}

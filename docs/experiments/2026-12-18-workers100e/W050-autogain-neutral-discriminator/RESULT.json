@@ -1,0 +1,122 @@
+{
+  "complete": true,
+  "worker": "W050",
+  "experiment_count": 1,
+  "verdict": "REJECT_COMMON_WET_SCALAR_RELATION_WITHIN_REGISTERED_DRY_NUMERICS_CLASS",
+  "hypothesis_rejected": true,
+  "engineering_pass": true,
+  "scientific_setup_failure": false,
+  "reporting_failure_corrected": true,
+  "original_reporting_failure": "Completed blend-check report raised NumPy int64 JSON TypeError; original empty BLEND-TEST.json and immutable frozen runner retained. Additive adapter only converts scalar types/writes BLEND-TEST-v2.json, rerunning identical mathematics.",
+  "original_W038_verdict_retained": "INCONCLUSIVE_GUARD_FAILURE",
+  "two_rate_rejections": {
+    "hard": true,
+    "soft": true
+  },
+  "active_records": {
+    "hard-r048000": {
+      "label": "active_all",
+      "bounds": [
+        96000,
+        180000
+      ],
+      "frames": 84000,
+      "determinant_rms": 2.4009549345572233e-06,
+      "determinant_peak": 8.01995518100424e-06,
+      "maximum_rounding_budget": 1.9050584330843195e-07,
+      "rms_positive_excess": 2.344459518109704e-06,
+      "excess_frames": 82625,
+      "excess_fraction": 0.9836309523809523,
+      "normalized_sine_rms": 0.11403816453522214,
+      "normalized_sine_peak": 0.9998635286694055,
+      "zero_denominator_frames": 0,
+      "robust_rejection": true
+    },
+    "soft-r048000": {
+      "label": "active_all",
+      "bounds": [
+        96000,
+        180000
+      ],
+      "frames": 84000,
+      "determinant_rms": 1.2993426917403497e-06,
+      "determinant_peak": 5.181009807230376e-06,
+      "maximum_rounding_budget": 1.5766960006738924e-07,
+      "rms_positive_excess": 1.2603938905251868e-06,
+      "excess_frames": 81474,
+      "excess_fraction": 0.9699285714285715,
+      "normalized_sine_rms": 0.14420268388032212,
+      "normalized_sine_peak": 0.9999971577533265,
+      "zero_denominator_frames": 0,
+      "robust_rejection": true
+    },
+    "hard-r096000": {
+      "label": "active_all",
+      "bounds": [
+        192000,
+        360000
+      ],
+      "frames": 168000,
+      "determinant_rms": 2.125606364197017e-06,
+      "determinant_peak": 8.074464391358177e-06,
+      "maximum_rounding_budget": 3.797554163594417e-07,
+      "rms_positive_excess": 2.027689051663009e-06,
+      "excess_frames": 163672,
+      "excess_fraction": 0.9742380952380952,
+      "normalized_sine_rms": 0.11708993618502898,
+      "normalized_sine_peak": 0.9999999827753834,
+      "zero_denominator_frames": 0,
+      "robust_rejection": true
+    },
+    "soft-r096000": {
+      "label": "active_all",
+      "bounds": [
+        192000,
+        360000
+      ],
+      "frames": 168000,
+      "determinant_rms": 1.214548603473203e-06,
+      "determinant_peak": 6.398728636337263e-06,
+      "maximum_rounding_budget": 2.9595367335628904e-07,
+      "rms_positive_excess": 1.1463214884458959e-06,
+      "excess_frames": 157795,
+      "excess_fraction": 0.9392559523809524,
+      "normalized_sine_rms": 0.14930808932205625,
+      "normalized_sine_peak": 0.9999999325844466,
+      "zero_denominator_frames": 0,
+      "robust_rejection": true
+    }
+  },
+  "coverage": {
+    "cached_reference_streams": 8,
+    "cached_reference_pairs": 4,
+    "full_and_original_named_invariant_records": 36,
+    "core_streams": 8,
+    "core_channel_samples": 4608000,
+    "core_forward_records": 108,
+    "core_invariant_records": 36,
+    "exact_float32_target_checks": 660,
+    "blend_bound_programs": 36,
+    "blend_bound_updates": 11431200,
+    "independent_audit_checks": 2688
+  },
+  "maximum_process_target_inference_error": 1.0658141036401503e-13,
+  "maximum_blend_error_fraction_of_bound": 0.12499276962421192,
+  "independent_audit_maximum_scalar_difference": 1.9339863044365302e-11,
+  "new_reference_calls": 0,
+  "stored_audio_arrays": 0,
+  "production_or_device_changes": 0,
+  "candidate_patch": false,
+  "development_eligible": false,
+  "production_acceptance": false,
+  "known_vendor_architecture": false,
+  "measured_API_latency_samples": 0,
+  "no_audio_FIFO_or_added_alignment": true,
+  "all_original_windows_retained": true,
+  "fresh_native_ARM_state_UI_CPU_listening_tests": false,
+  "next_experiment_recommendation": "Test a globally defined active gain/routing interaction that can change stereo wet-vector direction. A simple scalar makeup-law or scalar smoother adjustment cannot repair this invariant. Preserve original W038 and W050 outcomes; independently distinguish changed profile/sidechain, dry routing and hidden nonlinear-stage explanations.",
+  "new_capture_required_for_this_experiment": false,
+  "reproducible_check": "Run audit.py from this lane to independently audit cached references. Existing output paths are exclusive-create; choose a fresh audit output folder or retain/remove only your own regenerated AUDIT.json before replay.",
+  "plan_sha256": "7faf25e5e931a47d0c5e84651737d7f9141d9b08a4f6a4a2862650d7b151660b",
+  "reference_result_sha256": "e680dd6c1db0fd3cb474857784a6105e2dab4ceb27aee11378910056c449f3eb"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "label": "E056",
+    "returncode": 0,
+    "stdout": "Quick Match notifications: 32 deterministic SDK cases passed (latest Output/state, pending click, coalescing and guards)\n",
+    "stderr": "",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "SDKROOT",
+      "-isystem",
+      "SDKROOT/usr/include/c++/v1",
+      "-IPRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-IPRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/E056/include",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/E056/tests/diagnose.cpp",
+      "-o",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/E056/diagnose"
+    ]
+  },
+  {
+    "label": "W046",
+    "returncode": 1,
+    "stdout": "DIAG rate=44100 mirror=0 kind=3 before=0.55555558204650879 after=0.55536985397338867 db=-0.010027885437011719\n",
+    "stderr": "guard or neutral click changed Output\n",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "SDKROOT",
+      "-isystem",
+      "SDKROOT/usr/include/c++/v1",
+      "-IPRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-IPRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W046/include",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W046/tests/diagnose.cpp",
+      "-o",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W046/diagnose"
+    ]
+  },
+  {
+    "label": "W057",
+    "returncode": 1,
+    "stdout": "DIAG rate=44100 mirror=0 kind=3 before=0.55555558204650879 after=0.55536985397338867 db=-0.010027885437011719\n",
+    "stderr": "guard or neutral click changed Output\n",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "SDKROOT",
+      "-isystem",
+      "SDKROOT/usr/include/c++/v1",
+      "-IPRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-IPRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W057/include",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W057/tests/diagnose.cpp",
+      "-o",
+      "PRIVATE-RESEARCH/workers100e/W063-qm-neutral-notification/diagnosis/W057/diagnose"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#define private public
+#include "focus/dynamics.hpp"
+#undef private
+
+extern "C" float w050_target(float threshold, int automatic, float output, int soft) {
+    static focus::LiveDynamics core;
+    static bool ready = false;
+    if (!ready) { core.prepare(48000.f); ready = true; }
+    threshold = focus::quantizeThresholdDb(threshold);
+    output = std::clamp(output, -30.f, 24.f);
+    const float makeup = automatic ? std::max(0.f, soft ?
+        (-threshold-2.4f)/4.14f : (-threshold-14.4f)/3.05f) : 0.f;
+    return core.amplitudeFromDb(output+makeup);
+}
+
+extern "C" double w050_process_target(float threshold, int automatic, float output, int soft) {
+    focus::LiveDynamics core;
+    core.prepare(48000.f);
+    focus::Parameters p;
+    p.threshold = threshold;
+    p.auto_gain = automatic != 0;
+    p.output = output;
+    p.knee = soft ? focus::Knee::Soft : focus::Knee::Hard;
+    float left=0.f, right=0.f;
+    core.process(&left, &right, 1, p);
+    return 1.+(core.gain-1.)/core.controlSmoothing;
+}
