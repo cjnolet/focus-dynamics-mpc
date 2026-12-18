@@ -1,0 +1,812 @@
+{
+  "complete": true,
+  "new_reference_queries": 0,
+  "seen_development": true,
+  "cases": 36,
+  "records": 3384,
+  "strict_losses": [],
+  "material": [
+    {
+      "label": "startup-r048000-hard-side00008:offset00032_tap64:SIDE",
+      "baseline": {
+        "absolute_rms": 1.6402453908878153e-11,
+        "relative_rms": 0.9988490308865836,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.8286272518601527e-11,
+        "relative_rms": 1.1135666458935567,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {
+        "relative_rms": 0.11471761500697308
+      }
+    },
+    {
+      "label": "startup-r048000-hard-side00128:offset00512_tap64:SIDE",
+      "baseline": {
+        "absolute_rms": 4.167828315035731e-12,
+        "relative_rms": 2.29128784747792,
+        "peak_error": 2.9103830456733704e-11,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.469333658078859e-11,
+        "relative_rms": 8.077747210701755,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {
+        "relative_rms": 5.786459363223836
+      }
+    },
+    {
+      "label": "startup-r096000-hard-side00032:offset00128_tap64:SIDE",
+      "baseline": {
+        "absolute_rms": 1.513700861059373e-11,
+        "relative_rms": 1.0402073110683274,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 2.1903532940618417e-11,
+        "relative_rms": 1.505199322349037,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {
+        "relative_rms": 0.46499201128070955
+      }
+    },
+    {
+      "label": "startup-r096000-soft-side00008:offset00512_after20ms:SIDE",
+      "baseline": {
+        "absolute_rms": 3.671750470131002e-12,
+        "relative_rms": 1.0,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 4.5321473286614454e-12,
+        "relative_rms": 1.2343287937264826,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {
+        "relative_rms": 0.23432879372648263
+      }
+    },
+    {
+      "label": "startup-r096000-soft-side00008:offset00512_remaining:SIDE",
+      "baseline": {
+        "absolute_rms": 3.917875782868187e-13,
+        "relative_rms": 1.0,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 4.609232528672167e-13,
+        "relative_rms": 1.176462140230963,
+        "peak_error": 1.1641532182693481e-10,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {
+        "relative_rms": 0.17646214023096296
+      }
+    }
+  ],
+  "clipping_count_increases": [],
+  "full_means": {
+    "baseline": {
+      "absolute_rms": 2.5890577382036467e-05,
+      "relative_rms": 0.017344757157669363,
+      "peak_error": 0.0005372744700354007
+    },
+    "candidate": {
+      "absolute_rms": 2.589057748437618e-05,
+      "relative_rms": 0.017344757196843894,
+      "peak_error": 0.0005372744700354007
+    }
+  },
+  "kernel64_records": [
+    {
+      "label": "startup-r048000-hard-side00000:kernel64",
+      "baseline": {
+        "absolute_rms": 5.3814336164008166e-08,
+        "relative_rms": 1.1287368558509951e-05,
+        "peak_error": 4.246830940246582e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 5.3814336164008166e-08,
+        "relative_rms": 1.1287368558509951e-05,
+        "peak_error": 4.246830940246582e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side00001:kernel64",
+      "baseline": {
+        "absolute_rms": 5.3648866300160435e-08,
+        "relative_rms": 1.1254664998253132e-05,
+        "peak_error": 4.234607331454754e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 5.3648866300160435e-08,
+        "relative_rms": 1.1254664998253132e-05,
+        "peak_error": 4.234607331454754e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side00008:kernel64",
+      "baseline": {
+        "absolute_rms": 6.041336399300787e-08,
+        "relative_rms": 1.2689485036355237e-05,
+        "peak_error": 4.76837158203125e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 6.041515860598363e-08,
+        "relative_rms": 1.2689861984649401e-05,
+        "peak_error": 4.76837158203125e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side00032:kernel64",
+      "baseline": {
+        "absolute_rms": 8.239065660084185e-08,
+        "relative_rms": 1.737851988192651e-05,
+        "peak_error": 6.034970283508301e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 8.264684893416044e-08,
+        "relative_rms": 1.7432558091377174e-05,
+        "peak_error": 6.034970283508301e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side00128:kernel64",
+      "baseline": {
+        "absolute_rms": 5.821456975280256e-07,
+        "relative_rms": 0.00012476463362304848,
+        "peak_error": 1.8030405044555664e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 5.821456975280256e-07,
+        "relative_rms": 0.00012476463362304848,
+        "peak_error": 1.8030405044555664e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side00512:kernel64",
+      "baseline": {
+        "absolute_rms": 1.3614386576857582e-06,
+        "relative_rms": 0.0003072633440541112,
+        "peak_error": 3.6209821701049805e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.3621276016935441e-06,
+        "relative_rms": 0.00030741883195545977,
+        "peak_error": 3.6209821701049805e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side02048:kernel64",
+      "baseline": {
+        "absolute_rms": 2.4995709758631025e-05,
+        "relative_rms": 0.006182002537953202,
+        "peak_error": 5.0827860832214355e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 2.4995709758631025e-05,
+        "relative_rms": 0.006182002537953202,
+        "peak_error": 5.0827860832214355e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-hard-side08192:kernel64",
+      "baseline": {
+        "absolute_rms": 6.562649929433052e-06,
+        "relative_rms": 0.0016647928855090571,
+        "peak_error": 1.5243887901306152e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 6.562649929433052e-06,
+        "relative_rms": 0.0016647928855090571,
+        "peak_error": 1.5243887901306152e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00000:kernel64",
+      "baseline": {
+        "absolute_rms": 5.464592938045426e-08,
+        "relative_rms": 1.1461792323509724e-05,
+        "peak_error": 4.246830940246582e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 5.464592938045426e-08,
+        "relative_rms": 1.1461792323509724e-05,
+        "peak_error": 4.246830940246582e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00001:kernel64",
+      "baseline": {
+        "absolute_rms": 7.679214429970887e-08,
+        "relative_rms": 1.6109750647016196e-05,
+        "peak_error": 5.438923835754395e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 7.679214429970887e-08,
+        "relative_rms": 1.6109750647016196e-05,
+        "peak_error": 5.438923835754395e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00008:kernel64",
+      "baseline": {
+        "absolute_rms": 1.0974958240224764e-06,
+        "relative_rms": 0.00023052278363450352,
+        "peak_error": 8.210539817810059e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.0974958240224764e-06,
+        "relative_rms": 0.00023052278363450352,
+        "peak_error": 8.210539817810059e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00032:kernel64",
+      "baseline": {
+        "absolute_rms": 8.015072413169421e-06,
+        "relative_rms": 0.0016908997436767099,
+        "peak_error": 4.7340989112854004e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 8.015072413169421e-06,
+        "relative_rms": 0.0016908997436767099,
+        "peak_error": 4.7340989112854004e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00128:kernel64",
+      "baseline": {
+        "absolute_rms": 0.00010457500262057401,
+        "relative_rms": 0.02243621600505207,
+        "peak_error": 0.0003069937229156494,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 0.00010457500262057401,
+        "relative_rms": 0.02243621600505207,
+        "peak_error": 0.0003069937229156494,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side00512:kernel64",
+      "baseline": {
+        "absolute_rms": 0.00015780481276686905,
+        "relative_rms": 0.035965677814383354,
+        "peak_error": 0.0004976540803909302,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 0.00015780481276686905,
+        "relative_rms": 0.035965677814383354,
+        "peak_error": 0.0004976540803909302,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side02048:kernel64",
+      "baseline": {
+        "absolute_rms": 3.15013530338098e-05,
+        "relative_rms": 0.007917900867314557,
+        "peak_error": 0.00011816434562206268,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 3.15013530338098e-05,
+        "relative_rms": 0.007917900867314557,
+        "peak_error": 0.00011816434562206268,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r048000-soft-side08192:kernel64",
+      "baseline": {
+        "absolute_rms": 3.011979855780601e-05,
+        "relative_rms": 0.0077546201868013385,
+        "peak_error": 0.00011144950985908508,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 3.011979855780601e-05,
+        "relative_rms": 0.0077546201868013385,
+        "peak_error": 0.00011144950985908508,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00000:kernel64",
+      "baseline": {
+        "absolute_rms": 1.1025944972919896e-08,
+        "relative_rms": 2.3124699474154737e-06,
+        "peak_error": 6.426125764846802e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.1025944972919896e-08,
+        "relative_rms": 2.3124699474154737e-06,
+        "peak_error": 6.426125764846802e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00001:kernel64",
+      "baseline": {
+        "absolute_rms": 1.1259468591980172e-08,
+        "relative_rms": 2.3616571742466865e-06,
+        "peak_error": 6.332993507385254e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.1259468591980172e-08,
+        "relative_rms": 2.3616571742466865e-06,
+        "peak_error": 6.332993507385254e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00008:kernel64",
+      "baseline": {
+        "absolute_rms": 1.3758695407485736e-08,
+        "relative_rms": 2.88766241738587e-06,
+        "peak_error": 7.450580596923828e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.3758695407485736e-08,
+        "relative_rms": 2.88766241738587e-06,
+        "peak_error": 7.450580596923828e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00032:kernel64",
+      "baseline": {
+        "absolute_rms": 1.3691372655190458e-08,
+        "relative_rms": 2.8796280650677897e-06,
+        "peak_error": 9.685754776000977e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.3691372655190458e-08,
+        "relative_rms": 2.8796280650677897e-06,
+        "peak_error": 9.685754776000977e-08,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00128:kernel64",
+      "baseline": {
+        "absolute_rms": 1.1215323351187008e-07,
+        "relative_rms": 2.3784148942985086e-05,
+        "peak_error": 3.3527612686157227e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.1220667709886693e-07,
+        "relative_rms": 2.379548263523254e-05,
+        "peak_error": 3.3527612686157227e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side00512:kernel64",
+      "baseline": {
+        "absolute_rms": 8.038215991257726e-07,
+        "relative_rms": 0.00017561333551477503,
+        "peak_error": 1.6316771507263184e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 8.038305433687045e-07,
+        "relative_rms": 0.00017561528959057573,
+        "peak_error": 1.6316771507263184e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side02048:kernel64",
+      "baseline": {
+        "absolute_rms": 6.756779934819515e-07,
+        "relative_rms": 0.00015960686998049855,
+        "peak_error": 1.2814998626708984e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 6.756779934819515e-07,
+        "relative_rms": 0.00015960686998049855,
+        "peak_error": 1.2814998626708984e-06,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-hard-side08192:kernel64",
+      "baseline": {
+        "absolute_rms": 8.004584415200925e-06,
+        "relative_rms": 0.002021923334717087,
+        "peak_error": 1.2539327144622803e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 8.004584415200925e-06,
+        "relative_rms": 0.002021923334717087,
+        "peak_error": 1.2539327144622803e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00000:kernel64",
+      "baseline": {
+        "absolute_rms": 3.614320794707162e-08,
+        "relative_rms": 7.580310112745113e-06,
+        "peak_error": 2.337619662284851e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 3.614320794707162e-08,
+        "relative_rms": 7.580310112745113e-06,
+        "peak_error": 2.337619662284851e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00001:kernel64",
+      "baseline": {
+        "absolute_rms": 1.2197555272553554e-07,
+        "relative_rms": 2.5584194922143792e-05,
+        "peak_error": 7.022172212600708e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.2197555272553554e-07,
+        "relative_rms": 2.5584194922143792e-05,
+        "peak_error": 7.022172212600708e-07,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00008:kernel64",
+      "baseline": {
+        "absolute_rms": 4.387074045668635e-07,
+        "relative_rms": 9.207651696073537e-05,
+        "peak_error": 3.341585397720337e-06,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 4.387074045668635e-07,
+        "relative_rms": 9.207651696073537e-05,
+        "peak_error": 3.341585397720337e-06,
+        "strict": true,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00032:kernel64",
+      "baseline": {
+        "absolute_rms": 1.95458232434276e-06,
+        "relative_rms": 0.000411154179599578,
+        "peak_error": 1.1801719665527344e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.95458232434276e-06,
+        "relative_rms": 0.000411154179599578,
+        "peak_error": 1.1801719665527344e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00128:kernel64",
+      "baseline": {
+        "absolute_rms": 1.960443387701561e-05,
+        "relative_rms": 0.004159088473217388,
+        "peak_error": 6.176531314849854e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.960443387701561e-05,
+        "relative_rms": 0.004159088473217388,
+        "peak_error": 6.176531314849854e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side00512:kernel64",
+      "baseline": {
+        "absolute_rms": 0.00016155936362955434,
+        "relative_rms": 0.0353489062346991,
+        "peak_error": 0.00030447542667388916,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 0.00016155936362955434,
+        "relative_rms": 0.0353489062346991,
+        "peak_error": 0.00030447542667388916,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side02048:kernel64",
+      "baseline": {
+        "absolute_rms": 3.6988064404823535e-05,
+        "relative_rms": 0.008806114901533704,
+        "peak_error": 0.00010701268911361694,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 3.6988064404823535e-05,
+        "relative_rms": 0.008806114901533704,
+        "peak_error": 0.00010701268911361694,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    },
+    {
+      "label": "startup-r096000-soft-side08192:kernel64",
+      "baseline": {
+        "absolute_rms": 1.9866179403013857e-05,
+        "relative_rms": 0.00505602568641575,
+        "peak_error": 6.014294922351837e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "candidate": {
+        "absolute_rms": 1.9866179403013857e-05,
+        "relative_rms": 0.00505602568641575,
+        "peak_error": 6.014294922351837e-05,
+        "strict": false,
+        "reference_zero_energy": false,
+        "relative_rms_defined": true
+      },
+      "strict_loss": false,
+      "material_deltas": {}
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -4,6 +4,8 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <cstring>
++#include <complex>
++#include <limits>
+ 
+ namespace focus::live {
+ // Preparation builds the tables; the audio path uses float bit decomposition.
+@@ -25,23 +27,46 @@
+     std::array<float,255> exponent{};
+ };
+ 
+-// Analog numerator and denominator share Q but have distinct natural frequency.
+-// Direct form I uses actual past input/output samples while poles are modulated.
++// Fixed-transfer modal realization; vanishing residue factor is in current C.
++// Model 25 is prospectively fixed, with no output/history clear.
+ class ShelfSection {
+ public:
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+-    void reset() noexcept {x1={};x2={};y1={};y2={};}
++    void reset() noexcept {mr={};mi={};}
+     void setPoleRatio(double ratio) noexcept {
+-        const double pole=zero*ratio,den=1.+pole*k+pole*pole;
+-        b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
+-        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
++        const double g=zero*ratio,den=1.+g*k+g*g;
++        direct=(1.+zero*k+zero*zero)/den;
++        const double a1=2.*(g*g-1.)/den,a2=(1.-g*k+g*g)/den;
++        pr=-.5*a1;const double v2=a2-pr*pr;
++        valid=g>0. && v2>0. && std::isfinite(v2);
++        if(!valid){pi=br=bi=cr=ci=rr=ri=std::numeric_limits<double>::quiet_NaN();return;}
++        pi=std::sqrt(v2);
++        const double d=zero-g,s=zero+g;
++        const double f1=(2.*s-(k+s)*a1)/den;
++        const double f2=(-k+s-(k+s)*a2)/den;
++        const std::complex<double> rb(.5*f1,-(f2+pr*f1)/(2.*pi));
++        std::complex<double> B{},C{};
++        constexpr int model=25;
++        if constexpr(model==21){B=rb;C={d,0.};}
++        if constexpr(model==22){B=rb/s;C={d*s,0.};}
++        if constexpr(model==23){B=rb*(g*g/s);C={d*s/(g*g),0.};}
++        if constexpr(model==24){const double norm=std::abs(rb);if(!(norm>0.)||!std::isfinite(norm)){valid=false;}
++            B=rb/norm;C={d*norm,0.};}
++        if constexpr(model==25){B=std::sqrt(rb);C=d*B;}
++        br=B.real();bi=B.imag();cr=C.real();ci=C.imag();
++        rr=cr*br-ci*bi;ri=cr*bi+ci*br;
++        valid=valid&&std::isfinite(pr)&&std::isfinite(pi)&&std::isfinite(direct)&&std::isfinite(br)&&std::isfinite(bi)&&std::isfinite(cr)&&std::isfinite(ci)&&std::isfinite(rr)&&std::isfinite(ri);
+     }
+     double process(double x,std::size_t c) noexcept {
+-        double y=identity?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;return y;
++        if(!valid)return std::numeric_limits<double>::quiet_NaN();
++        const double r=mr[c],i=mi[c];
++        const double y=direct*x+2.*(cr*r-ci*i);
++        mr[c]=pr*r-pi*i+br*x;mi[c]=pi*r+pr*i+bi*x;
++        return y;
+     }
+ private:
+-    double zero=0.,k=1.,a1=0.,a2=0.,b0=1.,b1=0.,b2=0.;bool identity=true;
+-    std::array<double,2> x1{},x2{},y1{},y2{};
++    double zero=0.,k=1.,pr=0.,pi=0.,direct=1.,br=0.,bi=0.,cr=0.,ci=0.,rr=0.,ri=0.;bool valid=true;
++    std::array<double,2> mr{},mi{};
+ };
+ 
+ class Shelf {

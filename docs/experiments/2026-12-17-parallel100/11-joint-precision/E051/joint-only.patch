@@ -1,0 +1,12 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -138,7 +138,8 @@
+             double wet[2]={input[0],input[1]};
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+-                const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
++                const double quotient=double(bandGain[r])/double(bandGain[edge]);
++                const double ratio=std::pow(std::clamp(quotient,double(1e-24f),double(1e24f)),1./6.);
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }

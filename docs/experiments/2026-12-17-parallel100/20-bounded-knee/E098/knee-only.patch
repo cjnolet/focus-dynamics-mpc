@@ -1,0 +1,60 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -8,6 +8,7 @@
+ #include <limits>
+ #include "live_analysis.hpp"
+ #include "live_shelf.hpp"
++#include "knee_rule.hpp"
+ 
+ // PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
+ // replace the delayed FFT path. Existing curve/envelope laws remain approximate.
+@@ -128,9 +129,7 @@
+                 const double hard=std::min(1.,t/std::max(energy[b],1e-30));
+                 const double soft=t/(t+energy[b]);
+                 const double oldGain=hard+kneeValue*(soft-hard);
+-                const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
+-                const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
+-                    oldGain+0.0625*(reciprocalGain-oldGain);
++                const double shaped=live::KneeRule::interpolate(hard,soft,energy[b],t,kneeValue,oldGain);
+                 bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+             }
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+--- /dev/null
++++ b/include/focus/knee_rule.hpp
+@@ -0,0 +1,36 @@
++#pragma once
++#include <algorithm>
++#include <cmath>
++namespace focus::live {
++// Five bounded Knee correction hypotheses. Existing 1/16 correction weight, no fit.
++struct KneeRule {
++    static constexpr int kind=98;
++    static double alternate(double hard,double soft,double energy,double threshold,double knee,double oldGain) noexcept {
++        // Preserve the current endpoint arithmetic, including its rounding.
++        if(knee==0. || knee==1.)return oldGain;
++        if constexpr(kind==96)return 1./((1.-knee)/hard+knee/soft);
++        if constexpr(kind==97)return std::sqrt((1.-knee)*hard*hard+knee*soft*soft);
++        if constexpr(kind==98) {
++            if(energy==0.)return 1.;
++            const double hi=std::max(threshold,energy),lo=std::min(threshold,energy);
++            const double logDen=std::log(hi)+knee*std::log1p(std::exp((std::log(lo)-std::log(hi))/knee));
++            return std::exp(std::log(threshold)-logDen);
++        }
++        if constexpr(kind==99) {
++            const double w=knee*knee*(3.-2.*knee);
++            return hard+w*(soft-hard);
++        }
++        if constexpr(kind==100) {
++            constexpr double pi=3.141592653589793238462643383279502884;
++            const double s=std::sin(.5*pi*knee),w=s*s;
++            return hard+w*(soft-hard);
++        }
++        return oldGain;
++    }
++    static double interpolate(double hard,double soft,double energy,double threshold,double knee,double oldGain) noexcept {
++        if(knee==0. || knee==1.)return oldGain;
++        const double alternateGain=alternate(hard,soft,energy,threshold,knee,oldGain);
++        return oldGain+0.0625*(alternateGain-oldGain);
++    }
++};
++}

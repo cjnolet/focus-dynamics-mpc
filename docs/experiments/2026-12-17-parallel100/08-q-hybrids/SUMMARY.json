@@ -1,0 +1,554 @@
+{
+  "complete": true,
+  "worker_number": 8,
+  "experiment_ids": [
+    "E036",
+    "E037",
+    "E038",
+    "E039",
+    "E040"
+  ],
+  "experiment_count": 5,
+  "independent_agent_count": 1,
+  "full_candidate_streams": 40,
+  "named_records": 2555,
+  "supplemental_prefix_aliases": 10,
+  "noQuickMatch_candidate_streams": 10,
+  "new_reference_loads": 0,
+  "full224_extensions": 0,
+  "eligible_candidates": [],
+  "experiments": [
+    {
+      "id": "E036",
+      "title": "Sustained-unity residual only in highest-Q section",
+      "canonical_modes_low_middle_high": [
+        0,
+        0,
+        1
+      ],
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible_for_extension": false,
+      "engineering_pass": true,
+      "coverage": {
+        "full": 8,
+        "named": 511,
+        "supplemental_prefix_aliases": 2
+      },
+      "normal_sanitized_static_domain_pass": true,
+      "switch_rows_per_build": 192,
+      "switch_finite_failures": 0,
+      "switch_independent_bitexact_failures": 0,
+      "maximum_scalar_switch_error": 0,
+      "strict_losses": 0,
+      "material_records_including_aliases": 7,
+      "material_original_full_named_records": 6,
+      "unexpected_clip_increase_records_across_two_conventions": 2,
+      "clipping_count_increases": [
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1273,
+          "candidate": 1274
+        },
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1273,
+          "candidate": 1274
+        }
+      ],
+      "q2": {
+        "baseline_relative_rms": 12.143335492553161,
+        "candidate_relative_rms": 0.22060127213106595,
+        "absolute_rms_reduction_fraction": 0.9818335520527824,
+        "baseline_unexpected_clip_count": 101302,
+        "candidate_unexpected_clip_count": 0
+      },
+      "cold_first480": {
+        "baseline_relative_rms": 0.03680020007502536,
+        "candidate_relative_rms": 0.040269112329682416,
+        "baseline_peak_error": 0.2736123576760292,
+        "candidate_peak_error": 0.2888268828392029
+      },
+      "panel_means": {
+        "all8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.018312498243383695,
+            "relative_rms": 0.28860315914839574,
+            "peak_error": 0.3990672006038949
+          }
+        },
+        "excludingq2_7": {
+          "baseline": {
+            "absolute_rms": 0.022604727085090943,
+            "relative_rms": 0.5478622873293812,
+            "peak_error": 0.43776685731219395
+          },
+          "candidate": {
+            "absolute_rms": 0.019196334400170472,
+            "relative_rms": 0.2983177144365857,
+            "peak_error": 0.43776440394244026
+          }
+        }
+      },
+      "noQuickMatch_wet_future_recent_ratios": [
+        {
+          "case": "stationary-26-r96000-k1-a0-m100-colored_random",
+          "baseline": 47.15184323392112,
+          "candidate": 1.273152470243874
+        },
+        {
+          "case": "stationary-27-r96000-k1-a0-m100-incommensurate_multisine",
+          "baseline": 0.999607718571168,
+          "candidate": 0.9996077185711636
+        }
+      ],
+      "block_partition_uint32_exact": true,
+      "api_latency_samples": 0,
+      "main_candidate_onset_differences": [],
+      "full224_evaluated": false,
+      "new_reference_loads": 0,
+      "audible_identity_established": false,
+      "native_ARM_validation": false,
+      "production_edits": 0,
+      "source_header_sha256": "c5cf38070e84003dcd6414e82944c86d8556fc9723205235fe53d20f16e16531",
+      "library_sha256": "7dc553827cd462d952bbd2426ba8511e190c4ac9890f5f5e7496b1afdc1e1c8d"
+    },
+    {
+      "id": "E037",
+      "title": "Sustained-unity residual only in lowest-Q section",
+      "canonical_modes_low_middle_high": [
+        1,
+        0,
+        0
+      ],
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible_for_extension": false,
+      "engineering_pass": true,
+      "coverage": {
+        "full": 8,
+        "named": 511,
+        "supplemental_prefix_aliases": 2
+      },
+      "normal_sanitized_static_domain_pass": true,
+      "switch_rows_per_build": 192,
+      "switch_finite_failures": 0,
+      "switch_independent_bitexact_failures": 0,
+      "maximum_scalar_switch_error": 0,
+      "strict_losses": 0,
+      "material_records_including_aliases": 10,
+      "material_original_full_named_records": 10,
+      "unexpected_clip_increase_records_across_two_conventions": 4,
+      "clipping_count_increases": [
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1273,
+          "candidate": 1274
+        },
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1273,
+          "candidate": 1274
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1356,
+          "candidate": 1432
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1356,
+          "candidate": 1432
+        }
+      ],
+      "q2": {
+        "baseline_relative_rms": 12.143335492553161,
+        "candidate_relative_rms": 12.143352686315284,
+        "absolute_rms_reduction_fraction": -1.4159011034742264e-06,
+        "baseline_unexpected_clip_count": 101302,
+        "candidate_unexpected_clip_count": 101299
+      },
+      "cold_first480": {
+        "baseline_relative_rms": 0.03680020007502536,
+        "candidate_relative_rms": 0.03823453004989412,
+        "baseline_peak_error": 0.2736123576760292,
+        "candidate_peak_error": 0.2799059599637985
+      },
+      "panel_means": {
+        "all8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10339929306682465,
+            "relative_rms": 2.010873250866103,
+            "peak_error": 0.5496204923838377
+          }
+        },
+        "excludingq2_7": {
+          "baseline": {
+            "absolute_rms": 0.022604727085090943,
+            "relative_rms": 0.5478622873293812,
+            "peak_error": 0.43776685731219395
+          },
+          "candidate": {
+            "absolute_rms": 0.022816951149725647,
+            "relative_rms": 0.5633761886590771,
+            "peak_error": 0.43776638380118776
+          }
+        }
+      },
+      "noQuickMatch_wet_future_recent_ratios": [
+        {
+          "case": "stationary-26-r96000-k1-a0-m100-colored_random",
+          "baseline": 47.15184323392112,
+          "candidate": 48.60087460156992
+        },
+        {
+          "case": "stationary-27-r96000-k1-a0-m100-incommensurate_multisine",
+          "baseline": 0.999607718571168,
+          "candidate": 0.99960771857117
+        }
+      ],
+      "block_partition_uint32_exact": true,
+      "api_latency_samples": 0,
+      "main_candidate_onset_differences": [],
+      "full224_evaluated": false,
+      "new_reference_loads": 0,
+      "audible_identity_established": false,
+      "native_ARM_validation": false,
+      "production_edits": 0,
+      "source_header_sha256": "a679c658ad3bea7845a2a808195e9f70d0f83e7513a112e152193c398117a737",
+      "library_sha256": "d373bbe98e5e009e988f3ea5562683e18b56f73e57dd43c065dce11376ec5ad3"
+    },
+    {
+      "id": "E038",
+      "title": "Sustained-unity residual only in middle-Q section",
+      "canonical_modes_low_middle_high": [
+        0,
+        1,
+        0
+      ],
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible_for_extension": false,
+      "engineering_pass": true,
+      "coverage": {
+        "full": 8,
+        "named": 511,
+        "supplemental_prefix_aliases": 2
+      },
+      "normal_sanitized_static_domain_pass": true,
+      "switch_rows_per_build": 192,
+      "switch_finite_failures": 0,
+      "switch_independent_bitexact_failures": 0,
+      "maximum_scalar_switch_error": 0,
+      "strict_losses": 0,
+      "material_records_including_aliases": 11,
+      "material_original_full_named_records": 11,
+      "unexpected_clip_increase_records_across_two_conventions": 4,
+      "clipping_count_increases": [
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1273,
+          "candidate": 1274
+        },
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1273,
+          "candidate": 1274
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1356,
+          "candidate": 1477
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1356,
+          "candidate": 1477
+        }
+      ],
+      "q2": {
+        "baseline_relative_rms": 12.143335492553161,
+        "candidate_relative_rms": 12.143377747872773,
+        "absolute_rms_reduction_fraction": -3.479712772369581e-06,
+        "baseline_unexpected_clip_count": 101302,
+        "candidate_unexpected_clip_count": 101301
+      },
+      "cold_first480": {
+        "baseline_relative_rms": 0.03680020007502536,
+        "candidate_relative_rms": 0.0386206187047872,
+        "baseline_peak_error": 0.2736123576760292,
+        "candidate_peak_error": 0.28150493651628494
+      },
+      "panel_means": {
+        "all8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10350154975153578,
+            "relative_rms": 2.0183384622864664,
+            "peak_error": 0.5496207667747512
+          }
+        },
+        "excludingq2_7": {
+          "baseline": {
+            "absolute_rms": 0.022604727085090943,
+            "relative_rms": 0.5478622873293812,
+            "peak_error": 0.43776685731219395
+          },
+          "candidate": {
+            "absolute_rms": 0.022933619140515494,
+            "relative_rms": 0.5719042786312796,
+            "peak_error": 0.43776669739080326
+          }
+        }
+      },
+      "noQuickMatch_wet_future_recent_ratios": [
+        {
+          "case": "stationary-26-r96000-k1-a0-m100-colored_random",
+          "baseline": 47.15184323392112,
+          "candidate": 41.1743370874518
+        },
+        {
+          "case": "stationary-27-r96000-k1-a0-m100-incommensurate_multisine",
+          "baseline": 0.999607718571168,
+          "candidate": 0.999607718571163
+        }
+      ],
+      "block_partition_uint32_exact": true,
+      "api_latency_samples": 0,
+      "main_candidate_onset_differences": [],
+      "full224_evaluated": false,
+      "new_reference_loads": 0,
+      "audible_identity_established": false,
+      "native_ARM_validation": false,
+      "production_edits": 0,
+      "source_header_sha256": "85eb76fd9497ef5f17c04bca1aad4ce8d7165444f883beb45bb949518e24665a",
+      "library_sha256": "58ecc2eb32d29a9aefba2454239358f5683945c204f1a5cee067c30c95599958"
+    },
+    {
+      "id": "E039",
+      "title": "Physical Cayley only in highest-Q section",
+      "canonical_modes_low_middle_high": [
+        0,
+        0,
+        2
+      ],
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible_for_extension": false,
+      "engineering_pass": false,
+      "coverage": {
+        "full": 8,
+        "named": 511,
+        "supplemental_prefix_aliases": 2
+      },
+      "normal_sanitized_static_domain_pass": true,
+      "switch_rows_per_build": 192,
+      "switch_finite_failures": 0,
+      "switch_independent_bitexact_failures": 4,
+      "maximum_scalar_switch_error": 5.551115123125783e-16,
+      "strict_losses": 0,
+      "material_records_including_aliases": 10,
+      "material_original_full_named_records": 9,
+      "unexpected_clip_increase_records_across_two_conventions": 0,
+      "clipping_count_increases": [],
+      "q2": {
+        "baseline_relative_rms": 12.143335492553161,
+        "candidate_relative_rms": 0.2248111795817248,
+        "absolute_rms_reduction_fraction": 0.9814868674492614,
+        "baseline_unexpected_clip_count": 101302,
+        "candidate_unexpected_clip_count": 0
+      },
+      "cold_first480": {
+        "baseline_relative_rms": 0.03680020007502536,
+        "candidate_relative_rms": 0.047547538141831776,
+        "baseline_peak_error": 0.2736123576760292,
+        "candidate_peak_error": 0.33639927208423615
+      },
+      "panel_means": {
+        "all8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.01880115101222751,
+            "relative_rms": 0.29591723999352854,
+            "peak_error": 0.3990918021881953
+          }
+        },
+        "excludingq2_7": {
+          "baseline": {
+            "absolute_rms": 0.022604727085090943,
+            "relative_rms": 0.5478622873293812,
+            "peak_error": 0.43776685731219395
+          },
+          "candidate": {
+            "absolute_rms": 0.019721737105122622,
+            "relative_rms": 0.30607524862378616,
+            "peak_error": 0.4377632733168347
+          }
+        }
+      },
+      "noQuickMatch_wet_future_recent_ratios": [
+        {
+          "case": "stationary-26-r96000-k1-a0-m100-colored_random",
+          "baseline": 47.15184323392112,
+          "candidate": 1.2730509366929206
+        },
+        {
+          "case": "stationary-27-r96000-k1-a0-m100-incommensurate_multisine",
+          "baseline": 0.999607718571168,
+          "candidate": 0.999611882804713
+        }
+      ],
+      "block_partition_uint32_exact": true,
+      "api_latency_samples": 0,
+      "main_candidate_onset_differences": [],
+      "full224_evaluated": false,
+      "new_reference_loads": 0,
+      "audible_identity_established": false,
+      "native_ARM_validation": false,
+      "production_edits": 0,
+      "source_header_sha256": "bfc22a44a8f38cb659839528c3427801a5b338ff3f3b57c12f1bdd198a6e9880",
+      "library_sha256": "ba642fe2155150c2e014d4e20c38d942fa9f6583fb28794f67a3a342dfd62bb9"
+    },
+    {
+      "id": "E040",
+      "title": "Physical Cayley only in lowest and middle-Q sections",
+      "canonical_modes_low_middle_high": [
+        2,
+        2,
+        0
+      ],
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible_for_extension": false,
+      "engineering_pass": false,
+      "coverage": {
+        "full": 8,
+        "named": 511,
+        "supplemental_prefix_aliases": 2
+      },
+      "normal_sanitized_static_domain_pass": true,
+      "switch_rows_per_build": 192,
+      "switch_finite_failures": 0,
+      "switch_independent_bitexact_failures": 9,
+      "maximum_scalar_switch_error": 3.410605131648481e-13,
+      "strict_losses": 0,
+      "material_records_including_aliases": 17,
+      "material_original_full_named_records": 16,
+      "unexpected_clip_increase_records_across_two_conventions": 4,
+      "clipping_count_increases": [
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1273,
+          "candidate": 1306
+        },
+        {
+          "case": "new-reset08-strong-limiting-mix-output-r96000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1273,
+          "candidate": 1306
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "unexpected_ceiling_0989999_channel_samples",
+          "baseline": 1356,
+          "candidate": 1409
+        },
+        {
+          "case": "auto-active-soft-manual-r096000",
+          "convention": "excess_point99_samples_where_reference_below_point9",
+          "baseline": 1356,
+          "candidate": 1409
+        }
+      ],
+      "q2": {
+        "baseline_relative_rms": 12.143335492553161,
+        "candidate_relative_rms": 12.13932953906797,
+        "absolute_rms_reduction_fraction": 0.00032988905623543285,
+        "baseline_unexpected_clip_count": 101302,
+        "candidate_unexpected_clip_count": 101246
+      },
+      "cold_first480": {
+        "baseline_relative_rms": 0.03680020007502536,
+        "candidate_relative_rms": 0.05232787528013499,
+        "baseline_peak_error": 0.2736123576760292,
+        "candidate_peak_error": 0.3473416566848755
+      },
+      "panel_means": {
+        "all8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10365000725134368,
+            "relative_rms": 2.006216914405372,
+            "peak_error": 0.5496208659606054
+          }
+        },
+        "excludingq2_7": {
+          "baseline": {
+            "absolute_rms": 0.022604727085090943,
+            "relative_rms": 0.5478622873293812,
+            "peak_error": 0.43776685731219395
+          },
+          "candidate": {
+            "absolute_rms": 0.023135072744994118,
+            "relative_rms": 0.5586293965964296,
+            "peak_error": 0.4377668107460652
+          }
+        }
+      },
+      "noQuickMatch_wet_future_recent_ratios": [
+        {
+          "case": "stationary-26-r96000-k1-a0-m100-colored_random",
+          "baseline": 47.15184323392112,
+          "candidate": 42.55113856272553
+        },
+        {
+          "case": "stationary-27-r96000-k1-a0-m100-incommensurate_multisine",
+          "baseline": 0.999607718571168,
+          "candidate": 0.9996065620401279
+        }
+      ],
+      "block_partition_uint32_exact": true,
+      "api_latency_samples": 0,
+      "main_candidate_onset_differences": [],
+      "full224_evaluated": false,
+      "new_reference_loads": 0,
+      "audible_identity_established": false,
+      "native_ARM_validation": false,
+      "production_edits": 0,
+      "source_header_sha256": "3fd5baaa44390c14ed1df670e0243bf23b22b8e86a71d1d0b0af4d33a955a311",
+      "library_sha256": "713f7a6a2ca5c767a628d1d9fad455eb34b05af5e1b3ea7bb1ac4b6a9e6cc0d6"
+    }
+  ],
+  "forward_progress": "Highest-Q-only state replacement removes q2 clipping and most stationary26 burst, whereas low/middle-only replacements do not. Highest-Q-only does not retain cold prefix and all active96k windows, so all-section E016 remains the stronger research foundation; no audio candidate promoted.",
+  "production_edits": 0,
+  "native_ARM_device_validation": false,
+  "audible_identity_established": false
+}

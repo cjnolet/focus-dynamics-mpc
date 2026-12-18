@@ -1,6 +1,6 @@
 # FreqHeads FOCUS Dynamics 0.5.5 — standalone MPC
 
-Experimental spectral dynamics for standalone MPC, using the 0.5.0 causal engine plus a verified fractional-Knee transition correction informed by IDX LIVE Intelligent Dynamics Stereo. It contains no Waves plugin, captured reference audio or impulse table and does not require Waves at runtime. Exact sonic identity with IDX has not been achieved.
+Experimental spectral dynamics for standalone MPC, using the 0.5.0 causal filter geometry plus a verified fractional-Knee transition correction and stationary-burst repair informed by IDX LIVE Intelligent Dynamics Stereo. It contains no Waves plugin, captured reference audio or impulse table and does not require Waves at runtime. Exact sonic identity with IDX has not been achieved.
 
 Version 0.5.5 retains the 0.5.4 touch update, which makes the complete Threshold, Speed and Mix knob faces draggable, including their numbers and units. Drag vertically from any part of a knob face.
 
@@ -16,7 +16,7 @@ Input trim defaults to 0 dB, smooths over 20 ms and is bypassed with the process
 
 UID FQsg, four programs, existing audio parameter IDs/order and state version 2 remain unchanged. Existing UI lineage IDs through 383 are retained. Input gain is appended at 384 and two input meter readings at 385/386 (387 parameters total). State chunks are now 8944 bytes; persistent controls restore independently of changing live monitor readings. Hardware project migration remains untested.
 
-Match adjusts Output for level comparison; partial Mix, clipping and the exact IDX action/window remain matching limitations. The outer audio shelf changes and later experimental DSP candidates are excluded. Desktop VST3 UI is unchanged.
+Match adjusts Output for level comparison; partial Mix, clipping and the exact IDX action/window remain matching limitations. Alternative shelf endpoints and the rejected analytic fractional-Speed law remain excluded. The stationary-burst repair preserves the original shelf geometry; see docs/LIVE-STABILITY-100-EXPERIMENTS.md in the repository for its scope and retained diagnostic failures. Desktop VST3 UI is unchanged.
 
 Native, ARM32 and ARM64 builds and local validation are provided. This UI preview has not been installed on hardware. Test touchscreen dragging, Q-Links, project save/reload and CPU on the MPC before relying on it.
 

@@ -1,0 +1,52 @@
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -30,7 +30,7 @@
+ class ShelfSection {
+ public:
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+-    void reset() noexcept {x1={};x2={};e1={};e2={};y1={};y2={};unityRun={};seenActive={};once={};}
++    void reset() noexcept {x1={};x2={};e1={};e2={};low1={};low2={};y1={};y2={};unityRun={};seenActive={};once={};}
+     void setPoleRatio(double ratio,bool adjacentEqual=true) noexcept {
+         const double pole=zero*ratio,den=1.+pole*k+pole*pole;
+         const double difference=zero-pole,sum=zero+pole,squareDifference=difference*sum;
+@@ -41,18 +41,35 @@
+         b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
+     }
+     double process(double x,std::size_t c) noexcept {
+-        const double e=c0*x+c1*x1[c]+c2*x2[c]-a1*e1[c]-a2*e2[c];
++        Pair precise{0.,0.};
++        precise=addProduct(precise,c0,x);precise=addProduct(precise,c1,x1[c]);precise=addProduct(precise,c2,x2[c]);
++        precise=addProduct(precise,-a1,e1[c]);precise=addProduct(precise,-a2,e2[c]);
++        precise=addProduct(precise,-a1,low1[c]);precise=addProduct(precise,-a2,low2[c]);
++        const double e=precise.hi+precise.lo;
+         x2[c]=x1[c];x1[c]=x;
+         unityRun[c]=identity?std::min(2u,unityRun[c]+1u):0u;
+         if(!identity)seenActive[c]=true;
+-        if(identity&&seenActive[c]&&!once[c]){e2[c]=e1[c];e1[c]=0.;once[c]=true;return x;}
+-        if(unityRun[c]>=2u)e1[c]=e2[c]=0.;
+-        else {e2[c]=e1[c];e1[c]=e;}
++        if(identity&&seenActive[c]&&!once[c]){e2[c]=e1[c];low2[c]=low1[c];e1[c]=low1[c]=0.;once[c]=true;return x;}
++        if(unityRun[c]>=2u)e1[c]=e2[c]=low1[c]=low2[c]=0.;
++        else {e2[c]=e1[c];low2[c]=low1[c];e1[c]=precise.hi;low1[c]=precise.lo;}
+         return identity?x:x+e;
++    }
++    struct Pair {double hi,lo;};
++    static Pair twoSum(double a,double b) noexcept {
++        const double s=a+b,bb=s-a;
++        return {s,(a-(s-bb))+(b-bb)};
++    }
++    static Pair addPart(Pair a,double b) noexcept {
++        const Pair s=twoSum(a.hi,b),t=twoSum(a.lo,s.lo),u=twoSum(s.hi,t.hi);
++        return twoSum(u.hi,u.lo+t.lo);
++    }
++    static Pair addProduct(Pair a,double x,double y) noexcept {
++        const double p=x*y,error=std::fma(x,y,-p);
++        return addPart(addPart(a,p),error);
+     }
+ private:
+     double zero=0.,k=1.,a1=0.,a2=0.,c0=0.,c1=0.,c2=0.;double b0=1.,b1=0.,b2=0.;bool identity=true,trueNeutral=true,trueGainEqual=true;
+-    std::array<double,2> x1{},x2{},e1{},e2{};
++    std::array<double,2> x1{},x2{},e1{},e2{},low1{},low2{};
+     std::array<double,2> y1{},y2{};
+     std::array<unsigned,2> unityRun{};
+     std::array<bool,2> seenActive{},once{};

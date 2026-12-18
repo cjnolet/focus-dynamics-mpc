@@ -1,0 +1,21 @@
+# Compression gain placement: E041–E045
+
+All five models start at main f0ac24a with D04/E016's factored residual shelf and its two-consecutive-processed-unity policy. E016 is a rejected research foundation: it removes the observed burst and improves aggregate development means but retains a cold first480 regression and one extra clipped channel sample. These experiments compare against both main and E016; none assumes E016 accepted.
+
+For a section, H=B/A and e=y−x satisfy e=c0*x+c1*x1+c2*x2−a1*e1−a2*e2. Scaling its numerator by s gives B'=sB and c0'=s*c0+(s−1), c1'=s*c1+(s−1)*a1, c2'=s*c2+(s−1)*a2. This is the exact implementation, using cancellation-free E016 c values before the scaling. No historical x/e state is rescaled when coefficients change. That deliberately changes the time-varying realization while preserving each frozen transfer after compensation.
+
+- E041 places the actual float top-band G15, promoted to double, before all 15 shelves and removes the final multiplication.
+- E042 places sqrt(double(G15)) before and after the full cascade.
+- E043 uses s=double(r) in each of the three SOS of each edge and final G15 / product_edges(r*r*r). Products use the actual float sixth-root LUT results promoted to double; no G0 telescope substitution.
+- E044 uses s=r*r for each SOS and multiplies each complete edge output by 1/((r*r*r)*(r*r*r)), leaving final G15 unchanged.
+- E045 uses s=r for each SOS and multiplies each complete edge output by 1/(r*r*r), leaving final G15 unchanged.
+
+At r==1 all numerator scales and edge compensations equal one. E016 externally wires the sample, advances natural hidden residual on the first processed unity sample, and clears both residual slots on the second consecutive processed unity sample. Counters advance only per-channel process(), never setter/prepare. This behavior remains exact. No FIFO, state transport, new latency, input normalization, or fitted coefficient is introduced. Original float sixth roots, gain envelopes, geometry and outer Output/AutoGain/Mix remain unchanged. D06's current combined-linear Output/AutoGain evidence is respected.
+
+Prior parallel20c/C10 used main DF1 states with per-SOS r² and global actual r⁶ compensation. It failed its canonical panel. E043 differs in normalization power and E016 state realization; E044 also differs in compensation at every edge; E045 uses r and per-edge compensation. E041/E042 move G15. These are five distinct predeclared interventions, not five metrics or parameter cases.
+
+Every model receives the same analytic frozen-transfer grid, 480 time-domain checks, domain grid, 144 switching cycles, unity semantics and allocation checks (normal and ASan/UBSan), complete Common8 in manifest order, both supplemental prefix aliases, both complete no-QuickMatch cases26/27, and raw37/128 partition checks. Engineering or sonic rejection does not skip finite Common8/no-QM diagnostics. Any nonfinite actual stream is retained and stops that model's remaining waveform tests. All data are seen development. All source gates are required before a conditional full224/D01/D06 extension, which root must authorize after reviewing a qualifying result. No native/ARM build is justified for a rejected panel.
+
+Static tolerance is maxabs <= 1e-8 + 1e-8*referencePeak. Analytic section checks use 1e-8+1e-8*abs(reference complex response); full-cascade analytic checks apply the same tolerance. The section domain includes the float-rounded actual ratio for analytic tests and the preexisting declared double domain for pole tests. The fixed time-domain panel normalizes the section/cascade output by precisely the numerator scale product; states remain scaled. No internal bitexact-unity requirement is added. Onsets and reported latency are measured separately from filter/control timing.
+
+Promotion retains baseline strict RR AND peak <=1e-4; RR/peak increase <=max(.001,.05*baseline)+1e-10/1e-8; no increased >=.989999 clipping count where reference<.9 (legacy .99 retained); all required primary nested means nonincreasing to declared slacks. Prefix aliases remain aliases. Whole-array primary means use each case once. The Common8 prequalification additionally requires q2 >=90% absolute RMS-error reduction and zero unexpected clips, all engineering gates and all Common8 means. Passing a limited panel does not claim identity.

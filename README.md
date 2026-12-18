@@ -10,6 +10,8 @@ The unreleased desktop parameter correction preserves legal decimal settings thr
 
 Quick Match now preserves Output when Mix is 0 or Bypass is requested. The [latest 20-experiment results](docs/experiments/2026-12-17-parallel20c/RESULTS.md) document the remaining sonic discrepancies, rejected proposals and validation of this narrow correction.
 
+The [100-experiment campaign](docs/experiments/2026-12-17-parallel100/README.md) adds a reviewed stationary-burst stability repair. A procedural test reproduces a late 26-fold power surge on the previous core and stable output with the repair. [Scope, validation and retained diagnostic failures](docs/LIVE-STABILITY-100-EXPERIMENTS.md). Exact and audible sonic identity with IDX Live remain unverified.
+
 FreqHeads branding, native UID `FQsg`, original parameter IDs/order, four native programs and state version 2 are preserved. Display parameters and Input gain are appended; the current native adapter exposes 387 parameters and 8944-byte state chunks. The twelve audio controls retain IDX's names, physical units, ranges and defaults; native Quick Match remains a momentary thirteenth parameter. Host normalization curves are framework-specific.
 
 - [Stability research and rejected startup candidate](docs/LIVE-STABILITY-RESEARCH-2026-12-17.md)

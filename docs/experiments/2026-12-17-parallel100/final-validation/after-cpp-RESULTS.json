@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T02:11:22.481671+00:00",
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "PRIVATE-WORKSPACE/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+        "-S",
+        "PRIVATE-WORKTREES/idx-parallel100-results/focus-dynamics-mpc",
+        "-B",
+        "PRIVATE-RESEARCH/parallel20d/final-validation/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DFOCUS_MPC_SDK_DIR=PRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk",
+        "-DFOCUS_BUILD_AUTOMATION_TOOLS=ON",
+        "-DPython3_EXECUTABLE=PRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-DCMAKE_CXX_FLAGS=-isystem SDKROOT/usr/include/c++/v1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "PRIVATE-WORKSPACE/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+        "--build",
+        "PRIVATE-RESEARCH/parallel20d/final-validation/build",
+        "--parallel",
+        "2"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "PRIVATE-WORKSPACE/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/cmake/data/bin/ctest",
+        "--test-dir",
+        "PRIVATE-RESEARCH/parallel20d/final-validation/build",
+        "--output-on-failure"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "python",
+      "argv": [
+        "PRIVATE-WORKSPACE/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "PRIVATE-WORKTREES/idx-parallel100-results/focus-dynamics-mpc/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0
+    }
+  ],
+  "shelf_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+  "CMake_sha256": "b202098eac4d9710a64a357b805ddf4195b76e14afb47f3e173a2f122fa1a465",
+  "source_head": "f2d461acde7fb262ee728dd2d90663a8cfe28ec6"
+}

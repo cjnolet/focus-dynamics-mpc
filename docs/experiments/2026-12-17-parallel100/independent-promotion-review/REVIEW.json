@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "created_utc": "2026-12-18T02:03:53.460394+00:00",
+  "reviewer": "d20_parallel_edges: author of E046-E050, independent of E056/E086",
+  "new_experiment_count": 0,
+  "scope": "Independent source/equation/novelty/gate/saved-array/format review. No model renders, Waves loads, source/Git/device mutations.",
+  "E056": {
+    "decision": "APPROVE_EXACT_CLEAN_SOURCE_AS_NARROW_STATIONARY_BURST_STABILITY_FIX",
+    "source_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+    "remaining_blockers_for_this_narrow_scope": [],
+    "broad_sonic_acceptance": false,
+    "all_supplemental_monitors_pass": false,
+    "D01_relative_material_diagnostics_retained": 5,
+    "D01_maximum_material_peak_error": 1.1641532182693481e-10,
+    "D01_monitor_status": "FAIL_5_RELATIVE_SIDE_RECORDS; original failures remain, no gate waiver or all-monitor-pass claim.",
+    "canonical224_and_fresh12_stereo_gates_pass": true,
+    "engineering_sanitizer_actual_native_ARM_metadata_evidence_sufficient_for_narrow_source_integration": true,
+    "original_native_fresh_format_aggregate": "FALSE_RETAINED",
+    "additive_format_equivalence": "24/24 fresh native streams bit-exact under existing SDK FZ process environment, with all80,652 FPCR restores exact; no DSP changes. Canonical448 native/CAPI comparisons already exact.",
+    "runtime_safety_review": "Bounded per-channel counters/flags, fixed arrays, no allocation/locking/FIFO, setters do not advance histories, reset clears all new state, controls and serial state untouched. Frozen transfer residual factorization is correct. Once-only first-return projection is an empirical global initialization policy, not a proof of arbitrary switched-system stability.",
+    "accepted_claim": "Removes a measured stationary filter burst while retaining declared primary regression gates and zero latency; improves numerical waveform error on tested controls.",
+    "prohibited_claims": [
+      "Full sonic/audible identity to IDX Live",
+      "Every supplemental monitor or original format aggregate passes",
+      "Global switching-stability proof",
+      "Hardware CPU/roundtrip validation or deployment",
+      "A perceptual-similarity percentage inferred from RMS reduction"
+    ],
+    "integration_scope": "Exact clean live_shelf.hpp only for audio behavior, plus appropriate regression test/docs; preserve main387 wrapper/UI/FreqHeads/FQsg/statev2-8944/version contracts. Retain all scientific failures and original protocol outputs."
+  },
+  "E086": {
+    "decision": "REJECT_FOR_PRODUCTION_FRESH_HOLDOUT_FAILURE",
+    "joint_dynamics_sha256": "10cb8ce722eb9c67db20032279877e4c9f6dddd279a261c863a35a1a63e947b5",
+    "canonical224_vs_main_pass": true,
+    "canonical224_all_gates_vs_E056_pass": false,
+    "additional_foundation_clipping_failure": {
+      "case": "guard-auto-soft-r192000",
+      "baseline_E056": 2978,
+      "candidate_E086": 2982,
+      "both_conventions": true,
+      "source_report_strict_material_counts_unchanged": true
+    },
+    "fresh12_stereo_gates_pass": false,
+    "fresh_material_stereo_records": 9,
+    "independent_affected_cases": 1,
+    "affected_case": "fresh-fractional-03-r096000",
+    "rate96000_primary_means_worsen": true,
+    "all12_means_improve": true,
+    "strict_losses": 0,
+    "clipping_count_increases": 0,
+    "native_E086_validation_not_required_for_rejected_model": true,
+    "old_standalone_analyticSpeed_failure_retained": true,
+    "uncompiled_orig_backup": "Matches base dynamics; exclude from any source publication.",
+    "future_work": "A new prospectively registered model or mechanism study is required; do not retune or waive this frozen rejection."
+  },
+  "novelty_and_count": {
+    "E056": "One prospectively frozen once-only initialization/projection hypothesis, distinct from E016 sustained-unity handling.",
+    "E086": "One prospectively frozen2x2 analyticSpeed-by-bootstrap interaction; the prior rejected standalone law remains a reused comparison arm, not counted again.",
+    "review_or_heldout_cases_add_experiments": false
+  },
+  "source_audit": [
+    {
+      "model": "E056_original",
+      "compiled_source_paths_compared": 110,
+      "changed_paths": [
+        "include/focus/live_shelf.hpp"
+      ],
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "dynamics_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "all_wrapper_UI_state_and_metadata_source_bytes_identical_to_f0": true
+    },
+    {
+      "model": "E056_clean",
+      "compiled_source_paths_compared": 110,
+      "changed_paths": [
+        "include/focus/live_shelf.hpp"
+      ],
+      "shelf_sha256": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+      "dynamics_sha256": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "all_wrapper_UI_state_and_metadata_source_bytes_identical_to_f0": true
+    },
+    {
+      "model": "E086_joint",
+      "compiled_source_paths_compared": 110,
+      "changed_paths": [
+        "include/focus/dynamics.hpp",
+        "include/focus/live_shelf.hpp"
+      ],
+      "shelf_sha256": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+      "dynamics_sha256": "10cb8ce722eb9c67db20032279877e4c9f6dddd279a261c863a35a1a63e947b5",
+      "all_wrapper_UI_state_and_metadata_source_bytes_identical_to_f0": true
+    }
+  ],
+  "independent_reductions": {
+    "canonical_full": 224,
+    "canonical_named": 4259,
+    "original_gates": {
+      "E056_vs_main": true,
+      "E086_vs_main": true,
+      "E086_vs_E056": false
+    },
+    "fresh_E056_stereo_records": 614,
+    "fresh_E086_stereo_records": 614,
+    "E056_fresh_pass": true,
+    "E086_fresh_pass": false,
+    "maximum_saved_metric_delta": 3.785860513971784e-14
+  },
+  "evidence_pins": {
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/audit_saved.py": "53480dfeaa5467517618f9dd2c0e318fc1071e020c3155c00c539c5ded5d9ffa",
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/audit_fresh_and_source.py": "0740ea1371f7beec3ff70146d48039e8585998b28a2447d3c45df9894587638b",
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/OFFLINE-AUDIT-FREEZE.json": "fb4c9395ced8ac7d9198415cc43dbce34887edd5b928d25a73b77a58f17e129d",
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/OFFLINE-AUDIT.json": "0d9ee92f196af090351e9a2aca7daaf0f70bf86ee24fc0a6043c9b41eb2026ca",
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/FRESH-AND-SOURCE-AUDIT-FREEZE.json": "34898ab887966d07b3324339b8989a87feceacf4a45cebefb2a506e5ba2bbeb8",
+    "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/FRESH-AND-SOURCE-AUDIT.json": "c0288c0672d79161589011f63b82e09749e16414778551c9f53cca9d4b639b19",
+    "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/PLAN-FREEZE.json": "02ddc04c69d8dc20ef68b0bf3fd32ade08c777bf60521848bccce6a761a83f89",
+    "PRIVATE-RESEARCH/parallel20d/12-bootstrap-history/E056/source/include/focus/live_shelf.hpp": "246d65f2d460598b68a025e077ae5f8a7fe1a1140d962c2815d81b1e41a685ef",
+    "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/live_shelf.hpp": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d",
+    "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/RESULTS.json": "2b0ef7d6b44bea4db17a93259ddaa43befc307eed141bd10b1bb35780a3f5d2c",
+    "PRIVATE-RESEARCH/parallel20d/18-precision-interactions/E086/PLAN-FREEZE.json": "770dd1eded0f031768376d70acd92111d470151a9b96823a2c93764837d9fdb4",
+    "PRIVATE-RESEARCH/parallel20d/18-precision-interactions/E086/RUN.json": "0d27afdc116a3a0ab6d4fa47ee44960ef70b9bf8e202025db34d76d283e274d9",
+    "PRIVATE-RESEARCH/parallel20d/18-precision-interactions/E086/joint/source/include/focus/dynamics.hpp": "10cb8ce722eb9c67db20032279877e4c9f6dddd279a261c863a35a1a63e947b5",
+    "PRIVATE-RESEARCH/parallel20d/root-e056-review/PLAN.json": "93549df325a171e875088501ef57d5476bb59a0a25e59c15e07a3350320dbd9f",
+    "PRIVATE-RESEARCH/parallel20d/root-e056-review/SAVED224-INDEPENDENT.json": "6b684402fa60448665f8146785d21b11769d917a881c2823313e2975445d6ffb",
+    "PRIVATE-RESEARCH/parallel20d/root-e056-review/01-startup-tomography-REPLAY.json": "991fd80bee48efd834018e2415de195a13dff87b024bdc3baad0a1d1e8c3987d",
+    "PRIVATE-RESEARCH/parallel20d/root-e056-review/06-headroom-gain-oracle-REPLAY.json": "28d1e37cb625def0ec67bed8d06e1335271a4b2adca676b242c15f0440dd7234",
+    "PRIVATE-RESEARCH/parallel20d/root-fresh-bootstrap/FREEZE.json": "f16600061f94e38cadb18f062ae4e3fb611d3f1bb3777b20850c6ae002ef16e7",
+    "PRIVATE-RESEARCH/parallel20d/root-fresh-bootstrap/RESULTS.json": "e0cb463d3bb790a88fc685dd3e4dd5d0a2fa509b043bce0e4372031fa504d06a",
+    "PRIVATE-RESEARCH/parallel20d/root-fresh-speed/FREEZE.json": "28ffa311c906728893818b5f0abb59f1e68161c06816aac5cb6862ff361283f1",
+    "PRIVATE-RESEARCH/parallel20d/root-fresh-speed/RESULTS.json": "13490aa52f99c9c1d0ff9bf360b41674b17eca0efc24c3db1674fb1f7ee00e1a",
+    "PRIVATE-RESEARCH/parallel20d/root-e056-native/RESULTS.json": "36215ff2151f1d1e8e0b0a3e2822f16b8f354913ec59e91e980c9c7455438838",
+    "PRIVATE-RESEARCH/parallel20d/root-native236/RESULTS.json": "cb36ca73d64c26c649e27686b8511cce6116384ed5de911a59b2f48a9e8eed87",
+    "PRIVATE-RESEARCH/parallel20d/root-native236/REPLAY-FREEZE.json": "e2caa602e103ee32fb68cfdac4b0deb20590cf422224d790a461dd93b430dea4",
+    "PRIVATE-RESEARCH/parallel20d/independent-denormal-review/REVIEW.json": "796b031deb290985d094938217104ab49a72c428637c2ced9bf5f691c3fd22bd",
+    "PRIVATE-RESEARCH/parallel20d/independent-denormal-review/fpcr_scope.cpp": "4e3ca7ad5e045631906dda6f9041adaa9dcfbd9aa4a1dcb8c958c749c07b3c0e",
+    "PRIVATE-RESEARCH/parallel20d/independent-denormal-review/scoped_core.py": "0e1453012482dc9a3f1248da229586d9a34776f331b72487633ab2d392851ab2",
+    "PRIVATE-RESEARCH/parallel20d/independent-denormal-review/SCOPE-UNIT-RESULTS.json": "cae448b4e5b25865fec7eee18be9981268198ca49deb07bf42b1b9b24f084454",
+    "PRIVATE-RESEARCH/parallel20d/root-stability-regression/PLAN.json": "d4db62d3474141e5e47f54934fb47593573b0313815b4f63016bb9a0428610ed",
+    "PRIVATE-RESEARCH/parallel20d/root-stability-regression/main.json": "4a070426b73ec9925b272fbb9cea6d3b01c07c1570bd715768517d6cb59c31c7",
+    "PRIVATE-RESEARCH/parallel20d/root-stability-regression/candidate.json": "a08448514873d63962528b6979512473708418f71a9c8bf30a147b4f4270f0b7"
+  },
+  "limitations": "This source review does not certify audible identity, hardware real-time CPU, universal safety for arbitrary modulation, or eliminate retained SIDE numerical discrepancies. Historical full pin manifests were not re-audited after authorized pruning; current source/protocol/scalar evidence and the used saved arrays were checked.",
+  "review_writer_precondition_correction": "PRIVATE-RESEARCH/parallel20d/independent-promotion-review/REVIEW-WRITER-CORRECTION.json"
+}

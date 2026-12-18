@@ -1,0 +1,186 @@
+{
+  "complete": true,
+  "engineering_followup_not_new_experiment": true,
+  "source_sha256": "ab18749b0f0017341d727ea4a788c517db05f4e55e3c38e68b51ae5257959f69",
+  "source_file": "live_stability.cpp",
+  "recommended_target": "focus_live_stability_test",
+  "default_ctest_dependency": "C++17 plus GCC/Clang __uint128_t extension; no NumPy/SciPy at runtime",
+  "main_fails_candidate_passes_normal_and_asan_ubsan": true,
+  "observable_threshold_future_recent_output_power_ratio": 1.2,
+  "same_fixed_seed_891722894_no_seed_search": true,
+  "raw_uniform_colored_first64bitchecks_exact_in_all4builds": true,
+  "audio_files_created": 0,
+  "maximum_materialized_audio_frames": 128,
+  "reported_latency_checked_zero": true,
+  "signal_onset_not_measured_here": true,
+  "source_hdrs": {
+    "main": {
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/synthesis_kernels.hpp": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/dynamics.hpp": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/wet_mix.hpp": "2cc187c4af7c17699dd2638e5d79f0238b1d30ac1fccf72d5c9a0e125a915053",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/synthesis_geometry.hpp": "c1c77e677e71073231426fca8acdc71dbfe3f4c505f53147fb93caa732690734",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/live_analysis.hpp": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/spectrum_analyzer.hpp": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "PRIVATE-WORKTREES/idx-parallel20d/focus-dynamics-mpc/include/focus/live_shelf.hpp": "a40e189cfb756147eeb4cefcaa972ba545a2551bcfe3e68bdf6be528505ace81"
+    },
+    "candidate": {
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/synthesis_kernels.hpp": "8ba130e43e2001ba9a101be25190580e598acc5784b0c602382edcb37cb34ce2",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/dynamics.hpp": "8cbee5708597c534a8393ae0755dc18dc6525ba049437f6dd2af2dd242ef7855",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/wet_mix.hpp": "2cc187c4af7c17699dd2638e5d79f0238b1d30ac1fccf72d5c9a0e125a915053",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/synthesis_geometry.hpp": "c1c77e677e71073231426fca8acdc71dbfe3f4c505f53147fb93caa732690734",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/live_analysis.hpp": "436ae14e9f500c366a3e979f10f19e1c33e19a44e6e8e2eadff414611e02bf55",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/spectrum_analyzer.hpp": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/peak_limiter.hpp": "c48c75882491f8913263bd31d71785588d17e5c8cf0a542a4b204782c2793126",
+      "PRIVATE-RESEARCH/parallel20d/root-clean-candidate/source/include/focus/live_shelf.hpp": "72bd14d7ca2ac688b800ce3a064942e3bf554b2ec4397d6f7405cc72d9c3654d"
+    }
+  },
+  "results": [
+    {
+      "build": "main",
+      "returncode": 1,
+      "result": {
+        "cases": [
+          {
+            "rate": 44100,
+            "future_recent_output_power_ratio": 1.000247140664391,
+            "peak_output": 0.06912051886320114,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 48000,
+            "future_recent_output_power_ratio": 0.9820534966568907,
+            "peak_output": 0.06976442784070969,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 96000,
+            "future_recent_output_power_ratio": 25.982610237294754,
+            "peak_output": 0.9900000095367432,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": false
+          }
+        ],
+        "passed": false,
+        "audio_files_created": 0,
+        "maximum_materialized_audio_frames": 128
+      }
+    },
+    {
+      "build": "main-sanitized",
+      "returncode": 1,
+      "result": {
+        "cases": [
+          {
+            "rate": 44100,
+            "future_recent_output_power_ratio": 1.000247140664391,
+            "peak_output": 0.06912051886320114,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 48000,
+            "future_recent_output_power_ratio": 0.9820534966568907,
+            "peak_output": 0.06976442784070969,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 96000,
+            "future_recent_output_power_ratio": 25.982610237294754,
+            "peak_output": 0.9900000095367432,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": false
+          }
+        ],
+        "passed": false,
+        "audio_files_created": 0,
+        "maximum_materialized_audio_frames": 128
+      }
+    },
+    {
+      "build": "candidate",
+      "returncode": 0,
+      "result": {
+        "cases": [
+          {
+            "rate": 44100,
+            "future_recent_output_power_ratio": 1.0002565247433552,
+            "peak_output": 0.06912051886320114,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 48000,
+            "future_recent_output_power_ratio": 0.9819706754830854,
+            "peak_output": 0.06976530700922012,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 96000,
+            "future_recent_output_power_ratio": 1.0051049655895483,
+            "peak_output": 0.07365366816520691,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "audio_files_created": 0,
+        "maximum_materialized_audio_frames": 128
+      }
+    },
+    {
+      "build": "candidate-sanitized",
+      "returncode": 0,
+      "result": {
+        "cases": [
+          {
+            "rate": 44100,
+            "future_recent_output_power_ratio": 1.0002565247433552,
+            "peak_output": 0.06912051886320114,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 48000,
+            "future_recent_output_power_ratio": 0.9819706754830854,
+            "peak_output": 0.06976530700922012,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          },
+          {
+            "rate": 96000,
+            "future_recent_output_power_ratio": 1.0051049655895483,
+            "peak_output": 0.07365366816520691,
+            "finite": true,
+            "zero_reported_latency": true,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "audio_files_created": 0,
+        "maximum_materialized_audio_frames": 128
+      }
+    }
+  ],
+  "no_production_git_device_or_reference_plugin_changes": true,
+  "limitations": [
+    "No Windows/MSVC portability claim.",
+    "This test catches one deterministic stationary burst, not full sonic identity or complete stability.",
+    "Python/SciPy used only for one-time mathematical generator oracle."
+  ]
+}

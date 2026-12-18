@@ -1,0 +1,209 @@
+{
+  "complete": true,
+  "experiment_count": 5,
+  "shared_new_reference_streams": 36,
+  "cached_validation_streams": 1,
+  "separate_no_audio_preflight_instances": 73,
+  "completed_audio_reference_streams": 37,
+  "prepared_audio_plugin_instances": 38,
+  "original_failed_new_audio_attempts": 1,
+  "original_failed_new_completed_audio_streams": 0,
+  "core_main_preflight_streams": 36,
+  "observer_preflight_streams": 36,
+  "additional_C04_C16_streams": 72,
+  "source_MID32_MID64_exact": true,
+  "observer_main36_uint32_exact": true,
+  "all_API_latency0": true,
+  "all_defined_input_relative_onsets0": true,
+  "window_count_per_case": 31,
+  "probe_count": 32,
+  "results": [
+    {
+      "complete": true,
+      "id": "E001",
+      "name": "Reference output-MID invariance under exact-MID SIDE injection",
+      "hypothesis": "All32 probes preserve matched reference MID within absolute peak1e-8 over the complete stream.",
+      "experiment_freeze_sha256": "786b8797df17c93b9b67eba521196cc2704317282c5f3f1cda9fdbce3c8c9cab",
+      "shared_reference_grid_sha256": "8fe7881fc6094f2900123fbec512dcaf2423eecf4f2e7741dbd002d8a9042be7",
+      "shared_new_reference_streams": 36,
+      "shared_probe_records": 32,
+      "outcome": {
+        "hypothesis_pass": true,
+        "probe_records": 32,
+        "reference_exact_numeric_count": 0,
+        "reference_peak1e8_count": 32,
+        "maximum_reference_MID_delta_peak": 3.4924596548080444e-10
+      },
+      "original_setup_attempt_failed": true,
+      "bounds_only_corrected_execution": true,
+      "source_promotion": false,
+      "fresh_candidate_acceptance": false,
+      "vendor_architecture_claim": false
+    },
+    {
+      "complete": true,
+      "id": "E002",
+      "name": "Current main instantaneous first-tap feedthrough prediction",
+      "hypothesis": "Main f0 predicts all32 normalized SIDE contrast first taps strictly.",
+      "experiment_freeze_sha256": "786b8797df17c93b9b67eba521196cc2704317282c5f3f1cda9fdbce3c8c9cab",
+      "shared_reference_grid_sha256": "8fe7881fc6094f2900123fbec512dcaf2423eecf4f2e7741dbd002d8a9042be7",
+      "shared_new_reference_streams": 36,
+      "shared_probe_records": 32,
+      "outcome": {
+        "hypothesis_pass": false,
+        "probe_records": 32,
+        "strict_firsttap_count": 18,
+        "max_firsttap_abs_error": 0.0002495422959327698,
+        "max_firsttap_relative_error": 0.007121680523533781
+      },
+      "original_setup_attempt_failed": true,
+      "bounds_only_corrected_execution": true,
+      "source_promotion": false,
+      "fresh_candidate_acceptance": false,
+      "vendor_architecture_claim": false
+    },
+    {
+      "complete": true,
+      "id": "E003",
+      "name": "Frozen-main shelf coefficients versus live-main short response",
+      "hypothesis": "Freezing main shelf coefficients/topgain at impulse improves32-kernel mean RR by>=1% without specified regressions.",
+      "experiment_freeze_sha256": "786b8797df17c93b9b67eba521196cc2704317282c5f3f1cda9fdbce3c8c9cab",
+      "shared_reference_grid_sha256": "8fe7881fc6094f2900123fbec512dcaf2423eecf4f2e7741dbd002d8a9042be7",
+      "shared_new_reference_streams": 36,
+      "shared_probe_records": 32,
+      "outcome": {
+        "primary_records": 32,
+        "defined_relative_records": 32,
+        "main_means": {
+          "absolute_rms": 1.928789397135014e-05,
+          "relative_rms": 0.0043953981871146285,
+          "peak_error": 5.405526280810591e-05
+        },
+        "candidate_means": {
+          "absolute_rms": 1.9519379441042955e-05,
+          "relative_rms": 0.004446466776702306,
+          "peak_error": 5.399353162000314e-05
+        },
+        "all_means_nonincreasing": false,
+        "mean_RR_improves_at_least_1percent": false,
+        "strict_losses": [],
+        "material_regressions": [],
+        "linear_window_gate": true,
+        "hypothesis_pass": false,
+        "production_eligible": false
+      },
+      "original_setup_attempt_failed": true,
+      "bounds_only_corrected_execution": true,
+      "source_promotion": false,
+      "fresh_candidate_acceptance": false,
+      "vendor_architecture_claim": false
+    },
+    {
+      "complete": true,
+      "id": "E004",
+      "name": "Physical C04 prediction of startup SIDE kernels",
+      "hypothesis": "Immutable rejected C04 predicts32 startup kernels better than current main under fixed gates.",
+      "experiment_freeze_sha256": "786b8797df17c93b9b67eba521196cc2704317282c5f3f1cda9fdbce3c8c9cab",
+      "shared_reference_grid_sha256": "8fe7881fc6094f2900123fbec512dcaf2423eecf4f2e7741dbd002d8a9042be7",
+      "shared_new_reference_streams": 36,
+      "shared_probe_records": 32,
+      "outcome": {
+        "primary_records": 32,
+        "defined_relative_records": 32,
+        "main_means": {
+          "absolute_rms": 1.928789397135014e-05,
+          "relative_rms": 0.0043953981871146285,
+          "peak_error": 5.405526280810591e-05
+        },
+        "candidate_means": {
+          "absolute_rms": 2.0643358556930978e-05,
+          "relative_rms": 0.0046867568626908105,
+          "peak_error": 5.426012467069086e-05
+        },
+        "all_means_nonincreasing": false,
+        "mean_RR_improves_at_least_1percent": false,
+        "strict_losses": [
+          "startup-r048000-soft-side00000",
+          "startup-r048000-soft-side00001",
+          "startup-r096000-soft-side00008"
+        ],
+        "material_regressions": [
+          {
+            "name": "startup-r048000-soft-side00128",
+            "deltas": {
+              "relative_rms": 0.0037515791955000724
+            }
+          },
+          {
+            "name": "startup-r096000-soft-side00128",
+            "deltas": {
+              "relative_rms": 0.0014413978119760954
+            }
+          },
+          {
+            "name": "startup-r096000-soft-side00512",
+            "deltas": {
+              "relative_rms": 0.0018621956874047205
+            }
+          }
+        ],
+        "linear_window_gate": true,
+        "hypothesis_pass": false,
+        "production_eligible": false
+      },
+      "original_setup_attempt_failed": true,
+      "bounds_only_corrected_execution": true,
+      "source_promotion": false,
+      "fresh_candidate_acceptance": false,
+      "vendor_architecture_claim": false
+    },
+    {
+      "complete": true,
+      "id": "E005",
+      "name": "Shadow C16 prediction of startup SIDE kernels",
+      "hypothesis": "Immutable rejected C16 predicts32 startup kernels better than current main under fixed gates.",
+      "experiment_freeze_sha256": "786b8797df17c93b9b67eba521196cc2704317282c5f3f1cda9fdbce3c8c9cab",
+      "shared_reference_grid_sha256": "8fe7881fc6094f2900123fbec512dcaf2423eecf4f2e7741dbd002d8a9042be7",
+      "shared_new_reference_streams": 36,
+      "shared_probe_records": 32,
+      "outcome": {
+        "primary_records": 32,
+        "defined_relative_records": 32,
+        "main_means": {
+          "absolute_rms": 1.928789397135014e-05,
+          "relative_rms": 0.0043953981871146285,
+          "peak_error": 5.405526280810591e-05
+        },
+        "candidate_means": {
+          "absolute_rms": 1.9289131523613426e-05,
+          "relative_rms": 0.00439566703117863,
+          "peak_error": 5.4056543376646005e-05
+        },
+        "all_means_nonincreasing": false,
+        "mean_RR_improves_at_least_1percent": false,
+        "strict_losses": [],
+        "material_regressions": [],
+        "linear_window_gate": true,
+        "hypothesis_pass": false,
+        "production_eligible": false
+      },
+      "original_setup_attempt_failed": true,
+      "bounds_only_corrected_execution": true,
+      "source_promotion": false,
+      "fresh_candidate_acceptance": false,
+      "vendor_architecture_claim": false
+    }
+  ],
+  "max_reference_MID_change_peak": 3.4924596548080444e-10,
+  "reference_kernel_strict_by_model": {
+    "main_f0": 14,
+    "physical_C04": 11,
+    "shadow_C16": 14,
+    "frozen_main": 14
+  },
+  "no_after_result_recaptures": true,
+  "all_frozen_pins_rechecked": true,
+  "no_source_model_or_production_changes": true,
+  "no_fresh_acceptance_architecture_or_audibility_claim": true,
+  "raw_reference_and_kernel_vectors_private": true
+}

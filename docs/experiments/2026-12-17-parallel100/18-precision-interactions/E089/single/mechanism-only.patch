@@ -1,0 +1,32 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -136,13 +136,17 @@
+             // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
+             // The top-band attenuation follows the cascade (static telescope).
+             double wet[2]={input[0],input[1]};
++            double rootProduct=1.;
+             for(std::size_t edge=0;edge+1<bands;++edge) {
+                 const auto r=edge+1;
+                 const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
++                const double r2=double(ratio)*double(ratio);
++                rootProduct*=r2*r2*r2;
+                 shelves[edge].setPoleRatio(ratio);
+                 wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+             }
+-            wet[0]*=bandGain.back();wet[1]*=bandGain.back();
++            const double finalGain=double(bandGain.back())/rootProduct;
++            wet[0]*=finalGain;wet[1]*=finalGain;
+             // Live measured response starts on the event sample. These smoothers
+             // update before audio and add no audio/control staging queue.
+             gain+=(gainTarget-gain)*controlSmoothing;
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -34,6 +34,8 @@
+     void setPoleRatio(double ratio) noexcept {
+         const double pole=zero*ratio,den=1.+pole*k+pole*pole;
+         b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
++        const double dcScale=ratio*ratio;
++        b0*=dcScale;b1*=dcScale;b2*=dcScale;
+         a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
+     }
+     double process(double x,std::size_t c) noexcept {

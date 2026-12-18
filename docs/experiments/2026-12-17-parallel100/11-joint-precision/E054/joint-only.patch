@@ -1,0 +1,97 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -190,49 +190,58 @@
+         }
+     }
+     void updateCurve(const Parameters& p) noexcept {
+-        // Empirical control curves fitted through the reference public interface.
+-        // Tilt pivots at 1 kHz independently of the Priority frequency control.
+-        std::array<float,bands> curve{};
+-        float normalize=0.f;
++        // Fixed precision experiment: existing represented constants, double math.
++        // Only the completed curve amplitudes convert back to float.
++        const auto log2Exact=[](double v) noexcept {
++            return std::log2(std::clamp(v,double(1e-30f),double(1e30f)));
++        };
++        const auto log10Exact=& (`double v`; see evidence policy) noexcept {
++            return log2Exact(v)*double(.3010299956639811952f);
++        };
++        const auto power10Exact=[](double v) noexcept {
++            return std::pow(10.,std::clamp(v,-6.,3.));
++        };
++        constexpr double sigma=1.0758604549990405;
++        std::array<double,bands> curve{};
++        double normalize=0.;
+         if(p.priority_type==PriorityType::Bell) {
+-            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
++            double tiltEnergy=0.,combinedEnergy=0.,tiltReferenceEnergy=0.;
+             for(std::size_t b=0;b<bands;++b) {
+-                const float octaves=fastLog2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
+-                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
+-                const float centered=octaves-(-0.618470812487771f);
+-                float weight=bellWeight(centered);
+-                float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
+-                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+-                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
++                const double octaves=log2Exact(double(frequency[b])/double(std::clamp(p.priority_freq,20.f,20000.f)));
++                const double tiltOctaves=log2Exact(double(frequency[b])/double(1000.f));
++                const double centered=octaves-double(-0.618470812487771f);
++                const double x=std::min(double(16.f),std::abs(centered));
++                const double weight=std::exp(-.5*x*x/(sigma*sigma));
++                const double shape=p.priority_on_off?double(std::clamp(p.priority,-18.f,18.f))*weight*double(0.9741608787921046f):0.;
++                const double tiltCurve=double(std::clamp(p.tilt,-12.f,12.f))*std::clamp((tiltOctaves-double(0.f))*double(0.2274437799520002f),double(-1.f),double(1.f));
++                tiltEnergy+=power10Exact(tiltCurve/double(10.f));
+                 curve[b]=shape+tiltCurve;
+-                combinedEnergy+=power10(curve[b]/(22.235610575870407f));
+-                tiltReferenceEnergy+=power10(tiltCurve/(22.235610575870407f));
+-            }
+-            normalize=(22.235610575870407f)*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
++                combinedEnergy+=power10Exact(curve[b]/double(22.235610575870407f));
++                tiltReferenceEnergy+=power10Exact(tiltCurve/double(22.235610575870407f));
++            }
++            normalize=double(22.235610575870407f)*log10Exact(combinedEnergy/std::max(tiltReferenceEnergy,double(1e-15f))) + double(0.45191603584026113f)*double(10.f)*log10Exact(tiltEnergy/double(bands));
+         } else {
+-            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
+-            const float priority=p.priority_on_off?std::clamp(p.priority,-18.f,18.f):0.f;
+-            const float amplitude=power10(priority/40.f);
+-            const float center=std::clamp(p.priority_freq,20.f,20000.f)*0.7071067811865475f;
++            double tiltEnergy=0.,combinedEnergy=0.,tiltReferenceEnergy=0.;
++            const double priority=p.priority_on_off?double(std::clamp(p.priority,-18.f,18.f)):0.;
++            const double amplitude=power10Exact(priority/double(40.f));
++            const double center=double(std::clamp(p.priority_freq,20.f,20000.f))*double(0.7071067811865475f);
+             for(std::size_t b=0;b<bands;++b) {
+-                const float ratio=frequency[b]/center,ratio2=ratio*ratio;
+-                // Measured resonant shelf magnitude, with Q=1.
+-                const float numerator=(amplitude-ratio2)*(amplitude-ratio2)+amplitude*ratio2;
+-                const float denominator=(1.f-amplitude*ratio2)*(1.f-amplitude*ratio2)+amplitude*ratio2;
+-                float shape=priority*.5f+10.f*log10Approx(numerator/denominator);
++                const double ratio=double(frequency[b])/center,ratio2=ratio*ratio;
++                const double numerator=(amplitude-ratio2)*(amplitude-ratio2)+amplitude*ratio2;
++                const double denominator=(double(1.f)-amplitude*ratio2)*(double(1.f)-amplitude*ratio2)+amplitude*ratio2;
++                double shape=priority*double(.5f)+double(10.f)*log10Exact(numerator/denominator);
+                 if(p.priority_type==PriorityType::HighShelf) shape=priority-shape;
+-                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
+-                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
+-                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
++                const double tiltOctaves=log2Exact(double(frequency[b])/double(1000.f));
++                const double tiltCurve=double(std::clamp(p.tilt,-12.f,12.f))*std::clamp((tiltOctaves-double(0.f))*double(0.2274437799520002f),double(-1.f),double(1.f));
++                tiltEnergy+=power10Exact(tiltCurve/double(10.f));
+                 curve[b]=shape+tiltCurve;
+-                // Normalize over the sixteen processing bands.
+-                {combinedEnergy+=power10(curve[b]/20.f);
+-                    tiltReferenceEnergy+=power10(tiltCurve/20.f);}
+-            }
+-            normalize=20.f*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
+-        }
+-
+-        for(std::size_t b=0;b<bands;++b)curveAmplitude[b]=amplitudeFromDb(curve[b]-normalize);
++                combinedEnergy+=power10Exact(curve[b]/double(20.f));
++                tiltReferenceEnergy+=power10Exact(tiltCurve/double(20.f));
++            }
++            normalize=double(20.f)*log10Exact(combinedEnergy/std::max(tiltReferenceEnergy,double(1e-15f))) + double(0.45191603584026113f)*double(10.f)*log10Exact(tiltEnergy/double(bands));
++        }
++        for(std::size_t b=0;b<bands;++b)
++            curveAmplitude[b]=float(std::pow(10.,std::clamp(curve[b]-normalize,double(-120.f),double(60.f))/double(20.f)));
+     }
+ 
+     float sr=48000.f,desiredSpeed=-1.f;

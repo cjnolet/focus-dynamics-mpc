@@ -1,0 +1,543 @@
+{
+  "complete": true,
+  "experiment_count": 5,
+  "ids": [
+    "E031",
+    "E032",
+    "E033",
+    "E034",
+    "E035"
+  ],
+  "source_baseline": "main f0ac24a314236fbfe69d992ad6544436c0d41a47",
+  "results": [
+    {
+      "id": "E031",
+      "hypothesis": "drive advances iff priorStereoActivity || nonzeroStereoNow; amplitude/knee always advance",
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible": false,
+      "coverage": {
+        "canonical_full": 72,
+        "canonical_original_named": 915,
+        "D01_full": 36,
+        "D06_full": 36,
+        "all_comparison_records_including_aliases": 8365
+      },
+      "soft_h0_mean_RR": {
+        "baseline": 0.0014723484797585667,
+        "candidate": 0.000551609454645475
+      },
+      "soft_h0_mean_RR_fraction_reduction": 0.6253540094421621,
+      "target_pass": true,
+      "strict_loss_records_including_aliases": 1,
+      "strict_loss_unique_cases": 1,
+      "material_records_including_aliases": 1103,
+      "material_unique_cases": 46,
+      "material_by_kind": {
+        "canonical": 1,
+        "canonical-named": 4,
+        "D01": 18,
+        "D01-named-stereo": 252,
+        "D01-named-path": 790,
+        "D01-kernel64": 2,
+        "D06-named-path": 36
+      },
+      "canonical_material_cases": [
+        "fresh-knee05-cold-auto-bell-r44100",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "unexpected_clip_count_convention_records": 4,
+      "unexpected_clip_cases": [
+        "speed-dev-soft-combined-r96000-q2p0",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "engineering_checks": 590048,
+      "engineering_all_pass": true,
+      "block_partition_all_pass": true,
+      "source_patch": "PRIVATE-RESEARCH/parallel20d/07-silence-controls/E031.patch",
+      "source_sha256": "69f31a8e09a68cb85eb7996038a17f4661a563742c18fd60864bd0f35d1925d0",
+      "scope_means": {
+        "canonical": {
+          "baseline": {
+            "absolute_rms": 0.020241008664773272,
+            "relative_rms": 0.37474524988350333,
+            "peak_error": 0.15761979709593033
+          },
+          "candidate": {
+            "absolute_rms": 0.02083109040116754,
+            "relative_rms": 0.38497518596418334,
+            "peak_error": 0.16590176943282361
+          }
+        },
+        "D01": {
+          "baseline": {
+            "absolute_rms": 2.5890577382036467e-05,
+            "relative_rms": 0.017344757157669196,
+            "peak_error": 0.0005372744700354007
+          },
+          "candidate": {
+            "absolute_rms": 2.0084932035067996e-05,
+            "relative_rms": 0.01225636203724813,
+            "peak_error": 0.0002665961445826623
+          }
+        },
+        "D06": {
+          "baseline": {
+            "absolute_rms": 0.00027747646680768536,
+            "relative_rms": 0.06919279512037842,
+            "peak_error": 0.003981367917731404
+          },
+          "candidate": {
+            "absolute_rms": 0.0002490032479324994,
+            "relative_rms": 0.0620322818145495,
+            "peak_error": 0.00385050635991825
+          }
+        },
+        "Common8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10321983260733195,
+            "relative_rms": 1.9974120311165697,
+            "peak_error": 0.5496209067059681
+          }
+        }
+      }
+    },
+    {
+      "id": "E032",
+      "hypothesis": "drive/amplitude advance iff priorStereoActivity || nonzeroStereoNow; knee always",
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible": false,
+      "coverage": {
+        "canonical_full": 72,
+        "canonical_original_named": 915,
+        "D01_full": 36,
+        "D06_full": 36,
+        "all_comparison_records_including_aliases": 8365
+      },
+      "soft_h0_mean_RR": {
+        "baseline": 0.0014723484797585667,
+        "candidate": 0.000551609454645475
+      },
+      "soft_h0_mean_RR_fraction_reduction": 0.6253540094421621,
+      "target_pass": true,
+      "strict_loss_records_including_aliases": 1,
+      "strict_loss_unique_cases": 1,
+      "material_records_including_aliases": 1103,
+      "material_unique_cases": 46,
+      "material_by_kind": {
+        "canonical": 1,
+        "canonical-named": 4,
+        "D01": 18,
+        "D01-named-stereo": 252,
+        "D01-named-path": 790,
+        "D01-kernel64": 2,
+        "D06-named-path": 36
+      },
+      "canonical_material_cases": [
+        "fresh-knee05-cold-auto-bell-r44100",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "unexpected_clip_count_convention_records": 4,
+      "unexpected_clip_cases": [
+        "speed-dev-soft-combined-r96000-q2p0",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "engineering_checks": 590048,
+      "engineering_all_pass": true,
+      "block_partition_all_pass": true,
+      "source_patch": "PRIVATE-RESEARCH/parallel20d/07-silence-controls/E032.patch",
+      "source_sha256": "0823c0b9a322fc1f49c31350df2fb5381bca5ceef9076a7c0d2d5e8179e01c4c",
+      "scope_means": {
+        "canonical": {
+          "baseline": {
+            "absolute_rms": 0.020241008664773272,
+            "relative_rms": 0.37474524988350333,
+            "peak_error": 0.15761979709593033
+          },
+          "candidate": {
+            "absolute_rms": 0.02083109040116754,
+            "relative_rms": 0.38497518596418334,
+            "peak_error": 0.16590176943282361
+          }
+        },
+        "D01": {
+          "baseline": {
+            "absolute_rms": 2.5890577382036467e-05,
+            "relative_rms": 0.017344757157669196,
+            "peak_error": 0.0005372744700354007
+          },
+          "candidate": {
+            "absolute_rms": 2.0084932035067996e-05,
+            "relative_rms": 0.01225636203724813,
+            "peak_error": 0.0002665961445826623
+          }
+        },
+        "D06": {
+          "baseline": {
+            "absolute_rms": 0.00027747646680768536,
+            "relative_rms": 0.06919279512037842,
+            "peak_error": 0.003981367917731404
+          },
+          "candidate": {
+            "absolute_rms": 0.0002490032479324994,
+            "relative_rms": 0.0620322818145495,
+            "peak_error": 0.00385050635991825
+          }
+        },
+        "Common8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10321983260733195,
+            "relative_rms": 1.9974120311165697,
+            "peak_error": 0.5496209067059681
+          }
+        }
+      }
+    },
+    {
+      "id": "E033",
+      "hypothesis": "drive/amplitude/knee advance iff priorStereoActivity || nonzeroStereoNow",
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible": false,
+      "coverage": {
+        "canonical_full": 72,
+        "canonical_original_named": 915,
+        "D01_full": 36,
+        "D06_full": 36,
+        "all_comparison_records_including_aliases": 8365
+      },
+      "soft_h0_mean_RR": {
+        "baseline": 0.0014723484797585667,
+        "candidate": 0.000551609454645475
+      },
+      "soft_h0_mean_RR_fraction_reduction": 0.6253540094421621,
+      "target_pass": true,
+      "strict_loss_records_including_aliases": 253,
+      "strict_loss_unique_cases": 26,
+      "material_records_including_aliases": 1963,
+      "material_unique_cases": 52,
+      "material_by_kind": {
+        "canonical": 4,
+        "canonical-named": 14,
+        "D01": 18,
+        "D01-named-stereo": 432,
+        "D01-named-path": 1431,
+        "D01-kernel64": 5,
+        "D01-h0": 3,
+        "D06-named-path": 52,
+        "D06-named-stereo": 4
+      },
+      "canonical_material_cases": [
+        "fresh-knee01-cold-weak-hard-r44100",
+        "fresh-knee04-fast-knees-r96000",
+        "fresh-knee05-cold-auto-bell-r44100",
+        "heldout-active-06-priority-shape-events-r48000",
+        "live-autogain-hard-t-24-auto-r48000",
+        "live-autogain-hard-t-24-manual-r48000",
+        "new-reset07-cold-hard-then-neutral-r44100",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "unexpected_clip_count_convention_records": 6,
+      "unexpected_clip_cases": [
+        "heldout-active-06-priority-shape-events-r48000",
+        "speed-dev-soft-combined-r96000-q2p0",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "engineering_checks": 590048,
+      "engineering_all_pass": true,
+      "block_partition_all_pass": true,
+      "source_patch": "PRIVATE-RESEARCH/parallel20d/07-silence-controls/E033.patch",
+      "source_sha256": "ac72f25942fa1a67c6ccb19e8647a323fe52ab08fa11e292067840ce710c3303",
+      "scope_means": {
+        "canonical": {
+          "baseline": {
+            "absolute_rms": 0.020241008664773272,
+            "relative_rms": 0.37474524988350333,
+            "peak_error": 0.15761979709593033
+          },
+          "candidate": {
+            "absolute_rms": 0.02167589619306834,
+            "relative_rms": 0.3994216096227381,
+            "peak_error": 0.1817908346177645
+          }
+        },
+        "D01": {
+          "baseline": {
+            "absolute_rms": 2.5890577382036467e-05,
+            "relative_rms": 0.017344757157669196,
+            "peak_error": 0.0005372744700354007
+          },
+          "candidate": {
+            "absolute_rms": 2.9237837375417224e-05,
+            "relative_rms": 0.0162013181617694,
+            "peak_error": 0.0004111342520142595
+          }
+        },
+        "D06": {
+          "baseline": {
+            "absolute_rms": 0.00027747646680768536,
+            "relative_rms": 0.06919279512037842,
+            "peak_error": 0.003981367917731404
+          },
+          "candidate": {
+            "absolute_rms": 0.0002535316903494865,
+            "relative_rms": 0.06309542922423564,
+            "peak_error": 0.003851137175742123
+          }
+        },
+        "Common8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10321983260733195,
+            "relative_rms": 1.9974120311165697,
+            "peak_error": 0.5496209067059681
+          }
+        }
+      }
+    },
+    {
+      "id": "E034",
+      "hypothesis": "drive/amplitude advance iff nonzeroStereoNow on each sample; knee always",
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible": false,
+      "coverage": {
+        "canonical_full": 72,
+        "canonical_original_named": 915,
+        "D01_full": 36,
+        "D06_full": 36,
+        "all_comparison_records_including_aliases": 8365
+      },
+      "soft_h0_mean_RR": {
+        "baseline": 0.0014723484797585667,
+        "candidate": 0.000551609454645475
+      },
+      "soft_h0_mean_RR_fraction_reduction": 0.6253540094421621,
+      "target_pass": true,
+      "strict_loss_records_including_aliases": 1,
+      "strict_loss_unique_cases": 1,
+      "material_records_including_aliases": 1103,
+      "material_unique_cases": 46,
+      "material_by_kind": {
+        "canonical": 1,
+        "canonical-named": 4,
+        "D01": 18,
+        "D01-named-stereo": 252,
+        "D01-named-path": 790,
+        "D01-kernel64": 2,
+        "D06-named-path": 36
+      },
+      "canonical_material_cases": [
+        "fresh-knee05-cold-auto-bell-r44100",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "unexpected_clip_count_convention_records": 2,
+      "unexpected_clip_cases": [
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "engineering_checks": 590016,
+      "engineering_all_pass": true,
+      "block_partition_all_pass": true,
+      "source_patch": "PRIVATE-RESEARCH/parallel20d/07-silence-controls/E034.patch",
+      "source_sha256": "ba1cc5c97277435f486b494dfd79990b35423b65aef6c62ed563584e2f1b254d",
+      "scope_means": {
+        "canonical": {
+          "baseline": {
+            "absolute_rms": 0.020241008664773272,
+            "relative_rms": 0.37474524988350333,
+            "peak_error": 0.15761979709593033
+          },
+          "candidate": {
+            "absolute_rms": 0.020811320932334693,
+            "relative_rms": 0.3844033210638955,
+            "peak_error": 0.16584922043613337
+          }
+        },
+        "D01": {
+          "baseline": {
+            "absolute_rms": 2.5890577382036467e-05,
+            "relative_rms": 0.017344757157669196,
+            "peak_error": 0.0005372744700354007
+          },
+          "candidate": {
+            "absolute_rms": 2.0084932035067996e-05,
+            "relative_rms": 0.01225636203724813,
+            "peak_error": 0.0002665961445826623
+          }
+        },
+        "D06": {
+          "baseline": {
+            "absolute_rms": 0.00027747646680768536,
+            "relative_rms": 0.06919279512037842,
+            "peak_error": 0.003981367917731404
+          },
+          "candidate": {
+            "absolute_rms": 0.0002490032479324994,
+            "relative_rms": 0.0620322818145495,
+            "peak_error": 0.00385050635991825
+          }
+        },
+        "Common8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10320935377314014,
+            "relative_rms": 1.9972213901959952,
+            "peak_error": 0.5496209067059681
+          }
+        }
+      }
+    },
+    {
+      "id": "E035",
+      "hypothesis": "drive/amplitude advance iff priorMidActivity || nonzeroMidNow; knee always",
+      "verdict": "REJECT_FIXED_EXPERIMENT",
+      "eligible": false,
+      "coverage": {
+        "canonical_full": 72,
+        "canonical_original_named": 915,
+        "D01_full": 36,
+        "D06_full": 36,
+        "all_comparison_records_including_aliases": 8365
+      },
+      "soft_h0_mean_RR": {
+        "baseline": 0.0014723484797585667,
+        "candidate": 0.000551609454645475
+      },
+      "soft_h0_mean_RR_fraction_reduction": 0.6253540094421621,
+      "target_pass": true,
+      "strict_loss_records_including_aliases": 1,
+      "strict_loss_unique_cases": 1,
+      "material_records_including_aliases": 1202,
+      "material_unique_cases": 50,
+      "material_by_kind": {
+        "canonical-named": 100,
+        "canonical": 4,
+        "D01": 18,
+        "D01-named-stereo": 252,
+        "D01-named-path": 790,
+        "D01-kernel64": 2,
+        "D06-named-path": 36
+      },
+      "canonical_material_cases": [
+        "auto-active-hard-manual-r048000",
+        "auto-active-hard-manual-r096000",
+        "auto-active-soft-manual-r048000",
+        "auto-active-soft-manual-r096000",
+        "fresh-knee05-cold-auto-bell-r44100",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "unexpected_clip_count_convention_records": 4,
+      "unexpected_clip_cases": [
+        "speed-dev-soft-combined-r96000-q2p0",
+        "speed-dev-soft-combined-r96000-q2p501"
+      ],
+      "engineering_checks": 590048,
+      "engineering_all_pass": true,
+      "block_partition_all_pass": true,
+      "source_patch": "PRIVATE-RESEARCH/parallel20d/07-silence-controls/E035.patch",
+      "source_sha256": "ac8d7adc502eb4f8b3cfb0b0664f6f0e696d326f0baddd263dabc2ea1f7c04b0",
+      "scope_means": {
+        "canonical": {
+          "baseline": {
+            "absolute_rms": 0.020241008664773272,
+            "relative_rms": 0.37474524988350333,
+            "peak_error": 0.15761979709593033
+          },
+          "candidate": {
+            "absolute_rms": 0.020943831968753216,
+            "relative_rms": 0.3930569255575728,
+            "peak_error": 0.16875506941546242
+          }
+        },
+        "D01": {
+          "baseline": {
+            "absolute_rms": 2.5890577382036467e-05,
+            "relative_rms": 0.017344757157669196,
+            "peak_error": 0.0005372744700354007
+          },
+          "candidate": {
+            "absolute_rms": 2.0086353292721643e-05,
+            "relative_rms": 0.012257381476647011,
+            "peak_error": 0.00026663299003202055
+          }
+        },
+        "D06": {
+          "baseline": {
+            "absolute_rms": 0.00027747646680768536,
+            "relative_rms": 0.06919279512037842,
+            "peak_error": 0.003981367917731404
+          },
+          "candidate": {
+            "absolute_rms": 0.0002490032479324994,
+            "relative_rms": 0.0620322818145495,
+            "peak_error": 0.00385050635991825
+          }
+        },
+        "Common8": {
+          "baseline": {
+            "absolute_rms": 0.10321347887549143,
+            "relative_rms": 1.997296437982354,
+            "peak_error": 0.5496209067059681
+          },
+          "candidate": {
+            "absolute_rms": 0.10423450671560304,
+            "relative_rms": 2.070147687457075,
+            "peak_error": 0.5753006065497175
+          }
+        }
+      }
+    }
+  ],
+  "audio_equivalence": [
+    {
+      "pair": [
+        "E031",
+        "E032"
+      ],
+      "shared_stream_count": 144,
+      "audio_uint32_exact_count": 144
+    },
+    {
+      "pair": [
+        "E031",
+        "E034"
+      ],
+      "shared_stream_count": 144,
+      "audio_uint32_exact_count": 111
+    },
+    {
+      "pair": [
+        "E032",
+        "E035"
+      ],
+      "shared_stream_count": 144,
+      "audio_uint32_exact_count": 136
+    }
+  ],
+  "new_reference_captures": 0,
+  "seen_reference_replays": 360,
+  "canonical_replays": 360,
+  "production_source_edits": 0,
+  "source_promotions": 0,
+  "hardware_changes": 0,
+  "fresh_acceptance": false,
+  "audible_identity_claim": false,
+  "setup_storage_pause_preserved": true,
+  "E035_storage_resume_preserved": true,
+  "all_original_plans_pins_rechecked": true
+}

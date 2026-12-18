@@ -1,0 +1,135 @@
+--- a/include/focus/dynamics.hpp
++++ b/include/focus/dynamics.hpp
+@@ -8,6 +8,7 @@
+ #include <limits>
+ #include "live_analysis.hpp"
+ #include "live_shelf.hpp"
++#include "quadrature_detector.hpp"
+ 
+ // PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
+ // replace the delayed FFT path. Existing curve/envelope laws remain approximate.
+@@ -55,6 +56,7 @@
+         for(std::size_t b=0;b+1<bands;++b)crossovers[b]=std::sqrt(double(frequency[b])*frequency[b+1]);
+         for(std::size_t b=0;b<bands;++b) {
+             analysis[b].prepare(b?crossovers[b-1]:0.,b+1<bands?crossovers[b]:double(sr)*.5,sr,b==0,b+1==bands);
++            quadrature[b].prepare(double(frequency[b]),double(sr));
+             for(std::size_t k=0;k<400;++k) {
+                 const double ms=double(k+1);
+                 attackTable[b][k]=float(1.-std::exp(-1./(double(sr)*ms*.001*double(timeFactor[b]))));
+@@ -74,6 +76,7 @@
+     }
+     void reset() noexcept {
+         for(auto& filter:analysis)filter.reset();
++        for(auto& companion:quadrature)companion.reset();
+         for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
+         energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+         inputPower=outputPower=0.;gain=blend=1.;
+@@ -121,7 +124,7 @@
+             const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
+             const double minimumGain=four*four;
+             for(std::size_t b=0;b<bands;++b) {
+-                const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
++                const double instantaneous=quadrature[b].process(analysis[b].process(mid))*double(detectorScale);
+                 const double old=energy[b];
+                 energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
+                 const double t=double(curveAmplitude[b])/thresholdDrive;
+@@ -244,6 +247,7 @@
+     double thresholdDrive=1.,thresholdAmplitude=1.,kneeValue=1.;
+     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
+     std::array<live::AnalysisBand,bands> analysis{};
++    std::array<live::QuadratureDetector,bands> quadrature{};
+     std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+     std::array<double,bands> energy{};
+     std::array<double,bands-1> crossovers{};
+--- a/include/focus/live_shelf.hpp
++++ b/include/focus/live_shelf.hpp
+@@ -25,23 +25,37 @@
+     std::array<float,255> exponent{};
+ };
+ 
+-// Analog numerator and denominator share Q but have distinct natural frequency.
+-// Direct form I uses actual past input/output samples while poles are modulated.
++// Once-only first active return partial projection.
++// The per-channel run count advances only when an audio sample is processed.
+ class ShelfSection {
+ public:
+     void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
+-    void reset() noexcept {x1={};x2={};y1={};y2={};}
+-    void setPoleRatio(double ratio) noexcept {
++    void reset() noexcept {x1={};x2={};e1={};e2={};y1={};y2={};unityRun={};seenActive={};once={};}
++    void setPoleRatio(double ratio,bool adjacentEqual=true) noexcept {
+         const double pole=zero*ratio,den=1.+pole*k+pole*pole;
++        const double difference=zero-pole,sum=zero+pole,squareDifference=difference*sum;
++        c0=(difference*k+squareDifference)/den;
++        c1=2.*squareDifference/den;
++        c2=(-difference*k+squareDifference)/den;
++        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;trueNeutral=identity&&adjacentEqual;trueGainEqual=adjacentEqual;
+         b0=(1.+zero*k+zero*zero)/den;b1=2.*(zero*zero-1.)/den;b2=(1.-zero*k+zero*zero)/den;
+-        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
+     }
+     double process(double x,std::size_t c) noexcept {
+-        double y=identity?x:b0*x+b1*x1[c]+b2*x2[c]-a1*y1[c]-a2*y2[c]; x2[c]=x1[c];x1[c]=x;y2[c]=y1[c];y1[c]=y;return y;
++        const double e=c0*x+c1*x1[c]+c2*x2[c]-a1*e1[c]-a2*e2[c];
++        x2[c]=x1[c];x1[c]=x;
++        unityRun[c]=identity?std::min(2u,unityRun[c]+1u):0u;
++        if(!identity)seenActive[c]=true;
++        if(identity&&seenActive[c]&&!once[c]){e2[c]=e1[c];e1[c]=0.;once[c]=true;return x;}
++        if(unityRun[c]>=2u)e1[c]=e2[c]=0.;
++        else {e2[c]=e1[c];e1[c]=e;}
++        return identity?x:x+e;
+     }
+ private:
+-    double zero=0.,k=1.,a1=0.,a2=0.,b0=1.,b1=0.,b2=0.;bool identity=true;
+-    std::array<double,2> x1{},x2{},y1{},y2{};
++    double zero=0.,k=1.,a1=0.,a2=0.,c0=0.,c1=0.,c2=0.;double b0=1.,b1=0.,b2=0.;bool identity=true,trueNeutral=true,trueGainEqual=true;
++    std::array<double,2> x1{},x2{},e1{},e2{};
++    std::array<double,2> y1{},y2{};
++    std::array<unsigned,2> unityRun{};
++    std::array<bool,2> seenActive{},once{};
+ };
+ 
+ class Shelf {
+@@ -51,7 +65,7 @@
+         for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
+     }
+     void reset() noexcept {for(auto& section:sections)section.reset();}
+-    void setPoleRatio(double ratio) noexcept {for(auto& section:sections)section.setPoleRatio(ratio);}
++    void setPoleRatio(double ratio,bool adjacentEqual=true) noexcept {for(auto& section:sections)section.setPoleRatio(ratio,adjacentEqual);}
+     double process(double x,std::size_t channel) noexcept {
+         for(auto& section:sections)x=section.process(x,channel);
+         return x;
+--- /dev/null
++++ b/include/focus/quadrature_detector.hpp
+@@ -0,0 +1,32 @@
++#pragma once
++#include <algorithm>
++#include <cmath>
++namespace focus::live {
++// Companion states belong only to the detector. No audio path staging.
++struct QuadratureDetector {
++    static constexpr int kind=72;
++    static constexpr double pi=3.1415926535897932384626433832795;
++    void prepare(double center,double rate) noexcept {
++        frequency=std::clamp(center,1.,.499*rate);
++        omega=2.*pi*frequency/rate;
++        const double t=std::tan(omega*.5);
++        a=(t-1.)/(t+1.);cosine=std::cos(omega);sine=std::sin(omega);reset();
++    }
++    void reset() noexcept {previous=state=0.;}
++    static double norm(double y,double q) noexcept {
++        if constexpr(kind==71 || kind==75)return (2./pi)*std::hypot(y,q);
++        if constexpr(kind==72)return .5*(std::abs(y)+std::abs(q));
++        if constexpr(kind==73)return std::max(std::abs(y),std::abs(q))/std::sqrt(2.);
++        if constexpr(kind==74)return .25*(std::abs(y)+std::abs(q)+std::abs((y+q)/std::sqrt(2.))+std::abs((q-y)/std::sqrt(2.)));
++        return 0.;
++    }
++    double process(double y) noexcept {
++        double q;
++        if constexpr(kind==75)q=(previous-cosine*y)/sine;
++        else {q=a*y+state;state=y-a*q;}
++        previous=y;
++        return norm(y,q);
++    }
++    double frequency=0.,omega=0.,a=0.,cosine=1.,sine=1.,previous=0.,state=0.;
++};
++}
