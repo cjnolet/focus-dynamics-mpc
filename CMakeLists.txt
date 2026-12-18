@@ -107,3 +107,11 @@ focus_add_test(focus_live_knee_transition_test focus_live_knee_transition_test)
 add_executable(focus_live_stability_test tests/live_stability.cpp)
 target_link_libraries(focus_live_stability_test PRIVATE focus)
 focus_add_test(focus_live_stability_test focus_live_stability_test)
+
+# Optional deterministic regression against the real MPC SDK and wrapper.
+if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_quickmatch_notifications_test tests/quickmatch_notifications.cpp)
+  target_include_directories(focus_quickmatch_notifications_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_quickmatch_notifications_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  focus_add_test(focus_quickmatch_notifications_test focus_quickmatch_notifications_test)
+endif()
