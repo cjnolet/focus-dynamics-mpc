@@ -1,0 +1,312 @@
+{
+  "worker": "G077",
+  "experiment": "G077-native-text-codec",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "27995a61e22fcb13b3a9ed977178eff88e1d52e46d200c3de430c348b00b2c12",
+    "REPORT.md": "cd950735a881548e64c34307ba8cb05d79cebb2b67aa13de43d3d2c907364a36",
+    "HANDOFF.json": "d238076235f5f5608d1c7b5efe80fbfe09b0c9274937a9c172765f9221aa19fa",
+    "FINAL-PINS.json": "9bb40caa411bfb27a3767f6cfaa82222f9fb8042ee496350af5347ffc93b0b0e"
+  },
+  "result": {
+    "worker": "G077-native-text-codec",
+    "complete": true,
+    "classification": "TEXT_INGRESS_GLOBAL_CANDIDATE_HASH_AND_ENGINEERING_TEST",
+    "plan_sha256": "242ff6d7f38928b5972e0695aa6964b091199845b934612e87277609a087d6ec",
+    "composition": "G050+exactG075+G077 text ingress only",
+    "scalar": {
+      "centers": 1624,
+      "halfsteps": 1620,
+      "all_equations_exact": false,
+      "event_effective_failures": [],
+      "raw_normalization_differences": [
+        {
+          "case": "g055-priority-fine-ties-endpoints-bell-loshelf-r88200",
+          "sample": 8192,
+          "key": "priority",
+          "text": "-0.15",
+          "own_normalized": 0.4958333373069763,
+          "reference_normalized": 0.4959999918937683,
+          "same_normalized_bits": false,
+          "own_effective": -0.09999999999999998,
+          "reference_source_effective": -0.09999999999999998,
+          "effective_exact": true,
+          "accepted": true
+        },
+        {
+          "case": "g058-tilt-fine-ties-endpoints-bell-hishelf-r176400",
+          "sample": 4096,
+          "key": "tilt",
+          "text": "-11.95",
+          "own_normalized": 0.0020833334419876337,
+          "reference_normalized": 0.003000000026077032,
+          "same_normalized_bits": false,
+          "own_effective": -11.9,
+          "reference_source_effective": -11.9,
+          "effective_exact": true,
+          "accepted": true
+        },
+        {
+          "case": "g058-tilt-fine-ties-endpoints-bell-hishelf-r176400",
+          "sample": 8192,
+          "key": "tilt",
+          "text": "-0.15",
+          "own_normalized": 0.4937500059604645,
+          "reference_normalized": 0.49399998784065247,
+          "same_normalized_bits": false,
+          "own_effective": -0.09999999999999998,
+          "reference_source_effective": -0.09999999999999998,
+          "effective_exact": true,
+          "accepted": true
+        },
+        {
+          "case": "g060-threshold-negative-ties-neutral-dyadic-r192000",
+          "sample": 4096,
+          "key": "threshold",
+          "text": "-47.95",
+          "own_normalized": 0.9989583492279053,
+          "reference_normalized": 0.9990000128746033,
+          "same_normalized_bits": false,
+          "own_effective": -48.0,
+          "reference_source_effective": -48.0,
+          "effective_exact": true,
+          "accepted": true
+        },
+        {
+          "case": "g060-threshold-negative-ties-neutral-dyadic-r192000",
+          "sample": 28672,
+          "key": "threshold",
+          "text": "-18.35",
+          "own_normalized": 0.38229167461395264,
+          "reference_normalized": 0.382999986410141,
+          "same_normalized_bits": false,
+          "own_effective": -18.4,
+          "reference_source_effective": -18.4,
+          "effective_exact": true,
+          "accepted": true
+        }
+      ]
+    },
+    "original_cases": [
+      {
+        "name": "g052-fractional-mix-offgrid-hard-soft-r48000",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": true,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g055-priority-fine-ties-endpoints-bell-loshelf-r88200",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": false,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g058-tilt-fine-ties-endpoints-bell-hishelf-r176400",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": false,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g059-output-ties-endpoints-joint-autogain-knee-r96000",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": false,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g060-threshold-negative-ties-neutral-dyadic-r192000",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": false,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g062-speed-half-integers-high-end-bursts-r88200",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": true,
+        "G077_G075_raw_exact": true,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      },
+      {
+        "name": "g067-exact-nyquist-endpoint-r192000",
+        "frames": 32771,
+        "original_input_hash_exact": true,
+        "baseline_G075_expected_hash_exact": true,
+        "G077_reference_raw_exact": false,
+        "G077_G075_raw_exact": true,
+        "finite": true,
+        "reported_latencies": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        }
+      }
+    ],
+    "coverage": {
+      "root_histories": 7,
+      "root_frames": 229397,
+      "reference_hash_matches": 6,
+      "on_grid_rows": 1624,
+      "on_grid_audio_frames": 207872,
+      "state_scenarios": 48,
+      "native_state_target_loads": 96,
+      "fallback_rows": 68,
+      "normalized_rows": 72
+    },
+    "engineering_pass": false,
+    "reference_targets_all_exact": true,
+    "four_required_original_hashes_exact": true,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "source_promotion": false,
+    "reference_loads": 0,
+    "reference_array_reads": 0,
+    "vendor_calls": 0,
+    "media_files": 0,
+    "retained_audio_vectors": 0,
+    "limits": [
+      "text-only candidate cannot recover original physical text from normalized32 automation/state",
+      "cached reference hashes are prior development evidence, not new independent/fresh acceptance",
+      "Pedalboard may choose different normalized raw via display-search fallback; do not mimic it or claim every ingress trace identical",
+      "no ARM/MPC CPU/device/promotion/listening claim",
+      "F017 shell suppression/refresh is not part of this text-only global codec"
+    ]
+  },
+  "handoff": {
+    "worker": "G077-native-text-codec",
+    "complete": true,
+    "classification": "EXACT_FOUR_SIGNED_DB_TEXT_CASE_EXPLANATION_WITH_RETAINED_FROZEN_GATE_FAILURES",
+    "original_engineering_aggregate": false,
+    "source_model_changed_after_freeze": false,
+    "required_original_text_hashes_exact": [
+      "G055",
+      "G058",
+      "G059",
+      "G060"
+    ],
+    "unchanged_reference_exact": [
+      "G052",
+      "G062"
+    ],
+    "unchanged_unmatched": [
+      "G067"
+    ],
+    "minimal_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/candidate-g075.patch",
+    "minimal_patch_sha256": "d9a87efa61593d51f125207a4e767c893bf839a6282104a53d64feef2142c907",
+    "composition_order": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/candidate-g050.patch",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/candidate-g075.patch"
+    ],
+    "native_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/focus-g077-native.dylib",
+    "native_library_sha256": "50c6dd9f00ee35a213bb162d1a91f28295974123f3625cfb63de5ac687071d91",
+    "primary_artifacts": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/PLAN-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/REPORT.md",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/HANDOFF.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/FINAL-PINS.json"
+    ],
+    "detail_artifacts": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/BUILD.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/SCALAR-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/ORIGINAL-CASES-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/GRID-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/STATE-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/INGRESS-GUARDS-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/SUPPLEMENT-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/SUPPLEMENT-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/PATCH-APPLICATION-RESULT.json"
+    ],
+    "coverage": {
+      "root_histories": 7,
+      "root_frames": 229397,
+      "reference_hash_matches": 6,
+      "on_grid_rows": 1624,
+      "on_grid_audio_frames": 207872,
+      "state_scenarios": 48,
+      "native_state_target_loads": 96,
+      "fallback_rows": 68,
+      "normalized_rows": 72
+    },
+    "effective_scalar_targets": 3244,
+    "all_effective_scalar_targets_exact": true,
+    "scalar_internal_normalized_signed_zero_flag_retained": true,
+    "five_logged_public_raw_normalization_differences_retained": true,
+    "paired_supplemental_authority_pass": true,
+    "source_pins_unchanged": true,
+    "preexisting_G050_headers_unchanged": true,
+    "normalized_state_paths_unchanged": true,
+    "Speed_Frequency_unchanged": true,
+    "state_bytes": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 2,
+      "original_value_sha256": "5cfcd52ac197957c1674ecd97ab3933b98fe12928f6796550ef56279fd70fc80"
+    },
+    "uid": "FQsg",
+    "manufacturer": "FreqHeads",
+    "ordered_ids": 387,
+    "persistent_controls": 15,
+    "programs": 4,
+    "signal_latency": 0,
+    "root_review": "Review narrow text semantic choice and retained gate failures; do not promote on this lane alone. Own future normalized-domain/lifecycle/QuickMatch policy decisions independently.",
+    "limits": [
+      "text-only candidate cannot recover original physical text from normalized32 automation/state",
+      "cached reference hashes are prior development evidence, not new independent/fresh acceptance",
+      "Pedalboard may choose different normalized raw via display-search fallback; do not mimic it or claim every ingress trace identical",
+      "no ARM/MPC CPU/device/promotion/listening claim",
+      "F017 shell suppression/refresh is not part of this text-only global codec",
+      "Original blocked-click reset expectation and signed-zero normalized-bit flag remain failed. Supplemental paired diagnosis is not original gate acceptance."
+    ],
+    "reference_arrays_read": 0,
+    "vendor_loads": 0,
+    "media_files": 0,
+    "retained_audio_vectors": 0,
+    "production_acceptance": false,
+    "fresh_acceptance": false
+  }
+}

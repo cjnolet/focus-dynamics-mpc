@@ -1,0 +1,1735 @@
+{
+  "worker": "G038",
+  "experiment": "G038-public-host-prepare-guard",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "9c3500f8d8d09f654a0328880ac98fb40b1661bb629e84c662f74fd3dc4cfadf",
+    "REPORT.md": "840102d002914c366918b2cd3a3a86cb3bc7bc41ba43a61ec685bb1884f172d2",
+    "HANDOFF.json": "ef8aefdc7502a6c2cf4f1bcf99a91533d681bdd87ec28ec0c4c1d8c5d756d4f2",
+    "FINAL-PINS.json": "17419f74910267b1a181cbc11b46a0965f1dc6c92192a4aa38a0f479f631811c"
+  },
+  "result": {
+    "schema": "g038-public-host-prepare-guard-result-v1",
+    "complete": true,
+    "plan_sha256": "3d9d2005f85a885618f1eb630bcf08c8aec516980a40f51582b2d689abf2ecb7",
+    "all_tests_pass": true,
+    "tests": [
+      {
+        "name": "original-fresh-grows-at-exact-frame166-and1000",
+        "passed": true,
+        "cases": 12
+      },
+      {
+        "name": "maximal-first-excludes-later-preparation-and-matches-once-prepared-core",
+        "passed": true,
+        "cases": 15
+      },
+      {
+        "name": "static-guard-rejects-original-small-first-schedules",
+        "passed": true,
+        "rejected": 18
+      },
+      {
+        "name": "static-guard-accepts-all-stable-schedules-including-onsets",
+        "passed": true,
+        "accepted": 15
+      },
+      {
+        "name": "finite-schedule-sweep-early-events-tails-and-exact-coverage",
+        "passed": true,
+        "schedules": 1167,
+        "accepted": 161,
+        "rejected": 1006,
+        "accepted_short_tail_cases": 138,
+        "early_event_rejections": 182,
+        "callbacks_checked": 4372
+      },
+      {
+        "name": "patched-public-adapter-rejects-before-host-call",
+        "passed": true,
+        "error": "First public ACTUAL callback must reach declared max_block and >=3 frames"
+      },
+      {
+        "name": "patched-public-adapter-stable-epoch-keeps-actual-positions",
+        "passed": true,
+        "frames": 1388,
+        "actual_initial": 512,
+        "final_tail": 5,
+        "prepares": 1
+      },
+      {
+        "name": "patched-adapter-rejects-ambiguous-first",
+        "passed": true
+      },
+      {
+        "name": "patched-adapter-rejects-wrong-channel-axis",
+        "passed": true
+      },
+      {
+        "name": "patched-adapter-rejects-empty",
+        "passed": true
+      },
+      {
+        "name": "no-real-pedalboard-imports-or-vendor-loads",
+        "passed": true,
+        "real_vendor_loads": 0,
+        "owned_fake_instances": 5
+      },
+      {
+        "name": "runtime-guard-rejects-rate-change",
+        "passed": true
+      },
+      {
+        "name": "runtime-guard-rejects-maximum-change",
+        "passed": true
+      },
+      {
+        "name": "runtime-guard-rejects-channel-change",
+        "passed": true
+      },
+      {
+        "name": "runtime-guard-rejects-explicit-reset",
+        "passed": true
+      },
+      {
+        "name": "runtime-guard-rejects-empty-tail",
+        "passed": true
+      },
+      {
+        "name": "runtime-defense-rejects-growth-from-corrupt-or-legacy-epoch",
+        "passed": true
+      },
+      {
+        "name": "patched-full-reference-preflight-accepts-pinned-stable-plan",
+        "passed": true
+      },
+      {
+        "name": "patched-full-preflight-rejects-missing-process-header-pin",
+        "passed": true,
+        "error": "Unpinned public host preparation source: process.h"
+      },
+      {
+        "name": "patched-full-preflight-rejects-wrong-process-header-pin",
+        "passed": true,
+        "error": "Changed source/data pin: <private-local-artifact> project 2/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/pedalboard/process.h"
+      },
+      {
+        "name": "patched-full-preflight-rejects-pattern-first-too-short",
+        "passed": true,
+        "error": "Public host first ACTUAL callback must reach declared max_block; event split/short stream cannot be padded or pre-rolled"
+      },
+      {
+        "name": "patched-full-preflight-rejects-event-before-maximum",
+        "passed": true,
+        "error": "Public host first ACTUAL callback must reach declared max_block; event split/short stream cannot be padded or pre-rolled"
+      },
+      {
+        "name": "patched-full-preflight-rejects-stream-shorter-than-maximum",
+        "passed": true,
+        "error": "Public host first ACTUAL callback must reach declared max_block; event split/short stream cannot be padded or pre-rolled"
+      },
+      {
+        "name": "host-reported-zero-latency-cannot-detect-preparation-resets",
+        "passed": true
+      },
+      {
+        "name": "no-audio-output-files-and-no-reference-loads",
+        "passed": true,
+        "audio_files_written": 0,
+        "vendor_loads": 0,
+        "audio_shift_samples": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "added_audio_frames": 0
+      }
+    ],
+    "model": "owned causal one-state processor resetting on prepare; pinned host preparation decisions only",
+    "coefficients": {
+      "memory": 0.75,
+      "input": 0.25
+    },
+    "schedule_results": {
+      "original_g026": [
+        {
+          "name": "cal-dyadic-r48000",
+          "frames": 4099,
+          "callbacks": 33,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 155,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 532,
+              "effective_maximum": 256,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1146,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 4,
+            "original_value_sha256": "e9e3145016c3f03f36b6568246a5a67ba14589b85604aba7a010b25b4701338a"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5844a72aee9269a68da28cae55c706d824b02ffb92189aaacd746a0d6097f549"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "01158d8140824207b84a92ab3266335787c6da0e967982453e3860a93757b452",
+          "reference_sha256": "e79c751d534263f4dd9efe11c953fded5703d620ce6ebce595ed0d007e7cabc6",
+          "once_prepared_core_sha256": "aadce8617b9f07b17a73345adc9443680cbfe390df33bd9608dc4a0d1c710456",
+          "schedule_sha256": "47a5d9aa34efb7e245ffcb6a2b2342aa7f32b41205554434ba763f5690231405",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "cal-tone-r44100",
+          "frames": 4219,
+          "callbacks": 37,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 155,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 532,
+              "effective_maximum": 256,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1146,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 4,
+            "original_value_sha256": "e9e3145016c3f03f36b6568246a5a67ba14589b85604aba7a010b25b4701338a"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5844a72aee9269a68da28cae55c706d824b02ffb92189aaacd746a0d6097f549"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "420883ad5c33ec1a38fc475a8feb495110a45acf9b8ae1abc12881505f3f3a06",
+          "reference_sha256": "8be1f61bc532fcedec29f624bc38a95570c104784bf43dfd78a527ebb4ebe332",
+          "once_prepared_core_sha256": "4505e6f0d88b04141a706dc0408db39928b43f3658cc7dfe9a8a129d98b4873f",
+          "schedule_sha256": "f41f7d052fd05bc8828bb8ec16552edfe6e002b99a18606ecddcb5db2b369636",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "cal-zero-r96000",
+          "frames": 4129,
+          "callbacks": 30,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "07d244a7a00a38ef4bd4be9c6af627f73f32e7cf68dd1943e992bd5133edeeb9"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "f0bc318fb8965cad8d73d578cd03c63b7987dc6a79b906aada091e1b6a13443f"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "8e7ca9fc9cc6755fa93f29f5c6c5774656caa92c98fbab6855982e5923f01f6e",
+          "reference_sha256": "460ab4c1b7fec63f2c2619cd7267bda693d79063a750951abbe7dab8355b8843",
+          "once_prepared_core_sha256": "e9a1b9b31abfed2cb39b535c8669d84552ca26350af558b49c77e87753f5d106",
+          "schedule_sha256": "bc0caef91188c1fddbc3e9d97edaa1b172fd66ac66c512e15feda6552d35d17f",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "neutral-impulse-r44100",
+          "frames": 2053,
+          "callbacks": 16,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "07d244a7a00a38ef4bd4be9c6af627f73f32e7cf68dd1943e992bd5133edeeb9"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "f0bc318fb8965cad8d73d578cd03c63b7987dc6a79b906aada091e1b6a13443f"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "e228e4809fba835839dab434d744fc9be66c68a850e87a65a310e48751017a77",
+          "reference_sha256": "17208653ca5e8d633c2811c2df67922db641aaa7c7f31b1aea696cb444d7f07b",
+          "once_prepared_core_sha256": "9d237f241596e9ef80023cbcf267d14467968cab8c4666e8c1912b6f459e3522",
+          "schedule_sha256": "a5b9420dc9529e5d3c39bbe412fc1f57c2970506242208e925c2dbe52b78b51c",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "neutral-impulse-r48000",
+          "frames": 2053,
+          "callbacks": 16,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "07d244a7a00a38ef4bd4be9c6af627f73f32e7cf68dd1943e992bd5133edeeb9"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "f0bc318fb8965cad8d73d578cd03c63b7987dc6a79b906aada091e1b6a13443f"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "e228e4809fba835839dab434d744fc9be66c68a850e87a65a310e48751017a77",
+          "reference_sha256": "17208653ca5e8d633c2811c2df67922db641aaa7c7f31b1aea696cb444d7f07b",
+          "once_prepared_core_sha256": "9d237f241596e9ef80023cbcf267d14467968cab8c4666e8c1912b6f459e3522",
+          "schedule_sha256": "a5b9420dc9529e5d3c39bbe412fc1f57c2970506242208e925c2dbe52b78b51c",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "neutral-impulse-r96000",
+          "frames": 2053,
+          "callbacks": 16,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 229,
+              "effective_maximum": 129,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 358,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "07d244a7a00a38ef4bd4be9c6af627f73f32e7cf68dd1943e992bd5133edeeb9"
+          },
+          "first_unequal_frame": 229,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "f0bc318fb8965cad8d73d578cd03c63b7987dc6a79b906aada091e1b6a13443f"
+          },
+          "peak_error": 0.17324543371796608,
+          "raw_exact": false,
+          "input_sha256": "e228e4809fba835839dab434d744fc9be66c68a850e87a65a310e48751017a77",
+          "reference_sha256": "17208653ca5e8d633c2811c2df67922db641aaa7c7f31b1aea696cb444d7f07b",
+          "once_prepared_core_sha256": "9d237f241596e9ef80023cbcf267d14467968cab8c4666e8c1912b6f459e3522",
+          "schedule_sha256": "a5b9420dc9529e5d3c39bbe412fc1f57c2970506242208e925c2dbe52b78b51c",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        }
+      ],
+      "original_fresh": [
+        {
+          "name": "g030-unseen-family0-r44100",
+          "frames": 32771,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "012feead410fd26cbcdd5f757f650bd85e58e4a027c473c0584d66d4940049ba",
+          "reference_sha256": "d9053f64daee70fbfeef95ae19964be4daed9be28337feafcce62dc3d83222c9",
+          "once_prepared_core_sha256": "2699b37be426a4c5078c1b2afb242e62af137435c4f27307bd9a2e595b3b6f65",
+          "schedule_sha256": "c317f1ad7ffe5b3b1cd5f85f4fd080fd305ad3fa138215d583c35ba5df74889c",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family1-r44100",
+          "frames": 32777,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "7359e25d4c5f5df332d1a527c001a554d710d5655021c1d6bee62476e1c6133f",
+          "reference_sha256": "e42083480a05fc43e088982adff05a265470a1082b8aaf4cf51dbd02ff85aed4",
+          "once_prepared_core_sha256": "405b04eb9cbda86abe5fd36e521e3343de18a6d74d436edf626f63b3e6450d1e",
+          "schedule_sha256": "d78daa35f427ba319cbd75923cfa4687ee932c6df3972627bb4abba566981cb3",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family2-r44100",
+          "frames": 32783,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "5ffce7ad72f191aea1bd8ae50082f82b4e2173cc938bea8a6c5b15a6583608af",
+          "reference_sha256": "eb925a3e3248ae621701e5fa60fb74ce8a79f8c1bb9f96f5d5528afe7700f50e",
+          "once_prepared_core_sha256": "40d8959ba2a42b3ce04b7934e11d2873403b3b9e47543121d61578d8b7955c73",
+          "schedule_sha256": "027ac2cb60b09289b5ec634d4e95de38d571fd70a3435addf3fa46be17a09a9f",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family3-r44100",
+          "frames": 32789,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "56fdd45e2f25357b9cf638934ff6913ccff7a41136351c90a8dca7762017dc12",
+          "reference_sha256": "b9580dd82bad59a6271b9d56a7f16be536845a6ab25b52d706b8fe55c143669d",
+          "once_prepared_core_sha256": "fb4a12f9981bec202a1e2bbbedf1189cb3d6bedd9f533f0516f3c11f7fa6fdc7",
+          "schedule_sha256": "d32bc4d783ea14a0b508f3160aa1f10abdb5ed6f975fcc14db6580b3c4ecdabb",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family0-r48000",
+          "frames": 32785,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "fb1436804b5f0a5d382a19a476de37bca3283f9f8715d1db62ed76a13b229ce2",
+          "reference_sha256": "2bd013ffd66b37a53a6473d1b03c5dc04bc616f40ed50b20180d0da8fd196135",
+          "once_prepared_core_sha256": "caa62f23b7792ad454a7339380f413d20d0de0e43e09b31bcaedbc5dfab8a342",
+          "schedule_sha256": "62108d029125d767f1741f38989b6df3370857671a7ec4df48fe55be618faf1c",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family1-r48000",
+          "frames": 32791,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "7c1783aabd6d70f0997297106a5c95dcc2718f050289f5cf2c4b8c90a583883b",
+          "reference_sha256": "131d2398bab82cb72ed08a8cbc5a0c8136f76f31925b53eb3327192ab725d806",
+          "once_prepared_core_sha256": "712956fa418e7fbf743ad4eaf8b57f62f8ae2664c10fdb999fcb7080ce1cbc1c",
+          "schedule_sha256": "d2e427ce4be6b966a5692c4adf4aa3489122296bfd82f182ff962d4ee6b53a06",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family2-r48000",
+          "frames": 32797,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "85ab55efea20d38bacbbe9b0f95ac0da99ae4163d1df46cbc6a9e2be946cab8d",
+          "reference_sha256": "27a58e972ac601137cbec01102807edc780159a08fd211eadf01e7235169546d",
+          "once_prepared_core_sha256": "61b43bec52739544885587d25279902b9dbf7d2710c4146c4a6897ba5e1fc71c",
+          "schedule_sha256": "1eacca45aa33b3d962c4ecf9daa71a5ea08f9ddaf5b9f40781099ae435e7bf91",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family3-r48000",
+          "frames": 32803,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "806d9f231f97e4de117692743dc8dd04fb7f1f3ff0a11585aefcdc1eec0f1586",
+          "reference_sha256": "896e8205670e0d4a5a8c4bbf533cfb18b40ae0687996c976e75eb9fd0a81ac6b",
+          "once_prepared_core_sha256": "c916c49c1c0fdad4a568226b6263a5c2355ec15a27feb08dbe76689f4f4d4d0b",
+          "schedule_sha256": "fd438ca685f19db5d2b8a065e171921ebb3b318e49565eea13771539eb7c46db",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family0-r96000",
+          "frames": 32799,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "d6a1ea4586fbbb0b81c670e7dc3fecb936157380905c03df21ec71c4487768d9",
+          "reference_sha256": "b8128762ae4b12df33dc56a7edac93f17f67b4ea351fff78127a233a0cbbe648",
+          "once_prepared_core_sha256": "6b0eda47484f854164604c717d89276117477f12e7529191aaa7689f96433607",
+          "schedule_sha256": "612c9c56604920a545d369420a690f9c8431f3ef91b7b8518831ab406403d724",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family1-r96000",
+          "frames": 32805,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "c97bd9615a96aa3535eca06c9536d3b473f12b175e247e266c696b31d8e17dbe",
+          "reference_sha256": "49c267661d62f174e80ed10f4dc5891580e5d6d80715a37781d610609bc8f849",
+          "once_prepared_core_sha256": "d2a7df7ae679e984ec3120aa72648669f54b260f15b90b35969c97c9996cf463",
+          "schedule_sha256": "83b9b5e378b711abd1162baf35b345a81fe9fe3b5e05dc9022c0da8303e19d73",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family2-r96000",
+          "frames": 32811,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "b534eae5a2899c8ba56c63e5c78e4db7ebd29588bd4767d833f1887c14dba267",
+          "reference_sha256": "005ae6141b915dc80d323b2636ff9630b1a6205a18c5966603d6094768168eef",
+          "once_prepared_core_sha256": "f732b6469e91ae81d6ad941176080c71369e5bffc1fc04a4b3447e7ec8123522",
+          "schedule_sha256": "8cc8f4f05bc7dc81417f4876cff0f2bbf4a3b6e389b1daf7defa0922ef2d2bbc",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-unseen-family3-r96000",
+          "frames": 32817,
+          "callbacks": 242,
+          "first_actual": 128,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            },
+            {
+              "frame": 166,
+              "effective_maximum": 346,
+              "reasons": [
+                "growth"
+              ]
+            },
+            {
+              "frame": 1000,
+              "effective_maximum": 511,
+              "reasons": [
+                "growth"
+              ]
+            }
+          ],
+          "later_prepare_frames": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+          },
+          "first_unequal_frame": 166,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "396f804443825586c1283a27fdcadf74abb82008bcd9b260a30912a26563f27d"
+          },
+          "peak_error": 0.14931482076644897,
+          "raw_exact": false,
+          "input_sha256": "e46fd8710418562b753a11809113ce1158e9e24a1f8c424f799212a729c86852",
+          "reference_sha256": "cc59ab42fa45201c974557ffe666492128f9f9c93cb4b3184f52b5e61dbdb1ab",
+          "once_prepared_core_sha256": "b522169876c46453cce3a3a929103eab6c44ed52b510cc78b6fd367304994d70",
+          "schedule_sha256": "90dc17e812ad27a38168f84e3ad68d149df43269bb07e7a2243231a4d1052573",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r44100",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r48000",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r96000",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        }
+      ],
+      "stable_first": [
+        {
+          "name": "g030-reprepare-diagnosis-family0-r44100",
+          "frames": 32771,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "012feead410fd26cbcdd5f757f650bd85e58e4a027c473c0584d66d4940049ba",
+          "reference_sha256": "2699b37be426a4c5078c1b2afb242e62af137435c4f27307bd9a2e595b3b6f65",
+          "once_prepared_core_sha256": "2699b37be426a4c5078c1b2afb242e62af137435c4f27307bd9a2e595b3b6f65",
+          "schedule_sha256": "9c36a182d21608344eb667fed9ce7e8fe4367a38624886bbcb45935cb8f81c1f",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family1-r44100",
+          "frames": 32777,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "7359e25d4c5f5df332d1a527c001a554d710d5655021c1d6bee62476e1c6133f",
+          "reference_sha256": "405b04eb9cbda86abe5fd36e521e3343de18a6d74d436edf626f63b3e6450d1e",
+          "once_prepared_core_sha256": "405b04eb9cbda86abe5fd36e521e3343de18a6d74d436edf626f63b3e6450d1e",
+          "schedule_sha256": "5abfaed3e1d8de48b4c350fcbe96ab2f674aeba1c236a62b1351fd3eea776ee7",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family2-r44100",
+          "frames": 32783,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "5ffce7ad72f191aea1bd8ae50082f82b4e2173cc938bea8a6c5b15a6583608af",
+          "reference_sha256": "40d8959ba2a42b3ce04b7934e11d2873403b3b9e47543121d61578d8b7955c73",
+          "once_prepared_core_sha256": "40d8959ba2a42b3ce04b7934e11d2873403b3b9e47543121d61578d8b7955c73",
+          "schedule_sha256": "e788c804cbd3e752a7674770d8923b22d4c17449acc6b264d58b60adc2bbd7a0",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family3-r44100",
+          "frames": 32789,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "56fdd45e2f25357b9cf638934ff6913ccff7a41136351c90a8dca7762017dc12",
+          "reference_sha256": "fb4a12f9981bec202a1e2bbbedf1189cb3d6bedd9f533f0516f3c11f7fa6fdc7",
+          "once_prepared_core_sha256": "fb4a12f9981bec202a1e2bbbedf1189cb3d6bedd9f533f0516f3c11f7fa6fdc7",
+          "schedule_sha256": "98567e45c6be313b3f157b0950b4afae3845f567d9b5bb02314f1eef9a868251",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family0-r48000",
+          "frames": 32785,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "fb1436804b5f0a5d382a19a476de37bca3283f9f8715d1db62ed76a13b229ce2",
+          "reference_sha256": "caa62f23b7792ad454a7339380f413d20d0de0e43e09b31bcaedbc5dfab8a342",
+          "once_prepared_core_sha256": "caa62f23b7792ad454a7339380f413d20d0de0e43e09b31bcaedbc5dfab8a342",
+          "schedule_sha256": "82f818f8317c5b8da80c5b6295c19c9b050d06c5c247346dad0378294affd4fd",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family1-r48000",
+          "frames": 32791,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "7c1783aabd6d70f0997297106a5c95dcc2718f050289f5cf2c4b8c90a583883b",
+          "reference_sha256": "712956fa418e7fbf743ad4eaf8b57f62f8ae2664c10fdb999fcb7080ce1cbc1c",
+          "once_prepared_core_sha256": "712956fa418e7fbf743ad4eaf8b57f62f8ae2664c10fdb999fcb7080ce1cbc1c",
+          "schedule_sha256": "53c0a24dc734f41cea63ff4d57d69543b26f51d1f1eaab55ae73b97ce7d32ffa",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family2-r48000",
+          "frames": 32797,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "85ab55efea20d38bacbbe9b0f95ac0da99ae4163d1df46cbc6a9e2be946cab8d",
+          "reference_sha256": "61b43bec52739544885587d25279902b9dbf7d2710c4146c4a6897ba5e1fc71c",
+          "once_prepared_core_sha256": "61b43bec52739544885587d25279902b9dbf7d2710c4146c4a6897ba5e1fc71c",
+          "schedule_sha256": "8bc9730cb602d72fca6e78687bb898176d4617db632119eda0096b846d214f31",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family3-r48000",
+          "frames": 32803,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "806d9f231f97e4de117692743dc8dd04fb7f1f3ff0a11585aefcdc1eec0f1586",
+          "reference_sha256": "c916c49c1c0fdad4a568226b6263a5c2355ec15a27feb08dbe76689f4f4d4d0b",
+          "once_prepared_core_sha256": "c916c49c1c0fdad4a568226b6263a5c2355ec15a27feb08dbe76689f4f4d4d0b",
+          "schedule_sha256": "f073e402bee17094520a340a2a36299c57c9b9788251e094261bae209b362b3e",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family0-r96000",
+          "frames": 32799,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "d6a1ea4586fbbb0b81c670e7dc3fecb936157380905c03df21ec71c4487768d9",
+          "reference_sha256": "6b0eda47484f854164604c717d89276117477f12e7529191aaa7689f96433607",
+          "once_prepared_core_sha256": "6b0eda47484f854164604c717d89276117477f12e7529191aaa7689f96433607",
+          "schedule_sha256": "8579e73436fdefe616044a1eec9c7977f0f6b7972263018d7968794a0e510890",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family1-r96000",
+          "frames": 32805,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "c97bd9615a96aa3535eca06c9536d3b473f12b175e247e266c696b31d8e17dbe",
+          "reference_sha256": "d2a7df7ae679e984ec3120aa72648669f54b260f15b90b35969c97c9996cf463",
+          "once_prepared_core_sha256": "d2a7df7ae679e984ec3120aa72648669f54b260f15b90b35969c97c9996cf463",
+          "schedule_sha256": "30863b193ba8893ef38d2630da1fe049f2c690da77afabe4ca581a4db1ceff94",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family2-r96000",
+          "frames": 32811,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "b534eae5a2899c8ba56c63e5c78e4db7ebd29588bd4767d833f1887c14dba267",
+          "reference_sha256": "f732b6469e91ae81d6ad941176080c71369e5bffc1fc04a4b3447e7ec8123522",
+          "once_prepared_core_sha256": "f732b6469e91ae81d6ad941176080c71369e5bffc1fc04a4b3447e7ec8123522",
+          "schedule_sha256": "6f8b48f6dd825117792964466e0e0d995ad5fefdf9eb001d5c19acd531502961",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "g030-reprepare-diagnosis-family3-r96000",
+          "frames": 32817,
+          "callbacks": 169,
+          "first_actual": 512,
+          "declared_maximum": 512,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 512,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "e46fd8710418562b753a11809113ce1158e9e24a1f8c424f799212a729c86852",
+          "reference_sha256": "b522169876c46453cce3a3a929103eab6c44ed52b510cc78b6fd367304994d70",
+          "once_prepared_core_sha256": "b522169876c46453cce3a3a929103eab6c44ed52b510cc78b6fd367304994d70",
+          "schedule_sha256": "091bfbc3ed347dc92af3712c086b0209fb79ad696c117ca5a1d6cd8c3e7f7271",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r44100",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r48000",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        },
+        {
+          "name": "separate-neutral-impulse-r96000",
+          "frames": 1027,
+          "callbacks": 9,
+          "first_actual": 128,
+          "declared_maximum": 128,
+          "prepares": [
+            {
+              "frame": 0,
+              "effective_maximum": 128,
+              "reasons": [
+                "initial"
+              ]
+            }
+          ],
+          "later_prepare_frames": [],
+          "first_unequal_frame": null,
+          "unequal_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "peak_error": 0.0,
+          "raw_exact": true,
+          "input_sha256": "73839a2ba7603b6beb5a2b59e6f1917b08b76e025bf4ff277c9a4dd43118de42",
+          "reference_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "once_prepared_core_sha256": "397a590311c7d0ea5a1eb523850e16e55d70c845048dd0cbf9551a22d6663113",
+          "schedule_sha256": "85fe7d68727d3b390f6aac15c58bc3638414bfd03a0e24f7518c37a77f15d858",
+          "reported_latency": 0,
+          "all_calls_reset_false": true,
+          "no_added_shifted_or_dropped_frames": true
+        }
+      ]
+    },
+    "finite_schedule_sweep": {
+      "schedules": 1167,
+      "accepted": 161,
+      "rejected": 1006,
+      "callbacks_checked": 4372
+    },
+    "reference_loads": 0,
+    "audio_saved": 0,
+    "old_failed_reference_decisions_unchanged": true,
+    "new_fresh_acceptance": false,
+    "DSP_candidate_acceptance": false,
+    "production_acceptance": false,
+    "limitation": "Own semantic reset mock proves guard behavior; root public-host results independently establish IDX impact. No new IDX runtime observation here."
+  },
+  "handoff": {
+    "schema": "g038-public-host-prepare-guard-handoff-v1",
+    "complete": true,
+    "worker": "G038-public-host-prepare-guard",
+    "decision": "PASS owned host-guard engineering; no DSP/fresh/production acceptance",
+    "paths": {
+      "PLAN-FREEZE.json": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/PLAN-FREEZE.json",
+      "RESULT.json": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/RESULT.json",
+      "REPORT.md": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/REPORT.md",
+      "prepare_guard.py": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/prepare_guard.py",
+      "public-host-prepare-guard.patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/public-host-prepare-guard.patch",
+      "PACKAGING-PLAN.json": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/PACKAGING-PLAN.json",
+      "PACKAGING-RESULT.json": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G038-public-host-prepare-guard/PACKAGING-RESULT.json"
+    },
+    "summary": {
+      "tests": 25,
+      "finite_schedule_fixtures": 1167,
+      "accepted": 161,
+      "rejected": 1006,
+      "callback_fixtures": 4372,
+      "original_fresh_cases": 12,
+      "original_fresh_later_prepares": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 2,
+        "original_value_sha256": "83bb6bde43880249d2a027d603ec44cee9054b8e812f8d624d339db9632ee906"
+      },
+      "original_fresh_first_unequal_sample": 166,
+      "stable_cases_including_onsets": 15,
+      "stable_model_raw_exact": 15,
+      "vendor_loads": 0,
+      "audio_files_retained": 0
+    },
+    "patch": {
+      "base_driver": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G026-stream-metric-audit/fresh_driver.py",
+      "base_sha256": "e5a919d41ccd9ed8ce93f8a81c8bb9bff761e99ecab65db7fed306897da28432",
+      "patch_sha256": "3b593344fabfc428402bd60436d4c0d5095deafeb3c816528d94ea2a59512118",
+      "generated_driver_sha256": "bb81d9ac229b10b0c31179f6866a54e0d2d00eee4aba9df0c5f721de90e498a9",
+      "apply_to_new_owned_driver_only": true
+    },
+    "required_root_actions": [
+      "review/apply to a NEW owned driver epoch, preserving G026 and all prior failures",
+      "pin new real driver plus procedural/native helpers and actual installed process.h/ExternalPlugin.h/native host binary",
+      "prospectively freeze event-aware firstactual>=declaredmaximum cases; no padding, preroll, FIFO or onset shift",
+      "obtain new compatible cached-validation gate; old gate driver SHA cannot authorize new driver",
+      "qualify remaining model/control/lifecycle differences separately"
+    ],
+    "guard_scope": "Stable visible Pedalboard preparation epoch only; ordinary fixed rate/channels, no reset or instance replacement",
+    "limitations": [
+      "Own recurrence is a reset-sensitivity fixture, not IDX DSP",
+      "No new vendor runtime observations; root owns existing public-host diagnosis",
+      "Guard does not observe internal setter/restore/bypass lifecycle",
+      "Initial stereo layout still requires at least3actualframes",
+      "No acceptance gate waived and no prior failed decision modified"
+    ],
+    "source_or_device_changes": false
+  }
+}

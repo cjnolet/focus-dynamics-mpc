@@ -1,0 +1,206 @@
+{
+  "worker": "G090",
+  "experiment": "G090-broad-native-replay",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "b8bf4da866070256dd21096b86739660d7194b1438f999cccecac4951368ccea",
+    "REPORT.md": "8d6344a299f0723ba812c6a63ebdf08a02416be684c3521ec07377f59fc21c33",
+    "HANDOFF.json": "4ad4b1820a1677fbd9324d4a96ae0a7cefbf3f522489161019bce04252f002f4",
+    "FINAL-PINS.json": "b8a93ea4278e9689c8b4aad18fe882851f92d2142cac282a24c9f80cdd0da2f5"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G090-broad-native-replay",
+    "created_utc": "2026-12-19T04:05:47.740850+00:00",
+    "classification": "CACHED_DEVELOPMENT_EXACT_G086_ACTUAL387_REPLAY_NOT_FRESH_OR_PRODUCTION",
+    "decision": "PASS_BOUNDED_CACHED_INVARIANCE_ONLY_G086_PRODUCTION_BLOCKED_BY_ROOT06",
+    "bounded_cached_invariance_pass": true,
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G086-normalized-priority-tilt/focus-g086-native.dylib",
+    "library_sha256": "4b66fc08cebe2375cfa5c43533c91965488ab0ae9594f596598d10d4b0eb77d6",
+    "plan_sha256": "485160f79249d3f0c671175f90633cd8e99467069c6c8747422fc4d43a460280",
+    "cached199": {
+      "complete": true,
+      "worker": "G090",
+      "plan_sha256": "485160f79249d3f0c671175f90633cd8e99467069c6c8747422fc4d43a460280",
+      "library_sha256": "4b66fc08cebe2375cfa5c43533c91965488ab0ae9594f596598d10d4b0eb77d6",
+      "case_ledger_sha256": "ca39084bb835f5c14b3199f2cf9466c8bc2308f0ad4dc7e3700dd61c072de45b",
+      "nested_sha256": "54a5dc39dff2dc06692c1f8e752ee9e4fa7b8d2ece4cc9cdf9a899284e1ad608",
+      "counts": {
+        "cases": 199,
+        "frames": 41563156,
+        "channel_samples": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "20b42c6f958b453f5a2b1b4f4679df989086ef6cca0501a47c44eb1d3821122b"
+        },
+        "callbacks": 324995,
+        "events": 789,
+        "normalized_checks": 9468,
+        "records": 5577,
+        "strict_records": 5577,
+        "zero_reference_records": 133,
+        "floored_records": 145,
+        "MID_records": 574,
+        "SIDE_records": 860,
+        "supplemental_alias_records": 2,
+        "unchanged_streams": 199,
+        "inherited_records": 5577,
+        "rescored_cases": 0,
+        "classification": {
+          "raw_exact": 195,
+          "subnormal_only": 4
+        },
+        "nested_groups": 37
+      },
+      "gates": {
+        "gate_counts_vs_G050_G030": {
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "clipping_count_increases": 0
+        },
+        "gate_counts_vs_original_cached_baseline": {
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "clipping_count_increases": 0
+        }
+      },
+      "all37_nested_means_unchanged": true,
+      "all15_state_values_unchanged": true,
+      "all_scalar_objects_unchanged": true,
+      "changed_cases": [],
+      "positive_control_detected": true,
+      "all_cached_development_gates_pass": true,
+      "original_baseline": "ORIGINAL_CACHED_E056_SCALARS_NOT_NEW_CURRENT_MAIN_RENDER",
+      "separate_fresh_failed_qualification": {
+        "complete": true,
+        "classification": "FAILED_UNSEEN_ORDINARY_CONTROL_QUALIFICATION",
+        "candidate": "G030",
+        "cases": 12,
+        "frames": 393528,
+        "raw_exact": 0,
+        "strict_failed_records": 276,
+        "strict_records": 360,
+        "material_records": 18,
+        "strict_losses": 0,
+        "clipping_count_increases": 0,
+        "nested_means_pass": true,
+        "regression_pass": false,
+        "all_onset_probes_rawexact": true,
+        "added_latency_claim": false,
+        "candidate_promoted": false,
+        "next": "Independent parameter-codec and block-partition diagnostics. This panel remains failed, no exclusions or gate changes."
+      },
+      "fresh_acceptance": false,
+      "production_acceptance": false,
+      "audible_identity_claim": false,
+      "builds": 0,
+      "vendor_loads": 0,
+      "oldnative_renders": 0,
+      "saved_audio": 0,
+      "saved_dense_vectors": 0,
+      "limits": [
+        "Cached development only; no fresh/audibleidentity/full248/production claim.",
+        "Original root-stream01 unseenordinary-control failure remains failed; root03 original G067 anomaly retained.",
+        "No new latency/onset measurement, ARM/MPC execution/CPU/device/state-restore/concurrent-QM/blocked-click qualification.",
+        "Source-derived mappings/reference-adapter and prior scope limitations remain; no source promotion."
+      ],
+      "guard": {
+        "free_bytes": 276770906112,
+        "retained_bytes": 4611910
+      }
+    },
+    "supplemental18": {
+      "complete": true,
+      "count": 18,
+      "frames": 590583,
+      "reference_hash_matches": 17,
+      "all_original_inputs_exact": true,
+      "all_expected_outputs_exact": true,
+      "finite_zero_latency": true,
+      "G067_mismatch_retained": true,
+      "reference_audio_reads": 0,
+      "vendor_loads": 0,
+      "saved_vectors": 0,
+      "fresh_acceptance": false
+    },
+    "separate_root06_failed_qualification": {
+      "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/root-stream06-normalized/FRESH-REPORT.json",
+      "sha256": "ce6f70b1c79121c568e90614c58632ad4bd4dd5d179e088440c6448c34fa02c6",
+      "strict_failed_records": 51,
+      "strict_losses": 15,
+      "material_records": 18,
+      "nested_means_pass": false,
+      "regression_gates_pass": false,
+      "causal_qualification": "UNQUALIFIED-UNTIL-ROOTNONINTERFERENCE",
+      "interpretation": "Root licensed normalized panel is FAILED. Suspected shell suppression is a hypothesis; this replay cannot waive or relabel raw failures. G086 MUST NOT PROMOTE."
+    },
+    "positive_corruption": {
+      "case": "adjust-threshold-r48000",
+      "detected": true,
+      "original_request_change_detected": true,
+      "clean_raw_sha256": "82cb5d227e61889ecae680df664ec87b5c1ac55a64cc92c6c3de4f45a2268568",
+      "corrupt_raw_sha256": "72e6c50fd1d8b2cd2ffa8c4b680f750d5e9ac85fe0887caef5e64b24f62c2215",
+      "max_audio_difference": 0.1393367201089859,
+      "gate_counts_vs_clean": {
+        "strict_losses": 28,
+        "material_regressions": 28,
+        "clipping_count_increases": 0
+      },
+      "all_original_records_scored": 28,
+      "native_callbacks": 1402
+    },
+    "artifacts": {
+      "CASE-LEDGER.json": "ca39084bb835f5c14b3199f2cf9466c8bc2308f0ad4dc7e3700dd61c072de45b",
+      "NESTED37-PROOF.json": "54a5dc39dff2dc06692c1f8e752ee9e4fa7b8d2ece4cc9cdf9a899284e1ad608",
+      "REBINDING-AUDIT.json": "b68752563096067468052569f40ca18733797a331e8b542417ae226cdbfb8f1e",
+      "CACHED199-RESULT.json": "e3f968aecd58b6fcfd778b5d4f9626295c7579e22838dbb3c5fbbd42a7f0b612",
+      "SUPPLEMENTAL18-RESULT.json": "23b03f7c54540eaa81e596c8b40d3b8c4268c172d8265a63ef173328bbfd23dd",
+      "CALIBRATION-RESULT.json": "cd842fc2b89f9608b0acd7e2dac230973fc5d4dd97d722c6c51ce15b00cd4f32",
+      "DELIVERY-AUDIT.json": "f2b0babcc39a837df6bb65211f0340781bfffffe5d9f0764e543c17c5e67e684"
+    },
+    "builds": 0,
+    "vendor_loads": 0,
+    "oldnative_renders": 0,
+    "retained_audio_bytes": 0,
+    "saved_dense_vectors": 0,
+    "shared_source_edits": 0,
+    "device_actions": 0,
+    "source_promotion": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "audible_identity_claim": false
+  },
+  "handoff": {
+    "worker": "G090-broad-native-replay",
+    "complete": true,
+    "created_utc": "2026-12-19T04:05:47.754474+00:00",
+    "decision": "PASS_BOUNDED_CACHED_INVARIANCE_ONLY_G086_PRODUCTION_BLOCKED_BY_ROOT06",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G090-broad-native-replay/RESULT.json",
+    "result_sha256": "b8bf4da866070256dd21096b86739660d7194b1438f999cccecac4951368ccea",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G090-broad-native-replay/REPORT.md",
+    "report_sha256": "8d6344a299f0723ba812c6a63ebdf08a02416be684c3521ec07377f59fc21c33",
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G086-normalized-priority-tilt/focus-g086-native.dylib",
+    "library_sha256": "4b66fc08cebe2375cfa5c43533c91965488ab0ae9594f596598d10d4b0eb77d6",
+    "canonical199_raw_hashes_unchanged": 199,
+    "all5577_scalars_unchanged": true,
+    "all37_nested_means_unchanged": true,
+    "supplemental18_expected_hash_matches": 18,
+    "supplemental_reference_matches": 17,
+    "G067_mismatch_retained": true,
+    "root06_failed_qualification": {
+      "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/root-stream06-normalized/FRESH-REPORT.json",
+      "sha256": "ce6f70b1c79121c568e90614c58632ad4bd4dd5d179e088440c6448c34fa02c6",
+      "strict_failed_records": 51,
+      "strict_losses": 15,
+      "material_records": 18,
+      "nested_means_pass": false,
+      "regression_gates_pass": false,
+      "causal_qualification": "UNQUALIFIED-UNTIL-ROOTNONINTERFERENCE",
+      "interpretation": "Root licensed normalized panel is FAILED. Suspected shell suppression is a hypothesis; this replay cannot waive or relabel raw failures. G086 MUST NOT PROMOTE."
+    },
+    "source_promotion": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "next": "Use only as cached development regression evidence. Root06 normalized Tilt failure remains an explicit promotion blocker. No re-render or source promotion is requested."
+  }
+}

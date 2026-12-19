@@ -1,0 +1,160 @@
+{
+  "worker": "G010",
+  "experiment": "G010-qm-state-precision",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "c50bb7409fbcba79ae15498fd1697cccfb7bf288d84eddbf778e91c565687e6d",
+    "REPORT.md": "62e0a3469e39c957c83f2b6f17d4ff78bb9d90f95337853dd3fc62b3de639dd4",
+    "HANDOFF.json": "d0989783f50ff170f3788552cdaa6c91886f87672db083cadfa32f269c2f1064",
+    "FINAL-PINS.json": "1db567ae953ed9500cb0e520d27dedd6781ab8414496cb24b766986158b42c19"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G010-qm-state-precision",
+    "decision": "INFORMATION_LIMIT; tested normalized-boundary design REJECTED",
+    "production_eligible": false,
+    "source": "Exact unchanged sealed G004 partial native387; no neutral-policy fix",
+    "coverage": {
+      "native_click_cases": 4,
+      "sample_rates": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 4,
+        "original_value_sha256": "2d6912a392572ebd4825f55374949e061c6eb98e0d003e3938198cbce9f4d812"
+      },
+      "offgrid_clicks": 4,
+      "lifecycle_paths": 8,
+      "bitexact_native_vs_resetcanonical_paths": 8,
+      "canonical_comparison_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "21b7921f5c0ddec79b324b967f1da8bfe4ba71ffbcf182f886490f8c853b95fe"
+      },
+      "manual_same_output_record_cases": 4,
+      "ordinary_public_manual_writes": 16,
+      "metadata_rates": 4,
+      "numerical_collision_cases": 4,
+      "numerical_points_per_case": 4097,
+      "reference_calls": 0,
+      "retained_audio_bytes": 0
+    },
+    "rows": [
+      {
+        "rate": 44100,
+        "clicked_exact_db": 2.778112440252537,
+        "sdk_plain_float_db": 2.7781143188476562,
+        "restored_db": 2.8,
+        "restore_minus_click_db": 0.021887559747463037,
+        "clicked_float_gain": 1.3769102096557617,
+        "restored_float_gain": 1.3803842067718506,
+        "boundary_float_gain": 1.3769105672836304
+      },
+      {
+        "rate": 48000,
+        "clicked_exact_db": -0.034423780623535905,
+        "sdk_plain_float_db": -0.03442573547363281,
+        "restored_db": 0,
+        "restore_minus_click_db": 0.034423780623535905,
+        "clicked_float_gain": 0.9960446357727051,
+        "restored_float_gain": 1,
+        "boundary_float_gain": 0.9960444569587708
+      },
+      {
+        "rate": 96000,
+        "clicked_exact_db": 8.601890377443475,
+        "sdk_plain_float_db": 8.601890563964844,
+        "restored_db": 8.6,
+        "restore_minus_click_db": -0.0018903774434750886,
+        "clicked_float_gain": 2.6921205520629883,
+        "restored_float_gain": 2.6915347576141357,
+        "boundary_float_gain": 2.6921207904815674
+      },
+      {
+        "rate": 192000,
+        "clicked_exact_db": -7.929482882382372,
+        "sdk_plain_float_db": -7.929483413696289,
+        "restored_db": -7.9,
+        "restore_minus_click_db": 0.0294828823823714,
+        "clicked_float_gain": 0.4013524055480957,
+        "restored_float_gain": 0.4027170240879059,
+        "boundary_float_gain": 0.4013523757457733
+      }
+    ],
+    "recall_effect": {
+      "maximum_absolute_db_error": 0.034423780623535905,
+      "maximum_native_vs_reset_exactsnapshot_peak": 0.0004990845918655396,
+      "maximum_native_vs_reset_exactsnapshot_relative_rms": 0.0028158328807064903,
+      "minimum_native_vs_reset_exactsnapshot_relative_rms": 0.00015447315305456544,
+      "fixed_finalquarter_maximum_relative_rms": 0.0028668121299589384
+    },
+    "boundary_proposal": {
+      "equation": "Use double(toPlain(saved_normalized_float)) as resolved physical Output after restore, instead of F030 canonicalDb(raw)",
+      "clicked_float_gain_mismatches": 4,
+      "manual_physical_law_conflicts": 4,
+      "raw_getter_changed": false,
+      "maximum_counterfactual_relative_rms": 7.90156569156444e-06,
+      "maximum_counterfactual_peak": 4.693865776062012e-06,
+      "decision": "Rejected: direct exactgain and ordinary/manual law gates both fail. Tiny waveform error does not waive exact-state requirement."
+    },
+    "information_limit": {
+      "actual_evidence": "Four actual clicks and public manual writes produce the same Output plain/normalized record while requiring different physical gains. Origin is absent from unchanged v2 Output record.",
+      "numerical_evidence": "Each fixed4097point direct64 class contains distinct physical doubles with different float gain targets but identical SDK Output plain+normalised floats.",
+      "scope": "Exact recovery of arbitrary direct64 plus unchanged raw manual getter/law and legacy v2 semantics is not established and cannot be guaranteed from this noninjective record. This is not a proof about every possible newly registered encoding or bounded gain contract.",
+      "requirements_for_future_design": "Root must prospectively choose/register additional resolved-physical/origin state semantics or a changed direct-click precision contract, then qualify backwards legacy recall. Existing format size/version alone does not imply unchanged semantics.",
+      "no_unapproved_encoding": true
+    },
+    "preserved": {
+      "ordered_parameters": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "state_version": 2,
+      "state_bytes": 8944,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "reported_and_impulse_latency": 0,
+      "raw_normalized_recall": true,
+      "sdk_implementation_unchanged": true,
+      "G002_G003_G004_sources_unchanged": true,
+      "neutral_failed_gate_unchanged": true
+    },
+    "limits": [
+      "No vendor loads/publicGUI behavior/fresh acceptance/listening/ARM/MPC CPU/deployment evidence",
+      "Exact-snapshot and normalized-boundary streams are own reset-core counterfactuals; no fitted gain/alignment, latency model or extra preroll",
+      "The numerical two-double collisions are owned model-class examples, not two newly observed realclick histories",
+      "All15 persistent settings were constructed identically outside Output; the asserted collision is specifically the Output8-byte record. No monitor/UI/program field may encode origin.",
+      "No validated compatible candidate or production patch resulted"
+    ],
+    "resource_and_failures": {
+      "initial_compile_tool_timeout": "First controller was killed at1second before BUILD/native outputs; identical frozen command resumed. One complete host build, zero native library builds.",
+      "disk_guard": "Native child rc0 scientific assertions passed; postrun controller caught concurrent global free<4GiB. No native rerender. Subsequent numeric start also guarded once. Parent reclaimed closed caches; numeric probe and scalar finalization proceeded above4GiB.",
+      "free_bytes_at_finalize": 8635867136
+    }
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G010-qm-state-precision",
+    "decision": "INFORMATION_LIMIT; tested normalized-boundary design REJECTED",
+    "production_eligible": false,
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G010-qm-state-precision/REPORT.md",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G010-qm-state-precision/RESULT.json",
+    "native_scalar_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G010-qm-state-precision/NATIVE-RESULT.json",
+    "collision_scalar_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G010-qm-state-precision/COLLISION-RESULT.json",
+    "reproducer_sources": [
+      "native_state_probe.cpp",
+      "prepare_plan.py",
+      "run_native.py",
+      "resume_execution.py",
+      "collision_probe.py"
+    ],
+    "candidate_patch": null,
+    "parent_action": "Retain the state precision blocker. Do not promote G004 or silently use normalized Output as physical/manual canonical state. Root registration is needed before any new state-semantic or precision contract experiment.",
+    "independent_evidence": [
+      "4actual non-grid nativeclicks at4rates;8reset/prepare native/canonical bitexact paths",
+      "4actual sameOutput-record manual vs owned-click gain ambiguities",
+      "4fixed numeric same-record/different-float-gain collisions",
+      "One normalized-boundary design falsified under unchanged gates"
+    ],
+    "external_sources_unchanged": true,
+    "no_vendor_or_media": true,
+    "no_production_claim": true
+  }
+}

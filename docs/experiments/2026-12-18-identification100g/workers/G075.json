@@ -1,0 +1,215 @@
+{
+  "worker": "G075",
+  "experiment": "G075-mix-integer-codec",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "b761591ed87ceaebdb506768e3912de2d1e97ac161d8373a9402e64ffe7bdfe5",
+    "REPORT.md": "be8bc272c4a7e29b3496d6d1ae7a84f2c2615cc33a31b2c4f0fabe7a6d39ffd5",
+    "HANDOFF.json": "b64d1d30cf11dd476c8663f49fa52027cf6c35cebb156d6245e91804a9a0e481",
+    "FINAL-PINS.json": "86a852b12a7856712f8ead04a20e46450b39420099385b664ee62ae329ee94bb"
+  },
+  "result": {
+    "worker": "G075",
+    "complete": true,
+    "classification": "WRAPPER_ONLY_MIX_CODEC_BOUNDED_TEST",
+    "codec": {
+      "all_exact": true,
+      "rows": 410,
+      "integer_centers": 101,
+      "adjacent_boundary_rows": 300,
+      "finite_clamp_nonfinite_guards": 9
+    },
+    "G052": {
+      "name": "g052-fractional-mix-offgrid-hard-soft-r48000",
+      "frames": 32771,
+      "calls": 169,
+      "hashes": {
+        "G050": "e8241b9396d7eae660433ffd0c9c3bd15ba5447e0acaed7c493724c191888d5f",
+        "G075": "936e9e21687e7b65d0ffca9203643c517cc56aa68c6e7e8f3168188ede924278",
+        "input": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5"
+      },
+      "input_matches_root": true,
+      "baseline_reproduces_root_candidate_sha": true,
+      "candidate_raw_exact_saved_reference": true,
+      "reference_residual": {
+        "absolute_rms": 0.0,
+        "relative_rms": 0.0,
+        "peak_error": 0.0,
+        "all_records_strict": true,
+        "proof": "complete raw stream SHA256 equality; no reference vectors read"
+      },
+      "saved_reference_sha256": "936e9e21687e7b65d0ffca9203643c517cc56aa68c6e7e8f3168188ede924278"
+    },
+    "integer_mix": {
+      "cases": 12,
+      "frames": 98340,
+      "raw_exact_cases": 12,
+      "strict_records": 144,
+      "records": 144,
+      "nonexact_names": [],
+      "nonstrict_records": [],
+      "max_peak": 0.0,
+      "max_relative_rms": 0.0
+    },
+    "quickmatch_guards": {
+      "cases": 3,
+      "candidate_output_unchanged": true,
+      "candidate_click_reset": false,
+      "integer_guard_pair_raw_exact": true,
+      "rows": [
+        {
+          "mix": 0,
+          "bypass": false,
+          "frames": 16896,
+          "click_sample": 16384,
+          "output_before": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "43befb017a1876829b3311df45810d608b2a76d8856b8353700bd966eb8f95fe"
+          },
+          "output_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "43befb017a1876829b3311df45810d608b2a76d8856b8353700bd966eb8f95fe"
+          },
+          "candidate_output_unchanged": true,
+          "baseline_output_unchanged": true,
+          "click_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "be4b555971d0f89e86d202ee152b71ab117b62a60eeabf9463aa45804a8bcc4b"
+          },
+          "candidate_click_reset": false,
+          "reported_latencies": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+          },
+          "hashes": [
+            "100a3bbab3c5bcb66e6cc30323d1a0220df812ba07622df89af05a70c23af4a9",
+            "100a3bbab3c5bcb66e6cc30323d1a0220df812ba07622df89af05a70c23af4a9"
+          ],
+          "native_pair_raw_exact": true
+        },
+        {
+          "mix": 100,
+          "bypass": true,
+          "frames": 16896,
+          "click_sample": 16384,
+          "output_before": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "43befb017a1876829b3311df45810d608b2a76d8856b8353700bd966eb8f95fe"
+          },
+          "output_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "43befb017a1876829b3311df45810d608b2a76d8856b8353700bd966eb8f95fe"
+          },
+          "candidate_output_unchanged": true,
+          "baseline_output_unchanged": true,
+          "click_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "be4b555971d0f89e86d202ee152b71ab117b62a60eeabf9463aa45804a8bcc4b"
+          },
+          "candidate_click_reset": false,
+          "reported_latencies": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+          },
+          "hashes": [
+            "a8dbcf8b691df42a8f7dc4d117b47da53a28a351f08df92f1edfb021337445d0",
+            "a8dbcf8b691df42a8f7dc4d117b47da53a28a351f08df92f1edfb021337445d0"
+          ],
+          "native_pair_raw_exact": true
+        },
+        {
+          "mix": 0.1,
+          "bypass": false,
+          "frames": 16896,
+          "click_sample": 16384,
+          "output_before": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "43befb017a1876829b3311df45810d608b2a76d8856b8353700bd966eb8f95fe"
+          },
+          "output_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "41fb0e5c93dc75c25f9f1613f9cfb44c910a48db978093eb412083f231c867ec"
+          },
+          "candidate_output_unchanged": true,
+          "baseline_output_unchanged": false,
+          "click_after": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "838b7e6bcd7f866f234b2f81c3d3935f094f8e99d377b37e95edc75d7baa2d86"
+          },
+          "candidate_click_reset": false,
+          "reported_latencies": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+          },
+          "hashes": [
+            "44027bb5498016cd4b1c6b5072688bad70fbad44c886ada78611bcf208ec3b75",
+            "100a3bbab3c5bcb66e6cc30323d1a0220df812ba07622df89af05a70c23af4a9"
+          ],
+          "native_pair_raw_exact": false
+        }
+      ]
+    },
+    "invariants": {
+      "ordered_ids": 387,
+      "programs": 4,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "state_version": 2,
+      "ordinary_state_bytes": 8944,
+      "persistent_controls": 15,
+      "normalized_getter_state_preserved": true,
+      "added_signal_latency": 0,
+      "all_original_g050_headers_byte_identical": true,
+      "physical_dsp_unchanged": true
+    },
+    "candidate_native_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/focus-g075-native.dylib",
+    "candidate_native_sha256": "a8c41304b87773b813266e4699f0c4456c9740f628e3cc1a1158e80d5fb05b30",
+    "source_pins_unchanged": true,
+    "no_audio_retention": true,
+    "no_reference_array_reads": true,
+    "no_vendor_loads": true,
+    "no_internal_vendor_calls": true,
+    "no_adapted_targets": true,
+    "no_alignment_gain_phase_fit": true,
+    "no_shared_source_index_sdk_device_edits": true,
+    "production_acceptance": false,
+    "fresh_acceptance": false,
+    "bounded_explanation_pass": false
+  },
+  "handoff": {
+    "worker": "G075",
+    "complete": true,
+    "classification": "EXACT_G052_MIX_CAUSAL_EXPLANATION_WITH_PRESERVED_FAILED_EXTRA_GUARD_EXPECTATION",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/RESULT.json",
+    "interpretation": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/CAUSAL-INTERPRETATION.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/REPORT.md",
+    "plan": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/PLAN-FREEZE.json",
+    "patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/candidate-g050.patch",
+    "patch_sha256": "b54ea7f3647dae9dcc5aa36060e4ad1e64f9512d41ed65dfe0368c83d1a3a903",
+    "native_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/focus-g075-native.dylib",
+    "native_library_sha256": "a8c41304b87773b813266e4699f0c4456c9740f628e3cc1a1158e80d5fb05b30",
+    "native_include_proof": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/BUILD.json",
+    "original_G052_controls_reference_raw_exact": true,
+    "integer12_raw_exact": true,
+    "codec410_exact": true,
+    "original_frozen_overall_gate_pass": false,
+    "blocked_quickmatch_output_guard_pass": true,
+    "failed_extra_button_reset_expectation_preserved": true,
+    "production_acceptance": false,
+    "no_promotion": true,
+    "root_action": "Review mechanism/patch; require separately justified guard-policy decision and broader qualification before any source promotion. Do not claim frozen all-gates pass.",
+    "no_audio_retention": true
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "worker": "G017",
+  "experiment": "G017-appkit-click-host",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "60e9ba16d882b922ef9a45c4c6098c9593a4720d729d0cfd1f0c52018746c28d",
+    "REPORT.md": "7daee6c5ae2163358f83f873b8f69d6c21f47952ae65ebad6b48aff3ab937f91",
+    "HANDOFF.json": "19d1b49dd38c3f46d7883fa4c43231a779bceb0b8bf247eee500e7b42d2d7c94",
+    "FINAL-PINS.json": "79ec3a9d47ca3ddfe64074ae7dc4328acccb5eb8ba6665c1a29fbcac7385f643"
+  },
+  "result": {
+    "complete": true,
+    "status": "CORRECTED_OWN_NATIVE_MOCK_3CLICK_PASS_REFERENCE_UNQUALIFIED",
+    "qualification_scope": "One corrected owned mock run with3 clicks; exact previous candidate has retained failed startup. No unconditional reliability, vendor, QuickMatch law, audio/reference or production acceptance.",
+    "vendor_loads": 0,
+    "global_input_events": 0,
+    "macos_open_invocations": 0,
+    "privacy_changes": 0,
+    "hardware_runs": 0,
+    "mock_runs_used": 3,
+    "mock_runs_budget": 3,
+    "max_native_run_ms": 1766.3287083506584,
+    "retained_failure": {
+      "root_original_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/root-gui01-mock-session/direct/RESULT.json",
+      "G017_run1_status": "OWN_NATIVE_MOCK_FAIL_REFERENCE_UNQUALIFIED",
+      "G017_run1_failed_clicks": 2,
+      "unchanged_run2_status": "OWN_NATIVE_MOCK_PASS_REFERENCE_UNQUALIFIED"
+    },
+    "corrected_run3": {
+      "all_gates_pass": true,
+      "public_output_db": {
+        "initial": 1.430511485267516e-06,
+        "settled1": -5.999999821186044,
+        "plus6": 6.000001072883627,
+        "settled2": -5.999999821186044,
+        "settled3": -5.999999821186044
+      },
+      "settled_audio_gain_max_abs_error": 2.8577113786454333e-08,
+      "callback_events_including_setter": 12,
+      "click_callback_triplet_count": 3,
+      "callback_drops": 0.0,
+      "native_button_down_up_pairs": 3,
+      "native_pressed_mouse_buttons_unique": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 1,
+        "original_value_sha256": "37aed087d1cfac1ac1185c1622819ee5100567b178df43d6c00e8a7db4bc244b"
+      },
+      "own_native_bitmap_width": 720,
+      "own_native_bitmap_height": 380,
+      "own_native_bitmaps_nonuniform": true,
+      "processed_frames": 73216.0,
+      "timeout_encountered": false,
+      "readiness_trace_independently_verified": [
+        {
+          "click": 1,
+          "gui_poll_first": 7,
+          "gui_poll_second": 8,
+          "readiness_wait_ms": 21.484208315610886,
+          "dispatch_ms": 319.45858332514763,
+          "independent_trace_precondition_pass": true
+        },
+        {
+          "click": 2,
+          "gui_poll_first": 32,
+          "gui_poll_second": 33,
+          "readiness_wait_ms": 38.78275001049042,
+          "dispatch_ms": 943.6752499938011,
+          "independent_trace_precondition_pass": true
+        },
+        {
+          "click": 3,
+          "gui_poll_first": 47,
+          "gui_poll_second": 48,
+          "readiness_wait_ms": 20.67541664838791,
+          "dispatch_ms": 1285.4199583530426,
+          "independent_trace_precondition_pass": true
+        }
+      ]
+    },
+    "limitations": [
+      "Only1 runtime of corrected readiness helper; no repeated corrected startup stress test within3-run budget.",
+      "5second explicit readiness timeout path is implemented and source-reviewed, but not forced in runtime.",
+      "GUI callback frame intervals are processBlock bounds; no sample-exact GUI, vendor paint-complete or measured onset-latency claim.",
+      "Activation readiness is a supported diagnosis, not a proof of the exact AppKit drop mechanism in run1.",
+      "All screenshots are owned mock NSView bitmaps; no Waves/editor/rendering/QuickMatch or audio qualification."
+    ],
+    "source_sha256": "98c28ce26574243a2f94694b44b3127dbfd64560affcaf686922dbe7d3811029",
+    "binary_sha256": "248c243e4ed2b0cceba3f875365ac89bec408fad13f052a67409dff070023aed",
+    "source_and_root_first_failure_unchanged": true,
+    "reused_objects_unchanged": true,
+    "compiled_actual_include_verification": {
+      "juce_audio_processors/juce_audio_processors.h": true,
+      "juce_gui_extra/juce_gui_extra.h": true,
+      "juce_audio_processors_headless/processors/juce_AudioProcessor.h": true
+    },
+    "audio_media_files": 0,
+    "free_bytes_after": 6317797376
+  },
+  "handoff": {
+    "complete": true,
+    "lane": "G017-appkit-click-host",
+    "helper_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/PublicEditorHost.mm",
+    "minimal_patch_from_G009": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/candidate.patch",
+    "readiness_only_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/readiness-only.patch",
+    "build_helper": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/build.py",
+    "binary_direct_path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/public-editor-host",
+    "binary_sha256": "248c243e4ed2b0cceba3f875365ac89bec408fad13f052a67409dff070023aed",
+    "source_sha256": "98c28ce26574243a2f94694b44b3127dbfd64560affcaf686922dbe7d3811029",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G017-appkit-click-host/REPORT.md",
+    "qualified": "Owned native mock path in final single corrected3-click run only",
+    "root_next_step": "Review helper and freeze a separate serialized ordinary licensed reference probe; this task did not load a vendor or validate its rendering/button/automation/audio. No further G017 launches authorized by remaining budget.",
+    "async_contract": "Command-end only means schedule acknowledged. Wait for ordinary_mouse_click_up_queued and settled getter; native readiness timeout is explicit blocked and returns3.",
+    "preserved_failures": [
+      "root-gui01-mock-session/direct",
+      "mock-run1",
+      "attempt1-compile.stderr",
+      "attempt1-PublicEditorHost.mm"
+    ],
+    "runtime_timeout_tested": false,
+    "global_input_or_privacy_changes": false,
+    "actual_reference_or_production_qualified": false,
+    "publish_omit": [
+      "own bitmap media",
+      "binary/object/dependency paths",
+      "absolute private paths",
+      "reference-related host mode until root review"
+    ],
+    "all_writers_stopped": true
+  }
+}

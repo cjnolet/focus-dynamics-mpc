@@ -1,0 +1,571 @@
+{
+  "worker": "G012",
+  "experiment": "G012-seen24-replay",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "b80aa47be576ab6a7926ac6d9b1c7363d6dd0745dc484a4b31abd1404ecfc5e9",
+    "REPORT.md": "f4f6ca10785020ba33f5cd3590d273496ca26a0cebfd9097e5f3a05a9ed4dd79",
+    "HANDOFF.json": "56cebb644cf4568e515a4ebba492b395f9bc475148caeb391cf74c49c97fab55",
+    "FINAL-PINS.json": "9b556d732a24577363782ce34dd38aecd42a47276cc39a3469de88bb82a0960e"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G012",
+    "classification": "CACHED_SEEN_DEVELOPMENT_24_REPLAY_NOT_FRESH_OR_PRODUCTION",
+    "plan_sha256": "d36d5960e7e2d911b50c2a6954d508b1bd4e0adfc8d57b406cb7bd7e2551f751",
+    "library_sha256": "4c227971ed59838f5672df1a2b9aa0a5440cf0d54cbc0308093a4e1b387fb88f",
+    "counts": {
+      "cases": 24,
+      "renders": 24,
+      "segments": 236,
+      "frames": 10310400,
+      "records": 1252,
+      "raw_bitexact_cases": 24,
+      "numeric_exact_cases": 24,
+      "strict_records": 1252,
+      "zero_reference_records": 20,
+      "floored_denominator_records": 28,
+      "nonprimary_records": 1228,
+      "unexpected_clipped_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": 2,
+        "original_value_sha256": "cdea65772fe171caf8e8965bdf3905df5b661526b980ab1bcd5d248a2bd95434"
+      }
+    },
+    "independent_gate_counts": {
+      "current_cached": {
+        "strict_losses": 0,
+        "material_regressions": 0,
+        "clipping_count_increases": 0
+      },
+      "F023_nominal": {
+        "strict_losses": 0,
+        "material_regressions": 0,
+        "clipping_count_increases": 0
+      }
+    },
+    "nested_means": {
+      "all_seen24": {
+        "count": 24,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.012977943490971845,
+              "relative_rms": 0.0724522714057028,
+              "peak_error": 0.3941405998387684
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 8.820764946470064e-05,
+              "relative_rms": 0.0006000119853454766,
+              "peak_error": 0.003156701490903894
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_broad12": {
+        "count": 12,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.01299639385905605,
+              "relative_rms": 0.07258513898388569,
+              "peak_error": 0.3995867584211131
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 1.1220734412673475e-05,
+              "relative_rms": 6.541996357996867e-05,
+              "peak_error": 0.0001933871147533258
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_fractional12": {
+        "count": 12,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.012959493122887642,
+              "relative_rms": 0.07231940382751993,
+              "peak_error": 0.3886944412564238
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.0001651945645167278,
+              "relative_rms": 0.0011346040071109845,
+              "peak_error": 0.006120015867054462
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_broad12_r48000": {
+        "count": 6,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.012894362723846186,
+              "relative_rms": 0.0720888701711045,
+              "peak_error": 0.42181882976243895
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 8.884400953288866e-06,
+              "relative_rms": 4.952907213686792e-05,
+              "peak_error": 0.00015808533256252608
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_broad12_r96000": {
+        "count": 6,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.013098424994265915,
+              "relative_rms": 0.07308140779666687,
+              "peak_error": 0.37735468707978725
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 1.3557067872058084e-05,
+              "relative_rms": 8.13108550230694e-05,
+              "peak_error": 0.0002286888969441255
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_fractional12_r48000": {
+        "count": 6,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.012871203704452465,
+              "relative_rms": 0.0718171844758106,
+              "peak_error": 0.3991812852521737
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.0001804192155019989,
+              "relative_rms": 0.0012623533306886294,
+              "peak_error": 0.0064483533302942915
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "seen_fractional12_r96000": {
+        "count": 6,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.013047782541322819,
+              "relative_rms": 0.07282162317922924,
+              "peak_error": 0.3782075972606738
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.00014996991353145669,
+              "relative_rms": 0.0010068546835333397,
+              "peak_error": 0.005791678403814633
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "all_seen24_r48000": {
+        "count": 12,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.012882783214149325,
+              "relative_rms": 0.07195302732345756,
+              "peak_error": 0.41050005750730634
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 9.465180822764388e-05,
+              "relative_rms": 0.0006559412014127486,
+              "peak_error": 0.0033032193314284086
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      },
+      "all_seen24_r96000": {
+        "count": 12,
+        "vs_current_cached": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 0.013073103767794367,
+              "relative_rms": 0.07295151548794805,
+              "peak_error": 0.37778114217023057
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        },
+        "vs_F023_nominal": {
+          "means": {
+            "baseline": {
+              "absolute_rms": 8.176349070175738e-05,
+              "relative_rms": 0.0005440827692782045,
+              "peak_error": 0.0030101836503793797
+            },
+            "candidate": {
+              "absolute_rms": 0.0,
+              "relative_rms": 0.0,
+              "peak_error": 0.0
+            }
+          },
+          "means_pass": true,
+          "independent_fsum_and_shared_numpy_mean_agree": true
+        }
+      }
+    },
+    "primary_cached_current_regression_gates_pass": true,
+    "secondary_F023_nominal_diagnostic_gates_pass": true,
+    "all_record_metadata_and_reference_flags_preserved": true,
+    "candidate_cases": {
+      "fresh-bootstrap-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-01-r048000.json",
+        "sha256": "23f082bb538af57bb9ed1593a526406388b0c5a081315d64cd120f405523250b"
+      },
+      "fresh-bootstrap-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-02-r048000.json",
+        "sha256": "6094d67c7a6d45652d76654ac54fb0ebaaf257561dbef5d8433c8ebb53979fdd"
+      },
+      "fresh-bootstrap-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-03-r048000.json",
+        "sha256": "a54845fee0ab4987b4d0eda74481ae7d808b0c102e721ab42b28db0b1381a10f"
+      },
+      "fresh-bootstrap-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-04-r048000.json",
+        "sha256": "678d3bf359370c53194403d7c1855c60642e9e354de1de59c862033888a9b3be"
+      },
+      "fresh-bootstrap-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-05-r048000.json",
+        "sha256": "d031160b228aa2f573597d1bbee1132127579a4164c254ef78453113ad045073"
+      },
+      "fresh-bootstrap-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-06-r048000.json",
+        "sha256": "5f0368b2b70c90b2212ded1f31b724d77d896aad6bf067d573f847178e43a1fb"
+      },
+      "fresh-bootstrap-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-01-r096000.json",
+        "sha256": "ea1b90cbbb86ae5414e9e939bc2afaeea1d4f8d09b47a40f48d2d13716e3b95f"
+      },
+      "fresh-bootstrap-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-02-r096000.json",
+        "sha256": "c055bf8b5dbcc094d6f0d501e5f79bc58b1ac33beacb80892054fe9203bf3826"
+      },
+      "fresh-bootstrap-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-03-r096000.json",
+        "sha256": "00031652a594da861598f5959aa12c737cb613569e46c726ba6220a784896bae"
+      },
+      "fresh-bootstrap-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-04-r096000.json",
+        "sha256": "1a68fd907fd5b957778a739205f7ae5f1f35f7442431d3b0ad2cb05308779894"
+      },
+      "fresh-bootstrap-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-05-r096000.json",
+        "sha256": "8d91238e046c2772b27748566c5af66cda224eeaf6598ac6a26c106402026fbb"
+      },
+      "fresh-bootstrap-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-bootstrap-06-r096000.json",
+        "sha256": "86a21fc153e85d43759e63cffc63d1135b15359edd3e5df35ada915098c29d20"
+      },
+      "fresh-fractional-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-01-r048000.json",
+        "sha256": "d75ed94f4a14890493cb5ac04d89f8ddc81649d22c3128baad588c3fe33f5f91"
+      },
+      "fresh-fractional-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-02-r048000.json",
+        "sha256": "ea7d7f421dec468082533933baf7fbbe886d38218b2631500fabb713c39a4483"
+      },
+      "fresh-fractional-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-03-r048000.json",
+        "sha256": "be612ede0c4514251ca8f358299eb2cf84875f57466a1d601367a48e1b4d0077"
+      },
+      "fresh-fractional-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-04-r048000.json",
+        "sha256": "b4345ceba6abe4e3fc2ebce7267a1f97d583dfaf4b9d39baa03eb622c149da29"
+      },
+      "fresh-fractional-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-05-r048000.json",
+        "sha256": "d39007a8c3b7e4762eeaeb07c2777c8b32bcaab1cd0d1ef5c25fa7a67dd6b34f"
+      },
+      "fresh-fractional-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-06-r048000.json",
+        "sha256": "aff96dcc920b9fd26e3b44de1afce375e0d60330358e433a6a80dcc995355b68"
+      },
+      "fresh-fractional-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-01-r096000.json",
+        "sha256": "1492d8008d6ce503a84c56999486f5dd05b18c7b621d3b1e2a1f09eae5b89d47"
+      },
+      "fresh-fractional-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-02-r096000.json",
+        "sha256": "f91c06fb9f7fd80a6c9d4f2b89923747fbbb840ab0f7becac6ad84ef033bd2c0"
+      },
+      "fresh-fractional-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-03-r096000.json",
+        "sha256": "0e3ca662f3f828b7bcfd2f3c6c00a6663743cda08eefecf2ccd59102599cf5e5"
+      },
+      "fresh-fractional-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-04-r096000.json",
+        "sha256": "3df9491275fbb7eb3d936d279848b65c0e21b839ae72f88d19014a09932904c0"
+      },
+      "fresh-fractional-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-05-r096000.json",
+        "sha256": "c0ee9673dd7f540d92711aead04ae80b82001573d5c6d01122c8dcd23457e781"
+      },
+      "fresh-fractional-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/fresh-fractional-06-r096000.json",
+        "sha256": "1d4ff4dda96626b87c30979217efdab22649e12d2addb42e31d5831c3bfe4b94"
+      }
+    },
+    "nonexact_cases": [],
+    "maximum_any_window_peak": 0.0,
+    "new_reference_calls": 0,
+    "saved_audio": 0,
+    "saved_dense_vectors": 0,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "final_free_bytes": 7943045120,
+    "limitations": [
+      "All24 are previously seen DEVELOPMENT, despite historical fresh-* names.",
+      "Original F028 skips remain historical; this adds a separate evidence epoch only for the recovered24.",
+      "No new fresh/listening/actual387/state/ARM/MPC CPU/Quick Match qualification.",
+      "F030 legacy Quick Match observer remains suspended, a production blocker.",
+      "Ordinary queue/default/bypass scope only; full refresh, restore and broader lifecycle remain unqualified."
+    ]
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G012",
+    "classification": "CACHED_SEEN_DEVELOPMENT_24_REPLAY_NOT_FRESH_OR_PRODUCTION",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/REPORT.md",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/RESULT.json",
+    "result_sha256": "b80aa47be576ab6a7926ac6d9b1c7363d6dd0745dc484a4b31abd1404ecfc5e9",
+    "plan": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/PLAN-FREEZE.json",
+    "plan_sha256": "d36d5960e7e2d911b50c2a6954d508b1bd4e0adfc8d57b406cb7bd7e2551f751",
+    "independent_audit": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G012-seen24-replay/INDEPENDENT-SAVED-RECORD-AUDIT.json",
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100f/F030-canonical-coefficient-targets/libcandidate.dylib",
+    "library_sha256": "4c227971ed59838f5672df1a2b9aa0a5440cf0d54cbc0308093a4e1b387fb88f",
+    "coverage": {
+      "cases": 24,
+      "renders": 24,
+      "segments": 236,
+      "frames": 10310400,
+      "records": 1252,
+      "raw_bitexact_cases": 24,
+      "numeric_exact_cases": 24,
+      "strict_records": 1252,
+      "zero_reference_records": 20,
+      "floored_denominator_records": 28,
+      "nonprimary_records": 1228,
+      "unexpected_clipped_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": 2,
+        "original_value_sha256": "cdea65772fe171caf8e8965bdf3905df5b661526b980ab1bcd5d248a2bd95434"
+      }
+    },
+    "primary_comparator": "Original cached current E056 scalars, not a new main render",
+    "secondary_comparator": "Exact F023 nominalfull248 original map, not F030",
+    "independent_gate_counts": {
+      "current_cached": {
+        "strict_losses": 0,
+        "material_regressions": 0,
+        "clipping_count_increases": 0
+      },
+      "F023_nominal": {
+        "strict_losses": 0,
+        "material_regressions": 0,
+        "clipping_count_increases": 0
+      }
+    },
+    "primary_regression_gates_pass": true,
+    "secondary_diagnostic_gates_pass": true,
+    "all_nine_nested_groups_pass": true,
+    "exact_seen24_names": [
+      "fresh-bootstrap-01-r048000",
+      "fresh-bootstrap-02-r048000",
+      "fresh-bootstrap-03-r048000",
+      "fresh-bootstrap-04-r048000",
+      "fresh-bootstrap-05-r048000",
+      "fresh-bootstrap-06-r048000",
+      "fresh-bootstrap-01-r096000",
+      "fresh-bootstrap-02-r096000",
+      "fresh-bootstrap-03-r096000",
+      "fresh-bootstrap-04-r096000",
+      "fresh-bootstrap-05-r096000",
+      "fresh-bootstrap-06-r096000",
+      "fresh-fractional-01-r048000",
+      "fresh-fractional-02-r048000",
+      "fresh-fractional-03-r048000",
+      "fresh-fractional-04-r048000",
+      "fresh-fractional-05-r048000",
+      "fresh-fractional-06-r048000",
+      "fresh-fractional-01-r096000",
+      "fresh-fractional-02-r096000",
+      "fresh-fractional-03-r096000",
+      "fresh-fractional-04-r096000",
+      "fresh-fractional-05-r096000",
+      "fresh-fractional-06-r096000"
+    ],
+    "root_ready_qualification": "Ready for independent root review/aggregation as exact24 cached DEVELOPMENT only. No acceptance-epoch/source promotion is made by G012. Root must preserve the original175 qualification and49 other original exclusions separately.",
+    "rerun": "Existing project .venv/bin/python study.py freeze then run in a new empty owned lane after updating only its path; existing artifacts are create-exclusive.",
+    "original_setup_failure_preserved": true,
+    "no_new_discrepancies_after_corrected_freeze": true,
+    "candidate_renders": 24,
+    "new_reference_calls": 0,
+    "saved_audio": 0,
+    "saved_dense_vectors": 0,
+    "production_or_fresh_acceptance": false,
+    "limitations": [
+      "All24 are previously seen DEVELOPMENT, despite historical fresh-* names.",
+      "Original F028 skips remain historical; this adds a separate evidence epoch only for the recovered24.",
+      "No new fresh/listening/actual387/state/ARM/MPC CPU/Quick Match qualification.",
+      "F030 legacy Quick Match observer remains suspended, a production blocker.",
+      "Ordinary queue/default/bypass scope only; full refresh, restore and broader lifecycle remain unqualified."
+    ]
+  }
+}

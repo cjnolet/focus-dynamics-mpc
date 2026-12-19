@@ -1,0 +1,109 @@
+{
+  "worker": "G013",
+  "experiment": "G013-qm-state-extension",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "5c670799612654b41fcd6de0206ef2e62e0fc6fbf2060ab0bbeed19087105ead",
+    "REPORT.md": "e176f71a64926e8ac96f9d7f348703f2ab6d9baa8d9ed9b9abf0c23866b000f6",
+    "HANDOFF.json": "73d7ed0af6b6ec893ae0acac69a34ae4b825cf9e5fe0bc58852dccaffc32b0ea",
+    "FINAL-PINS.json": "8ec55dfcdb2e9e203809a90443314800017a99f7eeed6f97aae9b0887b7e6374"
+  },
+  "result": {
+    "worker": "G013-qm-state-extension",
+    "complete": true,
+    "status": "SUPPORTED_OPTIONAL_EXTENSION_FEASIBLE_IN_TESTED_ORDERED_CLASS",
+    "production_eligible": false,
+    "production_source_changed": false,
+    "sdk_changed": false,
+    "root_exception_only": true,
+    "format": {
+      "container_version": 2,
+      "optional_magic": "FQMO",
+      "optional_version": 1,
+      "origin": 1,
+      "extra_bytes": 32,
+      "legacy_empty_bytes": 8944,
+      "valid_origin_bytes": 8976,
+      "encoding": "little-endian exact fields as frozen"
+    },
+    "native_summary": {
+      "offgrid_cases": 4,
+      "new_lifecycle_paths": 16,
+      "legacy_roundtrips": 4,
+      "legacy_program_rate_cases": 16,
+      "same_raw_invalidation": 4,
+      "invalid_extra_cases": 47,
+      "scored_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "d15421a56dc6dafb5623dc365d22bb816e559c2b299fa81b3deabff6149a37f8"
+      },
+      "all_scored_bitexact": true,
+      "assertions": 3075306,
+      "retained_audio_bytes": 0,
+      "production_eligible": false
+    },
+    "metadata_rates": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 4,
+      "original_value_sha256": "2d6912a392572ebd4825f55374949e061c6eb98e0d003e3938198cbce9f4d812"
+    },
+    "reported_latency_samples": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 4,
+      "original_value_sha256": "1c10b03518fff8fc374a20bbf5107c66496656bec0662d6c6db123d4a898f121"
+    },
+    "measured_impulse_latency_samples": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 4,
+      "original_value_sha256": "1c10b03518fff8fc374a20bbf5107c66496656bec0662d6c6db123d4a898f121"
+    },
+    "max_scored_absolute_error": 0.0,
+    "max_scored_relative_rms": 0.0,
+    "exact64_all_16_paths": true,
+    "old_reader_accepts_extended": true,
+    "old_reader_preserves_15_controls": true,
+    "old_reader_resave_loses_exact_origin": true,
+    "old_reader_resave_bytes": 8944,
+    "old_to_new_roundtrip_exact_origin_preserved": false,
+    "malformed_extension_rejects_whole_container": false,
+    "malformed_extension_fallback": "Ordinary parameter canonical law; unchanged SDK returns1 for container including truncated optional section. Never use stale origin.",
+    "all_external_pins_unchanged": true,
+    "retained_audio_bytes": 0,
+    "limitations": [
+      "Only four frozen off-grid native click cases and finite valid legacy program/control chunks; not exhaustive bitspace/schema certification.",
+      "State calls quiescent and public setters ordered; unchanged SDK store/callback/chunk snapshots are not linearizable under arbitrary concurrency; atomic32 record does not solve that.",
+      "G004 neutral-click failure from SDK near-zero roundtrip remains unchanged and independent.",
+      "No vendor loads/public-reference audio/fresh acceptance, ARM builds, MPC CPU/device, install or production adoption.",
+      "New-to-old physical precision compatibility is intentionally lossy: old readers ignore optional data; re-saving drops it.",
+      "Outer malformed container may still return success because SDK loadExtraState is void and SDK does not enforce optional section validity."
+    ],
+    "corrections": [
+      "TIMEOUT-CORRECTION-FREEZE.json",
+      "INCLUDE-AUDIT-CORRECTION-FREEZE.json",
+      "BINDING-CORRECTION-FREEZE.json"
+    ],
+    "initial_result_preserved": "INITIAL-NATIVE-RESULT.json",
+    "free_bytes_at_finish": 7319220224
+  },
+  "handoff": {
+    "worker": "G013-qm-state-extension",
+    "result": "RESULT.json",
+    "report": "REPORT.md",
+    "minimal_patch": "candidate.patch",
+    "native_module": "focus-g013-native.dylib",
+    "harness": "native_probe.cpp",
+    "runtime_result": "NATIVE-RESULT.json",
+    "frozen_layout": "PLAN-FREEZE.json",
+    "state_size_change": "8944 ->8976 ONLY when exact QuickMatch origin active; container version2, payload version1",
+    "next_root_decision": "Optional-state design feasible, but choosing schema/precision compatibility is root-owned; do not promote automatically. Old-to-new control recall passes; new-to-old re-save explicitly drops precision.",
+    "unresolved": [
+      "neutral-click guard",
+      "arbitrary concurrent SDK lifecycle/setter/save ordering",
+      "ARM32/ARM64/hardware CPU",
+      "fresh reference qualification"
+    ],
+    "all_writers_stopped_after_finalize": true,
+    "no_vendor_audio_or_chunks": true
+  }
+}

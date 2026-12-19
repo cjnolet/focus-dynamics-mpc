@@ -1,0 +1,66 @@
+{
+  "worker": "G045",
+  "experiment": "G045-integrated-concurrency",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "f63c5919545c2026301d9f8fe4b4c0cd4e2fd1a2702fdf134d04189b55ef3571",
+    "REPORT.md": "c6cab0fe7e3c7f850f4eaf29b19da8df8513efd5939dae5f62d4c10434a8a641",
+    "HANDOFF.json": "a18025b889bfa2be24322ec1cdbbc200566859bdea5185c75b15555b1c2f82fa",
+    "FINAL-PINS.json": "8aba1e90f81a411fc9a3f41e60f5a6f1e3bd416751a53b43bcfadfd9cd6c3390"
+  },
+  "result": {
+    "lane": "G045-integrated-concurrency",
+    "requested_full_concurrency_qualified": false,
+    "reason": "Host Output writer and independent state-save reader share exclusive hazard reader1; scheduling-amplified integrated witness returns a torn record.",
+    "ordinary_exact_wrapper": {
+      "runs": 4,
+      "normal_runs": 2,
+      "TSan_runs": 2,
+      "host_completed_authority_checks": 160000,
+      "state_saves": 32000,
+      "audio64_blocks": 48520,
+      "same_raw_before_after_CAS_histories": 8,
+      "scalar_failures": 0,
+      "TSan_warnings": 0,
+      "actual_worker_alive_all_runs": true,
+      "normal_concurrent_QM_commits": 658,
+      "tsan_concurrent_QM_commits": 1
+    },
+    "amplified_integrated_counterexample": {
+      "torn_records": 1,
+      "normalized": 0.25,
+      "expected_manual_db": -16.5,
+      "observed_effective_db": 19.1,
+      "host_epoch": 37,
+      "stale_token": 56,
+      "origin": 0,
+      "completed_host_writes_while_state_paused": 32,
+      "chunk_internal_consistency_failures": 0,
+      "scope": "scheduling hooks only; actual public state-save path and actual host Output setters; no retained chunks"
+    },
+    "observed_saved_chunk_corruption": false,
+    "minimal_fix_proposal": "After copying every atomic payload word, load active again and reject if it differs from original token before clearing hazard/returning success. Preserve audio one-shot fallback and token no-ABA contract. Independently prove and test before integration; no fix applied here.",
+    "limitations": [
+      "TSan does not diagnose logical tearing of atomic fields.",
+      "The TSan concurrent stress had only the single deterministic preflight QM commit; the normal concurrent stress had658 total commits.",
+      "No concurrent restore/prepare/reset/destruction/program/string setters, host callback reentrancy, multiple getter threads or multiple state saves.",
+      "The deterministic witness tears an internal Manual record but its saved prefix remains self-consistent; saved-project corruption is not demonstrated.",
+      "No sonic/reference/ARM/MPC CPU/production acceptance."
+    ],
+    "source_shared_SDK_git_device_changes": false,
+    "reference_loads": 0,
+    "retained_audio_bytes": 0
+  },
+  "handoff": {
+    "lane": "G045-integrated-concurrency",
+    "decision": "FAIL requested integrated concurrent contract",
+    "result": "RESULT.json",
+    "report": "REPORT.md",
+    "reproducer": "probe.cpp + setup.py + run.py; setup creates scheduling-only overlay then freezes plan; do not overwrite existing frozen output during reproduction",
+    "fix_owner": "root; no production/shared patch applied",
+    "blocking_fact": "state-save reader and host Output writer share exclusive read1; deterministic torn Manual record",
+    "next_bounded_step": "independent post-payload active-token validation proof/counterexample test, then exact-wrapper normal/TSan and coherent-history replay",
+    "no_source_promotion": true,
+    "no_audio_retained": true
+  }
+}

@@ -1,0 +1,1187 @@
+{
+  "name": "g073-isolated-speed-1-400-burst-quiet-r48000",
+  "family": "isolated_speed_attack_release_stereo_tones",
+  "rate": 48000,
+  "frames": 131075,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "tone_v1",
+    "channels": [
+      [
+        {
+          "frequency": 347,
+          "amplitude": 0.3,
+          "phase": 0.073
+        },
+        {
+          "frequency": 4871,
+          "amplitude": 0.125,
+          "phase": 0.731
+        }
+      ],
+      [
+        {
+          "frequency": 613,
+          "amplitude": 0.3,
+          "phase": 0.173
+        },
+        {
+          "frequency": 7307,
+          "amplitude": 0.125,
+          "phase": 1.073
+        }
+      ]
+    ],
+    "amplitude_intervals": [
+      {
+        "start": 0,
+        "end": 1537,
+        "gain": 0.015625
+      },
+      {
+        "start": 1537,
+        "end": 12031,
+        "gain": 1.0
+      },
+      {
+        "start": 12031,
+        "end": 22429,
+        "gain": 0.015625
+      },
+      {
+        "start": 22429,
+        "end": 28679,
+        "gain": 1.0
+      },
+      {
+        "start": 28679,
+        "end": 32768,
+        "gain": 0.015625
+      },
+      {
+        "start": 32768,
+        "end": 34305,
+        "gain": 0.015625
+      },
+      {
+        "start": 34305,
+        "end": 44799,
+        "gain": 1.0
+      },
+      {
+        "start": 44799,
+        "end": 55197,
+        "gain": 0.015625
+      },
+      {
+        "start": 55197,
+        "end": 61447,
+        "gain": 1.0
+      },
+      {
+        "start": 61447,
+        "end": 65536,
+        "gain": 0.015625
+      },
+      {
+        "start": 65536,
+        "end": 67073,
+        "gain": 0.015625
+      },
+      {
+        "start": 67073,
+        "end": 77567,
+        "gain": 1.0
+      },
+      {
+        "start": 77567,
+        "end": 87965,
+        "gain": 0.015625
+      },
+      {
+        "start": 87965,
+        "end": 94215,
+        "gain": 1.0
+      },
+      {
+        "start": 94215,
+        "end": 98304,
+        "gain": 0.015625
+      },
+      {
+        "start": 98304,
+        "end": 99841,
+        "gain": 0.015625
+      },
+      {
+        "start": 99841,
+        "end": 110335,
+        "gain": 1.0
+      },
+      {
+        "start": 110335,
+        "end": 120733,
+        "gain": 0.015625
+      },
+      {
+        "start": 120733,
+        "end": 126983,
+        "gain": 1.0
+      },
+      {
+        "start": 126983,
+        "end": 131075,
+        "gain": 0.015625
+      }
+    ]
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "threshold",
+          -30.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          0.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          0.0
+        ],
+        [
+          "tilt",
+          0.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          1747
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ],
+        [
+          "priority_on_off",
+          "Off "
+        ]
+      ]
+    },
+    {
+      "sample": 32768,
+      "controls": [
+        [
+          "speed",
+          400.0
+        ]
+      ]
+    },
+    {
+      "sample": 65536,
+      "controls": [
+        [
+          "speed",
+          1.0
+        ]
+      ]
+    },
+    {
+      "sample": 98304,
+      "controls": [
+        [
+          "speed",
+          400.0
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 131075,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 131075,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_first1",
+      "kind": "onset",
+      "start": 0,
+      "end": 1,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_first257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 130818,
+      "end": 131075,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post1",
+      "kind": "postevent",
+      "start": 0,
+      "end": 1,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_late1024",
+      "kind": "late",
+      "start": 31744,
+      "end": 32768,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post1",
+      "kind": "postevent",
+      "start": 32768,
+      "end": 32769,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 32768,
+      "end": 33025,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_late1024",
+      "kind": "late",
+      "start": 64512,
+      "end": 65536,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_pre1",
+      "kind": "preevent",
+      "start": 32767,
+      "end": 32768,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_pre257",
+      "kind": "preevent",
+      "start": 32511,
+      "end": 32768,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post1",
+      "kind": "postevent",
+      "start": 65536,
+      "end": 65537,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 65536,
+      "end": 65793,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_late1024",
+      "kind": "late",
+      "start": 97280,
+      "end": 98304,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_pre1",
+      "kind": "preevent",
+      "start": 65535,
+      "end": 65536,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_pre257",
+      "kind": "preevent",
+      "start": 65279,
+      "end": 65536,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post1",
+      "kind": "postevent",
+      "start": 98304,
+      "end": 98305,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 98304,
+      "end": 98561,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_late1024",
+      "kind": "late",
+      "start": 130051,
+      "end": 131075,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_pre1",
+      "kind": "preevent",
+      "start": 98303,
+      "end": 98304,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_pre257",
+      "kind": "preevent",
+      "start": 98047,
+      "end": 98304,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude0_pre257",
+      "kind": "amplitude_preevent",
+      "start": 1280,
+      "end": 1537,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude0_post1",
+      "kind": "amplitude_postevent",
+      "start": 1537,
+      "end": 1538,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude0_post257",
+      "kind": "amplitude_postevent",
+      "start": 1537,
+      "end": 1794,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude0_late1024",
+      "kind": "amplitude_late",
+      "start": 11007,
+      "end": 12031,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude1_pre257",
+      "kind": "amplitude_preevent",
+      "start": 11774,
+      "end": 12031,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude1_post1",
+      "kind": "amplitude_postevent",
+      "start": 12031,
+      "end": 12032,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude1_post257",
+      "kind": "amplitude_postevent",
+      "start": 12031,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude1_late1024",
+      "kind": "amplitude_late",
+      "start": 21405,
+      "end": 22429,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude2_pre257",
+      "kind": "amplitude_preevent",
+      "start": 22172,
+      "end": 22429,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude2_post1",
+      "kind": "amplitude_postevent",
+      "start": 22429,
+      "end": 22430,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude2_post257",
+      "kind": "amplitude_postevent",
+      "start": 22429,
+      "end": 22686,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude2_late1024",
+      "kind": "amplitude_late",
+      "start": 27655,
+      "end": 28679,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude3_pre257",
+      "kind": "amplitude_preevent",
+      "start": 28422,
+      "end": 28679,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude3_post1",
+      "kind": "amplitude_postevent",
+      "start": 28679,
+      "end": 28680,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude3_post257",
+      "kind": "amplitude_postevent",
+      "start": 28679,
+      "end": 28936,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude3_late1024",
+      "kind": "amplitude_late",
+      "start": 31744,
+      "end": 32768,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude4_pre257",
+      "kind": "amplitude_preevent",
+      "start": 34048,
+      "end": 34305,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude4_post1",
+      "kind": "amplitude_postevent",
+      "start": 34305,
+      "end": 34306,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude4_post257",
+      "kind": "amplitude_postevent",
+      "start": 34305,
+      "end": 34562,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude4_late1024",
+      "kind": "amplitude_late",
+      "start": 43775,
+      "end": 44799,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude5_pre257",
+      "kind": "amplitude_preevent",
+      "start": 44542,
+      "end": 44799,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude5_post1",
+      "kind": "amplitude_postevent",
+      "start": 44799,
+      "end": 44800,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude5_post257",
+      "kind": "amplitude_postevent",
+      "start": 44799,
+      "end": 45056,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude5_late1024",
+      "kind": "amplitude_late",
+      "start": 54173,
+      "end": 55197,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude6_pre257",
+      "kind": "amplitude_preevent",
+      "start": 54940,
+      "end": 55197,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude6_post1",
+      "kind": "amplitude_postevent",
+      "start": 55197,
+      "end": 55198,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude6_post257",
+      "kind": "amplitude_postevent",
+      "start": 55197,
+      "end": 55454,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude6_late1024",
+      "kind": "amplitude_late",
+      "start": 60423,
+      "end": 61447,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude7_pre257",
+      "kind": "amplitude_preevent",
+      "start": 61190,
+      "end": 61447,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude7_post1",
+      "kind": "amplitude_postevent",
+      "start": 61447,
+      "end": 61448,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude7_post257",
+      "kind": "amplitude_postevent",
+      "start": 61447,
+      "end": 61704,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude7_late1024",
+      "kind": "amplitude_late",
+      "start": 64512,
+      "end": 65536,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude8_pre257",
+      "kind": "amplitude_preevent",
+      "start": 66816,
+      "end": 67073,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude8_post1",
+      "kind": "amplitude_postevent",
+      "start": 67073,
+      "end": 67074,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude8_post257",
+      "kind": "amplitude_postevent",
+      "start": 67073,
+      "end": 67330,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude8_late1024",
+      "kind": "amplitude_late",
+      "start": 76543,
+      "end": 77567,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude9_pre257",
+      "kind": "amplitude_preevent",
+      "start": 77310,
+      "end": 77567,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude9_post1",
+      "kind": "amplitude_postevent",
+      "start": 77567,
+      "end": 77568,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude9_post257",
+      "kind": "amplitude_postevent",
+      "start": 77567,
+      "end": 77824,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude9_late1024",
+      "kind": "amplitude_late",
+      "start": 86941,
+      "end": 87965,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude10_pre257",
+      "kind": "amplitude_preevent",
+      "start": 87708,
+      "end": 87965,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude10_post1",
+      "kind": "amplitude_postevent",
+      "start": 87965,
+      "end": 87966,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude10_post257",
+      "kind": "amplitude_postevent",
+      "start": 87965,
+      "end": 88222,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude10_late1024",
+      "kind": "amplitude_late",
+      "start": 93191,
+      "end": 94215,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude11_pre257",
+      "kind": "amplitude_preevent",
+      "start": 93958,
+      "end": 94215,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude11_post1",
+      "kind": "amplitude_postevent",
+      "start": 94215,
+      "end": 94216,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude11_post257",
+      "kind": "amplitude_postevent",
+      "start": 94215,
+      "end": 94472,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude11_late1024",
+      "kind": "amplitude_late",
+      "start": 97280,
+      "end": 98304,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude12_pre257",
+      "kind": "amplitude_preevent",
+      "start": 99584,
+      "end": 99841,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude12_post1",
+      "kind": "amplitude_postevent",
+      "start": 99841,
+      "end": 99842,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude12_post257",
+      "kind": "amplitude_postevent",
+      "start": 99841,
+      "end": 100098,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude12_late1024",
+      "kind": "amplitude_late",
+      "start": 109311,
+      "end": 110335,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude13_pre257",
+      "kind": "amplitude_preevent",
+      "start": 110078,
+      "end": 110335,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude13_post1",
+      "kind": "amplitude_postevent",
+      "start": 110335,
+      "end": 110336,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude13_post257",
+      "kind": "amplitude_postevent",
+      "start": 110335,
+      "end": 110592,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude13_late1024",
+      "kind": "amplitude_late",
+      "start": 119709,
+      "end": 120733,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude14_pre257",
+      "kind": "amplitude_preevent",
+      "start": 120476,
+      "end": 120733,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude14_post1",
+      "kind": "amplitude_postevent",
+      "start": 120733,
+      "end": 120734,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude14_post257",
+      "kind": "amplitude_postevent",
+      "start": 120733,
+      "end": 120990,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude14_late1024",
+      "kind": "amplitude_late",
+      "start": 125959,
+      "end": 126983,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude15_pre257",
+      "kind": "amplitude_preevent",
+      "start": 126726,
+      "end": 126983,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude15_post1",
+      "kind": "amplitude_postevent",
+      "start": 126983,
+      "end": 126984,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude15_post257",
+      "kind": "amplitude_postevent",
+      "start": 126983,
+      "end": 127240,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude15_late1024",
+      "kind": "amplitude_late",
+      "start": 130051,
+      "end": 131075,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    }
+  ],
+  "scientific_hypothesis": "Isolated Speed1/400/1/400ms at fixed Hard/Manual/Threshold-30/Output0/Mix100/PriorityOff probes the owned source hypothesis that Speed couples attack T with release max(2T,10)ms, with sqrt(min(f/499,1)) band scaling. Distinct stereo carriers and fixed burst/quiet edges at non-control boundaries exercise attack and release separately from setter changes. A fixed10ms G030 arm calibrates whether this exact signal/history resolves Speed. This is source-hypothesis observability, not a fit or reference accuracy claim.",
+  "reference_status": "Prospective root-only complete ordinary licensed public-host capture at original frames; API/onset latency measured separately. No reference outputs here."
+}

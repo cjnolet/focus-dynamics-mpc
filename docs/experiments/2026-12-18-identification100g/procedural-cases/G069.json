@@ -1,0 +1,505 @@
+{
+  "name": "g069-hot-bypass-held-image-output-mix-r96000",
+  "family": "hot_bypass_held_coefficients_blend_ceiling",
+  "rate": 96000,
+  "frames": 32771,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "dyadic_v1",
+    "seed": 69096017,
+    "shift": 14
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          true
+        ],
+        [
+          "threshold",
+          -48.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          24.0
+        ],
+        [
+          "speed",
+          10.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          0.0
+        ],
+        [
+          "tilt",
+          0.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          997.0
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ],
+        [
+          "priority_on_off",
+          "On "
+        ]
+      ]
+    },
+    {
+      "sample": 4096,
+      "controls": [
+        [
+          "output",
+          -30.0
+        ],
+        [
+          "mix",
+          25.0
+        ]
+      ]
+    },
+    {
+      "sample": 8192,
+      "controls": [
+        [
+          "bypass",
+          false
+        ]
+      ]
+    },
+    {
+      "sample": 12288,
+      "controls": [
+        [
+          "bypass",
+          true
+        ]
+      ]
+    },
+    {
+      "sample": 20480,
+      "controls": [
+        [
+          "output",
+          24.0
+        ],
+        [
+          "mix",
+          75.0
+        ]
+      ]
+    },
+    {
+      "sample": 28672,
+      "controls": [
+        [
+          "bypass",
+          false
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_onset257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "first512",
+      "kind": "cold",
+      "start": 0,
+      "end": 512,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 32514,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 960,
+      "end": 1217,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 1920,
+      "end": 2177,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_late1024",
+      "kind": "steady",
+      "start": 3072,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_pre257",
+      "kind": "preevent",
+      "start": 3839,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 4096,
+      "end": 4353,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 5056,
+      "end": 5313,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 6016,
+      "end": 6273,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_late1024",
+      "kind": "steady",
+      "start": 7168,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_pre257",
+      "kind": "preevent",
+      "start": 7935,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 8192,
+      "end": 8449,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 9152,
+      "end": 9409,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 10112,
+      "end": 10369,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_late1024",
+      "kind": "steady",
+      "start": 11264,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_pre257",
+      "kind": "preevent",
+      "start": 12031,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 12288,
+      "end": 12545,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 13248,
+      "end": 13505,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 14208,
+      "end": 14465,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_late1024",
+      "kind": "steady",
+      "start": 19456,
+      "end": 20480,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_pre257",
+      "kind": "preevent",
+      "start": 20223,
+      "end": 20480,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_post257",
+      "kind": "postevent",
+      "start": 20480,
+      "end": 20737,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 21440,
+      "end": 21697,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 22400,
+      "end": 22657,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_late1024",
+      "kind": "steady",
+      "start": 27648,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_pre257",
+      "kind": "preevent",
+      "start": 28415,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_post257",
+      "kind": "postevent",
+      "start": 28672,
+      "end": 28929,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_at10ms257",
+      "kind": "fixed_10ms",
+      "start": 29632,
+      "end": 29889,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_at20ms257",
+      "kind": "fixed_20ms",
+      "start": 30592,
+      "end": 30849,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_late1024",
+      "kind": "steady",
+      "start": 31747,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    }
+  ],
+  "scientific_hypothesis": "Cold Bypasstrue is not assumed to be an instantaneous dry wire. The actual G030 wrapper holds the previous active resolved coefficient image during ordinary bypass while public Output/Mix getters still change. Initial Threshold-48/Output+24/Mix100 and later Output-30/Mix25 then Output+24/Mix75 are requested while bypassed, with two fixed unbypass transitions. Full hot dyadic samples in [-2,2) expose held-image/routing and nominal10/20ms blend histories plus the final ceiling including bypass. G029 and G030-alwaysBypassfalse are comparison arms, not reference truth. No fitted delay/gain/phase or imitated latency is introduced.",
+  "reference_status": "Prospective root-only ordinary licensed public-host probe, unchanged original samples and setter order, independently measured API/onset latency; no reference output in this worker.",
+  "diagnostic_scope": "One legal-control96kHz hot full-range dyadic case; independent stereo channels do not have a known positive constant SIDE amplitude, so NORMALIZED_SIDE is deliberately absent."
+}

@@ -1,0 +1,172 @@
+{
+  "worker": "G057",
+  "experiment": "G057-qm-delivery-diagnosis",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "646ca7f7049a0598408e1dcd7d7b3e779c6c16f2ba0a0d6d3d55f84fb5f62464",
+    "REPORT.md": "aa9b12012e312756ecf5a5fd8151942096eefa52a54cdc0846506d10abacbd31",
+    "HANDOFF.json": "ec36a5f2da97464fb0b1fdec4fec4dfa02290b67f7a1c6a137a9254e7c136ce6",
+    "FINAL-PINS.json": "eb8d0d5625a5b1439271ac46d9cd7e724f4916a1d995f89e646b136559294e2c"
+  },
+  "result": {
+    "lane": "G057-qm-delivery-diagnosis",
+    "complete": true,
+    "classification": "OWN_SCHEDULING_COUNTEREXAMPLE_PASS_VENDOR_CAUSE_UNRESOLVED",
+    "frozen_plan_sha256": "ea236cf6028cdfa1c5461744e85f526bb1f9b848874a26a4b6dfb7820e0b3652",
+    "original_failure_retained": true,
+    "original_events": 504,
+    "original_owned_local_down_up_pairs": 1,
+    "original_postdispatch_getters": 186,
+    "original_postdispatch_output_values": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 1,
+      "original_value_sha256": "717f3b3f013fbd8a9fa913154852c3cc4b652de59dc2c0b605a6fb9db242005b"
+    },
+    "original_postdispatch_output_gesture_or_change_count": 0,
+    "original_postdispatch_processor_changed_count": 1,
+    "original_parked_frame": 207232,
+    "original_postclick_processed_frames": 0,
+    "original_postclick_resume_count": 0,
+    "original_wait_after_up_ms": 4090.6229583323,
+    "owned_case_count": 6,
+    "owned_cases_pass": 6,
+    "geometric_assertions_pass": 4,
+    "owned_process_dependent_mechanisms": 2,
+    "owned_false_failure_fixtures": 3,
+    "cases": [
+      {
+        "mode": "immediate",
+        "delivered": true,
+        "output_before_db": 6.0,
+        "output_after_parked_wait_db": 0.0,
+        "output_after_resume_db": 0.0,
+        "action_count": 1,
+        "callbacks_while_parked": 1,
+        "complete_triplet": [
+          "gesture_begin",
+          "parameter_changed",
+          "gesture_end"
+        ],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": false
+      },
+      {
+        "mode": "process",
+        "delivered": true,
+        "output_before_db": 6.0,
+        "output_after_parked_wait_db": 6.0,
+        "output_after_resume_db": 0.0,
+        "action_count": 1,
+        "callbacks_while_parked": 0,
+        "complete_triplet": [
+          "gesture_begin",
+          "parameter_changed",
+          "gesture_end"
+        ],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": true
+      },
+      {
+        "mode": "process_then_gui",
+        "delivered": true,
+        "output_before_db": 6.0,
+        "output_after_parked_wait_db": 6.0,
+        "output_after_resume_db": 0.0,
+        "action_count": 1,
+        "callbacks_while_parked": 0,
+        "complete_triplet": [
+          "gesture_begin",
+          "parameter_changed",
+          "gesture_end"
+        ],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": true
+      },
+      {
+        "mode": "process",
+        "delivered": false,
+        "output_before_db": 6.0,
+        "output_after_parked_wait_db": 6.0,
+        "output_after_resume_db": 6.0,
+        "action_count": 0,
+        "callbacks_while_parked": 0,
+        "complete_triplet": [],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": false
+      },
+      {
+        "mode": "process",
+        "delivered": true,
+        "output_before_db": 0.0,
+        "output_after_parked_wait_db": 0.0,
+        "output_after_resume_db": 0.0,
+        "action_count": 1,
+        "callbacks_while_parked": 0,
+        "complete_triplet": [],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": false
+      },
+      {
+        "mode": "process",
+        "delivered": true,
+        "output_before_db": 6.0,
+        "output_after_parked_wait_db": 6.0,
+        "output_after_resume_db": 0.0,
+        "action_count": 1,
+        "callbacks_while_parked": 0,
+        "complete_triplet": [
+          "gesture_begin",
+          "parameter_changed",
+          "gesture_end"
+        ],
+        "first_resumed_begin": 207232,
+        "first_resumed_end": 207360,
+        "old_pause_wait_false_failure": true
+      }
+    ],
+    "original_input_pins_rechecked": 19,
+    "vendor_cause_identified": false,
+    "reference_calls": 0,
+    "vendor_internal_calls": 0,
+    "GUI_launches": 0,
+    "global_input_events": 0,
+    "TCC_requests": 0,
+    "nested_agents": 0,
+    "audio_files": 0,
+    "audio_buffers": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "vendor_code_copied": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    "production_acceptance": false,
+    "prospective_root_probe_executed": false
+  },
+  "handoff": {
+    "complete": true,
+    "result": "RESULT.json",
+    "report": "REPORT.md",
+    "protocol": "PROSPECTIVE-SEQUENCE.json",
+    "root_action": "Register a fresh root-only same-point click with unconditional exact resume after observed release; do not require parked Output callback.",
+    "original_failure": "root-public-ui04-quickmatch/RESULT.json",
+    "original_events": "root-public-ui04-quickmatch/events.ndjson",
+    "no_vendor_cause_claim": true,
+    "no_source_patch": true,
+    "coverage": "Read-only full504-event audit; owned six-case headless event model and four interior/exterior geometry assertions.",
+    "limitations": [
+      "No new AppKit/JUCE/vendor execution.",
+      "Window-local events do not prove exact vendor target handling.",
+      "Private static cache writes do not prove public callback timing.",
+      "No audio, meter-law, fresh, production or hardware qualification."
+    ]
+  }
+}

@@ -1,0 +1,690 @@
+{
+  "worker": "G046",
+  "experiment": "G046-owned-window-capture",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "996dcc0f8995365bd2c0a828f1a8f26479ff083101b5ea666fe6a3875439b72c",
+    "REPORT.md": "c2e23a3919b66e68ac65722df670cba513a8396ce9e42068f138b3e5fdeb9840",
+    "HANDOFF.json": "f98cc1ae6ffedd82d7597ab165c20dc81311318d2eacdf2292a7e091c0972af4",
+    "FINAL-PINS.json": "c706426fdc7cbf8c438a21a7a08aba892e1e52f4af5f83ced185edcc3575a343"
+  },
+  "result": {
+    "lane": "G046-owned-window-capture",
+    "status": "OWN_APPKIT_AND_METAL_CAPTURE_PASS_REFERENCE_UNQUALIFIED",
+    "complete": true,
+    "plan_sha256": "3e5b27e071bf7fb1e7bbd7ef271078827add566bc337e5282686e6d53c1e4320",
+    "execution_freeze_sha256": "302bb0c2533e7c71959f6e95565b33b796456edbcdf1a17a142cf5d5eff51991",
+    "gates": {
+      "all4_exact_own_window_captures_pass": true,
+      "all4_saved_pngs_independently_pass": true,
+      "all4_window_ids_and_pid_match_ready": true,
+      "detached_view_guard_pass": true,
+      "metal_completed": true,
+      "bounded_capture_latency": true,
+      "fixture_and_integration_compile": true,
+      "frozen_source_and_readonly_inputs_unchanged": true,
+      "runtime_completion_pass": true,
+      "no_permission_request_calls_reported": true,
+      "no_audio_files": true
+    },
+    "own_mock_native_launches": 1,
+    "native_launch_returncode": 0,
+    "native_launch_wall_seconds": 1.414142958,
+    "reference_loads": 0,
+    "global_input_events": 0,
+    "audio_files": 0,
+    "permission_request_calls": 0,
+    "capture_count": 4,
+    "rgb_sample_pass_count": 28,
+    "rgb_sample_count": 28,
+    "text_region_pass_count": 4,
+    "capture_timings_ms": [
+      {
+        "name": "normal-own-window-1",
+        "discovery_ms": 46.248458325862885,
+        "screenshot_ms": 129.24054166069254,
+        "total_ms": 176.26045833458193
+      },
+      {
+        "name": "normal-own-window-2",
+        "discovery_ms": 18.180416664108634,
+        "screenshot_ms": 32.588291651336476,
+        "total_ms": 50.813791662221774
+      },
+      {
+        "name": "gpu-own-window-1",
+        "discovery_ms": 28.744958312017843,
+        "screenshot_ms": 57.22575000254437,
+        "total_ms": 86.00283332634717
+      },
+      {
+        "name": "gpu-own-window-2",
+        "discovery_ms": 14.278374990681186,
+        "screenshot_ms": 33.8929166609887,
+        "total_ms": 48.202666657743976
+      }
+    ],
+    "nsview_cache_diagnostics": [
+      {
+        "name": "normal-nsview-cache",
+        "pass": true,
+        "width": 1280,
+        "height": 720,
+        "ms": 18.622916657477617,
+        "pixel_checks": [
+          {
+            "pass": true,
+            "x": 80,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            }
+          },
+          {
+            "pass": true,
+            "x": 40,
+            "y_bottom": 180,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            }
+          },
+          {
+            "pass": true,
+            "x": 10,
+            "y_bottom": 10,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          },
+          {
+            "pass": true,
+            "x": 360,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "d70cf8a84211a3a72fdc047972f0882afe644add49abba1713a55d400c95ac79"
+            }
+          },
+          {
+            "pass": true,
+            "x": 540,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "60d7500bd2dc034f40d06f9759390eae57e651b0ecf78f2c8a692216fdc052a7"
+            }
+          },
+          {
+            "pass": true,
+            "x": 360,
+            "y_bottom": 220,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "2880e5e1bbdc61d85bd6c7e64441b3194b1d4c71a43f95ef467bef9d2e205065"
+            }
+          },
+          {
+            "pass": true,
+            "x": 540,
+            "y_bottom": 220,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "51d866e845697d9be13b0dfd9a20b8b0144932e1360916d7f86f31ac1eccf7bc"
+            }
+          }
+        ],
+        "text_region_pass": true
+      },
+      {
+        "name": "gpu-nsview-cache",
+        "pass": false,
+        "width": 1280,
+        "height": 720,
+        "ms": 20.396833337144926,
+        "pixel_checks": [
+          {
+            "pass": true,
+            "x": 80,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            }
+          },
+          {
+            "pass": true,
+            "x": 40,
+            "y_bottom": 180,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            }
+          },
+          {
+            "pass": true,
+            "x": 10,
+            "y_bottom": 10,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          },
+          {
+            "pass": false,
+            "x": 360,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          },
+          {
+            "pass": false,
+            "x": 540,
+            "y_bottom": 80,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          },
+          {
+            "pass": false,
+            "x": 360,
+            "y_bottom": 220,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          },
+          {
+            "pass": false,
+            "x": 540,
+            "y_bottom": 220,
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            }
+          }
+        ],
+        "text_region_pass": true
+      }
+    ],
+    "independent_saved_png_checks": [
+      {
+        "name": "normal-own-window-1",
+        "sha256": "91c767713cc1730ab878bddcf75b8e67b17ec16df8f4ab28f3ba37d960655c9f",
+        "width": 640,
+        "height": 360,
+        "checks": [
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "0ba74ebe883ef0c1aaeb5be094325ed2f09cf982a41fe7464d912d52ed3f29e1"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "f78b285f6779dedc2da5f62afb0bf20de78bdb29a885c8930e068906eada250a"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "b08cd50b25ebfe4859a4dbedb8aa648eec30d98d3efea3b4a6d4e77a7fd6c9b6"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "c1b242ebda2bdd93e86ad8102d326970bbcf681f783c38090ff071af9c989749"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "c8bc820e695fe69506a23f47dceda948d212624cc8d8459231aa1040a3f9ca7a"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "9c2b6561bdbdab67cd5823f81d6a00846ca5948cde266b65fb266242af7fef85"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "60d7500bd2dc034f40d06f9759390eae57e651b0ecf78f2c8a692216fdc052a7"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "651ddf5cb4b203d12b88aa42461bb9a45f22bec00a61d394274ea225063a1b57"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "2880e5e1bbdc61d85bd6c7e64441b3194b1d4c71a43f95ef467bef9d2e205065"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "58f2f12f7d6de35083dd5eb22c6163fe1c718dbe278442bca0df5bd3d759c336"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "478339ea7160633e0b4e7e318698dbecb197e067e07f7c6956575cefffc8b616"
+            },
+            "pass": true
+          }
+        ],
+        "dark": 1057,
+        "white": 4973,
+        "pass": true
+      },
+      {
+        "name": "normal-own-window-2",
+        "sha256": "ef1f27c7f7e40ce9c63e1fd586821880e733c49da9697dfe99e0c150540d7af2",
+        "width": 640,
+        "height": 360,
+        "checks": [
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "0ba74ebe883ef0c1aaeb5be094325ed2f09cf982a41fe7464d912d52ed3f29e1"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "f78b285f6779dedc2da5f62afb0bf20de78bdb29a885c8930e068906eada250a"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "b08cd50b25ebfe4859a4dbedb8aa648eec30d98d3efea3b4a6d4e77a7fd6c9b6"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "c1b242ebda2bdd93e86ad8102d326970bbcf681f783c38090ff071af9c989749"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "c8bc820e695fe69506a23f47dceda948d212624cc8d8459231aa1040a3f9ca7a"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "9c2b6561bdbdab67cd5823f81d6a00846ca5948cde266b65fb266242af7fef85"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "60d7500bd2dc034f40d06f9759390eae57e651b0ecf78f2c8a692216fdc052a7"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "651ddf5cb4b203d12b88aa42461bb9a45f22bec00a61d394274ea225063a1b57"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "2880e5e1bbdc61d85bd6c7e64441b3194b1d4c71a43f95ef467bef9d2e205065"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "58f2f12f7d6de35083dd5eb22c6163fe1c718dbe278442bca0df5bd3d759c336"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "478339ea7160633e0b4e7e318698dbecb197e067e07f7c6956575cefffc8b616"
+            },
+            "pass": true
+          }
+        ],
+        "dark": 1057,
+        "white": 4973,
+        "pass": true
+      },
+      {
+        "name": "gpu-own-window-1",
+        "sha256": "64401844b8d6afa2d7eaeb622fef34320a5e2c593c7ff8552520d6629481fce1",
+        "width": 640,
+        "height": 360,
+        "checks": [
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "0ba74ebe883ef0c1aaeb5be094325ed2f09cf982a41fe7464d912d52ed3f29e1"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "f78b285f6779dedc2da5f62afb0bf20de78bdb29a885c8930e068906eada250a"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "b08cd50b25ebfe4859a4dbedb8aa648eec30d98d3efea3b4a6d4e77a7fd6c9b6"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "c1b242ebda2bdd93e86ad8102d326970bbcf681f783c38090ff071af9c989749"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "c8bc820e695fe69506a23f47dceda948d212624cc8d8459231aa1040a3f9ca7a"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "9c2b6561bdbdab67cd5823f81d6a00846ca5948cde266b65fb266242af7fef85"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "60d7500bd2dc034f40d06f9759390eae57e651b0ecf78f2c8a692216fdc052a7"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "651ddf5cb4b203d12b88aa42461bb9a45f22bec00a61d394274ea225063a1b57"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "2880e5e1bbdc61d85bd6c7e64441b3194b1d4c71a43f95ef467bef9d2e205065"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "58f2f12f7d6de35083dd5eb22c6163fe1c718dbe278442bca0df5bd3d759c336"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "478339ea7160633e0b4e7e318698dbecb197e067e07f7c6956575cefffc8b616"
+            },
+            "pass": true
+          }
+        ],
+        "dark": 1057,
+        "white": 4973,
+        "pass": true
+      },
+      {
+        "name": "gpu-own-window-2",
+        "sha256": "d9a78041a98394aab3438be177a86a43439970c836d5a259c80e341cb5f44c05",
+        "width": 640,
+        "height": 360,
+        "checks": [
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "0ba74ebe883ef0c1aaeb5be094325ed2f09cf982a41fe7464d912d52ed3f29e1"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "e47270a05a16650149632b26a52d69dbf39c600d54f0b935469ecdb942b43b11"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "f78b285f6779dedc2da5f62afb0bf20de78bdb29a885c8930e068906eada250a"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "44dd1902a6a8a6e4b25d768332a6486a3bbeb44983ce070a0821c22048e49e12"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "b08cd50b25ebfe4859a4dbedb8aa648eec30d98d3efea3b4a6d4e77a7fd6c9b6"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "1d04c3f5aab1a6492a514c29cc8e06b59cde0783883e75c8de080b6d7e5878fa"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "c1b242ebda2bdd93e86ad8102d326970bbcf681f783c38090ff071af9c989749"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "c8bc820e695fe69506a23f47dceda948d212624cc8d8459231aa1040a3f9ca7a"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "9c2b6561bdbdab67cd5823f81d6a00846ca5948cde266b65fb266242af7fef85"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "60d7500bd2dc034f40d06f9759390eae57e651b0ecf78f2c8a692216fdc052a7"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "651ddf5cb4b203d12b88aa42461bb9a45f22bec00a61d394274ea225063a1b57"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "2880e5e1bbdc61d85bd6c7e64441b3194b1d4c71a43f95ef467bef9d2e205065"
+            },
+            "pass": true
+          },
+          {
+            "xy_bottom": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 2,
+              "original_value_sha256": "58f2f12f7d6de35083dd5eb22c6163fe1c718dbe278442bca0df5bd3d759c336"
+            },
+            "rgb": {
+              "omitted": "Dense numeric vector; no vectors or media are published.",
+              "entries": 3,
+              "original_value_sha256": "478339ea7160633e0b4e7e318698dbecb197e067e07f7c6956575cefffc8b616"
+            },
+            "pass": true
+          }
+        ],
+        "dark": 1057,
+        "white": 4973,
+        "pass": true
+      }
+    ],
+    "read_only_inputs_verified": 7,
+    "integration_compile_only": true,
+    "integration_runtime_tested": false,
+    "integration_link_frameworks": [
+      "ScreenCaptureKit",
+      "QuartzCore"
+    ],
+    "permission_evidence": "No permission-request APIs or global-content APIs in source; documented current-process API used. No permission failure/timeout observed. Existing OS privacy-grant state was neither queried nor changed; no universal no-permission claim from this run alone.",
+    "limitations": [
+      "One startup only; remaining authorized second launch unused",
+      "G017 command compile-tested, not linked or runtime-tested here",
+      "Only owned borderless640x360 fixture; other titlebar/multi-display/offscreen/occlusion/lifecycle cases untested",
+      "No root reference capture or semantic control binding; no click approved",
+      "Screenshot completion is compositor image acquisition, not a sample-accurate audio/control or vendor-paint-completion event",
+      "Five-second timeout and PNG-existing-path rejection branches not runtime exercised",
+      "NSView GPU cache failure is an explicitly planned diagnostic; its four missing GPU colors are retained"
+    ],
+    "initial_build_timeout_preserved": "BUILD-LAUNCH-TIMEOUT.json: initial command killed after1000ms before native runs; same frozen source rebuilt successfully with sufficient compile time"
+  },
+  "handoff": {
+    "lane": "G046-owned-window-capture",
+    "complete": true,
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G046-owned-window-capture/RESULT.json",
+    "header": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G046-owned-window-capture/OwnWindowCapture.h",
+    "header_sha256": "a50b1c57708da9736a6383d40f54c7e55c0a9e1a1569ad867d75ef60a5e7fb01",
+    "patch_from_sealed_G017": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G046-owned-window-capture/g017-own-window-capture.patch",
+    "patch_sha256": "8547bdc3c45b66f6e76fa0f27dd5c95c78698d40c0c2b0fd6ce5ffd6b30e433b",
+    "compile_tested_G017_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G046-owned-window-capture/G017-PublicEditorHost.mm",
+    "build_guidance": "Apply minimal patch to own copy of sealed G017. Add -framework ScreenCaptureKit -framework QuartzCore to existing link; public current-process API requires macOS14.4+. Existing exact G017 JUCE compile passes with -mmacosx-version-min=14.4. No shared source was edited.",
+    "prospective_root_readonly_command": {
+      "sequence": 1,
+      "actions": [
+        {
+          "type": "capture_own_window",
+          "name": "own-reference-window"
+        }
+      ]
+    },
+    "completion_contract": "Await own_window_capture_end with ok:true and exact_own_window_pid:true plus PNG. command_end only acknowledges scheduling. Do not quit until completion or timeout. SafePointer suppresses callback emission after the owned DocumentWindow is destroyed.",
+    "ownership_contract": "NSView must belong to exact NSWindow in NSApp.windows; positive exact windowNumber; visible; exact current-process SCWindow match and owner PID; same window rechecked before and after screenshot; no child NSWindows; GPU NSView contents compose into exact window. Capture filename must be new PNG. No general window-ID argument is accepted.",
+    "root_next_step": "Review source/pins; root alone prospectively registers normal licensed host capture and manually inspects actual image for semantic button binding. Existing G024 geometry block remains until runtime target is independently identified. This lane authorizes no reference click and supplies no coordinates.",
+    "scope": "OWN mock only. No Waves/vendor binary/internal call, no other-window/display capture, global input, TCC/config/license/device change, production edit or audio media.",
+    "own_mock_image": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G046-owned-window-capture/run1/gpu-own-window-1.png",
+    "remaining_worker_native_run_budget": 1,
+    "publication_omit": [
+      "absolute paths",
+      "native binaries/objects/dependency listing",
+      "private actual-reference captures if later acquired"
+    ],
+    "all_writers_stopped_after_seal": true
+  }
+}

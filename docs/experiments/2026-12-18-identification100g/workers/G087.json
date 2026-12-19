@@ -1,0 +1,160 @@
+{
+  "worker": "G087",
+  "experiment": "G087-pending-quickmatch",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "b1b563b3641df81da1ccafc1ab27c4560e0dec1999d6172c2af2d176f89ad503",
+    "REPORT.md": "9aeabd6d382eb37778753faa84a3e1ea56016c0cb7d02d49b4edb97bb7b01b79",
+    "HANDOFF.json": "6a879e9c00c6ee2bf0de83e3367b10738886f096fee4d61f6ec790d93249029d",
+    "FINAL-PINS.json": "1cba85fbce26b8b168a4bcfbe64d683c31efa11c5818c696f3c5f99559a8a64d"
+  },
+  "result": {
+    "worker": "G087",
+    "scientific_question_answer": "YES: all6 tested exact G077 blocked momentary requests remain pending and change Output upon later unblocking without another click.",
+    "source_role": "Actual387 G077 native wrapper compiled with existing owned FOCUS_G004_TEST access; physical DSP and all source headers unchanged.",
+    "diagnostic_baseline": {
+      "histories": 6,
+      "arms_per_history": 4,
+      "complete_run_frames": 1174784,
+      "two_runs_identical": true,
+      "engineering_all_pass": true,
+      "new_owned_policy_all_pass": false,
+      "deferred_actions": 6
+    },
+    "separate_own_correction": {
+      "policy": "One current momentary request gets one process-call attempt; if blocked, discard it and reset the button. This is an explicit FOCUS policy decision, not observed IDX behavior.",
+      "patch": "candidate-g077.patch",
+      "patch_sha256": "de8496ba079f3a5afb68d20eecb58afbeb4f86c64c395f68f09f88324757560f",
+      "candidate_wrapper_sha256": "fc54ae489178b4af843c08f4456ad2f90996add1f4ce40914472c88ea9da5460",
+      "histories": 6,
+      "arms_per_history": 4,
+      "two_runs_identical": true,
+      "all_frozen_engineering_and_policy_comparison_gates_pass": true,
+      "first_block_consumption_verified": true,
+      "no_click_entire_records_equal_G077": true,
+      "fresh_valid_entire_records_equal_G077": true,
+      "explicit_cancel_all_audio_and_Output_authority_equal_G077": true,
+      "dropped_request_audio_and_Output_authority_equal_no_click": true,
+      "dropped_request_one_reset_zero_Output_notifications": true,
+      "source_promotion": "Not performed; root review required"
+    },
+    "rows": [
+      {
+        "name": "mix_zero_to_full",
+        "old_pending_later_output_db": 4.103695414305209,
+        "old_peak_audio_difference_vs_no_click": 0.05674031376838684,
+        "old_first_audio_difference_absolute_frame": 26688,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 3.9903912665681602
+      },
+      {
+        "name": "bypass_to_active",
+        "old_pending_later_output_db": 4.105897735645945,
+        "old_peak_audio_difference_vs_no_click": 0.05668133497238159,
+        "old_first_audio_difference_absolute_frame": 26688,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 3.9987143738714854
+      },
+      {
+        "name": "cold_silence_to_signal",
+        "old_pending_later_output_db": 5.999004886376452,
+        "old_peak_audio_difference_vs_no_click": 3.314018249511719e-05,
+        "old_first_audio_difference_absolute_frame": 2688,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 5.842348845138727
+      },
+      {
+        "name": "subhalf_point_one_to_full",
+        "old_pending_later_output_db": 4.103695414305209,
+        "old_peak_audio_difference_vs_no_click": 0.05674031376838684,
+        "old_first_audio_difference_absolute_frame": 26688,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 3.9903912665681602
+      },
+      {
+        "name": "subhalf_point_four_nine_to_full",
+        "old_pending_later_output_db": 4.103695414305209,
+        "old_peak_audio_difference_vs_no_click": 0.05674031376838684,
+        "old_first_audio_difference_absolute_frame": 26688,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 3.9903912665681602
+      },
+      {
+        "name": "mix_zero_via_subhalf_to_full",
+        "old_pending_later_output_db": 3.9936876804394883,
+        "old_peak_audio_difference_vs_no_click": 0.05966709554195404,
+        "old_first_audio_difference_absolute_frame": 28736,
+        "corrected_pending_output_db": 6,
+        "corrected_peak_audio_difference_vs_no_click": 0,
+        "fresh_valid_output_db_unchanged": 3.9197466011624575
+      }
+    ],
+    "inventory": {
+      "ordered_ids_exact": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "vendor": "FreqHeads",
+      "uid": "FQsg",
+      "state_version": 2,
+      "ordinary_bytes": 8944,
+      "valid_exact_origin_bytes": 8976,
+      "reported_latency": 0,
+      "DSP_source_and_no_action_audio_unchanged": true
+    },
+    "total_native_frames_across_all_six_successful_complete_runs": 7048704,
+    "prior_original_G075_G077_engineering_aggregates_remain_false": true,
+    "initial_error_retained": "Unsupported numeric choice text prevented initial initialization, before audio. EXECUTION-CORRECTION-FREEZE records normalized0/1 choice initialization; original error/partial JSON/source kept.",
+    "scope": {
+      "sample_rate": 48000,
+      "max_block": 128,
+      "calls": "Ordered, single-thread audio/control calls; meter worker stopped and notifications explicitly drained after each block",
+      "reference_loads": 0,
+      "reference_arrays_read": 0,
+      "retained_audio_files": 0,
+      "retained_prediction_vectors": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "network_or_vendor_or_device_edits": false
+    },
+    "limitations": [
+      "No IDX momentary-button policy measurement or sonic/fresh acceptance",
+      "No general concurrent UI/audio authority, ARM/MPC CPU or lifecycle qualification",
+      "State serialization/getter checks only; no new saved-project or broad state-recall test",
+      "Zero reported latency and unchanged no-action audio/DSP; no new independent impulse-latency measurement",
+      "Threshold0 and Output6 isolate action authority; strong compression/limiting and more sample rates/block schedules remain outside this panel"
+    ],
+    "external_pins_unchanged": true,
+    "detail_artifacts": [
+      "DETAIL-baseline-v2.json",
+      "DETAIL-baseline-v3.json",
+      "DETAIL-candidate-v3.json",
+      "FIX-COMPARISON.json",
+      "PATCH-CHECK.json"
+    ]
+  },
+  "handoff": {
+    "worker": "G087",
+    "status": "Diagnostic YES; separate minimal OWN correction passes bounded prospectively frozen panel; review only, not product acceptance",
+    "report": "REPORT.md",
+    "result": "RESULT.json",
+    "result_sha256": "b1b563b3641df81da1ccafc1ab27c4560e0dec1999d6172c2af2d176f89ad503",
+    "patch": "candidate-g077.patch",
+    "patch_sha256": "de8496ba079f3a5afb68d20eecb58afbeb4f86c64c395f68f09f88324757560f",
+    "apply_after": "Exact G077 wrapper (includes G075); do not transplant whole wrapper over newer root source",
+    "scope": "Add failed-proposal/commit request consumption branch only; all source headers unchanged",
+    "baseline_policy_failed": true,
+    "candidate_policy_passed": true,
+    "prior_failures_remain": true,
+    "no_IDX_policy_claim": true,
+    "no_reference_loads": true,
+    "no_audio_retained": true,
+    "root_followup": "Independent narrow policy/source review and own current-source composition checks; concurrency/ARM/lifecycle/fresh remain unqualified."
+  }
+}

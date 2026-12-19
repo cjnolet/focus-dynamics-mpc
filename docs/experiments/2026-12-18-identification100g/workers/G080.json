@@ -1,0 +1,5792 @@
+{
+  "worker": "G080",
+  "experiment": "G080-text-fix-review",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "8637d078e3237c4223b5fa6f8ca175496e29eef2be1b785a2144ec0488df8101",
+    "REPORT.md": "8f43e772bf193da4cb32d491b2ae22f6f515af1967eab790f4727a06db59cafe",
+    "HANDOFF.json": "427b34092d1bed5ca13a0a7184c209c4f99bb2844c4abe827712f53a186a3edb",
+    "FINAL-PINS.json": "fed9a750b7959faf6fccc75576d67a61f8aa0630b6d400838d56ed181bc0b3f7"
+  },
+  "result": {
+    "worker": "G080-text-fix-review",
+    "complete": true,
+    "plan_sha256": "dfe040a578a3f6c294334c565590af11d3396338fff4abaca6557712bf6dcce6",
+    "correction_sha256": "bef24138e1af5e87cba6d1eaf9d10d5f35f75675c12cb6f402a09fb396c46ae7",
+    "candidate_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/focus-g077-native.dylib",
+    "candidate_sha256": "50c6dd9f00ee35a213bb162d1a91f28295974123f3625cfb63de5ac687071d91",
+    "source_scope": {
+      "pass_": true,
+      "changes": [
+        {
+          "roles": [
+            "G050",
+            "G075"
+          ],
+          "changed": [
+            "include/focus/mix_control_codec.hpp",
+            "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp"
+          ]
+        },
+        {
+          "roles": [
+            "G075",
+            "G077"
+          ],
+          "changed": [
+            "include/focus/native_db_text_codec.hpp",
+            "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp"
+          ]
+        }
+      ],
+      "patch_checks": [
+        {
+          "patch_sha256": "b54ea7f3647dae9dcc5aa36060e4ad1e64f9512d41ed65dfe0368c83d1a3a903",
+          "check": true,
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "patch_sha256": "b54ea7f3647dae9dcc5aa36060e4ad1e64f9512d41ed65dfe0368c83d1a3a903",
+          "check": false,
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "patch_sha256": "d9a87efa61593d51f125207a4e767c893bf839a6282104a53d64feef2142c907",
+          "check": true,
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "patch_sha256": "d9a87efa61593d51f125207a4e767c893bf839a6282104a53d64feef2142c907",
+          "check": false,
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "exact_composed_tree": true,
+      "all_prior_DSP_headers_unchanged": true,
+      "temporary_copy_removed": true
+    },
+    "boundaries": {
+      "rows": 116,
+      "frames": 22388,
+      "all_pass": true,
+      "records": [
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "-29.950000000000003",
+          "effective": -29.9,
+          "expected_effective": -29.9,
+          "normalized_bits": "0e745a3a",
+          "expected_normalized_bits": "0e745a3a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "13baf23a",
+            "13baf23a"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "-29.95",
+          "effective": -29.9,
+          "expected_effective": -29.9,
+          "normalized_bits": "0e745a3a",
+          "expected_normalized_bits": "0e745a3a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "13baf23a",
+            "13baf23a"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "-29.949999999999996",
+          "effective": -29.9,
+          "expected_effective": -29.9,
+          "normalized_bits": "0e745a3a",
+          "expected_normalized_bits": "0e745a3a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "13baf23a",
+            "13baf23a"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "-12.350000000000001",
+          "effective": -12.4,
+          "expected_effective": -12.4,
+          "normalized_bits": "039d963e",
+          "expected_normalized_bits": "039d963e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "c4dfa63e",
+            "c4dfa63e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "-12.35",
+          "effective": -12.4,
+          "expected_effective": -12.4,
+          "normalized_bits": "039d963e",
+          "expected_normalized_bits": "039d963e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "c4dfa63e",
+            "c4dfa63e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "-12.349999999999998",
+          "effective": -12.4,
+          "expected_effective": -12.4,
+          "normalized_bits": "039d963e",
+          "expected_normalized_bits": "039d963e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "c4dfa63e",
+            "c4dfa63e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "-0.15000000000000002",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "52b8fe3e",
+          "expected_normalized_bits": "52b8fe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "87bf0d3f",
+            "87bf0d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "-0.15",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "52b8fe3e",
+          "expected_normalized_bits": "52b8fe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "87bf0d3f",
+            "87bf0d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "-0.14999999999999997",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "52b8fe3e",
+          "expected_normalized_bits": "52b8fe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "87bf0d3f",
+            "87bf0d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "-0.05000000000000001",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "c692ff3e",
+          "expected_normalized_bits": "c692ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "-0.05",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "c692ff3e",
+          "expected_normalized_bits": "c692ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "-0.049999999999999996",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "c692ff3e",
+          "expected_normalized_bits": "c692ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "0.049999999999999996",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "4444003f",
+          "expected_normalized_bits": "4444003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "0.05",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "4444003f",
+          "expected_normalized_bits": "4444003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "0.05000000000000001",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "4444003f",
+          "expected_normalized_bits": "4444003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "0.14999999999999997",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "cdcc003f",
+          "expected_normalized_bits": "cdcc003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "9e2b0f3f",
+            "9e2b0f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "0.15",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "cdcc003f",
+          "expected_normalized_bits": "cdcc003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "9e2b0f3f",
+            "9e2b0f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "0.15000000000000002",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "cdcc003f",
+          "expected_normalized_bits": "cdcc003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "9e2b0f3f",
+            "9e2b0f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "13.349999999999998",
+          "effective": 13.3,
+          "expected_effective": 13.3,
+          "normalized_bits": "3333473f",
+          "expected_normalized_bits": "3333473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "29464d3f",
+            "29464d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "13.35",
+          "effective": 13.3,
+          "expected_effective": 13.3,
+          "normalized_bits": "3333473f",
+          "expected_normalized_bits": "3333473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "29464d3f",
+            "29464d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "13.350000000000001",
+          "effective": 13.3,
+          "expected_effective": 13.3,
+          "normalized_bits": "3333473f",
+          "expected_normalized_bits": "3333473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "29464d3f",
+            "29464d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "below",
+          "text": "23.949999999999996",
+          "effective": 24.0,
+          "expected_effective": 24.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "tie",
+          "text": "23.95",
+          "effective": 24.0,
+          "expected_effective": 24.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "above",
+          "text": "23.950000000000003",
+          "effective": 24.0,
+          "expected_effective": 24.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "-30.0",
+          "effective": -30.0,
+          "expected_effective": -30.0,
+          "normalized_bits": "00000000",
+          "expected_normalized_bits": "00000000",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "-29.9",
+          "effective": -29.9,
+          "expected_effective": -29.9,
+          "normalized_bits": "0e74da3a",
+          "expected_normalized_bits": "0e74da3a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "13baf23a",
+            "13baf23a"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "-12.3",
+          "effective": -12.3,
+          "expected_effective": -12.3,
+          "normalized_bits": "3d0a973e",
+          "expected_normalized_bits": "3d0a973e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "7ed2a73e",
+            "7ed2a73e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "-0.1",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "8c25ff3e",
+          "expected_normalized_bits": "8c25ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "87bf0d3f",
+            "87bf0d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "0.0",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "0000003f",
+          "expected_normalized_bits": "0000003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e4380e3f",
+            "e4380e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "0.1",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "8988003f",
+          "expected_normalized_bits": "8988003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "41b20e3f",
+            "41b20e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "13.3",
+          "effective": 13.3,
+          "expected_effective": 13.3,
+          "normalized_bits": "efee463f",
+          "expected_normalized_bits": "efee463f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "29464d3f",
+            "29464d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "23.9",
+          "effective": 23.9,
+          "expected_effective": 23.9,
+          "normalized_bits": "77777f3f",
+          "expected_normalized_bits": "77777f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "a4867f3f",
+            "a4867f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "kind": "center",
+          "text": "24.0",
+          "effective": 24.0,
+          "expected_effective": 24.0,
+          "normalized_bits": "0000803f",
+          "expected_normalized_bits": "0000803f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "below",
+          "text": "-47.95000000000001",
+          "effective": -48.0,
+          "expected_effective": -48.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "tie",
+          "text": "-47.95",
+          "effective": -48.0,
+          "expected_effective": -48.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "above",
+          "text": "-47.949999999999996",
+          "effective": -48.0,
+          "expected_effective": -48.0,
+          "normalized_bits": "bcbb7f3f",
+          "expected_normalized_bits": "bcbb7f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "below",
+          "text": "-18.350000000000005",
+          "effective": -18.4,
+          "expected_effective": -18.4,
+          "normalized_bits": "bcbbc33e",
+          "expected_normalized_bits": "bcbbc33e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "dedd1d3f",
+            "dedd1d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "tie",
+          "text": "-18.35",
+          "effective": -18.4,
+          "expected_effective": -18.4,
+          "normalized_bits": "bcbbc33e",
+          "expected_normalized_bits": "bcbbc33e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "dedd1d3f",
+            "dedd1d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "above",
+          "text": "-18.349999999999998",
+          "effective": -18.4,
+          "expected_effective": -18.4,
+          "normalized_bits": "bcbbc33e",
+          "expected_normalized_bits": "bcbbc33e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "dedd1d3f",
+            "dedd1d3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "below",
+          "text": "-0.15000000000000002",
+          "effective": -0.19999999999999996,
+          "expected_effective": -0.19999999999999996,
+          "normalized_bits": "cdcc4c3b",
+          "expected_normalized_bits": "cdcc4c3b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "tie",
+          "text": "-0.15",
+          "effective": -0.19999999999999996,
+          "expected_effective": -0.19999999999999996,
+          "normalized_bits": "cdcc4c3b",
+          "expected_normalized_bits": "cdcc4c3b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "above",
+          "text": "-0.14999999999999997",
+          "effective": -0.19999999999999996,
+          "expected_effective": -0.19999999999999996,
+          "normalized_bits": "cdcc4c3b",
+          "expected_normalized_bits": "cdcc4c3b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "below",
+          "text": "-0.05000000000000001",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "8988883a",
+          "expected_normalized_bits": "8988883a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "78777f3f",
+            "78777f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "tie",
+          "text": "-0.05",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "8988883a",
+          "expected_normalized_bits": "8988883a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "78777f3f",
+            "78777f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "above",
+          "text": "-0.049999999999999996",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "8988883a",
+          "expected_normalized_bits": "8988883a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "78777f3f",
+            "78777f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "center",
+          "text": "-48.0",
+          "effective": -48.0,
+          "expected_effective": -48.0,
+          "normalized_bits": "0000803f",
+          "expected_normalized_bits": "0000803f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "center",
+          "text": "-47.9",
+          "effective": -47.9,
+          "expected_effective": -47.9,
+          "normalized_bits": "77777f3f",
+          "expected_normalized_bits": "77777f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0088083b",
+            "0088083b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "center",
+          "text": "-18.3",
+          "effective": -18.3,
+          "expected_effective": -18.3,
+          "normalized_bits": "3333c33e",
+          "expected_normalized_bits": "3333c33e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "67661e3f",
+            "67661e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "center",
+          "text": "-0.1",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "8988083b",
+          "expected_normalized_bits": "8988083b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "78777f3f",
+            "78777f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "kind": "center",
+          "text": "0.0",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "00000080",
+          "expected_normalized_bits": "00000080",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "-17.950000000000003",
+          "effective": -17.9,
+          "expected_effective": -17.9,
+          "normalized_bits": "610bb63a",
+          "expected_normalized_bits": "610bb63a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "8e0b363b",
+            "8e0b363b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "-17.95",
+          "effective": -17.9,
+          "expected_effective": -17.9,
+          "normalized_bits": "610bb63a",
+          "expected_normalized_bits": "610bb63a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "8e0b363b",
+            "8e0b363b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "-17.949999999999996",
+          "effective": -17.9,
+          "expected_effective": -17.9,
+          "normalized_bits": "610bb63a",
+          "expected_normalized_bits": "610bb63a",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "8e0b363b",
+            "8e0b363b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "-7.250000000000001",
+          "effective": -7.3,
+          "expected_effective": -7.3,
+          "normalized_bits": "8ee3983e",
+          "expected_normalized_bits": "8ee3983e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "832d983e",
+            "832d983e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "-7.25",
+          "effective": -7.3,
+          "expected_effective": -7.3,
+          "normalized_bits": "8ee3983e",
+          "expected_normalized_bits": "8ee3983e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "832d983e",
+            "832d983e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "-7.249999999999999",
+          "effective": -7.3,
+          "expected_effective": -7.3,
+          "normalized_bits": "8ee3983e",
+          "expected_normalized_bits": "8ee3983e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "832d983e",
+            "832d983e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "-0.15000000000000002",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "deddfd3e",
+          "expected_normalized_bits": "deddfd3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e993fe3e",
+            "e993fe3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "-0.15",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "deddfd3e",
+          "expected_normalized_bits": "deddfd3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e993fe3e",
+            "e993fe3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "-0.14999999999999997",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "deddfd3e",
+          "expected_normalized_bits": "deddfd3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e993fe3e",
+            "e993fe3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "-0.05000000000000001",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "f549ff3e",
+          "expected_normalized_bits": "f549ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "-0.05",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "f549ff3e",
+          "expected_normalized_bits": "f549ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "-0.049999999999999996",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "f549ff3e",
+          "expected_normalized_bits": "f549ff3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "0.049999999999999996",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "065b003f",
+          "expected_normalized_bits": "065b003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "0.05",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "065b003f",
+          "expected_normalized_bits": "065b003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "0.05000000000000001",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "065b003f",
+          "expected_normalized_bits": "065b003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "0.14999999999999997",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "1111013f",
+          "expected_normalized_bits": "1111013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "0.15",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "1111013f",
+          "expected_normalized_bits": "1111013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "0.15000000000000002",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "1111013f",
+          "expected_normalized_bits": "1111013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "10.049999999999999",
+          "effective": 10.0,
+          "expected_effective": 10.0,
+          "normalized_bits": "7777473f",
+          "expected_normalized_bits": "7777473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "721c473f",
+            "721c473f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "10.05",
+          "effective": 10.0,
+          "expected_effective": 10.0,
+          "normalized_bits": "7777473f",
+          "expected_normalized_bits": "7777473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "721c473f",
+            "721c473f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "10.050000000000002",
+          "effective": 10.0,
+          "expected_effective": 10.0,
+          "normalized_bits": "7777473f",
+          "expected_normalized_bits": "7777473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "721c473f",
+            "721c473f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "below",
+          "text": "17.949999999999996",
+          "effective": 17.9,
+          "expected_effective": 17.9,
+          "normalized_bits": "faa47f3f",
+          "expected_normalized_bits": "faa47f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "f5497f3f",
+            "f5497f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "tie",
+          "text": "17.95",
+          "effective": 17.9,
+          "expected_effective": 17.9,
+          "normalized_bits": "faa47f3f",
+          "expected_normalized_bits": "faa47f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "f5497f3f",
+            "f5497f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "above",
+          "text": "17.950000000000003",
+          "effective": 17.9,
+          "expected_effective": 17.9,
+          "normalized_bits": "faa47f3f",
+          "expected_normalized_bits": "faa47f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "f5497f3f",
+            "f5497f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "-18.0",
+          "effective": -18.0,
+          "expected_effective": -18.0,
+          "normalized_bits": "00000000",
+          "expected_normalized_bits": "00000000",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "-17.9",
+          "effective": -17.9,
+          "expected_effective": -17.9,
+          "normalized_bits": "610b363b",
+          "expected_normalized_bits": "610b363b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "8e0b363b",
+            "8e0b363b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "-7.2",
+          "effective": -7.2,
+          "expected_effective": -7.2,
+          "normalized_bits": "9a99993e",
+          "expected_normalized_bits": "9a99993e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "9a99993e",
+            "9a99993e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "-0.1",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "e993fe3e",
+          "expected_normalized_bits": "e993fe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "e993fe3e",
+            "e993fe3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "0.0",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "0000003f",
+          "expected_normalized_bits": "0000003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "0.1",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "0bb6003f",
+          "expected_normalized_bits": "0bb6003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0cb6003f",
+            "0cb6003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "10.0",
+          "effective": 10.0,
+          "expected_effective": 10.0,
+          "normalized_bits": "721c473f",
+          "expected_normalized_bits": "721c473f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "721c473f",
+            "721c473f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "17.9",
+          "effective": 17.9,
+          "expected_effective": 17.9,
+          "normalized_bits": "f5497f3f",
+          "expected_normalized_bits": "f5497f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "f5497f3f",
+            "f5497f3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "kind": "center",
+          "text": "18.0",
+          "effective": 18.0,
+          "expected_effective": 18.0,
+          "normalized_bits": "0000803f",
+          "expected_normalized_bits": "0000803f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "-11.950000000000001",
+          "effective": -11.9,
+          "expected_effective": -11.9,
+          "normalized_bits": "8988083b",
+          "expected_normalized_bits": "8988083b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ab88883b",
+            "ab88883b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "-11.95",
+          "effective": -11.9,
+          "expected_effective": -11.9,
+          "normalized_bits": "8988083b",
+          "expected_normalized_bits": "8988083b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ab88883b",
+            "ab88883b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "-11.949999999999998",
+          "effective": -11.9,
+          "expected_effective": -11.9,
+          "normalized_bits": "8988083b",
+          "expected_normalized_bits": "8988083b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ab88883b",
+            "ab88883b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "-4.250000000000001",
+          "effective": -4.3,
+          "expected_effective": -4.3,
+          "normalized_bits": "5555a53e",
+          "expected_normalized_bits": "5555a53e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "4444a43e",
+            "4444a43e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "-4.25",
+          "effective": -4.3,
+          "expected_effective": -4.3,
+          "normalized_bits": "5555a53e",
+          "expected_normalized_bits": "5555a53e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "4444a43e",
+            "4444a43e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "-4.249999999999999",
+          "effective": -4.3,
+          "expected_effective": -4.3,
+          "normalized_bits": "5555a53e",
+          "expected_normalized_bits": "5555a53e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "4444a43e",
+            "4444a43e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "-0.15000000000000002",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "cdccfc3e",
+          "expected_normalized_bits": "cdccfc3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ddddfd3e",
+            "ddddfd3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "-0.15",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "cdccfc3e",
+          "expected_normalized_bits": "cdccfc3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ddddfd3e",
+            "ddddfd3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "-0.14999999999999997",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "cdccfc3e",
+          "expected_normalized_bits": "cdccfc3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ddddfd3e",
+            "ddddfd3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "-0.05000000000000001",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "efeefe3e",
+          "expected_normalized_bits": "efeefe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "-0.05",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "efeefe3e",
+          "expected_normalized_bits": "efeefe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "-0.049999999999999996",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "efeefe3e",
+          "expected_normalized_bits": "efeefe3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "0.049999999999999996",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "8988003f",
+          "expected_normalized_bits": "8988003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "1111013f",
+            "1111013f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "0.05",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "8988003f",
+          "expected_normalized_bits": "8988003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "1111013f",
+            "1111013f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "0.05000000000000001",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "8988003f",
+          "expected_normalized_bits": "8988003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "1111013f",
+            "1111013f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "0.14999999999999997",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "9a99013f",
+          "expected_normalized_bits": "9a99013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "2222023f",
+            "2222023f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "0.15",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "9a99013f",
+          "expected_normalized_bits": "9a99013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "2222023f",
+            "2222023f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "0.15000000000000002",
+          "effective": 0.2,
+          "expected_effective": 0.2,
+          "normalized_bits": "9a99013f",
+          "expected_normalized_bits": "9a99013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "2222023f",
+            "2222023f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "4.249999999999999",
+          "effective": 4.2,
+          "expected_effective": 4.2,
+          "normalized_bits": "55552d3f",
+          "expected_normalized_bits": "55552d3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "cdcc2c3f",
+            "cdcc2c3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "4.25",
+          "effective": 4.2,
+          "expected_effective": 4.2,
+          "normalized_bits": "55552d3f",
+          "expected_normalized_bits": "55552d3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "cdcc2c3f",
+            "cdcc2c3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "4.250000000000001",
+          "effective": 4.2,
+          "expected_effective": 4.2,
+          "normalized_bits": "55552d3f",
+          "expected_normalized_bits": "55552d3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "cdcc2c3f",
+            "cdcc2c3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "below",
+          "text": "11.949999999999998",
+          "effective": 11.9,
+          "expected_effective": 11.9,
+          "normalized_bits": "77777f3f",
+          "expected_normalized_bits": "77777f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "tie",
+          "text": "11.95",
+          "effective": 11.9,
+          "expected_effective": 11.9,
+          "normalized_bits": "77777f3f",
+          "expected_normalized_bits": "77777f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "above",
+          "text": "11.950000000000001",
+          "effective": 11.9,
+          "expected_effective": 11.9,
+          "normalized_bits": "77777f3f",
+          "expected_normalized_bits": "77777f3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "-12.0",
+          "effective": -12.0,
+          "expected_effective": -12.0,
+          "normalized_bits": "00000000",
+          "expected_normalized_bits": "00000000",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "00000000",
+            "00000000"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "-11.9",
+          "effective": -11.9,
+          "expected_effective": -11.9,
+          "normalized_bits": "8988883b",
+          "expected_normalized_bits": "8988883b",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ab88883b",
+            "ab88883b"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "-4.2",
+          "effective": -4.2,
+          "expected_effective": -4.2,
+          "normalized_bits": "6666a63e",
+          "expected_normalized_bits": "6666a63e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "6766a63e",
+            "6766a63e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "-0.1",
+          "effective": -0.09999999999999998,
+          "expected_effective": -0.09999999999999998,
+          "normalized_bits": "deddfd3e",
+          "expected_normalized_bits": "deddfd3e",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "ddddfd3e",
+            "ddddfd3e"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "0.0",
+          "effective": 0.0,
+          "expected_effective": 0.0,
+          "normalized_bits": "0000003f",
+          "expected_normalized_bits": "0000003f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000003f",
+            "0000003f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "0.1",
+          "effective": 0.1,
+          "expected_effective": 0.1,
+          "normalized_bits": "1111013f",
+          "expected_normalized_bits": "1111013f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "1111013f",
+            "1111013f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "4.2",
+          "effective": 4.2,
+          "expected_effective": 4.2,
+          "normalized_bits": "cdcc2c3f",
+          "expected_normalized_bits": "cdcc2c3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "cdcc2c3f",
+            "cdcc2c3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "11.9",
+          "effective": 11.9,
+          "expected_effective": 11.9,
+          "normalized_bits": "efee7e3f",
+          "expected_normalized_bits": "efee7e3f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "efee7e3f",
+            "efee7e3f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "kind": "center",
+          "text": "12.0",
+          "effective": 12.0,
+          "expected_effective": 12.0,
+          "normalized_bits": "0000803f",
+          "expected_normalized_bits": "0000803f",
+          "scalar_exact": true,
+          "set_returns": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea"
+          },
+          "native_getters": [
+            "0000803f",
+            "0000803f"
+          ],
+          "native_target_getter_exact": true,
+          "native_audio_exact": true,
+          "pass_": true
+        }
+      ],
+      "audio_sha256": [
+        "eecaf2307027e6ed183b5a19b4fe2e64f3fb4baf3e7522ff69ceb049bce0c06b",
+        "eecaf2307027e6ed183b5a19b4fe2e64f3fb4baf3e7522ff69ceb049bce0c06b"
+      ],
+      "signed_zero_diagnostic": [
+        {
+          "text": "0.0",
+          "internal_bits": "00000080",
+          "original_oracle_bits": "00000000",
+          "original_bit_gate_pass": false,
+          "effective": 0.0,
+          "native_persisted_bits": "0000803f"
+        }
+      ]
+    },
+    "ingress": {
+      "all_pass": true,
+      "fallback_rows": 60,
+      "normalized_rows": 85,
+      "fallback": [
+        {
+          "key": "output",
+          "text": null,
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": " ",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "--1",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "bad",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "e4380e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "nan",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "-inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-30.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-30.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "1e400",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "1.25dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "ed25143f",
+              "display": "1.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "ed25143f",
+              "display": "1.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "-0.05 dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "35fc0d3f",
+              "display": "-0.1"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "35fc0d3f",
+              "display": "-0.1"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "0.05%",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "92750e3f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "92750e3f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "7.25widgets",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "b497303f",
+              "display": "7.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "b497303f",
+              "display": "7.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "24.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "text": "-9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-30.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-30.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": null,
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": " ",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "--1",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "bad",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "nan",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "-inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-48.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-48.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "1e400",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "1.25dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "-0.05 dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "bcbb7f3f",
+              "display": "-0.1"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "bcbb7f3f",
+              "display": "-0.1"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "0.05%",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "7.25widgets",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "text": "-9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-48.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-48.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": null,
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": " ",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "--1",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "bad",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "nan",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "-inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-18.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-18.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "1e400",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "1.25dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "8ee3083f",
+              "display": "1.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "8ee3083f",
+              "display": "1.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "-0.05 dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "f549ff3e",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "f549ff3e",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "0.05%",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "055b003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "055b003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "7.25widgets",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "398e333f",
+              "display": "7.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "398e333f",
+              "display": "7.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "18.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "text": "-9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-18.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-18.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": null,
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": " ",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "--1",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "bad",
+          "paired": [
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            },
+            {
+              "return_": 0,
+              "raw_bits": "0000003f",
+              "display": "0.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "nan",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000c07f",
+              "display": "nan"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "-inf",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-12.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-12.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "1e400",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "1.25dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "55550d3f",
+              "display": "1.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "55550d3f",
+              "display": "1.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "-0.05 dB",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "efeefe3e",
+              "display": "-0.1"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "efeefe3e",
+              "display": "-0.1"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "0.05%",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "8988003f",
+              "display": "0.1"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "8988003f",
+              "display": "0.1"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "7.25widgets",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "55554d3f",
+              "display": "7.2"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "55554d3f",
+              "display": "7.2"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "0000803f",
+              "display": "12.0"
+            }
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "text": "-9999",
+          "paired": [
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-12.0"
+            },
+            {
+              "return_": 1,
+              "raw_bits": "00000000",
+              "display": "-12.0"
+            }
+          ],
+          "pass_": true
+        }
+      ],
+      "normalized": [
+        {
+          "key": "output",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "output",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "threshold",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "auto_gain",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "speed",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "knee",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "tilt",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "mix",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_freq",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_type",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "priority_on_off",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "bypass",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "quick_match",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "spectrum_mode",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "00000000",
+          "returned_bits": [
+            "00000000",
+            "00000000"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "0000803f",
+          "returned_bits": [
+            "0000803f",
+            "0000803f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "ead6fc3d",
+          "returned_bits": [
+            "ead6fc3d",
+            "ead6fc3d"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "ffffff3e",
+          "returned_bits": [
+            "ffffff3e",
+            "ffffff3e"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "0100003f",
+          "returned_bits": [
+            "0100003f",
+            "0100003f"
+          ],
+          "pass_": true
+        },
+        {
+          "key": "input_gain",
+          "requested_bits": "ffff7f3f",
+          "returned_bits": [
+            "ffff7f3f",
+            "ffff7f3f"
+          ],
+          "pass_": true
+        }
+      ]
+    },
+    "original_five_text_histories": {
+      "all_pass": true,
+      "cases": [
+        {
+          "name": "g052-fractional-mix-offgrid-hard-soft-r48000",
+          "frames": 32771,
+          "original_calls": 169,
+          "input_sha256": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+          "original_input_sha256": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+          "input_exact": true,
+          "G077_raw_sha256": "936e9e21687e7b65d0ffca9203643c517cc56aa68c6e7e8f3168188ede924278",
+          "reference_raw_sha256": "936e9e21687e7b65d0ffca9203643c517cc56aa68c6e7e8f3168188ede924278",
+          "reference_raw_exact": true,
+          "finite": true,
+          "latency": 0,
+          "inventory": {
+            "ordered_ids_verified": true,
+            "state_version": 2,
+            "state_bytes": 8944,
+            "uid": "FQsg",
+            "vendor": "FreqHeads",
+            "parameters": 387,
+            "programs": 4,
+            "native_version": 505
+          }
+        },
+        {
+          "name": "g055-priority-fine-ties-endpoints-bell-loshelf-r88200",
+          "frames": 32771,
+          "original_calls": 168,
+          "input_sha256": "dd587c3bc9ed13e6671159bcb05b4e3dfb2d5ecff1f552156070484a25d25ead",
+          "original_input_sha256": "dd587c3bc9ed13e6671159bcb05b4e3dfb2d5ecff1f552156070484a25d25ead",
+          "input_exact": true,
+          "G077_raw_sha256": "95f9e94853d413c28b43cf75259b86bc55ac3b18996ff3d047892a83b2720a14",
+          "reference_raw_sha256": "95f9e94853d413c28b43cf75259b86bc55ac3b18996ff3d047892a83b2720a14",
+          "reference_raw_exact": true,
+          "finite": true,
+          "latency": 0,
+          "inventory": {
+            "ordered_ids_verified": true,
+            "state_version": 2,
+            "state_bytes": 8944,
+            "uid": "FQsg",
+            "vendor": "FreqHeads",
+            "parameters": 387,
+            "programs": 4,
+            "native_version": 505
+          }
+        },
+        {
+          "name": "g058-tilt-fine-ties-endpoints-bell-hishelf-r176400",
+          "frames": 32771,
+          "original_calls": 168,
+          "input_sha256": "41e3096347755175cb9c90357e74f147c47df84dbc12b4988b03a2d28b08dd18",
+          "original_input_sha256": "41e3096347755175cb9c90357e74f147c47df84dbc12b4988b03a2d28b08dd18",
+          "input_exact": true,
+          "G077_raw_sha256": "3c3726976fcfef7cacbfd26a8688e86778e48da050add04be3c10a9eb0cc1ce2",
+          "reference_raw_sha256": "3c3726976fcfef7cacbfd26a8688e86778e48da050add04be3c10a9eb0cc1ce2",
+          "reference_raw_exact": true,
+          "finite": true,
+          "latency": 0,
+          "inventory": {
+            "ordered_ids_verified": true,
+            "state_version": 2,
+            "state_bytes": 8944,
+            "uid": "FQsg",
+            "vendor": "FreqHeads",
+            "parameters": 387,
+            "programs": 4,
+            "native_version": 505
+          }
+        },
+        {
+          "name": "g059-output-ties-endpoints-joint-autogain-knee-r96000",
+          "frames": 32771,
+          "original_calls": 168,
+          "input_sha256": "da5c6e78d02b8f02368b4d0e7414c3fd0f52607eec2d851f12cb7f435dcf8aab",
+          "original_input_sha256": "da5c6e78d02b8f02368b4d0e7414c3fd0f52607eec2d851f12cb7f435dcf8aab",
+          "input_exact": true,
+          "G077_raw_sha256": "fb62fd8938c5abe1e87c232a0a28e2d63098da91193651069b3628a2c852d99d",
+          "reference_raw_sha256": "fb62fd8938c5abe1e87c232a0a28e2d63098da91193651069b3628a2c852d99d",
+          "reference_raw_exact": true,
+          "finite": true,
+          "latency": 0,
+          "inventory": {
+            "ordered_ids_verified": true,
+            "state_version": 2,
+            "state_bytes": 8944,
+            "uid": "FQsg",
+            "vendor": "FreqHeads",
+            "parameters": 387,
+            "programs": 4,
+            "native_version": 505
+          }
+        },
+        {
+          "name": "g060-threshold-negative-ties-neutral-dyadic-r192000",
+          "frames": 32771,
+          "original_calls": 168,
+          "input_sha256": "3c2bcf63f65b24a2e13ea5f1230c4f11383dfe8c54f957d9a1c0ecb30adc3629",
+          "original_input_sha256": "3c2bcf63f65b24a2e13ea5f1230c4f11383dfe8c54f957d9a1c0ecb30adc3629",
+          "input_exact": true,
+          "G077_raw_sha256": "5b458e630ee1ffb9d3a126ae634bb7b9213d1bc69a22397724048da017370053",
+          "reference_raw_sha256": "5b458e630ee1ffb9d3a126ae634bb7b9213d1bc69a22397724048da017370053",
+          "reference_raw_exact": true,
+          "finite": true,
+          "latency": 0,
+          "inventory": {
+            "ordered_ids_verified": true,
+            "state_version": 2,
+            "state_bytes": 8944,
+            "uid": "FQsg",
+            "vendor": "FreqHeads",
+            "parameters": 387,
+            "programs": 4,
+            "native_version": 505
+          }
+        }
+      ],
+      "frames": 163855,
+      "reference_array_reads": 0,
+      "vendor_loads": 0
+    },
+    "state": {
+      "all_pass": true,
+      "scenarios": 16,
+      "native_loads": 32,
+      "records": [
+        {
+          "source": "G075",
+          "profile": 0,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "7cd9d6db3feff3fea2fe1e5d5b9f770e0e154205d4d6aedb90f3e819d646441d",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ebd6fc3d",
+                "auto_gain": "00000000",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ebd6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ebd6fc3d",
+                "auto_gain": "00000000",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ebd6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e",
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 0,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "f419c51ca5fdd5ed891965e89435aae30a5fa8230fa84ad63b426b37037664a5",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ead6fc3d",
+                "auto_gain": "ffffff3e",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ead6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0100003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ead6fc3d",
+                "auto_gain": "ffffff3e",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ead6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0100003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e",
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 1,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "7abefcf200804177c0b4414f7c3f45a46dd0e7399d74c5847515a3e1d1a9c32f",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "e8d6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0000803f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ebd6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "e8d6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0000803f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ebd6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522",
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 1,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "9a50c0866e01491f8758d115e0f0ec5839cd45cca7b2417ea9cde0fcf94f4014",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ead6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0100003f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ead6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "ead6fc3d",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ead6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0100003f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ead6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "ead6fc3d",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522",
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 2,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "2cf98452e06bcd037063f2035c985f9b4b1ca25a711208c1ce9c48f64dfc1430",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "00000000",
+                "priority": "feffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "e8d6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "00000000",
+                "priority": "feffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "e8d6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62",
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 2,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "c904dd93b136d8e641725247f24fab42bb85ad3ec150504eb14e4c2d6ff7b080",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "ead6fc3d",
+                "priority": "ffffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "ead6fc3d",
+                "priority_on_off": "ffffff3e",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ead6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "ead6fc3d",
+                "priority": "ffffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "ead6fc3d",
+                "priority_on_off": "ffffff3e",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ead6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62",
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 3,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "e339c24ac70a82ae056cc7a77bc12c2dcccf35b3aa5eaeed2d875eb0cf74fefc",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "e8d6fc3d",
+                "knee": "00000000",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "0000003f",
+                "priority_on_off": "0000803f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "e8d6fc3d",
+                "knee": "00000000",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "0000003f",
+                "priority_on_off": "0000803f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7",
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G075",
+          "profile": 3,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "a60e9006e923a2b798a29690c7ca744f6592a1a00d784b1f0eb4ab9f36593f31",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "ead6fc3d",
+                "knee": "ffffff3e",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "ffffff3e",
+                "priority_on_off": "0100003f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "ead6fc3d",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "ead6fc3d",
+                "knee": "ffffff3e",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "ffffff3e",
+                "priority_on_off": "0100003f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "ead6fc3d",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7",
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 0,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "7cd9d6db3feff3fea2fe1e5d5b9f770e0e154205d4d6aedb90f3e819d646441d",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ebd6fc3d",
+                "auto_gain": "00000000",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ebd6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ebd6fc3d",
+                "auto_gain": "00000000",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ebd6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e",
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 0,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "f419c51ca5fdd5ed891965e89435aae30a5fa8230fa84ad63b426b37037664a5",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ead6fc3d",
+                "auto_gain": "ffffff3e",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ead6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0100003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "00000000",
+                "threshold": "ead6fc3d",
+                "auto_gain": "ffffff3e",
+                "speed": "0100003f",
+                "knee": "0000803f",
+                "priority": "00000000",
+                "tilt": "ead6fc3d",
+                "mix": "ffffff3e",
+                "priority_freq": "0100003f",
+                "priority_type": "0000803f",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0100003f",
+                "input_gain": "0000803f"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e",
+            "228fb8471ed4e296bc1eb3188d271e537d78cf799acd210b48b2a69bc9b6c81e"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 1,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "7abefcf200804177c0b4414f7c3f45a46dd0e7399d74c5847515a3e1d1a9c32f",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "e8d6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0000803f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ebd6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "e8d6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0000803f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ebd6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522",
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 1,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "9a50c0866e01491f8758d115e0f0ec5839cd45cca7b2417ea9cde0fcf94f4014",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ead6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0100003f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ead6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "ead6fc3d",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ead6fc3d",
+                "threshold": "ffffff3e",
+                "auto_gain": "0100003f",
+                "speed": "0000803f",
+                "knee": "00000000",
+                "priority": "ead6fc3d",
+                "tilt": "ffffff3e",
+                "mix": "0100003f",
+                "priority_freq": "0000803f",
+                "priority_type": "00000000",
+                "priority_on_off": "ead6fc3d",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "0000803f",
+                "input_gain": "00000000"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522",
+            "7bd509414ac98994938e910a9c2e2e5e14fbc1351ffcdd6b9671326b9488b522"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 2,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "2cf98452e06bcd037063f2035c985f9b4b1ca25a711208c1ce9c48f64dfc1430",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "00000000",
+                "priority": "feffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "e8d6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "00000000",
+                "priority": "feffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "00000000",
+                "priority_on_off": "00000000",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "e8d6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62",
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 2,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "c904dd93b136d8e641725247f24fab42bb85ad3ec150504eb14e4c2d6ff7b080",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "ead6fc3d",
+                "priority": "ffffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "ead6fc3d",
+                "priority_on_off": "ffffff3e",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ead6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "ffffff3e",
+                "threshold": "0100003f",
+                "auto_gain": "0000803f",
+                "speed": "00000000",
+                "knee": "ead6fc3d",
+                "priority": "ffffff3e",
+                "tilt": "0100003f",
+                "mix": "0000803f",
+                "priority_freq": "00000000",
+                "priority_type": "ead6fc3d",
+                "priority_on_off": "ffffff3e",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ead6fc3d"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62",
+            "3068a499b483d72a418652408201a9d2f337c67bf52df284e286f0183ea74f62"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 3,
+          "format": 1,
+          "payload_bytes": 7396,
+          "payload_sha256": "e339c24ac70a82ae056cc7a77bc12c2dcccf35b3aa5eaeed2d875eb0cf74fefc",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "e8d6fc3d",
+                "knee": "00000000",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "0000003f",
+                "priority_on_off": "0000803f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "e8d6fc3d",
+                "knee": "00000000",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "0000003f",
+                "priority_on_off": "0000803f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "00000000",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7",
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7"
+          ],
+          "pass_": true
+        },
+        {
+          "source": "G077",
+          "profile": 3,
+          "format": 2,
+          "payload_bytes": 8944,
+          "payload_sha256": "a60e9006e923a2b798a29690c7ca744f6592a1a00d784b1f0eb4ab9f36593f31",
+          "pair": [
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "ead6fc3d",
+                "knee": "ffffff3e",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "ffffff3e",
+                "priority_on_off": "0100003f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "ead6fc3d",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            },
+            {
+              "load_return": 1,
+              "persistent": {
+                "output": "0100003f",
+                "threshold": "0000803f",
+                "auto_gain": "00000000",
+                "speed": "ead6fc3d",
+                "knee": "ffffff3e",
+                "priority": "0100003f",
+                "tilt": "0000803f",
+                "mix": "00000000",
+                "priority_freq": "ead6fc3d",
+                "priority_type": "ffffff3e",
+                "priority_on_off": "0100003f",
+                "bypass": "00000000",
+                "quick_match": "00000000",
+                "spectrum_mode": "ead6fc3d",
+                "input_gain": "ffffff3e"
+              },
+              "inventory": {
+                "ordered_ids_verified": true,
+                "state_version": 2,
+                "state_bytes": 8944
+              },
+              "finite": true,
+              "latency": 0
+            }
+          ],
+          "audio_sha256": [
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7",
+            "f49f2ebbb5d4648d2434a118c7a24d0fc8859790204e0fd9dba89d871cc4a7f7"
+          ],
+          "pass_": true
+        }
+      ],
+      "raw_chunks_retained": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "authority": {
+      "all_pass": true,
+      "paired": {
+        "G075": {
+          "returncode": 0,
+          "stdout": "{\"pass\":true,\"same_raw_text_and_normalized_checks\":3,\"ordinary_state_bytes\":8944,\"exact_origin_state_bytes\":8976,\"blocked_bypass_pending\":true,\"blocked_mix0_pending\":true,\"unblock_exercised\":false,\"worker_stopped\":true}\n",
+          "stderr": "",
+          "result": {
+            "pass": true,
+            "same_raw_text_and_normalized_checks": 3,
+            "ordinary_state_bytes": 8944,
+            "exact_origin_state_bytes": 8976,
+            "blocked_bypass_pending": true,
+            "blocked_mix0_pending": true,
+            "unblock_exercised": false,
+            "worker_stopped": true
+          }
+        },
+        "G077": {
+          "returncode": 0,
+          "stdout": "{\"pass\":true,\"same_raw_text_and_normalized_checks\":3,\"ordinary_state_bytes\":8944,\"exact_origin_state_bytes\":8976,\"blocked_bypass_pending\":true,\"blocked_mix0_pending\":true,\"unblock_exercised\":false,\"worker_stopped\":true}\n",
+          "stderr": "",
+          "result": {
+            "pass": true,
+            "same_raw_text_and_normalized_checks": 3,
+            "ordinary_state_bytes": 8944,
+            "exact_origin_state_bytes": 8976,
+            "blocked_bypass_pending": true,
+            "blocked_mix0_pending": true,
+            "unblock_exercised": false,
+            "worker_stopped": true
+          }
+        }
+      },
+      "original_blocked_click_reset_gate_remains_false": true,
+      "later_unblock_behavior_qualified": false
+    },
+    "scoped_source_tests_pass": true,
+    "frozen_G075_aggregate": false,
+    "frozen_G077_aggregate": false,
+    "original_aggregates_preserved": true,
+    "initial_execution_failure_retained": "Hidden scalar test export; no candidate or model change.",
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "source_promotion": false,
+    "media_files": 0,
+    "retained_audio_vectors": 0,
+    "vendor_loads": 0,
+    "reference_array_reads": 0
+  },
+  "handoff": {
+    "worker": "G080-text-fix-review",
+    "complete": true,
+    "decision": "ACCEPT_EXACT_PATCHES_FOR_BOUNDED_WRAPPER_SOURCE_INTEGRATION_REVIEW_ONLY",
+    "production_acceptance": false,
+    "fresh_acceptance": false,
+    "source_promotion": false,
+    "all_independent_scoped_tests_pass": true,
+    "frozen_G075_aggregate": false,
+    "frozen_G077_aggregate": false,
+    "frozen_aggregate_files_unchanged": true,
+    "candidate_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/focus-g077-native.dylib",
+    "candidate_sha256": "50c6dd9f00ee35a213bb162d1a91f28295974123f3625cfb63de5ac687071d91",
+    "patch_order": [
+      {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G075-mix-integer-codec/candidate-g050.patch",
+        "sha256": "b54ea7f3647dae9dcc5aa36060e4ad1e64f9512d41ed65dfe0368c83d1a3a903"
+      },
+      {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G077-native-text-codec/candidate-g075.patch",
+        "sha256": "d9a87efa61593d51f125207a4e767c893bf839a6282104a53d64feef2142c907"
+      }
+    ],
+    "scope": "Wrapper delivery + four-control numeric text ingress; all preexisting DSP headers unchanged. Apply narrowly over current root wrapper; never whole-wrapper replace.",
+    "coverage": {
+      "native_boundary_rows": 116,
+      "native_whitespace_rows": 8,
+      "fallback_rows": 60,
+      "direct_normalized_rows": 85,
+      "exact_rational_mix_rows": 38,
+      "three_role_mix_getter_display_state_rows": 10,
+      "original_complete_text_histories": 5,
+      "original_complete_text_frames": 163855,
+      "original_reference_hash_matches": 5,
+      "state_scenarios": 16,
+      "actual_native_state_loads": 32,
+      "paired_QM_manual_authority_signs": 3
+    },
+    "remaining_product_blockers": [
+      "Blocked Quick Match click consumption and later-unblock behavior.",
+      "Root-reported newer Quick Match workflow candidate stale public getters despite audio updates; untouched/unresolved here.",
+      "G067 endpoint/frequency anomaly.",
+      "Normalized/state paths cannot reconstruct lost original physical text halfstep information.",
+      "Five prior public normalized conversion trace differences; effective-target equality does not prove every ingress trace.",
+      "Shell suppression/full-refresh and broader lifecycle/concurrency.",
+      "Fresh acceptance, ARM/MPC CPU, saved-project/device qualification."
+    ],
+    "original_failures_retained": [
+      "G075 blocked-click reset guard.",
+      "G077 blocked-click reset guard.",
+      "G077 internal Threshold neutral negative-zero vs positive-zero bit oracle."
+    ],
+    "execution_corrections": [
+      "Initial1000ms timeout; no scientific output.",
+      "Scalar symbol export visibility correction only; native models/source unchanged."
+    ],
+    "primary_artifacts": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/PLAN-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/REPORT.md",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/HANDOFF.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/FINAL-PINS.json"
+    ],
+    "detail_artifacts": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/BUILD.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/BUILD-CORRECTED.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/EXECUTION-NOTE-1.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/EXECUTION-CORRECTION-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/MIX-SUPPLEMENT-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/MIX-SUPPLEMENT-RESULT.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/WHITESPACE-FREEZE.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G080-text-fix-review/WHITESPACE-RESULT.json"
+    ],
+    "vendor_loads": 0,
+    "reference_array_reads": 0,
+    "audio_files": 0,
+    "retained_audio_vectors": 0,
+    "shared_source_index_sdk_device_edits": false,
+    "source_pins_unchanged": true
+  }
+}

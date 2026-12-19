@@ -1,0 +1,85 @@
+{
+  "worker": "G079",
+  "experiment": "G079-cpp-public-stream-host",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "d7069f6288f6caae44f15e96a7127757b840a0fbd0e4df5a6467335bcc932f1b",
+    "REPORT.md": "105ad55df2bc154f3457d02ca2ed937d592e6f101474290ec6b449013a206e9e",
+    "HANDOFF.json": "84b91c174267b87546900f9b7f41d7bcb39398b737fbf0bec74c3c75c5dad25b",
+    "FINAL-PINS.json": "f8569cbfcf8269c048c9243d2b00b86dde2866d917e4f637016c16975aa7db42"
+  },
+  "result": {
+    "worker": "G079",
+    "complete": true,
+    "classification": "host_engineering_mock_qualified_only",
+    "distinct_mock_tests": 12,
+    "passed": 12,
+    "mock_case_frames_successful": 2828,
+    "successful_callbacks": 19,
+    "same_twelve_cases_rerun_after_pinchecker_correction": true,
+    "vendor_loads": 0,
+    "vendor_enumerations": 0,
+    "root_cached_raw_qualification": false,
+    "public_host_interchangeability_asserted": false,
+    "new_reference_captures": 0,
+    "generated_audio_retained": false,
+    "compiled_binary_sha256": "8b12d265a698a4669e4be210479964646253e95f945fb0278ba78fd699a02746",
+    "compiled_binary_bytes": 2791680,
+    "source_dependency_files_pinned": 582,
+    "prepare_max_once": 512,
+    "block_pattern": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 7,
+      "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+    },
+    "failures_retained": [
+      "Initial command driver reached1s tool timeout before completed report; no audio ran.",
+      "Initial full build: two C++ most-vexing-parse File declarations rejected; braced initialization corrected prospectively, initial source/diagnostics retained."
+    ],
+    "expected_negative_guards_passed": 8,
+    "source_runtime_changes_after_successful_build": false,
+    "clean_build_helper_syntax_checked": true,
+    "clean_build_helper_full_rebuild_executed": false,
+    "production_source_git_index_changes": false,
+    "device_or_global_setting_changes": false,
+    "limitations": [
+      "Root alone must first freeze and qualify this exact new binary against original cached raw reference output at original positions.",
+      "Public text parsing/enum handling can differ from Pedalboard or normalized-control paths; getter/display differences are diagnostics, not waived or corrected.",
+      "Zero reported latency is separate from independent API/onset measurement.",
+      "SIGKILL/power loss cannot execute RAII cleanup.",
+      "Mock linear numeric parameters and simple multiplication are owned mechanical fixtures, not vendor DSP laws."
+    ]
+  },
+  "handoff": {
+    "worker": "G079",
+    "status": "ready_for_root_cached_raw_qualification",
+    "host": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/public-stream-host",
+    "host_sha256": "8b12d265a698a4669e4be210479964646253e95f945fb0278ba78fd699a02746",
+    "owned_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/public_stream_host.cpp",
+    "usage": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/USAGE.md",
+    "plan": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/PLAN-FREEZE.json",
+    "source_lock": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/SOURCE-LOCK.json",
+    "mock_report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/MOCK-RESULT.json",
+    "required_next": "ROOT ONLY: freeze single cached raw qualification case, generate casewise original input, add input SHA+known bundle/component and cached descriptor or explicit enumeration flag, run normal public host, compare complete raw audio at original positions and separately measured latency. Only then use unchanged G067 or frequency-reset case.",
+    "root_cached_mode": [
+      "--root-public-reference",
+      "--plan",
+      "<private-local-artifact>",
+      "--report",
+      "<private-local-artifact>"
+    ],
+    "root_initial_discovery_extra": [
+      "--root-enumerate-known-shell",
+      "--description-output",
+      "<private-local-artifact>"
+    ],
+    "optional_private_single_case_output": [
+      "--audio-output",
+      "<private-local-artifact>"
+    ],
+    "worker_execution": "--mock-only exclusively; vendor/root branches not executed by worker",
+    "no_need_to_copy_sdk": true,
+    "clean_rebuild_helper": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G079-cpp-public-stream-host/build_clean.py",
+    "cleanup_note": "Only own .o/.d/pycache pruned, exact pins kept; source dependency lock excludes generated objects so mock tests remain rerunnable."
+  }
+}

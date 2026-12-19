@@ -1,0 +1,383 @@
+{
+  "worker": "G050",
+  "experiment": "G050-combined-candidate",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "1d7cf23dbf10d5b50e503df5fa447e1eae4d74cb20c747b1f363dbf7a16c4733",
+    "REPORT.md": "c7739e8b072bfff2cd5149b3f089064c820bd2036b3ee97dec02d1721d31bd70",
+    "HANDOFF.json": "2f558c4ac8e0bbaeb45749c462159710388971c3125098e0705c58818b5143d0",
+    "FINAL-PINS.json": "41ec086eb4f2b0b6ab9f3f0bcaeda8a27a7982fc11b7e3786a7e607ecc660444"
+  },
+  "result": {
+    "worker": "G050",
+    "complete": true,
+    "classification": "BOUNDED_EXACT_COMBINED_INTEGRATION_PASS_NOT_PRODUCTION_ACCEPTANCE",
+    "bounded_integration_pass": true,
+    "plan_sha256": "39244f1cfff99c6aa6b67211cf53fdbc2faa7e01d5a1bd019c0f9d70fae4d566",
+    "source_composition_sha256": "e5dfe8a49610eedde3a52264a0626981b3aacc90210c80a04349c886ac3235e3",
+    "source_files": [
+      {
+        "path": "include/focus/committed_output.hpp",
+        "g030_sha256": "898a4f01f379e5a4fe88104d8ef597479519b2ebf110c2e8c59298c855214261",
+        "candidate_sha256": "a04396dc3d8714cadd86b1dfa0a05d3b0643832e22a20aa5a506bb94345a6e06",
+        "changed": true,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G047-output-read-repair/candidate/committed_output.hpp"
+      },
+      {
+        "path": "include/focus/dynamics.hpp",
+        "g030_sha256": "a8d03b66669519c3f69959dd0ab413016e4e349b42cddf2099b469c8131621c2",
+        "candidate_sha256": "b50b4b1f44f423429b9887b25c81510dcfe0ba47bbbd4cbe6284f7e19384c0e9",
+        "changed": true,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G044-unused-memory-startup/candidate/include/focus/dynamics.hpp"
+      },
+      {
+        "path": "include/focus/frequency_control_codec.hpp",
+        "g030_sha256": "e8a673b10a910bc97297d2c015304167dcf53cba0aed69894ca2029ce043ae6d",
+        "candidate_sha256": "e8a673b10a910bc97297d2c015304167dcf53cba0aed69894ca2029ce043ae6d",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/frequency_control_codec.hpp"
+      },
+      {
+        "path": "include/focus/live_analysis.hpp",
+        "g030_sha256": "b9b66931252354ec2f716a7c9ede9ab3185cc8f65bfeaa77fd42f3eb4d842917",
+        "candidate_sha256": "b9b66931252354ec2f716a7c9ede9ab3185cc8f65bfeaa77fd42f3eb4d842917",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/live_analysis.hpp"
+      },
+      {
+        "path": "include/focus/live_shelf.hpp",
+        "g030_sha256": "c9830f5781eddaf00be96ea86896bf804ad863523069b1724daeb3a5b92d93fa",
+        "candidate_sha256": "882a75113d01895381cc4e7af285cf6eca28e225278d3778e72e7a8023786ebb",
+        "changed": true,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G041-exact-cache-composition/candidate/include/focus/live_shelf.hpp"
+      },
+      {
+        "path": "include/focus/priority_curve.hpp",
+        "g030_sha256": "5820dce661950ffdadc7e61f160b94340e6e9e5aae3db1f1b243fe5a0ee6b689",
+        "candidate_sha256": "5820dce661950ffdadc7e61f160b94340e6e9e5aae3db1f1b243fe5a0ee6b689",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/priority_curve.hpp"
+      },
+      {
+        "path": "include/focus/quick_match_authority.hpp",
+        "g030_sha256": "9a2b9105f8bfa6e0fd848eb3b563703e691c8abad0d55d636038e35773a43652",
+        "candidate_sha256": "9a2b9105f8bfa6e0fd848eb3b563703e691c8abad0d55d636038e35773a43652",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/quick_match_authority.hpp"
+      },
+      {
+        "path": "include/focus/quick_match_observer.hpp",
+        "g030_sha256": "fc93e954ea4efb4ab398b41eb7c87ee0c411bf025fa19edcefb35e7cd1408e1b",
+        "candidate_sha256": "fc93e954ea4efb4ab398b41eb7c87ee0c411bf025fa19edcefb35e7cd1408e1b",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/quick_match_observer.hpp"
+      },
+      {
+        "path": "include/focus/quick_match_state.hpp",
+        "g030_sha256": "97c80c286db92e204d0e9c1a55de540ef6052690ea14106be912b076df2049ac",
+        "candidate_sha256": "97c80c286db92e204d0e9c1a55de540ef6052690ea14106be912b076df2049ac",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/quick_match_state.hpp"
+      },
+      {
+        "path": "include/focus/spectrum_analyzer.hpp",
+        "g030_sha256": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+        "candidate_sha256": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/spectrum_analyzer.hpp"
+      },
+      {
+        "path": "include/focus/speed_control_codec.hpp",
+        "g030_sha256": "a7bb20e2086c4321c1580ad80ec5f46bea0b930e6682325c71c28642ce6b2607",
+        "candidate_sha256": "a7bb20e2086c4321c1580ad80ec5f46bea0b930e6682325c71c28642ce6b2607",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/speed_control_codec.hpp"
+      },
+      {
+        "path": "include/focus/state_ingress.hpp",
+        "g030_sha256": "8abd7b99f3f787ed7879df63e9901a766be4a064665f1b99d798ef29fce9db7a",
+        "candidate_sha256": "8abd7b99f3f787ed7879df63e9901a766be4a064665f1b99d798ef29fce9db7a",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/include/focus/state_ingress.hpp"
+      },
+      {
+        "path": "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp",
+        "g030_sha256": "b60df2531b2eccbabfe9d72af049ceba926ee622124c254e83a56ee8655dfbf7",
+        "candidate_sha256": "b60df2531b2eccbabfe9d72af049ceba926ee622124c254e83a56ee8655dfbf7",
+        "changed": false,
+        "exact_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate/mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp"
+      }
+    ],
+    "source_unchanged_after_freeze": true,
+    "only_changed_g030_paths": [
+      "include/focus/committed_output.hpp",
+      "include/focus/dynamics.hpp",
+      "include/focus/live_shelf.hpp"
+    ],
+    "wrapper_unchanged": true,
+    "library_sha256": "30a3550bd78ff0695fc8544fa5d99a46b43ccac35ccc2dc00c8fe0d81707df19",
+    "bridge_sha256": "18f88820b19a8f543512b2207670c03f92564c3fce62d82f3739726e03a94343",
+    "main_patch_sha256": "a4f9d9920f6d1825d292e5caa01dced3462d7f80621a992c9e5d4a60617daf0c",
+    "g030_patch_sha256": "7fd18bfb8a4619a9d762b7799dc4c558087b4a5175d1d6f887ad192d8ec3c012",
+    "coverage": {
+      "rates": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 4,
+        "original_value_sha256": "2d6912a392572ebd4825f55374949e061c6eb98e0d003e3938198cbce9f4d812"
+      },
+      "procedural_profiles": 12,
+      "core_configurations": 48,
+      "core_renders": 96,
+      "native_configurations": 144,
+      "native_renders": 720,
+      "spectrum_modes": [
+        "Off",
+        "Live",
+        "Freeze"
+      ],
+      "frames_each": 4096,
+      "irregular_blocks": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 5,
+        "original_value_sha256": "78544b7f1fd25faa8fb39f31508f8638881840984464a2e9a90f0d274bc9b2da"
+      },
+      "core_compared_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "a675d58f4cd3e965653614624fdf45fae3112de5451b01743b58cb56a2a69f05"
+      },
+      "native_compared_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "f639b3aede1e2f1d5778a9282380692646e6426f16fd1469d715b59e014b30d2"
+      },
+      "state_inventory_checks": 3600,
+      "native_lifecycle_actions": [
+        "reset",
+        "prepare",
+        "ordinary-state-restore"
+      ],
+      "inherited_G030_native_probe": [
+        {
+          "pass": true,
+          "public_ingress_cases": 6,
+          "consumer_paths": 7,
+          "canonical_nominal_zero": true,
+          "actual_non_float_repeated_QM_base": true,
+          "postCAS_origin_already_present": true,
+          "same_raw_host_wins": true,
+          "newer_button_survives_and_consumes": true,
+          "exact_restore_prepare": true,
+          "ordered_ids": 387,
+          "programs": 4,
+          "state_version": 2,
+          "ordinary_bytes": 8944,
+          "optional_bytes": 8976,
+          "latency": 0,
+          "audio_allocations": 0,
+          "audio_retained": 0,
+          "meter_worker_stopped_for_exclusive_reader_witness": true
+        },
+        {
+          "integration_pass": true,
+          "QM_bypass_histories": 4,
+          "paired_channel_samples": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": null,
+            "original_value_sha256": "e3dd56998528d3e46c5dee50019313e678beb8fbb26ce1f83e007b786edc76c2"
+          },
+          "state_old_new_histories": 4,
+          "legacy_v1_restores": 4,
+          "invalid_nonmutation": 20,
+          "partial_clear_histories": 4,
+          "retained_audio": 0
+        }
+      ],
+      "coherence_witnesses": {
+        "tear-reject": [
+          {
+            "serialized_host_state": false,
+            "failures": 0,
+            "manual_bad": 0,
+            "exact_bad": 0,
+            "state_bad": 0,
+            "history_bad": 0,
+            "audio_bad": 0,
+            "host_completed_checks": 0,
+            "state_saves": 1,
+            "audio_blocks": 130,
+            "QM_attempts": 2,
+            "QM_commits": 1,
+            "worker_notifications": 6,
+            "worker_display_updates": 1,
+            "amplified_torn_reads": 0,
+            "torn_normalized": 0,
+            "torn_effective_db": 0,
+            "torn_host_epoch": 0,
+            "torn_token": 0,
+            "torn_origin": 0,
+            "post_payload_retries": 1,
+            "accepted_state_reads": 1,
+            "accepted_normalized": 0.9100000262260437,
+            "accepted_effective_db": 19.1,
+            "retained_audio": 0
+          }
+        ],
+        "quick-concurrent": [
+          {
+            "serialized_host_state": false,
+            "failures": 0,
+            "manual_bad": 0,
+            "exact_bad": 0,
+            "state_bad": 0,
+            "history_bad": 0,
+            "audio_bad": 0,
+            "host_completed_checks": 1024,
+            "state_saves": 256,
+            "audio_blocks": 258,
+            "QM_attempts": 7,
+            "QM_commits": 6,
+            "worker_notifications": 6,
+            "worker_display_updates": 1,
+            "amplified_torn_reads": 0,
+            "torn_normalized": 0,
+            "torn_effective_db": 0,
+            "torn_host_epoch": 0,
+            "torn_token": 0,
+            "torn_origin": 0,
+            "post_payload_retries": 0,
+            "accepted_state_reads": 0,
+            "accepted_normalized": 0,
+            "accepted_effective_db": 0,
+            "retained_audio": 0
+          }
+        ],
+        "quick-serialized": [
+          {
+            "serialized_host_state": true,
+            "failures": 0,
+            "manual_bad": 0,
+            "exact_bad": 0,
+            "state_bad": 0,
+            "history_bad": 0,
+            "audio_bad": 0,
+            "host_completed_checks": 1024,
+            "state_saves": 256,
+            "audio_blocks": 258,
+            "QM_attempts": 20,
+            "QM_commits": 19,
+            "worker_notifications": 6,
+            "worker_display_updates": 1,
+            "amplified_torn_reads": 0,
+            "torn_normalized": 0,
+            "torn_effective_db": 0,
+            "torn_host_epoch": 0,
+            "torn_token": 0,
+            "torn_origin": 0,
+            "post_payload_retries": 0,
+            "accepted_state_reads": 0,
+            "accepted_normalized": 0,
+            "accepted_effective_db": 0,
+            "retained_audio": 0
+          }
+        ],
+        "audio-fallback": [
+          {
+            "pass": true,
+            "audio_calls": 2,
+            "post_payload_rejections": 1,
+            "accepted_audio_reads_in_forced_call": 0,
+            "held_record_unchanged": true,
+            "retained_audio_bytes": 0
+          }
+        ]
+      },
+      "cached_original_cases": 4,
+      "cached_original_stereo_frames": 1133712,
+      "cached_original_records": 138
+    },
+    "gates": {
+      "core_raw_bitexact": true,
+      "native_g030_raw_bitexact": true,
+      "native_inplace_raw_bitexact": true,
+      "lifecycle_arm_comparator_raw_bitexact": true,
+      "all_cached_g030_and_reference_raw_bitexact": true,
+      "strict_losses": 0,
+      "material_regressions": 0,
+      "unexpected_clipping_increases": 0,
+      "nested_mean_changes": 0,
+      "all_original_records_aliases_retained": true,
+      "deterministic_tear_rejected": true,
+      "audio_one_try_fallback_preserved": true,
+      "compact_concurrent_and_serialized_failures": 0,
+      "source_patch_dryrun": true,
+      "source_data_helpers_SDK_pins_unchanged": true
+    },
+    "metadata": {
+      "ordered_parameter_ids": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "uid": "FQsg",
+      "manufacturer": "FreqHeads",
+      "native_version": 505,
+      "state_version": 2,
+      "ordinary_state_bytes": 8944,
+      "optional_exact_state_bytes": 8976,
+      "reported_signal_latency": 0,
+      "added_signal_latency": 0,
+      "new_API_onset_measurement": false
+    },
+    "limits": [
+      "G041 adversarial all-miss phase-cache slowdown +28.06% median/+29.45% worst pair remains; no new benchmark here.",
+      "FE_TONEAREST/scoped-denormal behavior; altered FP mode/repeated exception flags unqualified.",
+      "Unique active token/no ABA bound, two writers, existing lifecycle exclusions.",
+      "No full concurrent QM/TSan stress replication; compact normal comparison plus deterministic witnesses only.",
+      "Non-real-time read is not wait-free; concurrent lifecycle/reentrant callbacks/multiple state saves remain excluded.",
+      "Generated old/new state layouts are not historical MPC project coverage.",
+      "No full199/newfresh/ARMexecution/MPC CPU/actualdevice/audibleidentity/production acceptance.",
+      "G030/F030 unresolved neutral SDK/publicGUI and full-refresh/reference-adapter limitations remain.",
+      "The inherited native probe stops its meter worker for its notification-reader witness; the separate coherence witnesses leave the real worker live.",
+      "Fresh-reference acceptance, full199, ARM/MPC execution and full concurrent QM stress are not performed here.",
+      "No combined performance benchmark; G041 adversarial cache slowdown is preserved, not re-measured or waived.",
+      "Generated legacy/v2 state histories are engineering fixtures, not independent saved MPC projects."
+    ],
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "full199": false,
+    "ARM_execution": false,
+    "MPC_execution": false,
+    "MPC_CPU": false,
+    "TSan_repeated": false,
+    "new_vendor_loads": 0,
+    "shared_source_index_SDK_edits": 0,
+    "device_actions": 0,
+    "retained_audio_bytes": 0
+  },
+  "handoff": {
+    "worker": "G050",
+    "complete": true,
+    "classification": "BOUNDED_EXACT_COMBINED_INTEGRATION_PASS_NOT_PRODUCTION_ACCEPTANCE",
+    "bounded_integration_pass": true,
+    "production_acceptance": false,
+    "authoritative_overlay": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/candidate",
+    "native_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/focus-g050-native.dylib",
+    "native_library_sha256": "30a3550bd78ff0695fc8544fa5d99a46b43ccac35ccc2dc00c8fe0d81707df19",
+    "bridge_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/bridge.dylib",
+    "bridge_library_sha256": "18f88820b19a8f543512b2207670c03f92564c3fce62d82f3739726e03a94343",
+    "main_relative_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/candidate-main.patch",
+    "main_patch_base": "d2e0b405dfe35321dae5efef07e649dfbeba0d0b",
+    "main_patch_sha256": "a4f9d9920f6d1825d292e5caa01dced3462d7f80621a992c9e5d4a60617daf0c",
+    "g030_relative_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/candidate-g030.patch",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/REPORT.md",
+    "source_proof": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/SOURCE-COMPOSITION.json",
+    "include_proof": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/BUILD.json",
+    "root_action": "Use exact sealed candidate for independently prospectively frozen broader actual387/fresh/ARM/MPC qualification. Preserve G041 no-hit slowdown and G047 no-ABA/lifecycle/full-concurrent-QM limits. No automatic promotion.",
+    "writers_stopped_after_final_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    "retained_audio_bytes": 0
+  }
+}

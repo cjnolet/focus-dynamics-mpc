@@ -1,0 +1,552 @@
+{
+  "name": "g067-exact-nyquist-endpoint-r192000",
+  "family": "nyquist_analysis_synthesis_endpoint",
+  "rate": 192000,
+  "frames": 32771,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "tone_v1",
+    "channels": [
+      [
+        {
+          "frequency": 96000.0,
+          "amplitude": 0.1875,
+          "phase": 1.5707963267948966
+        }
+      ],
+      [
+        {
+          "frequency": 96000.0,
+          "amplitude": 0.125,
+          "phase": 1.5707963267948966
+        }
+      ]
+    ]
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "threshold",
+          0.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          0.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          12.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          20000.0
+        ],
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ],
+        [
+          "priority_on_off",
+          "On "
+        ]
+      ]
+    },
+    {
+      "sample": 4096,
+      "controls": [
+        [
+          "threshold",
+          -48.0
+        ]
+      ]
+    },
+    {
+      "sample": 8192,
+      "controls": [
+        [
+          "threshold",
+          -36.0
+        ],
+        [
+          "speed",
+          10.0
+        ],
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "priority",
+          -18.0
+        ],
+        [
+          "tilt",
+          -12.0
+        ],
+        [
+          "mix",
+          75.0
+        ],
+        [
+          "priority_freq",
+          20.0
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ]
+      ]
+    },
+    {
+      "sample": 12288,
+      "controls": [
+        [
+          "threshold",
+          -24.0
+        ],
+        [
+          "auto_gain",
+          "Auto "
+        ],
+        [
+          "output",
+          6.0
+        ],
+        [
+          "speed",
+          100.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          12.0
+        ],
+        [
+          "tilt",
+          -6.0
+        ],
+        [
+          "mix",
+          50.0
+        ],
+        [
+          "priority_freq",
+          997.0
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ]
+      ]
+    },
+    {
+      "sample": 20480,
+      "controls": [
+        [
+          "threshold",
+          -12.0
+        ],
+        [
+          "output",
+          -6.0
+        ],
+        [
+          "speed",
+          400.0
+        ],
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "priority",
+          -12.0
+        ],
+        [
+          "tilt",
+          6.0
+        ],
+        [
+          "mix",
+          25.0
+        ],
+        [
+          "priority_freq",
+          20000.0
+        ],
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ]
+      ]
+    },
+    {
+      "sample": 28672,
+      "controls": [
+        [
+          "threshold",
+          0.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          0.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          -12.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          20.0
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "cold_onset257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "first512",
+      "kind": "cold",
+      "start": 0,
+      "end": 512,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 32514,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event0_late1024",
+      "kind": "steady",
+      "start": 3072,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event1_pre257",
+      "kind": "preevent",
+      "start": 3839,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 4096,
+      "end": 4353,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event1_late1024",
+      "kind": "steady",
+      "start": 7168,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event2_pre257",
+      "kind": "preevent",
+      "start": 7935,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 8192,
+      "end": 8449,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event2_late1024",
+      "kind": "steady",
+      "start": 11264,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event3_pre257",
+      "kind": "preevent",
+      "start": 12031,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 12288,
+      "end": 12545,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event3_late1024",
+      "kind": "steady",
+      "start": 19456,
+      "end": 20480,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event4_pre257",
+      "kind": "preevent",
+      "start": 20223,
+      "end": 20480,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event4_post257",
+      "kind": "postevent",
+      "start": 20480,
+      "end": 20737,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event4_late1024",
+      "kind": "steady",
+      "start": 27648,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event5_pre257",
+      "kind": "preevent",
+      "start": 28415,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event5_post257",
+      "kind": "postevent",
+      "start": 28672,
+      "end": 28929,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    },
+    {
+      "label": "event5_late1024",
+      "kind": "steady",
+      "start": 31747,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE",
+        "NORMALIZED_SIDE"
+      ],
+      "original_side_amplitude": 0.03125
+    }
+  ],
+  "original_side_amplitude": 0.03125,
+  "scientific_hypothesis": "An exact binary32 alternating Nyquist input isolates the discrete-time upper endpoint rather than ordinary in-band magnitude. Endpoint analysis/synthesis should be exposed by full original-sample G030 versus old-main G029 contrasts and by fixed sign-demodulated endpoint diagnostics through Threshold, shelves, Tilt, knees, Auto Gain and Mix events. A separate fixed G030 PriorityOff arm tests whether Priority is resolvable at this exact endpoint; an unresolved calibration is retained without stimulus or control fishing. Grouped controls do not independently identify each coefficient or mechanism.",
+  "diagnostic_scope": "192k Nyquist is a deliberately assigned endpoint diagnostic outside the ordinary20..20000Hz signal-frequency acceptance domain. All public frequency-control requests remain20..20000Hz and other controls use ordinary legal grids.",
+  "reference_status": "Prospective root-only normal licensed public-host measurement at original samples; reference/API latency independently measured. Calibration is not the reference CASE."
+}

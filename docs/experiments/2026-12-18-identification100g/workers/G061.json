@@ -1,0 +1,2834 @@
+{
+  "worker": "G061",
+  "experiment": "G061-frequency-knots-probe",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "3e76a23064ea9765280e7339d86d1b19aadb1b2e13ca6bc9912645ad25227c7a",
+    "REPORT.md": "76c214af46f7fd400e1e431c75485f2dc88c2bb70b4de9481fe77f604a0bfe30",
+    "HANDOFF.json": "25348726aa71bf3ca56423c970dee87dddba8291f7bdbedcdff446b6d2c1b164",
+    "FINAL-PINS.json": "6a15d6f04d15735e7413018b5ec7ce150d432d50c27bb49bcf642a2d78f6e850"
+  },
+  "result": {
+    "complete": true,
+    "classification": "NATIVE_EXPERIMENT_PLUS_PROSPECTIVE_REFERENCE_PROBE",
+    "actual_reference_outputs": 0,
+    "accuracy_claim": false,
+    "production_promotion": false,
+    "source_modified": false,
+    "generator_partition_hashes": [
+      "9692507251fc676e406b33fa1184b67fdc3b6f1b90dd5d69c5935ee268f62884",
+      "9692507251fc676e406b33fa1184b67fdc3b6f1b90dd5d69c5935ee268f62884"
+    ],
+    "generator_partition_exact": true,
+    "normalized_getters_match_binary32_sdk_prediction": true,
+    "native_integer_targets_exact": true,
+    "fixed1000Hz_calibration_resolved": true,
+    "calibration_primary": {
+      "comparison": "fixed1000Hz_minus_G030",
+      "label": "full",
+      "mode": "STEREO",
+      "rr": 0.24878300959343522,
+      "absolute_rms": 0.01425383184169071,
+      "peak": 0.054905634140595794,
+      "anchor_zero": false,
+      "denominator_floored": false,
+      "scalars": 65542
+    },
+    "baseline_contrast_primary": {
+      "comparison": "G029_minus_G030",
+      "label": "full",
+      "mode": "STEREO",
+      "rr": 0.21239529423554349,
+      "absolute_rms": 0.012169025581559424,
+      "peak": 0.18756507337093353,
+      "anchor_zero": false,
+      "denominator_floored": false,
+      "scalars": 65542
+    },
+    "streams": {
+      "G030": {
+        "input_hash": "9692507251fc676e406b33fa1184b67fdc3b6f1b90dd5d69c5935ee268f62884",
+        "output_hash": "e9ae94c6723ee64968f109e6f17902206a41d1b4c913105817eb2ef5885ea8f2",
+        "frames": 32771,
+        "calls": 168,
+        "first_block": 512,
+        "first_input_nonzero": 0,
+        "first_output_nonzero": 0,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "finite": true,
+        "peak_output": 0.410773366689682,
+        "samples_ge_099": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -28.0,
+                "text_request": "-28.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.4166666567325592,
+                "display_readback": "-28.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555d53e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": -6.0,
+                "text_request": "-6.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.4444444477558136,
+                "display_readback": "-6.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "398ee33e"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 1.0,
+                "text_request": "1.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "1.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 16.0,
+                "text_request": "16.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "16.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -9.0,
+                "text_request": "-9.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.125,
+                "display_readback": "-9.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 100.0,
+                "text_request": "100.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 20,
+                "text_request": "20",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "20",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000",
+                "codec_prediction": {
+                  "requested_hz": 20,
+                  "native_sdk_expected_normalized": 0.0,
+                  "native_expected_continuous_hz": 20.0,
+                  "native_codec_effective_hz": 20.0,
+                  "public_stdfreq_predicted_normalized": 0.0,
+                  "public_stdfreq_predicted_effective_hz": 20.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 20.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 20.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 199,
+                "text_request": "199",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.3326076865196228,
+                "display_readback": "199",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "8e4baa3e",
+                "codec_prediction": {
+                  "requested_hz": 199,
+                  "native_sdk_expected_normalized": 0.3326076865196228,
+                  "native_expected_continuous_hz": 198.99999029187654,
+                  "native_codec_effective_hz": 199.0,
+                  "public_stdfreq_predicted_normalized": 0.2494557648897171,
+                  "public_stdfreq_predicted_effective_hz": 199.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 112.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 199.0
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 200,
+                "text_request": "200",
+                "normalized_before": 0.3326076865196228,
+                "normalized_requested": null,
+                "normalized_readback": 0.3333333432674408,
+                "display_readback": "200",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "abaaaa3e",
+                "codec_prediction": {
+                  "requested_hz": 200,
+                  "native_sdk_expected_normalized": 0.3333333432674408,
+                  "native_expected_continuous_hz": 200.00001372447713,
+                  "native_codec_effective_hz": 200.0,
+                  "public_stdfreq_predicted_normalized": 0.25,
+                  "public_stdfreq_predicted_effective_hz": 200.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 112.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 200.0
+              }
+            ]
+          },
+          {
+            "sample": 12288,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 201,
+                "text_request": "201",
+                "normalized_before": 0.3333333432674408,
+                "normalized_requested": null,
+                "normalized_readback": 0.3340553343296051,
+                "display_readback": "201",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "4d09ab3e",
+                "codec_prediction": {
+                  "requested_hz": 201,
+                  "native_sdk_expected_normalized": 0.3340553343296051,
+                  "native_expected_continuous_hz": 200.99997280116173,
+                  "native_codec_effective_hz": 201.0,
+                  "public_stdfreq_predicted_normalized": 0.2507747411727905,
+                  "public_stdfreq_predicted_effective_hz": 201.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 113.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 201.0
+              }
+            ]
+          },
+          {
+            "sample": 16384,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 4999,
+                "text_request": "4999",
+                "normalized_before": 0.3340553343296051,
+                "normalized_requested": null,
+                "normalized_readback": 0.7992843389511108,
+                "display_readback": "4999",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "e69d4c3f",
+                "codec_prediction": {
+                  "requested_hz": 4999,
+                  "native_sdk_expected_normalized": 0.7992843389511108,
+                  "native_expected_continuous_hz": 4998.998569974789,
+                  "native_codec_effective_hz": 4999.0,
+                  "public_stdfreq_predicted_normalized": 0.749968945980072,
+                  "public_stdfreq_predicted_effective_hz": 4999.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3556.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 4999.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Lo-Shelf ",
+                "text_request": "Lo-Shelf ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.5,
+                "display_readback": "Lo-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003f"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 5000,
+                "text_request": "5000",
+                "normalized_before": 0.7992843389511108,
+                "normalized_requested": null,
+                "normalized_readback": 0.7993133664131165,
+                "display_readback": "5000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "cd9f4c3f",
+                "codec_prediction": {
+                  "requested_hz": 5000,
+                  "native_sdk_expected_normalized": 0.7993133664131165,
+                  "native_expected_continuous_hz": 5000.001042694819,
+                  "native_codec_effective_hz": 5000.0,
+                  "public_stdfreq_predicted_normalized": 0.75,
+                  "public_stdfreq_predicted_effective_hz": 5000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 5000.0
+              }
+            ]
+          },
+          {
+            "sample": 24576,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 5001,
+                "text_request": "5001",
+                "normalized_before": 0.7993133664131165,
+                "normalized_requested": null,
+                "normalized_readback": 0.7993422746658325,
+                "display_readback": "5001",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "b2a14c3f",
+                "codec_prediction": {
+                  "requested_hz": 5001,
+                  "native_sdk_expected_normalized": 0.7993422746658325,
+                  "native_expected_continuous_hz": 5000.999598277594,
+                  "native_codec_effective_hz": 5001.0,
+                  "public_stdfreq_predicted_normalized": 0.7500360608100891,
+                  "public_stdfreq_predicted_effective_hz": 5001.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 5001.0
+              }
+            ]
+          },
+          {
+            "sample": 28672,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 20000,
+                "text_request": "20000",
+                "normalized_before": 0.7993422746658325,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "20000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f",
+                "codec_prediction": {
+                  "requested_hz": 20000,
+                  "native_sdk_expected_normalized": 1.0,
+                  "native_expected_continuous_hz": 20000.0,
+                  "native_codec_effective_hz": 20000.0,
+                  "public_stdfreq_predicted_normalized": 1.0,
+                  "public_stdfreq_predicted_effective_hz": 20000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 20000.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 20000.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Hi-Shelf ",
+                "text_request": "Hi-Shelf ",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Hi-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      },
+      "G029_contrast": {
+        "input_hash": "9692507251fc676e406b33fa1184b67fdc3b6f1b90dd5d69c5935ee268f62884",
+        "output_hash": "9c6a7091d9d1bb77a1694382c725ad0e6725748d67d09188a9fd60fd64bed28b",
+        "frames": 32771,
+        "calls": 168,
+        "first_block": 512,
+        "first_input_nonzero": 0,
+        "first_output_nonzero": 0,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "finite": true,
+        "peak_output": 0.39614352583885193,
+        "samples_ge_099": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -28.0,
+                "text_request": "-28.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.4166666567325592,
+                "display_readback": "-28.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555d53e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": -6.0,
+                "text_request": "-6.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.4444444477558136,
+                "display_readback": "-6.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "398ee33e"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 1.0,
+                "text_request": "1.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "1.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 16.0,
+                "text_request": "16.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "16.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -9.0,
+                "text_request": "-9.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.125,
+                "display_readback": "-9.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 100.0,
+                "text_request": "100.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 20,
+                "text_request": "20",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "20",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000",
+                "codec_prediction": {
+                  "requested_hz": 20,
+                  "native_sdk_expected_normalized": 0.0,
+                  "native_expected_continuous_hz": 20.0,
+                  "native_codec_effective_hz": 20.0,
+                  "public_stdfreq_predicted_normalized": 0.0,
+                  "public_stdfreq_predicted_effective_hz": 20.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 20.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 20.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 199,
+                "text_request": "199",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.3326076865196228,
+                "display_readback": "199",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "8e4baa3e",
+                "codec_prediction": {
+                  "requested_hz": 199,
+                  "native_sdk_expected_normalized": 0.3326076865196228,
+                  "native_expected_continuous_hz": 198.99999029187654,
+                  "native_codec_effective_hz": 199.0,
+                  "public_stdfreq_predicted_normalized": 0.2494557648897171,
+                  "public_stdfreq_predicted_effective_hz": 199.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 112.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 199.0
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 200,
+                "text_request": "200",
+                "normalized_before": 0.3326076865196228,
+                "normalized_requested": null,
+                "normalized_readback": 0.3333333432674408,
+                "display_readback": "200",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "abaaaa3e",
+                "codec_prediction": {
+                  "requested_hz": 200,
+                  "native_sdk_expected_normalized": 0.3333333432674408,
+                  "native_expected_continuous_hz": 200.00001372447713,
+                  "native_codec_effective_hz": 200.0,
+                  "public_stdfreq_predicted_normalized": 0.25,
+                  "public_stdfreq_predicted_effective_hz": 200.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 112.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 200.0
+              }
+            ]
+          },
+          {
+            "sample": 12288,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 201,
+                "text_request": "201",
+                "normalized_before": 0.3333333432674408,
+                "normalized_requested": null,
+                "normalized_readback": 0.3340553343296051,
+                "display_readback": "201",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "4d09ab3e",
+                "codec_prediction": {
+                  "requested_hz": 201,
+                  "native_sdk_expected_normalized": 0.3340553343296051,
+                  "native_expected_continuous_hz": 200.99997280116173,
+                  "native_codec_effective_hz": 201.0,
+                  "public_stdfreq_predicted_normalized": 0.2507747411727905,
+                  "public_stdfreq_predicted_effective_hz": 201.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 113.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 201.0
+              }
+            ]
+          },
+          {
+            "sample": 16384,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 4999,
+                "text_request": "4999",
+                "normalized_before": 0.3340553343296051,
+                "normalized_requested": null,
+                "normalized_readback": 0.7992843389511108,
+                "display_readback": "4999",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "e69d4c3f",
+                "codec_prediction": {
+                  "requested_hz": 4999,
+                  "native_sdk_expected_normalized": 0.7992843389511108,
+                  "native_expected_continuous_hz": 4998.998569974789,
+                  "native_codec_effective_hz": 4999.0,
+                  "public_stdfreq_predicted_normalized": 0.749968945980072,
+                  "public_stdfreq_predicted_effective_hz": 4999.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3556.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 4999.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Lo-Shelf ",
+                "text_request": "Lo-Shelf ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.5,
+                "display_readback": "Lo-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003f"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 5000,
+                "text_request": "5000",
+                "normalized_before": 0.7992843389511108,
+                "normalized_requested": null,
+                "normalized_readback": 0.7993133664131165,
+                "display_readback": "5000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "cd9f4c3f",
+                "codec_prediction": {
+                  "requested_hz": 5000,
+                  "native_sdk_expected_normalized": 0.7993133664131165,
+                  "native_expected_continuous_hz": 5000.001042694819,
+                  "native_codec_effective_hz": 5000.0,
+                  "public_stdfreq_predicted_normalized": 0.75,
+                  "public_stdfreq_predicted_effective_hz": 5000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 5000.0
+              }
+            ]
+          },
+          {
+            "sample": 24576,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 5001,
+                "text_request": "5001",
+                "normalized_before": 0.7993133664131165,
+                "normalized_requested": null,
+                "normalized_readback": 0.7993422746658325,
+                "display_readback": "5001",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "b2a14c3f",
+                "codec_prediction": {
+                  "requested_hz": 5001,
+                  "native_sdk_expected_normalized": 0.7993422746658325,
+                  "native_expected_continuous_hz": 5000.999598277594,
+                  "native_codec_effective_hz": 5001.0,
+                  "public_stdfreq_predicted_normalized": 0.7500360608100891,
+                  "public_stdfreq_predicted_effective_hz": 5001.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 5001.0
+              }
+            ]
+          },
+          {
+            "sample": 28672,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 20000,
+                "text_request": "20000",
+                "normalized_before": 0.7993422746658325,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "20000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f",
+                "codec_prediction": {
+                  "requested_hz": 20000,
+                  "native_sdk_expected_normalized": 1.0,
+                  "native_expected_continuous_hz": 20000.0,
+                  "native_codec_effective_hz": 20000.0,
+                  "public_stdfreq_predicted_normalized": 1.0,
+                  "public_stdfreq_predicted_effective_hz": 20000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 20000.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 20000.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Hi-Shelf ",
+                "text_request": "Hi-Shelf ",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Hi-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      },
+      "G030_fixed1000Hz": {
+        "input_hash": "9692507251fc676e406b33fa1184b67fdc3b6f1b90dd5d69c5935ee268f62884",
+        "output_hash": "45b6c65c522961c708c0292928d30615f4c46018cee31320c91ed79bcd1aa3fa",
+        "frames": 32771,
+        "calls": 168,
+        "first_block": 512,
+        "first_input_nonzero": 0,
+        "first_output_nonzero": 0,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "finite": true,
+        "peak_output": 0.4092293679714203,
+        "samples_ge_099": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -28.0,
+                "text_request": "-28.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.4166666567325592,
+                "display_readback": "-28.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555d53e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": -6.0,
+                "text_request": "-6.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.4444444477558136,
+                "display_readback": "-6.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "398ee33e"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 1.0,
+                "text_request": "1.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "1.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 16.0,
+                "text_request": "16.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "16.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -9.0,
+                "text_request": "-9.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.125,
+                "display_readback": "-9.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 100.0,
+                "text_request": "100.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              }
+            ]
+          },
+          {
+            "sample": 12288,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              }
+            ]
+          },
+          {
+            "sample": 16384,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Lo-Shelf ",
+                "text_request": "Lo-Shelf ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.5,
+                "display_readback": "Lo-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000003f"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              }
+            ]
+          },
+          {
+            "sample": 24576,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              }
+            ]
+          },
+          {
+            "sample": 28672,
+            "controls": [
+              {
+                "name": "priority_freq",
+                "physical_requested": 1000,
+                "text_request": "1000",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5663233399391174,
+                "display_readback": "1000",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "91fa103f",
+                "codec_prediction": {
+                  "requested_hz": 1000,
+                  "native_sdk_expected_normalized": 0.5663233399391174,
+                  "native_expected_continuous_hz": 1000.0000356470883,
+                  "native_codec_effective_hz": 1000.0,
+                  "public_stdfreq_predicted_normalized": 0.5,
+                  "public_stdfreq_predicted_effective_hz": 1000.0,
+                  "wrong_public_n_in_native_codec_effective_hz": 632.0,
+                  "scope": "Native source and public scalar-model predictions; no vendor observations"
+                },
+                "expected_normalized_exact": true,
+                "source_codec_hz_from_observed_normalized": 1000.0
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Hi-Shelf ",
+                "text_request": "Hi-Shelf ",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Hi-Shelf ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      }
+    },
+    "records": [
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "STEREO",
+        "rr": 0.21239529423554349,
+        "absolute_rms": 0.012169025581559424,
+        "peak": 0.18756507337093353,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "MID",
+        "rr": 0.18204583763477147,
+        "absolute_rms": 0.007494657358189262,
+        "peak": 0.06608892418444157,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "SIDE",
+        "rr": 0.2406049722074943,
+        "absolute_rms": 0.009587246460167134,
+        "peak": 0.13256732188165188,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "STEREO",
+        "rr": 0.21239529423554349,
+        "absolute_rms": 0.012169025581559424,
+        "peak": 0.18756507337093353,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "MID",
+        "rr": 0.18204583763477147,
+        "absolute_rms": 0.007494657358189262,
+        "peak": 0.06608892418444157,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "SIDE",
+        "rr": 0.2406049722074943,
+        "absolute_rms": 0.009587246460167134,
+        "peak": 0.13256732188165188,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "STEREO",
+        "rr": 0.04766704478744017,
+        "absolute_rms": 0.007484322735592123,
+        "peak": 0.021728447027271613,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "MID",
+        "rr": 0.0414662550721191,
+        "absolute_rms": 0.006107906008192026,
+        "peak": 0.017346201930195093,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "SIDE",
+        "rr": 0.07955293144820602,
+        "absolute_rms": 0.004325340565272624,
+        "peak": 0.011966691352427006,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "STEREO",
+        "rr": 0.27891104398194416,
+        "absolute_rms": 0.008670848668557668,
+        "peak": 0.022035228554159403,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "MID",
+        "rr": 0.34454305753376824,
+        "absolute_rms": 0.005688423992302219,
+        "peak": 0.013010058522922918,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "SIDE",
+        "rr": 0.24842988964734633,
+        "absolute_rms": 0.006544115609983426,
+        "peak": 0.010812538675963879,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "STEREO",
+        "rr": 0.751313757895725,
+        "absolute_rms": 0.02863994925071656,
+        "peak": 0.06153706926852465,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "MID",
+        "rr": 0.23953899564928072,
+        "absolute_rms": 0.00787358310786123,
+        "peak": 0.020608006278052926,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "SIDE",
+        "rr": 1.4263513350647972,
+        "absolute_rms": 0.027536401038030046,
+        "peak": 0.05249339574947953,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "STEREO",
+        "rr": 0.04766704478744017,
+        "absolute_rms": 0.007484322735592123,
+        "peak": 0.021728447027271613,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "MID",
+        "rr": 0.0414662550721191,
+        "absolute_rms": 0.006107906008192026,
+        "peak": 0.017346201930195093,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "SIDE",
+        "rr": 0.07955293144820602,
+        "absolute_rms": 0.004325340565272624,
+        "peak": 0.011966691352427006,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "STEREO",
+        "rr": 0.15658844122158155,
+        "absolute_rms": 0.009121638619524884,
+        "peak": 0.02449510619044304,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "MID",
+        "rr": 0.17776635586052147,
+        "absolute_rms": 0.006404751493840645,
+        "peak": 0.016367555363103747,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "SIDE",
+        "rr": 0.14189077687827067,
+        "absolute_rms": 0.006494878706130997,
+        "peak": 0.014189023990184069,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "STEREO",
+        "rr": 0.17162340805532086,
+        "absolute_rms": 0.009367178950092404,
+        "peak": 0.023148849606513977,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "MID",
+        "rr": 0.36268061832558607,
+        "absolute_rms": 0.0027728572024247958,
+        "peak": 0.008828485384583473,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "SIDE",
+        "rr": 0.16556402177709306,
+        "absolute_rms": 0.008947362986825514,
+        "peak": 0.016241487115621567,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "STEREO",
+        "rr": 0.07506040809778347,
+        "absolute_rms": 0.004226229661174098,
+        "peak": 0.007939230650663376,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "MID",
+        "rr": 0.03136738309001755,
+        "absolute_rms": 0.001219629886099012,
+        "peak": 0.003441637847572565,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "SIDE",
+        "rr": 0.09936443513507559,
+        "absolute_rms": 0.004046420651628034,
+        "peak": 0.0070841629058122635,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "STEREO",
+        "rr": 0.01941890048114036,
+        "absolute_rms": 0.0008789587567128366,
+        "peak": 0.001960739493370056,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "MID",
+        "rr": 0.015375130360394618,
+        "absolute_rms": 0.0006192272711989565,
+        "peak": 0.0015968475490808487,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "SIDE",
+        "rr": 0.030198377040864414,
+        "absolute_rms": 0.0006237997135344561,
+        "peak": 0.0011867210268974304,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "STEREO",
+        "rr": 0.15122689682656482,
+        "absolute_rms": 0.007438176590384279,
+        "peak": 0.016514603048563004,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "MID",
+        "rr": 0.17612399496650455,
+        "absolute_rms": 0.0069374696648037614,
+        "peak": 0.011448034376371652,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "SIDE",
+        "rr": 0.09108110493981397,
+        "absolute_rms": 0.002682906192856598,
+        "peak": 0.005760924890637398,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "STEREO",
+        "rr": 0.08432099923997538,
+        "absolute_rms": 0.004550277826665994,
+        "peak": 0.01089591532945633,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "MID",
+        "rr": 0.09249869578854061,
+        "absolute_rms": 0.0034801899369296995,
+        "peak": 0.005705980584025383,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "SIDE",
+        "rr": 0.07577760889534683,
+        "absolute_rms": 0.0029314341716541155,
+        "peak": 0.005584000609815121,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "STEREO",
+        "rr": 0.12485663676055285,
+        "absolute_rms": 0.006479327697901362,
+        "peak": 0.015094980597496033,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "MID",
+        "rr": 0.24012950598699093,
+        "absolute_rms": 0.004750492215597682,
+        "peak": 0.008359021507203579,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "SIDE",
+        "rr": 0.0918428176656412,
+        "absolute_rms": 0.004406190091943105,
+        "peak": 0.009932944551110268,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "STEREO",
+        "rr": 0.1688761475968419,
+        "absolute_rms": 0.009393380793376047,
+        "peak": 0.048835065215826035,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "MID",
+        "rr": 0.12500528753911302,
+        "absolute_rms": 0.00433594970033027,
+        "peak": 0.016157250851392746,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "SIDE",
+        "rr": 0.19163254215967365,
+        "absolute_rms": 0.008332775223511784,
+        "peak": 0.033887446857988834,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "STEREO",
+        "rr": 0.012938979879097543,
+        "absolute_rms": 0.0006736415316376994,
+        "peak": 0.002019159495830536,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "MID",
+        "rr": 0.00799635855922358,
+        "absolute_rms": 0.00037503967080142886,
+        "peak": 0.00133582204580307,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "SIDE",
+        "rr": 0.024759086074073913,
+        "absolute_rms": 0.0005595874895602485,
+        "peak": 0.0014295531436800957,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "STEREO",
+        "rr": 0.00830412138264963,
+        "absolute_rms": 0.0005730042653739536,
+        "peak": 0.0015627667307853699,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "MID",
+        "rr": 0.005641299697679304,
+        "absolute_rms": 0.00036364507941426293,
+        "peak": 0.0009703449904918671,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "SIDE",
+        "rr": 0.0179874296440139,
+        "absolute_rms": 0.0004428274430910292,
+        "peak": 0.0010971222072839737,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "STEREO",
+        "rr": 0.009363357942460925,
+        "absolute_rms": 0.0004550461545744788,
+        "peak": 0.001321740448474884,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "MID",
+        "rr": 0.007614666528716696,
+        "absolute_rms": 0.00023469982764493566,
+        "peak": 0.0008517103269696236,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "SIDE",
+        "rr": 0.010375455572048747,
+        "absolute_rms": 0.00038984996305817184,
+        "peak": 0.0008851196616888046,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_post257",
+        "mode": "STEREO",
+        "rr": 0.00667388730066475,
+        "absolute_rms": 0.00042764551364039095,
+        "peak": 0.0014084279537200928,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_post257",
+        "mode": "MID",
+        "rr": 0.01363977400090114,
+        "absolute_rms": 0.0002615333669566939,
+        "peak": 0.0006918888539075851,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_post257",
+        "mode": "SIDE",
+        "rr": 0.00553390642994872,
+        "absolute_rms": 0.0003383503854069758,
+        "peak": 0.0008683903142809868,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_late1024",
+        "mode": "STEREO",
+        "rr": 0.008759393029213016,
+        "absolute_rms": 0.0004099765458342938,
+        "peak": 0.0011202211026102304,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_late1024",
+        "mode": "MID",
+        "rr": 0.009037392955751695,
+        "absolute_rms": 0.0002003647386920974,
+        "peak": 0.0007762573659420013,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event6_late1024",
+        "mode": "SIDE",
+        "rr": 0.008677308787696913,
+        "absolute_rms": 0.0003576796606225553,
+        "peak": 0.0008484888821840286,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_post257",
+        "mode": "STEREO",
+        "rr": 0.7584245098767154,
+        "absolute_rms": 0.04589993689114531,
+        "peak": 0.18756507337093353,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_post257",
+        "mode": "MID",
+        "rr": 0.5693685565068141,
+        "absolute_rms": 0.02353819631194329,
+        "peak": 0.06608892418444157,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_post257",
+        "mode": "SIDE",
+        "rr": 0.8915223580345716,
+        "absolute_rms": 0.03940504435972052,
+        "peak": 0.13256732188165188,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_late1024",
+        "mode": "STEREO",
+        "rr": 0.5416512229925344,
+        "absolute_rms": 0.029393412231844707,
+        "peak": 0.06393145862966776,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_late1024",
+        "mode": "MID",
+        "rr": 0.20588812774429413,
+        "absolute_rms": 0.010612012185452428,
+        "peak": 0.03073587827384472,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event7_late1024",
+        "mode": "SIDE",
+        "rr": 1.6146673320674463,
+        "absolute_rms": 0.027410908047836854,
+        "peak": 0.05832309415563941,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full",
+        "mode": "STEREO",
+        "rr": 0.24878300959343522,
+        "absolute_rms": 0.01425383184169071,
+        "peak": 0.054905634140595794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full",
+        "mode": "MID",
+        "rr": 0.24116631513704503,
+        "absolute_rms": 0.009928592280782878,
+        "peak": 0.040642432402819395,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full",
+        "mode": "SIDE",
+        "rr": 0.2566644420213949,
+        "absolute_rms": 0.010227158818223897,
+        "peak": 0.04365895967930555,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full_alias",
+        "mode": "STEREO",
+        "rr": 0.24878300959343522,
+        "absolute_rms": 0.01425383184169071,
+        "peak": 0.054905634140595794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full_alias",
+        "mode": "MID",
+        "rr": 0.24116631513704503,
+        "absolute_rms": 0.009928592280782878,
+        "peak": 0.040642432402819395,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "full_alias",
+        "mode": "SIDE",
+        "rr": 0.2566644420213949,
+        "absolute_rms": 0.010227158818223897,
+        "peak": 0.04365895967930555,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "cold_onset257",
+        "mode": "STEREO",
+        "rr": 0.010080441123632489,
+        "absolute_rms": 0.0015827554450423907,
+        "peak": 0.005088703706860542,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "cold_onset257",
+        "mode": "MID",
+        "rr": 0.008743682974336007,
+        "absolute_rms": 0.0012879290324093395,
+        "peak": 0.0037372494116425514,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "cold_onset257",
+        "mode": "SIDE",
+        "rr": 0.01692044590591255,
+        "absolute_rms": 0.0009199747856808244,
+        "peak": 0.0033425460569560528,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "preevent257",
+        "mode": "STEREO",
+        "rr": 0.24991061044971202,
+        "absolute_rms": 0.007769276730456757,
+        "peak": 0.01984357461333275,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "preevent257",
+        "mode": "MID",
+        "rr": 0.18534831583759442,
+        "absolute_rms": 0.0030601104381273074,
+        "peak": 0.005214414559304714,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "preevent257",
+        "mode": "SIDE",
+        "rr": 0.2710983267642661,
+        "absolute_rms": 0.007141245341036893,
+        "peak": 0.017078381963074207,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "final257",
+        "mode": "STEREO",
+        "rr": 0.7402690862441711,
+        "absolute_rms": 0.028218928296066037,
+        "peak": 0.054905634140595794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "final257",
+        "mode": "MID",
+        "rr": 0.8236340591757778,
+        "absolute_rms": 0.027072632569940618,
+        "peak": 0.040642432402819395,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "final257",
+        "mode": "SIDE",
+        "rr": 0.4123795273700628,
+        "absolute_rms": 0.007961185835760077,
+        "peak": 0.017475672997534275,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_post257",
+        "mode": "STEREO",
+        "rr": 0.010080441123632489,
+        "absolute_rms": 0.0015827554450423907,
+        "peak": 0.005088703706860542,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_post257",
+        "mode": "MID",
+        "rr": 0.008743682974336007,
+        "absolute_rms": 0.0012879290324093395,
+        "peak": 0.0037372494116425514,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_post257",
+        "mode": "SIDE",
+        "rr": 0.01692044590591255,
+        "absolute_rms": 0.0009199747856808244,
+        "peak": 0.0033425460569560528,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_late1024",
+        "mode": "STEREO",
+        "rr": 0.23587803051341033,
+        "absolute_rms": 0.013740440455524838,
+        "peak": 0.02566288784146309,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_late1024",
+        "mode": "MID",
+        "rr": 0.30544847199692615,
+        "absolute_rms": 0.011005015813276944,
+        "peak": 0.020438927225768566,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event0_late1024",
+        "mode": "SIDE",
+        "rr": 0.17973937703435935,
+        "absolute_rms": 0.008227352603441037,
+        "peak": 0.019588483264669776,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_post257",
+        "mode": "STEREO",
+        "rr": 0.26705389335502533,
+        "absolute_rms": 0.014575760012696353,
+        "peak": 0.02678077295422554,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_post257",
+        "mode": "MID",
+        "rr": 0.620874440869569,
+        "absolute_rms": 0.004746865639291315,
+        "peak": 0.00709117203950882,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_post257",
+        "mode": "SIDE",
+        "rr": 0.255009473640757,
+        "absolute_rms": 0.013781148230471708,
+        "peak": 0.01982774678617716,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_late1024",
+        "mode": "STEREO",
+        "rr": 0.3105132761865165,
+        "absolute_rms": 0.017483257169321902,
+        "peak": 0.030812393873929977,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_late1024",
+        "mode": "MID",
+        "rr": 0.15737193190106608,
+        "absolute_rms": 0.0061189519963736096,
+        "peak": 0.01476930663920939,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event1_late1024",
+        "mode": "SIDE",
+        "rr": 0.40216818459698506,
+        "absolute_rms": 0.01637750615065435,
+        "peak": 0.02729459630791098,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_post257",
+        "mode": "STEREO",
+        "rr": 0.3022977038339159,
+        "absolute_rms": 0.013682917535782158,
+        "peak": 0.026284314692020416,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_post257",
+        "mode": "MID",
+        "rr": 0.3007795196404087,
+        "absolute_rms": 0.01211377574132535,
+        "peak": 0.0180689156986773,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_post257",
+        "mode": "SIDE",
+        "rr": 0.3080005891412525,
+        "absolute_rms": 0.006362284933881247,
+        "peak": 0.009032798931002617,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_late1024",
+        "mode": "STEREO",
+        "rr": 0.34240887582028523,
+        "absolute_rms": 0.016841565474871596,
+        "peak": 0.036583483684808016,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_late1024",
+        "mode": "MID",
+        "rr": 0.3690169909305612,
+        "absolute_rms": 0.014535465090175845,
+        "peak": 0.028420740272849798,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event2_late1024",
+        "mode": "SIDE",
+        "rr": 0.28878047548085567,
+        "absolute_rms": 0.008506384793592767,
+        "peak": 0.021151216700673103,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_post257",
+        "mode": "STEREO",
+        "rr": 0.3091847243581746,
+        "absolute_rms": 0.01668476901687212,
+        "peak": 0.033697158098220825,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_post257",
+        "mode": "MID",
+        "rr": 0.2201191842661552,
+        "absolute_rms": 0.008281809418799956,
+        "peak": 0.015128005761653185,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_post257",
+        "mode": "SIDE",
+        "rr": 0.3744177275077024,
+        "absolute_rms": 0.014484237981235054,
+        "peak": 0.019496576860547066,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_late1024",
+        "mode": "STEREO",
+        "rr": 0.3954524085319472,
+        "absolute_rms": 0.02052166236638829,
+        "peak": 0.03975652437657118,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_late1024",
+        "mode": "MID",
+        "rr": 0.4105194097747169,
+        "absolute_rms": 0.008121322918942742,
+        "peak": 0.017279512714594603,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event3_late1024",
+        "mode": "SIDE",
+        "rr": 0.3928329391156112,
+        "absolute_rms": 0.018846292482244162,
+        "peak": 0.03708496526814997,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_post257",
+        "mode": "STEREO",
+        "rr": 0.27420683652494837,
+        "absolute_rms": 0.015252178997918015,
+        "peak": 0.03039330244064331,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_post257",
+        "mode": "MID",
+        "rr": 0.09639364444040027,
+        "absolute_rms": 0.003343522517752066,
+        "peak": 0.006158896489068866,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_post257",
+        "mode": "SIDE",
+        "rr": 0.34222935687697653,
+        "absolute_rms": 0.014881190186198694,
+        "peak": 0.027316379477269948,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_late1024",
+        "mode": "STEREO",
+        "rr": 0.02787167567559856,
+        "absolute_rms": 0.001451081806051078,
+        "peak": 0.004302807152271271,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_late1024",
+        "mode": "MID",
+        "rr": 0.01745927023058186,
+        "absolute_rms": 0.000818862599921531,
+        "peak": 0.002056498546153307,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event4_late1024",
+        "mode": "SIDE",
+        "rr": 0.05300392929947959,
+        "absolute_rms": 0.001197957616237824,
+        "peak": 0.0029002781957387924,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_post257",
+        "mode": "STEREO",
+        "rr": 0.021118271408871223,
+        "absolute_rms": 0.0014572113095421726,
+        "peak": 0.003104759380221367,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_post257",
+        "mode": "MID",
+        "rr": 0.007647862297460374,
+        "absolute_rms": 0.0004929905591885867,
+        "peak": 0.0010918844491243362,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_post257",
+        "mode": "SIDE",
+        "rr": 0.055700949932128936,
+        "absolute_rms": 0.0013712859326954893,
+        "peak": 0.0025765076279640198,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_late1024",
+        "mode": "STEREO",
+        "rr": 0.02091535051662473,
+        "absolute_rms": 0.0010164569038857013,
+        "peak": 0.002533312886953354,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_late1024",
+        "mode": "MID",
+        "rr": 0.02589661863544343,
+        "absolute_rms": 0.0007981875381415447,
+        "peak": 0.00157832819968462,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event5_late1024",
+        "mode": "SIDE",
+        "rr": 0.0167494998139595,
+        "absolute_rms": 0.0006293498958547984,
+        "peak": 0.0015140324831008911,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_post257",
+        "mode": "STEREO",
+        "rr": 0.016298198728111647,
+        "absolute_rms": 0.0010443466082806407,
+        "peak": 0.0021246084943413734,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_post257",
+        "mode": "MID",
+        "rr": 0.03789069494160344,
+        "absolute_rms": 0.0007265282418720292,
+        "peak": 0.0015495652332901955,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_post257",
+        "mode": "SIDE",
+        "rr": 0.012270113123325158,
+        "absolute_rms": 0.0007502110049776772,
+        "peak": 0.0014914534986019135,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_late1024",
+        "mode": "STEREO",
+        "rr": 0.02223160134229756,
+        "absolute_rms": 0.0010405327282704525,
+        "peak": 0.0024268366396427155,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_late1024",
+        "mode": "MID",
+        "rr": 0.039814383576267064,
+        "absolute_rms": 0.0008827101577306765,
+        "peak": 0.0016313828527927399,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event6_late1024",
+        "mode": "SIDE",
+        "rr": 0.013365722230450612,
+        "absolute_rms": 0.0005509365989304355,
+        "peak": 0.0012874938547611237,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_post257",
+        "mode": "STEREO",
+        "rr": 0.01709955662972545,
+        "absolute_rms": 0.0010348670961313564,
+        "peak": 0.002207063138484955,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_post257",
+        "mode": "MID",
+        "rr": 0.021175934174774695,
+        "absolute_rms": 0.0008754317216824922,
+        "peak": 0.001772354356944561,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_post257",
+        "mode": "SIDE",
+        "rr": 0.01248600242263444,
+        "absolute_rms": 0.0005518778916820038,
+        "peak": 0.001307738944888115,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_late1024",
+        "mode": "STEREO",
+        "rr": 0.46887802632160736,
+        "absolute_rms": 0.025444279508835696,
+        "peak": 0.054905634140595794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_late1024",
+        "mode": "MID",
+        "rr": 0.46913522710295913,
+        "absolute_rms": 0.024180455673600953,
+        "peak": 0.040642432402819395,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "fixed1000Hz_minus_G030",
+        "label": "event7_late1024",
+        "mode": "SIDE",
+        "rr": 0.46650038653927617,
+        "absolute_rms": 0.007919401690833437,
+        "peak": 0.02749010268598795,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      }
+    ],
+    "coverage": {
+      "rates": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 1,
+        "original_value_sha256": "82b49a573947c29b044a944b6cebf3e9571eabea694b1bccc0fcccd9208a5ab9"
+      },
+      "frames_per_stream": 32771,
+      "native_streams": 3,
+      "audio_bearing_priority_frequency_hz": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 8,
+        "original_value_sha256": "4688a3626aee3368011323221d1bddb255ba1a970c237f4a04a18aba030cc701"
+      },
+      "priority_db": 16,
+      "tilt_db": -9,
+      "shape_by_event": [
+        "Bell ",
+        "Bell ",
+        "Bell ",
+        "Bell ",
+        "Lo-Shelf ",
+        "Lo-Shelf ",
+        "Lo-Shelf ",
+        "Hi-Shelf "
+      ],
+      "named_windows": 21,
+      "contrast_records": 126
+    },
+    "retained_audio_files": 0,
+    "failures": [],
+    "limits": [
+      "Native resolvability/source proof only; no new public-host reference output.",
+      "Shape and cutoff grouped;1Hz neighboring changes not independently isolated.",
+      "1000Hz calibration detects broad cutoff sensitivity only.",
+      "First-nonzero native observation is not independent reference latency measurement."
+    ]
+  },
+  "handoff": {
+    "complete": true,
+    "classification": "NATIVE_EXPERIMENT_PLUS_PROSPECTIVE_REFERENCE_PROBE",
+    "case": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G061-frequency-knots-probe/CASE.json",
+    "case_sha256": "f1671dab38e52699f338f4e73e8f7f88abf7932e310728da36dac3cab4c33219",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G061-frequency-knots-probe/RESULT.json",
+    "result_sha256": "3e76a23064ea9765280e7339d86d1b19aadb1b2e13ca6bc9912645ad25227c7a",
+    "actual_native_experiment_complete": true,
+    "prospective_probe_calibrated": true,
+    "initial_controls": 12,
+    "first_actual_block": 512,
+    "later_events": 7,
+    "root_authorized_exception": true,
+    "frequency_native_readbacks_and_source_predictions": [
+      {
+        "sample": 0,
+        "physical_requested": 20,
+        "normalized_readback": 0.0,
+        "display_readback": "20",
+        "codec_prediction": {
+          "requested_hz": 20,
+          "native_sdk_expected_normalized": 0.0,
+          "native_expected_continuous_hz": 20.0,
+          "native_codec_effective_hz": 20.0,
+          "public_stdfreq_predicted_normalized": 0.0,
+          "public_stdfreq_predicted_effective_hz": 20.0,
+          "wrong_public_n_in_native_codec_effective_hz": 20.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 20.0
+      },
+      {
+        "sample": 4096,
+        "physical_requested": 199,
+        "normalized_readback": 0.3326076865196228,
+        "display_readback": "199",
+        "codec_prediction": {
+          "requested_hz": 199,
+          "native_sdk_expected_normalized": 0.3326076865196228,
+          "native_expected_continuous_hz": 198.99999029187654,
+          "native_codec_effective_hz": 199.0,
+          "public_stdfreq_predicted_normalized": 0.2494557648897171,
+          "public_stdfreq_predicted_effective_hz": 199.0,
+          "wrong_public_n_in_native_codec_effective_hz": 112.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 199.0
+      },
+      {
+        "sample": 8192,
+        "physical_requested": 200,
+        "normalized_readback": 0.3333333432674408,
+        "display_readback": "200",
+        "codec_prediction": {
+          "requested_hz": 200,
+          "native_sdk_expected_normalized": 0.3333333432674408,
+          "native_expected_continuous_hz": 200.00001372447713,
+          "native_codec_effective_hz": 200.0,
+          "public_stdfreq_predicted_normalized": 0.25,
+          "public_stdfreq_predicted_effective_hz": 200.0,
+          "wrong_public_n_in_native_codec_effective_hz": 112.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 200.0
+      },
+      {
+        "sample": 12288,
+        "physical_requested": 201,
+        "normalized_readback": 0.3340553343296051,
+        "display_readback": "201",
+        "codec_prediction": {
+          "requested_hz": 201,
+          "native_sdk_expected_normalized": 0.3340553343296051,
+          "native_expected_continuous_hz": 200.99997280116173,
+          "native_codec_effective_hz": 201.0,
+          "public_stdfreq_predicted_normalized": 0.2507747411727905,
+          "public_stdfreq_predicted_effective_hz": 201.0,
+          "wrong_public_n_in_native_codec_effective_hz": 113.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 201.0
+      },
+      {
+        "sample": 16384,
+        "physical_requested": 4999,
+        "normalized_readback": 0.7992843389511108,
+        "display_readback": "4999",
+        "codec_prediction": {
+          "requested_hz": 4999,
+          "native_sdk_expected_normalized": 0.7992843389511108,
+          "native_expected_continuous_hz": 4998.998569974789,
+          "native_codec_effective_hz": 4999.0,
+          "public_stdfreq_predicted_normalized": 0.749968945980072,
+          "public_stdfreq_predicted_effective_hz": 4999.0,
+          "wrong_public_n_in_native_codec_effective_hz": 3556.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 4999.0
+      },
+      {
+        "sample": 20480,
+        "physical_requested": 5000,
+        "normalized_readback": 0.7993133664131165,
+        "display_readback": "5000",
+        "codec_prediction": {
+          "requested_hz": 5000,
+          "native_sdk_expected_normalized": 0.7993133664131165,
+          "native_expected_continuous_hz": 5000.001042694819,
+          "native_codec_effective_hz": 5000.0,
+          "public_stdfreq_predicted_normalized": 0.75,
+          "public_stdfreq_predicted_effective_hz": 5000.0,
+          "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 5000.0
+      },
+      {
+        "sample": 24576,
+        "physical_requested": 5001,
+        "normalized_readback": 0.7993422746658325,
+        "display_readback": "5001",
+        "codec_prediction": {
+          "requested_hz": 5001,
+          "native_sdk_expected_normalized": 0.7993422746658325,
+          "native_expected_continuous_hz": 5000.999598277594,
+          "native_codec_effective_hz": 5001.0,
+          "public_stdfreq_predicted_normalized": 0.7500360608100891,
+          "public_stdfreq_predicted_effective_hz": 5001.0,
+          "wrong_public_n_in_native_codec_effective_hz": 3557.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 5001.0
+      },
+      {
+        "sample": 28672,
+        "physical_requested": 20000,
+        "normalized_readback": 1.0,
+        "display_readback": "20000",
+        "codec_prediction": {
+          "requested_hz": 20000,
+          "native_sdk_expected_normalized": 1.0,
+          "native_expected_continuous_hz": 20000.0,
+          "native_codec_effective_hz": 20000.0,
+          "public_stdfreq_predicted_normalized": 1.0,
+          "public_stdfreq_predicted_effective_hz": 20000.0,
+          "wrong_public_n_in_native_codec_effective_hz": 20000.0,
+          "scope": "Native source and public scalar-model predictions; no vendor observations"
+        },
+        "source_codec_hz_from_observed_normalized": 20000.0
+      }
+    ],
+    "no_reference_accuracy_claim": true,
+    "production_promotion": false,
+    "no_audio_retention": true,
+    "finalization_correction": "FINALIZATION-CORRECTION-FREEZE.json",
+    "reference_acquisition": "Root-only independently frozen ordinary licensed public host; preserve original requested setters/order/sample positions and measure latency separately.",
+    "baseline_source_scope_clarification": "G029 old-main wrapper assigns p.priority_freq=get(PriorityFreq), so its actual DSP receives continuous SDK plainHz rather than G030 nativePriorityFrequency one-Hz codec. RESULT.json G029 codec_prediction/native one-Hz fields evaluate the G030 hypothetical codec on G029 observed normalized readback; they do not claim G029 actually uses it. G030 source-codec predictions and observed native getters are unaffected. All audio/hash/scalar outcomes remain unchanged.",
+    "source_scope_addendum": "SOURCE-SCOPE-ADDENDUM.json"
+  }
+}

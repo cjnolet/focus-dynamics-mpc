@@ -1,0 +1,142 @@
+{
+  "worker": "G009",
+  "experiment": "G009-public-quickmatch-host",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "bb0cd6beab31f4c0abdfff77d0caed57d1bc17200804a85e2511770f49d7f9b7",
+    "REPORT.md": "809a818b230053dd1510a62ce60d263ec6b824ae5861555233a3f317237b303c",
+    "HANDOFF.json": "7c95f7a04b96a116be6b40771a42dd6640c2c8f9c29fe8bae5f15de115507374",
+    "FINAL-PINS.json": "f9ec685c15c8a02fbb2e69dff9f770383bebb442f146d5d87f030f95e22a7e63"
+  },
+  "result": {
+    "complete": true,
+    "status": "MOCK_DISPATCH_PASS_NATIVE_UI_BLOCKED_REFERENCE_UNQUALIFIED",
+    "scientific_question": "Tiny normal public editor host feasibility, tested only on an owned mock",
+    "vendor_loads": 0,
+    "vendor_internal_calls": 0,
+    "root_plugin_mode_executed": false,
+    "actual_reference_quickmatch_qualified": false,
+    "production_acceptance": false,
+    "compile_link_pass": true,
+    "native_window_render_click_qualified": false,
+    "mock_gates": {
+      "mock_processor_editor_ready": true,
+      "returncode_zero": true,
+      "bitmap_nonuniform": true,
+      "initial_zero": true,
+      "click_minus6": true,
+      "setter_plus6": true,
+      "callback_triplet": true,
+      "callback_drops_zero": true,
+      "audio_gain": true,
+      "audio_frames_advance": true,
+      "outside_rejected": true,
+      "duplicate_sequence_suppressed": true,
+      "no_audio_media": true
+    },
+    "mock_scalars": {
+      "db": {
+        "initial": 1.430511485267516e-06,
+        "after-click": -5.999999821186044,
+        "settled": -5.999999821186044,
+        "after-set": 6.000001072883627,
+        "after-ordered-click": -5.999999821186044,
+        "after-repeat": -5.999999821186044
+      },
+      "settled_audio_gain": 0.5011872051154568,
+      "expected_audio_gain": 0.5011872336272722,
+      "callback_events": 12,
+      "callback_drops": 0.0,
+      "processed_frames": 47104.0,
+      "first_click_duration_ms": 3.341125011444092,
+      "first_click_callback_kinds": [
+        "gesture_begin",
+        "parameter_changed",
+        "gesture_end"
+      ],
+      "first_click_generated_ms": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 3,
+        "original_value_sha256": "6fc4da81f3920942a8a7aa845bb784cc829a9839b4c92186fc59ac25af669cba"
+      },
+      "first_click_frame_intervals": [
+        {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 2,
+          "original_value_sha256": "6adc5f6feb417d4f8f1550c27a21ec0ec44885557123a110691c68c48d68e3e0"
+        },
+        {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 2,
+          "original_value_sha256": "6adc5f6feb417d4f8f1550c27a21ec0ec44885557123a110691c68c48d68e3e0"
+        },
+        {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 2,
+          "original_value_sha256": "6adc5f6feb417d4f8f1550c27a21ec0ec44885557123a110691c68c48d68e3e0"
+        }
+      ]
+    },
+    "display_diagnostic": {
+      "display_count": 0,
+      "mock_dispatch_only": true
+    },
+    "actual_include_verification": {
+      "juce_audio_processors/juce_audio_processors.h": true,
+      "juce_gui_extra/juce_gui_extra.h": true,
+      "juce_audio_processors_headless/processors/juce_AudioProcessor.h": true
+    },
+    "original_failures": [
+      "Build1: owned lambda missing this capture and unavailable juce::String::toNS method; preserved.",
+      "Mock runs1 and2: SIGSEGV in JUCE centreWithSize before display guard; preserved. This is scoped to this tool process.",
+      "Build4: Button mouse overrides protected; corrected by dispatch through public Component base; preserved."
+    ],
+    "negative_cli_without_mode_exit": 2,
+    "storage_pause_observed": true,
+    "test_budget": {
+      "build_attempts": 5,
+      "mock_runs": 3,
+      "final_mock_audio_retained_bytes": 0
+    },
+    "limitations": [
+      "No reference plugin/editor loaded. Actual IDX bitmap/coordinates/button workflow remains unqualified.",
+      "No native NSWindow event/render pass when display_count is zero; owned mock dispatch/software image never substitutes for it.",
+      "No state save/restore or arbitrary exact sample input protocol in this prototype.",
+      "No measured API/onset latency; reported latency only, with all frames unmodified.",
+      "Callback queue drops invalidate evidence and must be checked; mock dropped zero if gates pass.",
+      "Root-only audio path must be independently checked for successful file creation and complete byte count."
+    ],
+    "binary_sha256": "adf4226f5a012e8f01388f062c1dfec06f676a7fb9e218f0e51624532da99867",
+    "source_sha256": "a9aa598d061c9f8c23808fe8f946cfc15bcdc9ed8750e409e8a089cbc1922c94",
+    "free_bytes_at_seal": 8651460608
+  },
+  "handoff": {
+    "status": "MOCK_DISPATCH_PASS_NATIVE_UI_BLOCKED_REFERENCE_UNQUALIFIED",
+    "authoritative_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/RESULT.json",
+    "owned_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/PublicEditorHost.mm",
+    "build": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/build.py",
+    "protocol": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/COMMAND-PROTOCOL.json",
+    "root_probe": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/ROOT-PROBE.md",
+    "executable": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/public-editor-host",
+    "minimal_app": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/PublicEditorHost.app",
+    "direct_mock_example": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G009-public-quickmatch-host/public-editor-host",
+      "--mock",
+      "--run-dir",
+      "<private-local-artifact>",
+      "--max-seconds",
+      "10"
+    ],
+    "normal_app_launch_option": "open -n -a ABSOLUTE/PublicEditorHost.app --args --mock --run-dir <private-local-artifact> --max-seconds 10",
+    "root_next": "Prospectively retry OWN MOCK in a GUI-capable process/session if desired; verify native display/window/bitmap/AppKit click first. Only root may subsequently run explicit public licensed-plugin mode and freeze F021 acceptance protocol.",
+    "no_inference": "Zero displays here does not prove the user normal GUI session lacks a display. Never infer reference-button success from mock software fallback.",
+    "retention": "Owned source/scripts/text/scalars, one owned mock image, reusable tiny helper binary for root. No audio/reference vectors, SDK implementation/object copies or vendor code.",
+    "preserved_failures": [
+      "before-display-guard-MOCK-RESULT.json",
+      "before-display-guard-MOCK-EXECUTION-FREEZE.json",
+      "before-display-guard-PublicEditorHost.mm",
+      "attempt1-compile.stderr",
+      "attempt4-compile.stderr"
+    ]
+  }
+}

@@ -1,0 +1,2303 @@
+{
+  "worker": "G031",
+  "experiment": "G031-missing-latency-provenance",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "8b0b23c3aef422dbe56cd0684243dec4edb87cd4e8aadccec6a8467d8e4771c1",
+    "REPORT.md": "9cc32329c6f21d7625129e8bec7db804037cded9d30ba24a06bd25ccd5d9a772",
+    "HANDOFF.json": "e8572607d9e0472352167009d3a8b77100af80b1a05a6fd1e024abc70beef555",
+    "FINAL-PINS.json": "bc5071b6c064579dcf3fe87fdbaf04012b360bd9815b1b162d6555e2ea3ae0bd"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G031",
+    "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+    "diagnostic_source_schema_pass_cases": 12,
+    "qualified_cases": 0,
+    "original_F028_skipped_cases": 12,
+    "recovered_per_segment_latency_observations": 0,
+    "recovered_final_latency_observations": 12,
+    "recovered_postrelease_stdout_latencies": 12,
+    "unresolved_per_segment_observations": 68,
+    "coverage": {
+      "cases": 12,
+      "segments": 34,
+      "frames": 1767921,
+      "blocks": 13830,
+      "control_and_preflight_checks": 3264,
+      "historical_JUCE_objects": 7,
+      "synthetic_binary_branch_tests": 43
+    },
+    "recovered_sources": {
+      "capture.cpp": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/capture.cpp",
+        "sha256": "89ac0015ea8745b7bbf7123b8a8e53dcb5116952bdee574b6ab89633b6870991"
+      },
+      "physical_controls.hpp": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/physical_controls.hpp",
+        "sha256": "a19a12f33831136872abf3359591212b6ea56db39f435caa5dfc31ceac249f63"
+      },
+      "capture.o": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/capture.o",
+        "sha256": "fde6ef510e02fb3a87bfc02d33a8be28c8327043af23220db443c85dcf6d2a45"
+      },
+      "capture-host": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/capture-host",
+        "sha256": "76ee470bf636496fbe31fb20a245dac3e682de15fa3e7c813ed555345b115817"
+      },
+      "HOST-BUILD.json": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/HOST-BUILD.json",
+        "sha256": "ce211b607fa61e6d8b603a8c65d26b6a70c8f6a7e1a4d1b3229aaad6119ffdb8"
+      },
+      "capture-plan.json": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/capture-plan.json",
+        "sha256": "91d20282f4bca33ab08c1424ae6d870cd2f5598afe2b7f6a5c170b5a5ed8906a"
+      },
+      "build_host.py": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/build_host.py",
+        "sha256": "7fd39b3eba4ecb0f5538e40e580dd700953f956a75b149d08c6a6987bcee760c"
+      },
+      "run_capture.py": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-v1-heldout-capture-20261216/run_capture.py",
+        "sha256": "eb894b93c4e6fb07bd768b61b09a296cecbc3653a237499144656bf4b06d9e41"
+      }
+    },
+    "cases": {
+      "heldout-active-01-hard-fast-cold-r44100": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 44100,
+        "frames": 94130,
+        "segments": 1,
+        "blocks": 736,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 96,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -31.7,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 3.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.6604166626930237,
+                "requested_state": 660.4166626930237,
+                "shell_state_delta": 660.4166626930237,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -31.7,
+                "effective_coefficient_physical": -31.7,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.5,
+                "requested_state": 500.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.1833629012107849,
+                "requested_state": 183.3629012107849,
+                "shell_state_delta": 200.9479922093313,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 3.0,
+                "effective_coefficient_physical": 3.0,
+                "coefficient_update": true
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "1b8cb9c410ca02e18e3af4f454e5cca0f5eeb4dd130e356f261d997267ce2819"
+      },
+      "heldout-active-02-soft-bell-auto-r48000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 48000,
+        "frames": 102437,
+        "segments": 1,
+        "blocks": 801,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 96,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -19.2,
+            "auto_gain": "Auto ",
+            "output": -3.2,
+            "speed": 47.0,
+            "knee": "Soft ",
+            "priority": 6.5,
+            "tilt": -3.0,
+            "mix": 100.0,
+            "priority_freq": 1720.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.4000000059604645,
+                "requested_state": 400.0000059604645,
+                "shell_state_delta": 400.0000059604645,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -19.2,
+                "effective_coefficient_physical": -19.2,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.4466666579246521,
+                "requested_state": 446.6666579246521,
+                "shell_state_delta": 53.3333420753479,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -3.2,
+                "effective_coefficient_physical": -3.2,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.6426054239273071,
+                "requested_state": 642.6054239273071,
+                "shell_state_delta": 258.2945305071909,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 47.0,
+                "effective_coefficient_physical": 47.0,
+                "coefficient_update": true
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "438d1d88a3fca02c4d1649b58bb13d313220f409776c61a0187fb35c786caade"
+      },
+      "heldout-active-03-hard-low-shelf-r88200": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 88200,
+        "frames": 188063,
+        "segments": 1,
+        "blocks": 1470,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 96,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -37.4,
+            "auto_gain": "Manual ",
+            "output": 2.1,
+            "speed": 240.0,
+            "knee": "Hard ",
+            "priority": -7.5,
+            "tilt": 4.0,
+            "mix": 63.0,
+            "priority_freq": 318.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.7791666388511658,
+                "requested_state": 779.1666388511658,
+                "shell_state_delta": 779.1666388511658,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -37.4,
+                "effective_coefficient_physical": -37.4,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.543749988079071,
+                "requested_state": 543.749988079071,
+                "shell_state_delta": 43.749988079071045,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 2.1,
+                "effective_coefficient_physical": 2.1,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 530.4302054606517,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": true
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "08a175713a5707a52ace386c93fb619d94bcd01ad653d87263d1bfbb44172e65"
+      },
+      "heldout-active-04-soft-high-shelf-r96000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 96000,
+        "frames": 204677,
+        "segments": 1,
+        "blocks": 1600,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 96,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -28.6,
+            "auto_gain": "Auto ",
+            "output": -5.2,
+            "speed": 3.0,
+            "knee": "Soft ",
+            "priority": 9.0,
+            "tilt": -2.5,
+            "mix": 81.0,
+            "priority_freq": 6100.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.5958333611488342,
+                "requested_state": 595.8333611488342,
+                "shell_state_delta": 595.8333611488342,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -28.6,
+                "effective_coefficient_physical": -28.6,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.41333332657814026,
+                "requested_state": 413.33332657814026,
+                "shell_state_delta": 86.66667342185974,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -5.2,
+                "effective_coefficient_physical": -5.2,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.1833629012107849,
+                "requested_state": 183.3629012107849,
+                "shell_state_delta": 200.9479922093313,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 3.0,
+                "effective_coefficient_physical": 3.0,
+                "coefficient_update": true
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "2a027663a5aa65c1a41cb7ec74c4ba2344d99f461588662ed0e9e6f31e46b254"
+      },
+      "heldout-active-05-threshold-speed-events-r44100": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 44100,
+        "frames": 94130,
+        "segments": 4,
+        "blocks": 737,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 384,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -12.0,
+            "auto_gain": "Manual ",
+            "output": 1.7000000000000002,
+            "speed": 47.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": -33.4,
+            "auto_gain": "Manual ",
+            "output": 1.7000000000000002,
+            "speed": 47.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": -21.6,
+            "auto_gain": "Manual ",
+            "output": 1.7000000000000002,
+            "speed": 240.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 1.7000000000000002,
+            "speed": 240.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.25,
+                "requested_state": 250.0,
+                "shell_state_delta": 250.0,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -12.0,
+                "effective_coefficient_physical": -12.0,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.5354166626930237,
+                "requested_state": 535.4166626930237,
+                "shell_state_delta": 35.41666269302368,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 1.7000000000000002,
+                "effective_coefficient_physical": 1.7000000000000002,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.6426054239273071,
+                "requested_state": 642.6054239273071,
+                "shell_state_delta": 258.2945305071909,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 47.0,
+                "effective_coefficient_physical": 47.0,
+                "coefficient_update": true
+              }
+            }
+          },
+          {
+            "frame": 19120,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.6958333253860474,
+                "requested_state": 695.8333253860474,
+                "shell_state_delta": 445.83332538604736,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -33.4,
+                "effective_coefficient_physical": -33.4,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.5354166626930237,
+                "requested_state": 535.4166626930237,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 1.7000000000000002,
+                "effective_coefficient_physical": 1.7000000000000002,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.6426054239273071,
+                "requested_state": 642.6054239273071,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 47.0,
+                "effective_coefficient_physical": 47.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 41383,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.44999998807907104,
+                "requested_state": 449.99998807907104,
+                "shell_state_delta": 245.83333730697632,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -21.6,
+                "effective_coefficient_physical": -21.6,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.5354166626930237,
+                "requested_state": 535.4166626930237,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 1.7000000000000002,
+                "effective_coefficient_physical": 1.7000000000000002,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 272.1356749534607,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": true
+              }
+            }
+          },
+          {
+            "frame": 69386,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 449.99998807907104,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.5354166626930237,
+                "requested_state": 535.4166626930237,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 1.7000000000000002,
+                "effective_coefficient_physical": 1.7000000000000002,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "59bdfa5f06647de8d47b57e3b90b4df714c71a3de5abbe10dc1fc572ee59b38f"
+      },
+      "heldout-active-06-priority-shape-events-r48000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 48000,
+        "frames": 102437,
+        "segments": 4,
+        "blocks": 803,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 384,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -26.8,
+            "auto_gain": "Auto ",
+            "output": -6.2,
+            "speed": 240.0,
+            "knee": "Hard ",
+            "priority": -9.0,
+            "tilt": 5.0,
+            "mix": 53.0,
+            "priority_freq": 740.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "On "
+          },
+          {
+            "bypass": false,
+            "threshold": -26.8,
+            "auto_gain": "Auto ",
+            "output": -6.2,
+            "speed": 240.0,
+            "knee": "Hard ",
+            "priority": -9.0,
+            "tilt": -4.0,
+            "mix": 53.0,
+            "priority_freq": 740.0,
+            "priority_type": "Lo-Shelf ",
+            "priority_on_off": "On "
+          },
+          {
+            "bypass": false,
+            "threshold": -26.8,
+            "auto_gain": "Auto ",
+            "output": -6.2,
+            "speed": 240.0,
+            "knee": "Hard ",
+            "priority": -9.0,
+            "tilt": -4.0,
+            "mix": 53.0,
+            "priority_freq": 3170.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          },
+          {
+            "bypass": false,
+            "threshold": -26.8,
+            "auto_gain": "Auto ",
+            "output": -6.2,
+            "speed": 240.0,
+            "knee": "Hard ",
+            "priority": -9.0,
+            "tilt": 0.0,
+            "mix": 53.0,
+            "priority_freq": 3170.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.5583333373069763,
+                "requested_state": 558.3333373069763,
+                "shell_state_delta": 558.3333373069763,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -26.8,
+                "effective_coefficient_physical": -26.8,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.39666667580604553,
+                "requested_state": 396.66667580604553,
+                "shell_state_delta": 103.33332419395447,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -6.2,
+                "effective_coefficient_physical": -6.2,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 530.4302054606517,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": true
+              }
+            }
+          },
+          {
+            "frame": 24853,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.5583333373069763,
+                "requested_state": 558.3333373069763,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -26.8,
+                "effective_coefficient_physical": -26.8,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.39666667580604553,
+                "requested_state": 396.66667580604553,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -6.2,
+                "effective_coefficient_physical": -6.2,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 54179,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.5583333373069763,
+                "requested_state": 558.3333373069763,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -26.8,
+                "effective_coefficient_physical": -26.8,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.39666667580604553,
+                "requested_state": 396.66667580604553,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -6.2,
+                "effective_coefficient_physical": -6.2,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 82627,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.5583333373069763,
+                "requested_state": 558.3333373069763,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -26.8,
+                "effective_coefficient_physical": -26.8,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.39666667580604553,
+                "requested_state": 396.66667580604553,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -6.2,
+                "effective_coefficient_physical": -6.2,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "218ec10e699cdb9d737e3602dfb8175fb747f2154e7fc3081242682b228b6657"
+      },
+      "heldout-active-07-gain-mix-auto-events-r88200": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 88200,
+        "frames": 188063,
+        "segments": 4,
+        "blocks": 1471,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 384,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -22.7,
+            "auto_gain": "Manual ",
+            "output": 5.1,
+            "speed": 3.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": -4.5,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": -22.7,
+            "auto_gain": "Manual ",
+            "output": -8.3,
+            "speed": 3.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": -4.5,
+            "mix": 27.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": -34.1,
+            "auto_gain": "Auto ",
+            "output": -8.3,
+            "speed": 47.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": -4.5,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": -34.1,
+            "auto_gain": "Auto ",
+            "output": 1.3,
+            "speed": 47.0,
+            "knee": "Hard ",
+            "priority": 0.0,
+            "tilt": -4.5,
+            "mix": 71.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.4729166626930237,
+                "requested_state": 472.9166626930237,
+                "shell_state_delta": 472.9166626930237,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -22.7,
+                "effective_coefficient_physical": -22.7,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.606249988079071,
+                "requested_state": 606.249988079071,
+                "shell_state_delta": 106.24998807907104,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 5.1,
+                "effective_coefficient_physical": 5.1,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.1833629012107849,
+                "requested_state": 183.3629012107849,
+                "shell_state_delta": 200.9479922093313,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 3.0,
+                "effective_coefficient_physical": 3.0,
+                "coefficient_update": true
+              }
+            }
+          },
+          {
+            "frame": 43000,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.4729166626930237,
+                "requested_state": 472.9166626930237,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -22.7,
+                "effective_coefficient_physical": -22.7,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.3616666793823242,
+                "requested_state": 361.6666793823242,
+                "shell_state_delta": 244.58330869674683,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -8.3,
+                "effective_coefficient_physical": -8.3,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.1833629012107849,
+                "requested_state": 183.3629012107849,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 3.0,
+                "effective_coefficient_physical": 3.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 87429,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.7104166746139526,
+                "requested_state": 710.4166746139526,
+                "shell_state_delta": 237.50001192092896,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -34.1,
+                "effective_coefficient_physical": -34.1,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.3616666793823242,
+                "requested_state": 361.6666793823242,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -8.3,
+                "effective_coefficient_physical": -8.3,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.6426054239273071,
+                "requested_state": 642.6054239273071,
+                "shell_state_delta": 459.2425227165222,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 47.0,
+                "effective_coefficient_physical": 47.0,
+                "coefficient_update": true
+              }
+            }
+          },
+          {
+            "frame": 144484,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.7104166746139526,
+                "requested_state": 710.4166746139526,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": -34.1,
+                "effective_coefficient_physical": -34.1,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.5270833373069763,
+                "requested_state": 527.0833373069763,
+                "shell_state_delta": 165.4166579246521,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 1.3,
+                "effective_coefficient_physical": 1.3,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.6426054239273071,
+                "requested_state": 642.6054239273071,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 47.0,
+                "effective_coefficient_physical": 47.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "ba2feea40d4c8c32182fe347063aa922da200b2ba35a228f6df85334033cd095"
+      },
+      "heldout-active-08-soft-mid-side-onset-r96000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 96000,
+        "frames": 204677,
+        "segments": 1,
+        "blocks": 1600,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 96,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": -40.3,
+            "auto_gain": "Manual ",
+            "output": 3.9,
+            "speed": 240.0,
+            "knee": "Soft ",
+            "priority": -11.0,
+            "tilt": 7.5,
+            "mix": 37.0,
+            "priority_freq": 2950.0,
+            "priority_type": "Hi-Shelf ",
+            "priority_on_off": "On "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": 0.8395833373069763,
+                "requested_state": 839.5833373069763,
+                "shell_state_delta": 839.5833373069763,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -40.3,
+                "effective_coefficient_physical": -40.3,
+                "coefficient_update": true
+              },
+              "output": {
+                "public_normalized": 0.581250011920929,
+                "requested_state": 581.250011920929,
+                "shell_state_delta": 81.25001192092896,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 3.9,
+                "effective_coefficient_physical": 3.9,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.9147410988807678,
+                "requested_state": 914.7410988807678,
+                "shell_state_delta": 530.4302054606517,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 240.0,
+                "effective_coefficient_physical": 240.0,
+                "coefficient_update": true
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "1a7a7bf5d35207e8174225efd19c0d7be9ffb426efb68b61c061191d2d800b77"
+      },
+      "heldout-control-01-output-steps-r44100": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 44100,
+        "frames": 94130,
+        "segments": 4,
+        "blocks": 737,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 384,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": -17.5,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 7.3,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": -2.5,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 3.4,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.2083333283662796,
+                "requested_state": 208.3333283662796,
+                "shell_state_delta": 291.6666716337204,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -17.5,
+                "effective_coefficient_physical": -17.5,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 16228,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6520833373069763,
+                "requested_state": 652.0833373069763,
+                "shell_state_delta": 443.7500089406967,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 7.3,
+                "effective_coefficient_physical": 7.3,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 37205,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.4583333432674408,
+                "requested_state": 458.3333432674408,
+                "shell_state_delta": 193.74999403953552,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -2.5,
+                "effective_coefficient_physical": -2.5,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 66177,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.5708333253860474,
+                "requested_state": 570.8333253860474,
+                "shell_state_delta": 112.49998211860657,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 3.4,
+                "effective_coefficient_physical": 3.4,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "589b5bc74c3d895cb07d96b262c94b42f91c9b8e85e874c0c4f2421cecb3c8c0"
+      },
+      "heldout-control-02-mix-steps-r88200": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 88200,
+        "frames": 188063,
+        "segments": 5,
+        "blocks": 1472,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 480,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 9.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 0.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 9.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 61.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 9.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 9.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 19.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 9.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 0.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6895833611488342,
+                "requested_state": 689.5833611488342,
+                "shell_state_delta": 189.58336114883423,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 9.1,
+                "effective_coefficient_physical": 9.1,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 25896,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6895833611488342,
+                "requested_state": 689.5833611488342,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 9.1,
+                "effective_coefficient_physical": 9.1,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 68210,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6895833611488342,
+                "requested_state": 689.5833611488342,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 9.1,
+                "effective_coefficient_physical": 9.1,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 112199,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6895833611488342,
+                "requested_state": 689.5833611488342,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 9.1,
+                "effective_coefficient_physical": 9.1,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 158156,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6895833611488342,
+                "requested_state": 689.5833611488342,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 9.1,
+                "effective_coefficient_physical": 9.1,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "f2571a1c0eb6455c97a2cbb438d404104bf1ed3dc50cfda4cab29934e9e969da"
+      },
+      "heldout-control-03-output-clip-r96000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 96000,
+        "frames": 204677,
+        "segments": 3,
+        "blocks": 1601,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 288,
+        "adapted_process_controls": [
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 23.2,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 47.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": -5.4,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 47.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 17.1,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 83.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.9833333492279053,
+                "requested_state": 983.3333492279053,
+                "shell_state_delta": 483.3333492279053,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 23.2,
+                "effective_coefficient_physical": 23.2,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 62725,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.4099999964237213,
+                "requested_state": 409.9999964237213,
+                "shell_state_delta": 573.333352804184,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": -5.4,
+                "effective_coefficient_physical": -5.4,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 125551,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.856249988079071,
+                "requested_state": 856.249988079071,
+                "shell_state_delta": 446.24999165534973,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 17.1,
+                "effective_coefficient_physical": 17.1,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "915903a819756d273da28b26adf6779ff3eb53b75bd9a44260e70fec52bed1ce"
+      },
+      "heldout-control-04-bypass-mix0-overunity-r48000": {
+        "qualified": false,
+        "root_review_required": true,
+        "classification": "SOURCE_PROVEN_RAW_HOST_PROPOSED_DIAGNOSTIC_ONLY",
+        "rate": 48000,
+        "frames": 102437,
+        "segments": 5,
+        "blocks": 802,
+        "observed_final_api_latency": 0,
+        "missing_observations": [
+          "reported_latency_before_segment",
+          "reported_latency_after_segment"
+        ],
+        "all_control_preflight_checks": 480,
+        "adapted_process_controls": [
+          {
+            "bypass": true,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 18.4,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 0.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 18.4,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 0.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": true,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 0.0,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 100.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          },
+          {
+            "bypass": false,
+            "threshold": 0.0,
+            "auto_gain": "Manual ",
+            "output": 8.2,
+            "speed": 10.0,
+            "knee": "Soft ",
+            "priority": 0.0,
+            "tilt": 0.0,
+            "mix": 37.0,
+            "priority_freq": 1000.0,
+            "priority_type": "Bell ",
+            "priority_on_off": "Off "
+          }
+        ],
+        "event_details": [
+          {
+            "frame": 0,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.8833333253860474,
+                "requested_state": 883.3333253860474,
+                "shell_state_delta": 383.33332538604736,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 18.4,
+                "effective_coefficient_physical": 18.4,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 14969,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.8833333253860474,
+                "requested_state": 883.3333253860474,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 18.4,
+                "effective_coefficient_physical": 18.4,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 34963,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.5,
+                "requested_state": 500.0,
+                "shell_state_delta": 383.33332538604736,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 56327,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.5,
+                "requested_state": 500.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          },
+          {
+            "frame": 81269,
+            "controls": {
+              "threshold": {
+                "public_normalized": -0.0,
+                "requested_state": 0.0,
+                "shell_state_delta": 0.0,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 0.0,
+                "effective_coefficient_physical": 0.0,
+                "coefficient_update": false
+              },
+              "output": {
+                "public_normalized": 0.6708333492279053,
+                "requested_state": 670.8333492279053,
+                "shell_state_delta": 170.83334922790527,
+                "dispatch": true,
+                "framework_state_changed": true,
+                "realworld_retained": false,
+                "stored_realworld": 8.2,
+                "effective_coefficient_physical": 8.2,
+                "coefficient_update": true
+              },
+              "speed": {
+                "public_normalized": 0.38431090116500854,
+                "requested_state": 384.31090116500854,
+                "shell_state_delta": 7.744892343453103e-06,
+                "dispatch": false,
+                "framework_state_changed": false,
+                "realworld_retained": false,
+                "stored_realworld": 10.0,
+                "effective_coefficient_physical": 10.0,
+                "coefficient_update": false
+              }
+            }
+          }
+        ],
+        "media_bytes_rehashed": false,
+        "original_reference_sha256": "820f9435b0ccaabf4186470621fbd3d878038a49ab3ec45514df9aee91899552"
+      }
+    },
+    "negative_tests": [
+      {
+        "name": "source_hash",
+        "rejected": true
+      },
+      {
+        "name": "absent_source",
+        "rejected": true
+      },
+      {
+        "name": "state_load",
+        "rejected": true
+      },
+      {
+        "name": "missing_prepare",
+        "rejected": true
+      },
+      {
+        "name": "wrong_setter",
+        "rejected": true
+      },
+      {
+        "name": "source_frame_shift",
+        "rejected": true
+      },
+      {
+        "name": "source_input_shift",
+        "rejected": true
+      },
+      {
+        "name": "source_trim",
+        "rejected": true
+      },
+      {
+        "name": "source_compensation",
+        "rejected": true
+      },
+      {
+        "name": "normalization_source",
+        "rejected": true
+      },
+      {
+        "name": "dependency_hash",
+        "rejected": true
+      },
+      {
+        "name": "frame_count",
+        "rejected": true
+      },
+      {
+        "name": "sample_rate",
+        "rejected": true
+      },
+      {
+        "name": "event_frame",
+        "rejected": true
+      },
+      {
+        "name": "event_order",
+        "rejected": true
+      },
+      {
+        "name": "setter_order",
+        "rejected": true
+      },
+      {
+        "name": "physical_request",
+        "rejected": true
+      },
+      {
+        "name": "normalized_request",
+        "rejected": true
+      },
+      {
+        "name": "normalized_readback",
+        "rejected": true
+      },
+      {
+        "name": "other_readback",
+        "rejected": true
+      },
+      {
+        "name": "public_id",
+        "rejected": true
+      },
+      {
+        "name": "missing_readback",
+        "rejected": true
+      },
+      {
+        "name": "missing_final_latency",
+        "rejected": true
+      },
+      {
+        "name": "final_latency",
+        "rejected": true
+      },
+      {
+        "name": "invented_before_latency",
+        "rejected": true
+      },
+      {
+        "name": "invented_after_latency",
+        "rejected": true
+      },
+      {
+        "name": "missing_observation_declaration",
+        "rejected": true
+      },
+      {
+        "name": "wrong_missing_declaration",
+        "rejected": true
+      },
+      {
+        "name": "declared_compensation",
+        "rejected": true
+      },
+      {
+        "name": "declared_frame_reorder",
+        "rejected": true
+      },
+      {
+        "name": "duplicate_case",
+        "rejected": true
+      },
+      {
+        "name": "wrong_freeze",
+        "rejected": true
+      },
+      {
+        "name": "wrong_reference_hash",
+        "rejected": true
+      },
+      {
+        "name": "wrong_bounds",
+        "rejected": true
+      }
+    ],
+    "all_negatives_rejected": true,
+    "recovered": [
+      "exact12 original host report/freeze/source/header/object/binary/build/RUN/preflight/control/order/frame metadata",
+      "12 actual final API zeros",
+      "12 post-release stdout zeros",
+      "7 original linked JUCE object hashes"
+    ],
+    "unresolved": [
+      "all before/after segment API fields (never captured by original host)",
+      "historical loaded-module hashes/architecture",
+      "private active DSP/cache state",
+      "actual per-block/onset latency",
+      "current media byte hashes (no media opened)"
+    ],
+    "root_independent_review_required_before_replay": true,
+    "original_F028_decisions_unchanged": true,
+    "audio_opens": 0,
+    "renders": 0,
+    "vendor_loads": 0,
+    "media_retained": 0,
+    "source_or_Git_or_SDK_or_device_edits": false,
+    "newly_fresh_acceptance": false,
+    "production_acceptance": false
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G031",
+    "status": "DIAGNOSTIC_PROPOSAL_READY_FOR_ROOT_INDEPENDENT_REVIEW_NO_REPLAY",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G031-missing-latency-provenance/REPORT.md",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G031-missing-latency-provenance/RESULT.json",
+    "scalar_summary": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G031-missing-latency-provenance/RESULT-SUMMARY.json",
+    "proposed_policy": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G031-missing-latency-provenance/SOURCE-RAW-HOST-POLICY-FREEZE.json",
+    "controls": "RESULT.json cases.<exact-name>.adapted_process_controls (12 cases; all qualified:false)",
+    "exact_scope": [
+      "heldout-active-01-hard-fast-cold-r44100",
+      "heldout-active-02-soft-bell-auto-r48000",
+      "heldout-active-03-hard-low-shelf-r88200",
+      "heldout-active-04-soft-high-shelf-r96000",
+      "heldout-active-05-threshold-speed-events-r44100",
+      "heldout-active-06-priority-shape-events-r48000",
+      "heldout-active-07-gain-mix-auto-events-r88200",
+      "heldout-active-08-soft-mid-side-onset-r96000",
+      "heldout-control-01-output-steps-r44100",
+      "heldout-control-02-mix-steps-r88200",
+      "heldout-control-03-output-clip-r96000",
+      "heldout-control-04-bypass-mix0-overunity-r48000"
+    ],
+    "binary_trace": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G031-missing-latency-provenance/BINARY-TRACE.json",
+    "recovered": [
+      "exact12 original host report/freeze/source/header/object/binary/build/RUN/preflight/control/order/frame metadata",
+      "12 actual final API zeros",
+      "12 post-release stdout zeros",
+      "7 original linked JUCE object hashes"
+    ],
+    "unresolved": [
+      "all before/after segment API fields (never captured by original host)",
+      "historical loaded-module hashes/architecture",
+      "private active DSP/cache state",
+      "actual per-block/onset latency",
+      "current media byte hashes (no media opened)"
+    ],
+    "original_F028_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100f/F028-control-provenance-map/PROVENANCE-RESULT.json",
+    "decisions": "All12 original F028 skips retained; no qualification/replay/acceptance authorized by worker.",
+    "suggested_root_next_step": "Independently review pinned source/object/build/report/normalization and diagnostic policy. Register separately only if justified. Reverify original media hashes before any replay. Do not insert zero per-segment fields.",
+    "blockers": [
+      "Missing68 historical API values cannot be recovered from a host that never called the API at those positions.",
+      "Historical vendor hashes/loaded architecture unobserved; static current-binary route is corroborative only."
+    ],
+    "final_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 165,
+      "original_value_sha256": "b6008180cfdf85948a90479cd7613648526f083bc71834cd903a2bf4b886dc4b"
+    },
+    "audio_opens": 0,
+    "renders": 0,
+    "vendor_loads": 0,
+    "production_acceptance": false
+  }
+}

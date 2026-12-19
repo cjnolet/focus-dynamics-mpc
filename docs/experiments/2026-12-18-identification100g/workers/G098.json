@@ -1,0 +1,201 @@
+{
+  "worker": "G098",
+  "experiment": "G098-final-broad-qualification",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "f112cff971299d0f873cf7d145292602b65ad56d24a3f2fd5598d4c93b7b3b9d",
+    "REPORT.md": "d22366c84f9d6a82a69a123ab333d3f2271f0e285a7b8c1da245aedc47735d3c",
+    "HANDOFF.json": "5f20acd2e83339a820c802d00b64b7315cc865d928123b6a916b338414fc387e",
+    "FINAL-PINS.json": "ef03b3513d2a023c94589d50fe2a923eb0533cee5eea774425b42159908786cc"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G098-final-broad-qualification",
+    "created_utc": "2026-12-19T04:26:33.899154+00:00",
+    "classification": "CACHED_DEVELOPMENT_EXACT_FINAL_COMPOSITE_ACTUAL387_NOT_FRESH_OR_PRODUCTION",
+    "decision": "PASS_BOUNDED_CACHED_FINAL_COMPOSITE_QUALIFICATION_ONLY",
+    "bounded_cached_qualification_pass": true,
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/focus-g096-native.dylib",
+    "library_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+    "wrapper_sha256": "12cc6ce0fc4413d6dbb4b9a71dafea12dc82600284ab4e409031a7477caf6869",
+    "plan_sha256": "e21a3b5d93171811ced8f3bc9eb6955ea7f6a0ada6b08097391e9f27fa982c4f",
+    "cached199": {
+      "complete": true,
+      "worker": "G098",
+      "plan_sha256": "e21a3b5d93171811ced8f3bc9eb6955ea7f6a0ada6b08097391e9f27fa982c4f",
+      "library_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+      "case_ledger_sha256": "2fba896d63afc2ccf38f4b23b7c537e1f4f8b4a36aac56fc37f04cbe287cfc9b",
+      "nested_sha256": "54a5dc39dff2dc06692c1f8e752ee9e4fa7b8d2ece4cc9cdf9a899284e1ad608",
+      "counts": {
+        "cases": 199,
+        "frames": 41563156,
+        "channel_samples": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "20b42c6f958b453f5a2b1b4f4679df989086ef6cca0501a47c44eb1d3821122b"
+        },
+        "callbacks": 324995,
+        "events": 789,
+        "normalized_checks": 9468,
+        "records": 5577,
+        "strict_records": 5577,
+        "zero_reference_records": 133,
+        "floored_records": 145,
+        "MID_records": 574,
+        "SIDE_records": 860,
+        "supplemental_alias_records": 2,
+        "unchanged_streams": 199,
+        "inherited_records": 5577,
+        "rescored_cases": 0,
+        "classification": {
+          "raw_exact": 195,
+          "subnormal_only": 4
+        },
+        "nested_groups": 37
+      },
+      "gates": {
+        "gate_counts_vs_G050_G030": {
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "clipping_count_increases": 0
+        },
+        "gate_counts_vs_original_cached_baseline": {
+          "strict_losses": 0,
+          "material_regressions": 0,
+          "clipping_count_increases": 0
+        }
+      },
+      "all37_nested_means_unchanged": true,
+      "all15_state_values_unchanged": true,
+      "all_scalar_objects_unchanged": true,
+      "changed_cases": [],
+      "positive_control_detected": true,
+      "all_cached_development_gates_pass": true,
+      "original_baseline": "ORIGINAL_CACHED_E056_SCALARS_NOT_NEW_CURRENT_MAIN_RENDER",
+      "fresh_acceptance": false,
+      "production_acceptance": false,
+      "audible_identity_claim": false,
+      "builds": 0,
+      "vendor_loads": 0,
+      "oldnative_renders": 0,
+      "saved_audio": 0,
+      "saved_dense_vectors": 0,
+      "limits": [
+        "Direct-normalized root06 rejection retained:51failedstrict/15strictloss/18material and failednestedmeans. Suppression diagnosis never waives raw rejection; rejectedG086 excluded.",
+        "Asynchronous reference Output getter/notification gap remains; one waveform hash match is not full publicworkflow parity.",
+        "G087 blocked-request behavior is explicitly owned FOCUS policy, not measured IDX policy.",
+        "G095 ARM builds OLD G077+G087 only; no ARM/MPC execution or CPU/desktop/listening/fresh/production qualification of final composite.",
+        "No new API/onset measurement, general concurrency/state/lifecycle or source promotion claim by this broad lane."
+      ],
+      "guard": {
+        "free_bytes": 273937272832,
+        "retained_bytes": 4612385
+      }
+    },
+    "realbutton": {
+      "frames": 258688,
+      "blocks": 2021,
+      "all_hashes_exact": true,
+      "stream_sha256": {
+        "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+        "click": "2b232230718a29c6860052b7f67c3012031b5a080576f8891a3a67a750cf62d8",
+        "no_click": "e48f2035cdca76eeed452fed23255d28754fa18bc0762b9574bd37714478bf7d"
+      },
+      "click_exact_output_db": 0.2,
+      "original_frames_preserved": true,
+      "reported_latency": 0,
+      "reference_array_reads": 0
+    },
+    "blocked_policy": {
+      "histories": 6,
+      "arms_per_history": 4,
+      "repetitions": 2,
+      "frames_per_complete_run": 1174784,
+      "all_independent_scalar_checks_pass": true,
+      "own_FOCUS_policy_not_measured_IDX_policy": true,
+      "original_G075_G077_failed_aggregates_remain_false": true
+    },
+    "separate_failed_direct_normalized_reference_qualification": {
+      "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/root-stream06-normalized/FRESH-REPORT.json",
+      "sha256": "ce6f70b1c79121c568e90614c58632ad4bd4dd5d179e088440c6448c34fa02c6",
+      "strict_failed_records": 51,
+      "strict_losses": 15,
+      "material_records": 18,
+      "nested_means_pass": false,
+      "regression_gates_pass": false,
+      "tested_source": "Rejected G086 direct-normalized Priority/Tilt source; excluded from final G096 composite",
+      "scope": "Original direct-normalized reference rejection is retained verbatim as failed. G098 canonical cached histories do not revalidate those direct-normalized public-reference histories. Shell-suppression diagnosis is not an acceptance waiver.",
+      "causal_qualification": "UNQUALIFIED-UNTIL-ROOTNONINTERFERENCE"
+    },
+    "asynchronous_reference_Output_getter_notification_gap_remains_unresolved": true,
+    "ARM_MPC_limit": "G095 qualified OLD G077+G087 only, not this G094+G087 composite. No final-composite ARM/MPC runtime/CPU evidence.",
+    "positive_corruption": {
+      "case": "adjust-threshold-r48000",
+      "detected": true,
+      "original_request_change_detected": true,
+      "clean_raw_sha256": "82cb5d227e61889ecae680df664ec87b5c1ac55a64cc92c6c3de4f45a2268568",
+      "corrupt_raw_sha256": "72e6c50fd1d8b2cd2ffa8c4b680f750d5e9ac85fe0887caef5e64b24f62c2215",
+      "max_audio_difference": 0.1393367201089859,
+      "gate_counts_vs_clean": {
+        "strict_losses": 28,
+        "material_regressions": 28,
+        "clipping_count_increases": 0
+      },
+      "all_original_records_scored": 28,
+      "native_callbacks": 1402
+    },
+    "limits": [
+      "Direct-normalized root06 rejection retained:51failedstrict/15strictloss/18material and failednestedmeans. Suppression diagnosis never waives raw rejection; rejectedG086 excluded.",
+      "Asynchronous reference Output getter/notification gap remains; one waveform hash match is not full publicworkflow parity.",
+      "G087 blocked-request behavior is explicitly owned FOCUS policy, not measured IDX policy.",
+      "G095 ARM builds OLD G077+G087 only; no ARM/MPC execution or CPU/desktop/listening/fresh/production qualification of final composite.",
+      "No new API/onset measurement, general concurrency/state/lifecycle or source promotion claim by this broad lane."
+    ],
+    "artifacts": {
+      "CASE-LEDGER.json": "2fba896d63afc2ccf38f4b23b7c537e1f4f8b4a36aac56fc37f04cbe287cfc9b",
+      "NESTED37-PROOF.json": "54a5dc39dff2dc06692c1f8e752ee9e4fa7b8d2ece4cc9cdf9a899284e1ad608",
+      "REBINDING-AUDIT.json": "11b38d51235ce737cfa3084b0104379de3804e7160972618502242a58b0b5034",
+      "CACHED199-RESULT.json": "cf50af987d310f0d53148bd7e468b68bb1230fd500238e7996193e2a83209e4d",
+      "REALBUTTON-RESULT.json": "b510c21b08eb0e1c40aef3a927031f18d82f54a55dc25fc31b7641b6bace52cf",
+      "BLOCKED-POLICY-INDEPENDENT-AUDIT.json": "b9e19924bbcaf5650420b1907ed59edb17f969cef6a14f7182a57876d2f7c81c",
+      "CALIBRATION-RESULT.json": "92283cfa8a97f398e7e6ce501cef8e14b4581a79ccebf2679227511edb08775a",
+      "DELIVERY-AUDIT.json": "479296a7d9192f483bed3f4d2f6b5b0e5bac85f1904c433acd4ff1eff6aef5c2"
+    },
+    "builds": 0,
+    "vendor_loads": 0,
+    "old_native_renders": 0,
+    "retained_audio_bytes": 0,
+    "saved_dense_vectors": 0,
+    "shared_source_edits": 0,
+    "device_actions": 0,
+    "source_promotion": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "audible_identity_claim": false
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G098-final-broad-qualification",
+    "created_utc": "2026-12-19T04:26:33.945265+00:00",
+    "decision": "PASS_BOUNDED_CACHED_FINAL_COMPOSITE_QUALIFICATION_ONLY",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G098-final-broad-qualification/RESULT.json",
+    "result_sha256": "f112cff971299d0f873cf7d145292602b65ad56d24a3f2fd5598d4c93b7b3b9d",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G098-final-broad-qualification/REPORT.md",
+    "report_sha256": "d22366c84f9d6a82a69a123ab333d3f2271f0e285a7b8c1da245aedc47735d3c",
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/focus-g096-native.dylib",
+    "library_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+    "wrapper_sha256": "12cc6ce0fc4413d6dbb4b9a71dafea12dc82600284ab4e409031a7477caf6869",
+    "canonical199_raw_hashes_unchanged": 199,
+    "original5577_records_unchanged": true,
+    "all37_nested_means_unchanged": true,
+    "realbutton_all3_original_hashes_exact": true,
+    "blocked_policy_independent_scalar_audit_pass": true,
+    "separate_root06_rejection_retained": true,
+    "asynchronous_reference_getter_gap_unresolved": true,
+    "oldG095_ARM_evidence_not_attributed": true,
+    "source_promotion": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "next": "Root may use only as bounded cached final-composite regression evidence. Preserve direct-normalized/reference-workflow/platform limits and source pins; no promotion authorization is supplied."
+  }
+}

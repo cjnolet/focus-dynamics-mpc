@@ -1,0 +1,256 @@
+{
+  "worker": "G054",
+  "experiment": "G054-combined-arm",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "7bb094036b41785c8febe9cb838a2561f6e323b0534f87d3b2fc58fc846ada1c",
+    "REPORT.md": "771e586c5c4fc338b386aa2a50128590fcd51adc0ec72f150e6f54a6f5ac80e5",
+    "HANDOFF.json": "21590435dca387662d56d81f17f734a52eb61d0db9306dd319c9e1f83e9cbca8",
+    "FINAL-PINS.json": "7b41be5dec4584e59df4f7dae8a0aed3181a51e4bb60f73ff0248c9bc0ce853a"
+  },
+  "result": {
+    "worker": "G054-combined-arm",
+    "complete": true,
+    "classification": "exact G050 static ARM ABI/build/memory/SC-postread qualification",
+    "static_qualification_pass": true,
+    "exact_source_entries": 13,
+    "all_source_SDK_tool_recipe_pins_unchanged": true,
+    "pin_checks": 58,
+    "targets": {
+      "arm32": {
+        "pass": true,
+        "ELF_class": 1,
+        "ELF_machine": 40,
+        "ELF_flags": "0x5000400",
+        "exports": [
+          "VSTPluginMain"
+        ],
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-armhf.so.3",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ],
+        "GLIBC_versions": [
+          "2.4",
+          "2.16",
+          "2.27",
+          "2.29"
+        ],
+        "all_13_source_and_3_SDK_include_paths_verified": true,
+        "layout": {
+          "magic": 1194341684,
+          "core_bytes": 75616,
+          "core_align": 8,
+          "wrapper_bytes": 1380328,
+          "wrapper_align": 8,
+          "AEffect_bytes": 144,
+          "shelf_bytes": 632,
+          "section_bytes": 208,
+          "committed_bytes": 216,
+          "record_bytes": 32,
+          "quickmatch_value_bytes": 16,
+          "ingress_result_bytes": 12,
+          "ordinary_state_bytes": 8944,
+          "optional_state_bytes": 8976,
+          "parameter_count": 387,
+          "uid": 1179743079,
+          "added_latency": 0
+        },
+        "old_G030_layout": {
+          "magic": 1194341168,
+          "core_bytes": 250384,
+          "core_align": 8,
+          "shelf_bytes": 408,
+          "section_bytes": 136,
+          "committed_bytes": 216
+        },
+        "core_saved_bytes": 174768,
+        "core_reduction_percent": 69.79998721963065,
+        "atomic_imports": [],
+        "owned_unresolved_helpers": [],
+        "fused_wrapper_assembly": {},
+        "fused_wrapper_object": {},
+        "library_sha256": "649d77f633de77715f98dcc4117389922c44901321741e3feb0351948140c3a1",
+        "library_bytes": 3955352
+      },
+      "arm64": {
+        "pass": true,
+        "ELF_class": 2,
+        "ELF_machine": 183,
+        "ELF_flags": "0x0",
+        "exports": [
+          "VSTPluginMain"
+        ],
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ],
+        "GLIBC_versions": [
+          "2.17",
+          "2.27",
+          "2.29"
+        ],
+        "all_13_source_and_3_SDK_include_paths_verified": true,
+        "layout": {
+          "magic": 1194341684,
+          "core_bytes": 75616,
+          "core_align": 8,
+          "wrapper_bytes": 1388624,
+          "wrapper_align": 8,
+          "AEffect_bytes": 192,
+          "shelf_bytes": 632,
+          "section_bytes": 208,
+          "committed_bytes": 216,
+          "record_bytes": 32,
+          "quickmatch_value_bytes": 16,
+          "ingress_result_bytes": 12,
+          "ordinary_state_bytes": 8944,
+          "optional_state_bytes": 8976,
+          "parameter_count": 387,
+          "uid": 1179743079,
+          "added_latency": 0
+        },
+        "old_G030_layout": {
+          "magic": 1194341168,
+          "core_bytes": 250384,
+          "core_align": 8,
+          "shelf_bytes": 408,
+          "section_bytes": 136,
+          "committed_bytes": 216
+        },
+        "core_saved_bytes": 174768,
+        "core_reduction_percent": 69.79998721963065,
+        "atomic_imports": [],
+        "owned_unresolved_helpers": [],
+        "fused_wrapper_assembly": {},
+        "fused_wrapper_object": {},
+        "library_sha256": "abc396b1998b86bdc9c0afd95d54246c2583c66e60703c184ddd413bf9a6ca68",
+        "library_bytes": 4882424
+      }
+    },
+    "SC_postread_review": {
+      "worker": "G054-combined-arm",
+      "scope": "Exact-header noinline tryRead emitted-order witness; source uses default memory_order_seq_cst throughout. This inspects compiler lowering, not a general proof of concurrent algorithm correctness.",
+      "targets": {
+        "arm32": {
+          "pass": true,
+          "source_sha256": "a04396dc3d8714cadd86b1dfa0a05d3b0643832e22a20aa5a506bb94345a6e06",
+          "witness_object_sha256": "6befca3d920223523ab52152b20bd8d79574151a52277a7c96d286024562cb7e",
+          "disassembly_sha256": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": 64,
+            "original_value_sha256": "35d9d1bbe60933c387c68775d4703111f4f351532cd75df74cce96cc1a3e0692"
+          },
+          "active_load_addresses_hex": [
+            "0x8",
+            "0x28",
+            "0x84"
+          ],
+          "payload_load_addresses_hex": [
+            "0x44",
+            "0x4c",
+            "0x54",
+            "0x5c",
+            "0x68"
+          ],
+          "hazard_clear_address_hex": "0x9c",
+          "active_loads": 3,
+          "payload_atomic32_loads": 5,
+          "post_payload_SC_reload_before_hazard_clear": true,
+          "evidence": "Three active LDRs at +0xc0, each followed by DMB ISH. Five SC payload LDR/DMB pairs precede final active LDR0x84/DMB0x88; SUB/CLZ/LSR computes equality with entry token before zero hazard STR0x9c bracketed by DMBs. Early pre-read mismatch branches directly to the same clear with false result."
+        },
+        "arm64": {
+          "pass": true,
+          "source_sha256": "a04396dc3d8714cadd86b1dfa0a05d3b0643832e22a20aa5a506bb94345a6e06",
+          "witness_object_sha256": "51c92c3a8faeb6c3755e286dd52f310aaa4258747d67164129080c3b8c0536bd",
+          "disassembly_sha256": {
+            "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+            "entries": 64,
+            "original_value_sha256": "dadaf38fe4c77ed029460deb4c33394d9323bdab76288aaf6d283d31cbc4ce20"
+          },
+          "active_load_addresses_hex": [
+            "0xc",
+            "0x20",
+            "0x70"
+          ],
+          "payload_load_addresses_hex": [
+            "0x48",
+            "0x4c",
+            "0x50",
+            "0x54",
+            "0x60"
+          ],
+          "hazard_clear_address_hex": "0x88",
+          "active_loads": 3,
+          "payload_atomic32_loads": 5,
+          "post_payload_SC_reload_before_hazard_clear": true,
+          "evidence": "x10 is object+0xc0 active. Three active LDARs precede/validate the read. Five payload LDARs finish at0x60; final active LDAR0x70, CMP0x74 and CSET0x78 precede hazard-zero STLR0x88. Early pre-read mismatch produces false before the common hazard clear."
+        }
+      },
+      "script_sha256": "c5a194f585cb16688412b2e7c752d0fea40bf7913538ce0e90f5e708da6900a9",
+      "source_or_SDK_edits": 0
+    },
+    "native_wire_and_integrated_metadata_witness": {
+      "pass": true,
+      "wrapper_ids": 387,
+      "programs": 4,
+      "state_version": 2,
+      "ordinary_state_bytes": 8944,
+      "optional_state_bytes": 8976,
+      "wire_bytes": 32,
+      "unaligned_offsets": 8,
+      "record_size": 32,
+      "record_align": 8,
+      "value_size": 16,
+      "value_align": 8,
+      "atomic64_lockfree": true
+    },
+    "command_count": 18,
+    "all_commands_pass": true,
+    "compiler_jobs_max": 1,
+    "cache_peak_allocated_bytes": 192925696,
+    "ARM_execution": false,
+    "ARM_waveforms": false,
+    "MPC_CPU": false,
+    "device_actions": 0,
+    "vendor_loads": 0,
+    "source_SDK_repository_edits": 0,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "retained_audio_bytes": 0,
+    "limits": [
+      "Static cross qualification only: no Linux ARM executor available on PATH; no ARM waveform/CPU/device claim.",
+      "Memory means sizeof target objects, not heap/stack high-water or resident memory.",
+      "Native state witness is host execution only, not ARM state execution.",
+      "Inline atomic loops lockfree, not bounded-time or waitfree. G050/G041 performance caveats remain.",
+      "No new reference/fresh/production acceptance or main/source promotion."
+    ]
+  },
+  "handoff": {
+    "worker": "G054-combined-arm",
+    "result": "PASS static qualification only",
+    "authoritative_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G054-combined-arm/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G054-combined-arm/REPORT.md",
+    "libraries": [
+      {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G054-combined-arm/focus-g050-arm32.so",
+        "sha256": "649d77f633de77715f98dcc4117389922c44901321741e3feb0351948140c3a1"
+      },
+      {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G054-combined-arm/focus-g050-arm64.so",
+        "sha256": "abc396b1998b86bdc9c0afd95d54246c2583c66e60703c184ddd413bf9a6ca68"
+      }
+    ],
+    "exact_sources": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G050-combined-candidate/candidate",
+    "wrapper_unchanged": true,
+    "root_owns_source_release_deploy": true,
+    "ARM_execution": false,
+    "MPC_CPU": false,
+    "fresh_or_production_acceptance": false,
+    "no_new_audio_or_vendor_loads": true
+  }
+}
