@@ -1,78 +1,77 @@
 #pragma once
-#include <algorithm>
 #include <array>
 #include <cmath>
-#include <complex>
 #include <cstddef>
 
 namespace focus::live {
-// PRIVATE RESEARCH: causal unit-peak Butterworth analysis. Interior bands are
-// the sixth-order band-pass transform of a third-order prototype. Cutoff edges
-// are prewarped separately; audio shelf zeros use the separate analog grid.
-class AnalysisBand {
+// Owned standard odd-order Butterworth complementary allpass crossover.
+// Private diagnostic; no proprietary tables or implementation code.
+class AnalysisCrossover {
 public:
-    void prepare(double lowerHz,double upperHz,double sampleRate,bool first,bool last) noexcept {
-        reset();disabled=false;scale=1.;
+    void prepare(double hz,double sampleRate) noexcept {
         constexpr double pi=3.1415926535897932384626433832795;
-        constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
-        const double safe=.499*sampleRate;
-        if((!first && lowerHz>=safe) || (first && upperHz<=0.)) {disabled=true;return;}
-        if(first || last || upperHz>=safe) {
-            mode=first?Mode::low:Mode::high;
-            const double f=std::clamp(first?upperHz:lowerHz,1.,safe);
-#ifdef FOCUS_LIVE_ANALYSIS_ANALOG
-            const double g=pi*f/sampleRate;
-#else
-            const double g=std::tan(pi*f/sampleRate);
-#endif
-            for(std::size_t j=0;j<3;++j)sections[j].prepare(g,1./qs[j]);
-            return;
+        const double warped=std::tan(pi*hz/sampleRate)*sampleRate;
+        const double k=sampleRate/warped,k2=k*k;
+        for(std::size_t j=0;j<7;++j) {
+            const double damping=-2.*std::cos((double(2*(j+1)+14)*pi)/30.);
+            const double middle=k*damping,total=1.+k2,inv=1./(middle+total);
+            const double a1=((1.-k2)*inv)*2.,a2=(total-middle)*inv;
+            const auto stage=j/2,lane=j%2;
+            coefficients[stage][0][lane]=1.; // b2
+            coefficients[stage][1][lane]=a2; // b0
+            coefficients[stage][2][lane]=a1; // b1
+            coefficients[stage][3][lane]=a2; // a2
+            coefficients[stage][4][lane]=a1; // a1
         }
-        mode=Mode::band;
-#ifdef FOCUS_LIVE_ANALYSIS_ANALOG
-        const double lo=pi*lowerHz/sampleRate,hi=pi*upperHz/sampleRate;
-#else
-        const double lo=std::tan(pi*lowerHz/sampleRate),hi=std::tan(pi*upperHz/sampleRate);
-#endif
-        const double width=hi-lo,center2=lo*hi;
-        std::array<std::complex<double>,3> poles{};std::size_t count=0;
-        for(int k=0;k<3;++k) {
-            const double angle=pi*.5+pi*double(2*k+1)/6.;
-            const std::complex<double> proto(std::cos(angle),std::sin(angle));
-            const auto half=.5*width*proto;
-            const auto root=std::sqrt(half*half-center2);
-            for(const auto p:{half+root,half-root})if(p.imag()>0. && count<poles.size())poles[count++]=p;
-        }
-        if(count!=3) {disabled=true;return;}
-        double product=1.;
-        for(std::size_t j=0;j<3;++j) {
-            const double natural=std::abs(poles[j]);
-            sections[j].prepare(natural,-2.*poles[j].real()/natural);product*=natural;
-        }
-        scale=width*width*width/product;
+        const double a=(1.-k)*(1./(1.+k));
+        coefficients[3][0][1]=0.;coefficients[3][1][1]=a;
+        coefficients[3][2][1]=1.;coefficients[3][3][1]=0.;coefficients[3][4][1]=a;
+        reset();
     }
-    void reset() noexcept {for(auto& section:sections)section.reset();}
-    double process(double x) noexcept {
-        if(disabled)return 0.;
-        for(auto& section:sections)x=section.process(x,mode);
-        return x*scale;
+    void reset() noexcept {states={};}
+    std::array<double,2> process(double input) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        std::array<double,2>x{input,input};
+        for(std::size_t stage=0;stage<4;++stage) {
+            const auto& c=coefficients[stage];auto& s=states[stage];
+            for(std::size_t lane=0;lane<2;++lane) {
+                const double delayed=c[0][lane]*s[1][lane];
+                const double direct=c[1][lane]*x[lane];
+                const double previous=c[2][lane]*s[0][lane];
+                const double feedback=c[3][lane]*s[2][lane]+c[4][lane]*s[3][lane];
+                const double y=((direct+previous)-feedback)+delayed;
+                s[1][lane]=s[0][lane];s[0][lane]=x[lane];
+                s[2][lane]=s[3][lane];s[3][lane]=y;x[lane]=y;
+            }
+        }
+        return {(x[0]+x[1])*.5,(x[0]-x[1])*.5};
     }
 private:
-    enum class Mode {low,band,high};
-    struct Section {
-        void prepare(double g,double damping) noexcept {
-            k=damping;a1=1./(1.+g*(g+k));a2=g*a1;a3=g*a2;reset();
+    using Pair=std::array<double,2>;
+    std::array<std::array<Pair,5>,4>coefficients{};
+    std::array<std::array<Pair,4>,4>states{};
+};
+class AnalysisBank {
+public:
+    void prepare(double sampleRate) noexcept {
+        double hz=60.;
+        for(auto& edge:edges) {
+            edge.prepare(double(float(hz)),sampleRate);
+            hz*=1.4903335588875872;
         }
-        void reset() noexcept {s1=s2=0.;}
-        double process(double x,Mode mode) noexcept {
-            const double v3=x-s2;
-            const double v1=a1*s1+a2*v3;
-            const double v2=s2+a2*s1+a3*v3;
-            s1=2.*v1-s1;s2=2.*v2-s2;
-            return mode==Mode::low?v2:(mode==Mode::band?v1:x-k*v1-v2);
+    }
+    void reset() noexcept {for(auto& edge:edges)edge.reset();}
+    std::array<float,16> process(double mid) noexcept {
+        std::array<float,16>bands{};
+        for(std::size_t edge=0;edge<15;++edge) {
+            const auto pair=edges[edge].process(mid);
+            bands[edge]=float(pair[0]);mid=pair[1];
         }
-        double k=1.,a1=1.,a2=0.,a3=0.,s1=0.,s2=0.;
-    };
-    std::array<Section,3> sections{};Mode mode=Mode::band;double scale=1.;bool disabled=false;
+        bands[15]=float(mid);return bands;
+    }
+private:
+    std::array<AnalysisCrossover,15>edges{};
 };
 }
