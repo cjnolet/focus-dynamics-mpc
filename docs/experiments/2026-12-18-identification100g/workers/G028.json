@@ -1,0 +1,105 @@
+{
+  "worker": "G028",
+  "experiment": "G028-exact-phase-cache",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "1361c4895bb6ffad6ac50114889f7615b54dbc5c148011870672874c3ddd3750",
+    "REPORT.md": "8c16f6b24ae40aacaef2c055e2e76bdd9c1bb81da5f620923541cec09d0b04be",
+    "HANDOFF.json": "658cc2de02971b35aeebc4970a2e9c0b0a64bf758e5993655fe25a1b0c7093c6",
+    "FINAL-PINS.json": "e2c63cd87afefa26869344df643d673e14f4d6e837ab6cdfcdb93797e1714e5f"
+  },
+  "result": {
+    "task": "G028 exact phase cache",
+    "status": "PASS_EXACTNESS_AND_FROZEN_NATIVE_UTILITY_GATES_RESEARCH_ONLY",
+    "exactness_pass": true,
+    "native_utility_gate": true,
+    "production_accepted": false,
+    "source_library_recheck": true,
+    "builds_pass": true,
+    "include_paths_verified": true,
+    "fused_instruction_count": 0,
+    "audio_float_bit_comparisons": 1212416,
+    "core_common_state_snapshots": 2493,
+    "core_cases": 16,
+    "lifecycle_segments": 22,
+    "shelf_common_state_snapshots": 22848,
+    "direct_common_state_snapshots": 3656,
+    "adversarial_common_state_snapshots": 17088,
+    "fp_changed_lifecycle_snapshots": 16,
+    "double_bit_comparisons": 87104,
+    "failures": 0,
+    "sample_rates": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 4,
+      "original_value_sha256": "2d6912a392572ebd4825f55374949e061c6eb98e0d003e3938198cbce9f4d812"
+    },
+    "rounding_modes": 4,
+    "ftz_modes": 2,
+    "hit_fraction": {
+      "silence": 1.0,
+      "neutral": 1.0,
+      "active": 0.9998372395833334,
+      "automation": 0.9998453776041667
+    },
+    "native_speedup_active": 1.0893024643760478,
+    "native_speedup_automation": 1.0752141260365904,
+    "native_no_hit_slowdown": 1.14827080833722,
+    "native_fifth_phase_slowdown": 1.1430334412113416,
+    "sizeof_baseline_section_shelf_core": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 3,
+      "original_value_sha256": "e532d59c628215fe2109aec99cd275f5e525a6b07c21546f0d4acdeb2b8400c6"
+    },
+    "sizeof_candidate_section_shelf_core": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 3,
+      "original_value_sha256": "529e6badd82cb5572e2319387c73c0300b9bfb4e7a3f4a8c2c0533451820e47a"
+    },
+    "added_bytes_section": 40,
+    "added_bytes_shelf": 120,
+    "added_bytes_core": 1920,
+    "exception_flag_difference_observed": true,
+    "exception_flag_equivalence_claimed": false,
+    "reference_streams": 0,
+    "vendor_loads": 0,
+    "cached_corpus_replay_cases": 0,
+    "retained_audio_bytes": 0,
+    "added_signal_latency": 0,
+    "mpc_cpu_claim": false,
+    "limitations": [
+      "FP control must remain fixed between prepare/reset; repeated FP exception flags/traps are not equivalent. Traps must be disabled.",
+      "Native arm64 timing only; no actual387/state/ARM/MPC qualification or independent replay of all historical caches.",
+      "Cache combines neither G020 nor G025; integration/composition remains root-owned.",
+      "F030 legacy Quick Match and existing production blockers unchanged."
+    ],
+    "probe_correction": "Original cache_policy reset-invalidates check began with an empty cache; prospective additive lifecycle audit tests populated reset/prepare and changed-FP-context lifecycle without source/gate/timing changes.",
+    "candidate_header_sha256": "f000307ce5a70ac6fdcb43c134cc9769d7bbb8487262fffc71ea9ad333400756",
+    "candidate_library_sha256": "fc3d45780001743ab3b05f9044d9a8e6e9c83d1b9793498aebfb64802ca90fc8",
+    "candidate_patch_sha256": "45979e11f57b51edf244157479af17b3a549ede168e8415cbef591663ce0ff9a",
+    "plan_sha256": "08423b952f01a8e114318478410a7760bfa301992060d8c0467817a8bb071498",
+    "free_bytes": 6570737664,
+    "retained_bytes": 1165339
+  },
+  "handoff": {
+    "task": "G028",
+    "decision": "Independent exact optimization is useful in the frozen native panel; recommend root review before any source promotion.",
+    "candidate_patch": "candidate.patch",
+    "candidate_library": "candidate.dylib",
+    "candidate_header": "candidate/include/focus/live_shelf.hpp",
+    "report": "REPORT.md",
+    "result": "RESULT.json",
+    "source_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 19,
+      "original_value_sha256": "b5e99c8a20f14ff9a284e4d1af83f9a15d865899550838f12bf5c012a560febf"
+    },
+    "integration_instructions": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 5,
+      "original_value_sha256": "4801105ee53c31fd2873ee49c61b1fea26e3c40734a9ab58d8fb350262e4e8b0"
+    },
+    "reference_or_device_actions": false,
+    "retained_library_needed_for_root_review": true,
+    "no_generated_audio_retained": true
+  }
+}

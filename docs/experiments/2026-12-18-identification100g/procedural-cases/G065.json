@@ -1,0 +1,390 @@
+{
+  "name": "g065-left-only-routing-knees-autogain-shapes-output-mix-bypass-r96000",
+  "family": "left_only_channel_isolation",
+  "rate": 96000,
+  "frames": 32771,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "tone_v1",
+    "channels": [
+      [
+        {
+          "frequency": 191,
+          "amplitude": 0.24,
+          "phase": 0.17
+        },
+        {
+          "frequency": 1733,
+          "amplitude": 0.19,
+          "phase": 0.63
+        },
+        {
+          "frequency": 14731,
+          "amplitude": 0.14,
+          "phase": 1.11
+        }
+      ],
+      []
+    ]
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "threshold",
+          -33.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          0.0
+        ],
+        [
+          "speed",
+          11.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          12.0
+        ],
+        [
+          "tilt",
+          6.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          1733.0
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ],
+        [
+          "priority_on_off",
+          "On "
+        ]
+      ]
+    },
+    {
+      "sample": 8192,
+      "controls": [
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "auto_gain",
+          "Auto "
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ],
+        [
+          "output",
+          12.0
+        ]
+      ]
+    },
+    {
+      "sample": 16384,
+      "controls": [
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ],
+        [
+          "output",
+          24.0
+        ],
+        [
+          "threshold",
+          -42.0
+        ]
+      ]
+    },
+    {
+      "sample": 22016,
+      "controls": [
+        [
+          "mix",
+          35.0
+        ],
+        [
+          "priority",
+          -12.0
+        ],
+        [
+          "tilt",
+          -6.0
+        ]
+      ]
+    },
+    {
+      "sample": 26624,
+      "controls": [
+        [
+          "bypass",
+          true
+        ],
+        [
+          "mix",
+          100.0
+        ]
+      ]
+    },
+    {
+      "sample": 29696,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ],
+        [
+          "output",
+          -6.0
+        ],
+        [
+          "mix",
+          0.0
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_onset257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 32514,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "strong_limiting",
+      "kind": "control_regime",
+      "start": 16384,
+      "end": 22016,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "ordinary_bypass",
+      "kind": "control_regime",
+      "start": 26624,
+      "end": 29696,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "mix_zero",
+      "kind": "control_regime",
+      "start": 29696,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 8192,
+      "end": 8449,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_pre257",
+      "kind": "preevent",
+      "start": 7935,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 16384,
+      "end": 16641,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_pre257",
+      "kind": "preevent",
+      "start": 16127,
+      "end": 16384,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 22016,
+      "end": 22273,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_pre257",
+      "kind": "preevent",
+      "start": 21759,
+      "end": 22016,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_post257",
+      "kind": "postevent",
+      "start": 26624,
+      "end": 26881,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_pre257",
+      "kind": "preevent",
+      "start": 26367,
+      "end": 26624,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_post257",
+      "kind": "postevent",
+      "start": 29696,
+      "end": 29953,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_pre257",
+      "kind": "preevent",
+      "start": 29439,
+      "end": 29696,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    }
+  ],
+  "scientific_hypothesis": "A shared MID detector may alter gain in the active LEFT channel without synthesizing RIGHT audio from LEFT. With exact-zero RIGHT, independent channel synthesis must remain numerically zero through Hard/Soft knees, Auto/Manual gain, all three Priority shapes, high Output, Mix changes and ordinary Bypass. An explicitly different-input calibration duplicates LEFT into RIGHT and must produce measurable RIGHT output. It separates gross synthesis crossfeed from correct isolation, but does not independently identify the detector law.",
+  "reference_status": "Prospective public-host case only: no vendor output is acquired by this worker; retain all original physical requests and original frames."
+}

@@ -1,0 +1,2559 @@
+{
+  "worker": "G037",
+  "experiment": "G037-block-size-binary-trace",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "d71b97fb28fe916d9ff103be0bf0155d166d21a373e40bcb74367b754a48ffc6",
+    "REPORT.md": "d09ac112b28e81103f2e7568572537c872fbe1ff1e218a04274de25c1d0dd2b8",
+    "HANDOFF.json": "39ed5b401c38ebdc776725d12e384e3015d8dcf3a1abce52b809ac9bc6754531",
+    "FINAL-PINS.json": "113f9fbc541219bb96698bb835aa9e48c69be750e3f58bc6ccd0156a036fa64a"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G037",
+    "all_semantic_models_pass": true,
+    "native_python_comparisons": 144,
+    "binary32_states_compared": 4718736,
+    "source_plan_sha256": "e7938f40a669021013a5133949b38e91f61d9c9c7ed51d7d3ec5e5fd93bad8b8",
+    "first166_four_actual_global_targets_partition_exact": true,
+    "one_ulp_positive_control_shows_partition_dependence": true,
+    "root_early_failure_explanation": "Host prepare-size growth is independently identified by root; this experiment does not rerun or claim reference confirmation.",
+    "model_scope": "One scalar control lane. Effective 20ms pole and already identified call-tail rule only. Not audio, envelope/controller/shelf or full 20-lane output.",
+    "hypothesis_decision": "No core >128 count branch; its existing tail snap is a real separate source of partition dependence and should remain a DSP contract caveat.",
+    "records": [
+      {
+        "rate": 44100,
+        "name": "threshold_actual",
+        "initial": 1.0,
+        "target": 0.05821032077074051,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "b01c7b9db82a3a4f3a44e90c908bd957f4905e1cde627112fec770f741fc497e",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 11593,
+            "before_first_snap_bits": 1030647723,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "784319fb284dfba6c61fb61a011b92e40fb6c212c5ac220116ecb449be85967b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 11776,
+            "before_first_snap_bits": 1030647723,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "80948f21c143a817b8636a5701955df3e459842f534c50012458b0560d7ca87d",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 11668,
+            "before_first_snap_bits": 1030647723,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 183,
+          "first_unequal_sample": 11593,
+          "peak_state_difference": 1.642853021621704e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 108,
+          "first_unequal_sample": 11668,
+          "peak_state_difference": 1.642853021621704e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "gain_actual",
+        "initial": 1.0,
+        "target": 1.640589714050293,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "e5e237bec4f5565c8304cdc1ad69a89a300beabfe66cbad17ed7fe76a47ec5db",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8196,
+            "before_first_snap_bits": 1070726431,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "0e53d267395ec58b8b17725d90f186bbc0122dc8865de25078a5744d72cc4c1c",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8448,
+            "before_first_snap_bits": 1070726431,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "eb39d6f153e5a7b6fe185d2bd0068f2c914c47f891c0f84c19fdc26bd8aab830",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8671,
+            "before_first_snap_bits": 1070726431,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 252,
+          "first_unequal_sample": 8196,
+          "peak_state_difference": 5.257129669189453e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 223,
+          "first_unequal_sample": 8448,
+          "peak_state_difference": 5.257129669189453e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "mix_actual",
+        "initial": 1.0,
+        "target": 0.7900000214576721,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "c20fb9c646684fa3182baa98daf1a2fe49fd028b09337c7ef95173c4d2224453",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 7824,
+            "before_first_snap_bits": 1061830442,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "3b995c47b7564b5964eaee4f43e7886f3c2f1e58473f5fe597fe20914aa06974",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8064,
+            "before_first_snap_bits": 1061830442,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "fe78c4368e374908747a83f52b4212dd81bd53efbade4df6f6039e5cff8f5ec4",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8120,
+            "before_first_snap_bits": 1061830442,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 240,
+          "first_unequal_sample": 7824,
+          "peak_state_difference": 2.6285648345947266e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 56,
+          "first_unequal_sample": 8064,
+          "peak_state_difference": 2.6285648345947266e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "knee_actual",
+        "initial": 1.0,
+        "target": 0.0,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "0a406e6ae9a900aae7aace7fcd5007a782732736e01c854d708167aa91d36cc9",
+            "native_python_bit_exact": true,
+            "final_tail_state": 7.330485838101262e-17,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "0a406e6ae9a900aae7aace7fcd5007a782732736e01c854d708167aa91d36cc9",
+            "native_python_bit_exact": true,
+            "final_tail_state": 7.330485838101262e-17,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "0a406e6ae9a900aae7aace7fcd5007a782732736e01c854d708167aa91d36cc9",
+            "native_python_bit_exact": true,
+            "final_tail_state": 7.330485838101262e-17,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "stationary_one",
+        "initial": 1.0,
+        "target": 1.0,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "zero_to_one",
+        "initial": 0.0,
+        "target": 1.0,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "6678dc286658d0fcd40c5db7351823128b6384ef5c9b6edc4bf00b5160cab1bb",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9200,
+            "before_first_snap_bits": 1065352775,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a6f1c5175c51204fb57caaf13f82dbe5948d6163f26721211c4c42b3bdef3c2a",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9344,
+            "before_first_snap_bits": 1065352775,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "da9fd9bc82baaa5b84e1b4f8f63bcee09b8afd3ef83f4b9bd673204caa824986",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9670,
+            "before_first_snap_bits": 1065352775,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 144,
+          "first_unequal_sample": 9200,
+          "peak_state_difference": 2.6285648345947266e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 326,
+          "first_unequal_sample": 9344,
+          "peak_state_difference": 2.6285648345947266e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "weight_scale",
+        "initial": 16.0,
+        "target": 32.0,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "b1e7772fc9dc6cfbe6c417d95dee82cd60a171d93e39ccb025284ef4f57bd259",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8589,
+            "before_first_snap_bits": 1107295815,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "2e8c69535421876320bd9f57362fd63b91ce20caed7a957e673e2ea2b906eaa6",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8832,
+            "before_first_snap_bits": 1107295815,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "1a07b153b82eb1b1c77add71e2271adee474292cccc31dc4cdfe32db079e1d97",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8671,
+            "before_first_snap_bits": 1107295815,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 243,
+          "first_unequal_sample": 8589,
+          "peak_state_difference": 0.0008411407470703125,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 161,
+          "first_unequal_sample": 8671,
+          "peak_state_difference": 0.0008411407470703125,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "near_one_one_ulp",
+        "initial": 1.0,
+        "target": 1.0000001192092896,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "ad302afea49762e95fb3a093299923c1a7975b4706db63dda09c64a7747a9755",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 1.1920928955078125e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "near_one_two_ulp",
+        "initial": 1.0,
+        "target": 1.000000238418579,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "cb8bc2cfef8938d41a8c4d75adcc7825a2b628e5e5a24dc6248f25ea511614d5",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 2.384185791015625e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "near_one_below_ulp",
+        "initial": 1.0,
+        "target": 0.9999999403953552,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "aa481ed920eaddc2dd2e1cee931abdaf53082f934b91a9359d02bfdfe6427a52",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 5.960464477539063e-08,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "small_positive",
+        "initial": 1.0,
+        "target": 0.009999999776482582,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "5b1c44507b1bfa8ef9e0d4fc66d75286a7c348f92a3300a8025962cd09245413",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 12860,
+            "before_first_snap_bits": 1008982211,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "65a6d9eeb7b771e135a92fbc5eba2af4d1348d042813780fba217cd1075cb60d",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 13056,
+            "before_first_snap_bits": 1008982211,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "36941efdbac64e9a0cbead1c339dcb9285c4c0d9b3bb9f33286ca215c5d9bd3b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 13115,
+            "before_first_snap_bits": 1008982211,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 196,
+          "first_unequal_sample": 12860,
+          "peak_state_difference": 4.10713255405426e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 59,
+          "first_unequal_sample": 13056,
+          "peak_state_difference": 4.10713255405426e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 44100,
+        "name": "large_positive",
+        "initial": 1.0,
+        "target": 128.0,
+        "pole": 0.998866856098175,
+        "patterns": {
+          "single": {
+            "state_sha256": "d3a540c2b4adc831c69750cc0053c23da23283ed0b485807af05cf3128bccf35",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9193,
+            "before_first_snap_bits": 1124073031,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "b6b3c4f90317e8b8cd64c574cd4e5b65f4acfac58c3e97c38e224f6a8d76f288",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9344,
+            "before_first_snap_bits": 1124073031,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "454707e16a7bf10f27e991da084942b7e78d11aa049e532bb2ae1e45beeb9053",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9670,
+            "before_first_snap_bits": 1124073031,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 151,
+          "first_unequal_sample": 9193,
+          "peak_state_difference": 0.00336456298828125,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 326,
+          "first_unequal_sample": 9344,
+          "peak_state_difference": 0.00336456298828125,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "threshold_actual",
+        "initial": 1.0,
+        "target": 0.05821032077074051,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "2c2f0125c20f84f0cea712fe457311f9fe0f1a368a555a17d472a605a2109227",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 12537,
+            "before_first_snap_bits": 1030647762,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "d8aa7affffc0005936cd65a2dade5f9944ce77d079533f4662f90176ad1540fc",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 12672,
+            "before_first_snap_bits": 1030647762,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "9bd028287c192fb2ca82d2765f8f339e272993a478d19fb458cdcb168dd383bb",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 12667,
+            "before_first_snap_bits": 1030647762,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 135,
+          "first_unequal_sample": 12537,
+          "peak_state_difference": 1.7881393432617188e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 5,
+          "first_unequal_sample": 12667,
+          "peak_state_difference": 1.7881393432617188e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "gain_actual",
+        "initial": 1.0,
+        "target": 1.640589714050293,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "2f6495684f5cf2c4a25e0aba55b9f34b25a2c2c1bd56f2a3040563c5de685772",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8839,
+            "before_first_snap_bits": 1070726392,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "fddb59dabc74e26fa568678e65759690c091dbc87df95a111577a00fad8f66aa",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9088,
+            "before_first_snap_bits": 1070726392,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "7686ea5b9dc505372ac692c3b315ddbc4e68faace262b80a0640f1808fa35148",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9119,
+            "before_first_snap_bits": 1070726392,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 249,
+          "first_unequal_sample": 8839,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 31,
+          "first_unequal_sample": 9088,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "mix_actual",
+        "initial": 1.0,
+        "target": 0.7900000214576721,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "542c57e1420fe8f1aad64bb0a9b63e2357cc6657959194abbaa56a59b3c9f419",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8434,
+            "before_first_snap_bits": 1061830481,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "875b8c69194160ea6b5037c2f29c849d364429a0a7485a2165889771bf799d32",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8576,
+            "before_first_snap_bits": 1061830481,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "0916562882ae2c0a64bec34dedcd5c9fbc42ec3c14562de8d18d931b949ae311",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 8671,
+            "before_first_snap_bits": 1061830481,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 142,
+          "first_unequal_sample": 8434,
+          "peak_state_difference": 2.86102294921875e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 95,
+          "first_unequal_sample": 8576,
+          "peak_state_difference": 2.86102294921875e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "knee_actual",
+        "initial": 1.0,
+        "target": 0.0,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "cef20f8d2b4551411b2c13326a8c77a6f0d5e65e843932dd54a5a30ee1ab52ec",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.5004698440291707e-15,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "cef20f8d2b4551411b2c13326a8c77a6f0d5e65e843932dd54a5a30ee1ab52ec",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.5004698440291707e-15,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "cef20f8d2b4551411b2c13326a8c77a6f0d5e65e843932dd54a5a30ee1ab52ec",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.5004698440291707e-15,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "stationary_one",
+        "initial": 1.0,
+        "target": 1.0,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "zero_to_one",
+        "initial": 0.0,
+        "target": 1.0,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "f0f4881458080082b856efe5ee4ed2ad0baa3306a43b69e9ebfb57891747d4d6",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9932,
+            "before_first_snap_bits": 1065352736,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "3fa40eb7290cac5ae619eaeb1a4f3f26aa5e44152c2c606621967a6acee995e7",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 10112,
+            "before_first_snap_bits": 1065352736,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "21631cf4b36e7965c63136e95cdf3b59e880883e1982a3d21fd15d24a5014670",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 10118,
+            "before_first_snap_bits": 1065352736,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 180,
+          "first_unequal_sample": 9932,
+          "peak_state_difference": 2.86102294921875e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 6,
+          "first_unequal_sample": 10112,
+          "peak_state_difference": 2.86102294921875e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "weight_scale",
+        "initial": 16.0,
+        "target": 32.0,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "0904deaceb120d34bba8cae6374fe30241aa58a08b534f8f1a4a11e239c2e04b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9267,
+            "before_first_snap_bits": 1107295776,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "99f1b15af0a0825d3e14349aeafbeaff8ad1c07f7e72740cf21bc70d5b37e157",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9472,
+            "before_first_snap_bits": 1107295776,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "8dd41133e10de4035dc86381e554c2f255cdadda50a799978ab149b11c40d315",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9670,
+            "before_first_snap_bits": 1107295776,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 205,
+          "first_unequal_sample": 9267,
+          "peak_state_difference": 0.00091552734375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 198,
+          "first_unequal_sample": 9472,
+          "peak_state_difference": 0.00091552734375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "near_one_one_ulp",
+        "initial": 1.0,
+        "target": 1.0000001192092896,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "ad302afea49762e95fb3a093299923c1a7975b4706db63dda09c64a7747a9755",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 1.1920928955078125e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "near_one_two_ulp",
+        "initial": 1.0,
+        "target": 1.000000238418579,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "cb8bc2cfef8938d41a8c4d75adcc7825a2b628e5e5a24dc6248f25ea511614d5",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 2.384185791015625e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "near_one_below_ulp",
+        "initial": 1.0,
+        "target": 0.9999999403953552,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "aa481ed920eaddc2dd2e1cee931abdaf53082f934b91a9359d02bfdfe6427a52",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 5.960464477539063e-08,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "small_positive",
+        "initial": 1.0,
+        "target": 0.009999999776482582,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "a9a6424ba6b65468014159462e6b5cf5d452966fc949028d26e2d82285f9cf2a",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 13915,
+            "before_first_snap_bits": 1008982250,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "6a2bac0be45c23d300ecf57eb2be4326febcc30d8f4ac9f2c846753d11b6dff1",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 14080,
+            "before_first_snap_bits": 1008982250,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "59e66fe56075245018b6ee82d3905961af953e7b7a0dfbd34d6e1ae846d838e0",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 14114,
+            "before_first_snap_bits": 1008982250,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 165,
+          "first_unequal_sample": 13915,
+          "peak_state_difference": 4.470348358154297e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 34,
+          "first_unequal_sample": 14080,
+          "peak_state_difference": 4.470348358154297e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 48000,
+        "name": "large_positive",
+        "initial": 1.0,
+        "target": 128.0,
+        "pole": 0.9989588856697083,
+        "patterns": {
+          "single": {
+            "state_sha256": "a165adac17ec4c65bec6800190f5856b9fba15ab29ac015cb9cbe76723b4364c",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 9925,
+            "before_first_snap_bits": 1124072992,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "e3da9da95fd994cf3054024161afda773d119ef44f2dbab3c9d6eca3ae6cff4e",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 10112,
+            "before_first_snap_bits": 1124072992,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "69214d653e31e37ca2d6ccc2f08b0ef25da28d23b4bb22159f317ea203ae1f87",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 10118,
+            "before_first_snap_bits": 1124072992,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 187,
+          "first_unequal_sample": 9925,
+          "peak_state_difference": 0.003662109375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 6,
+          "first_unequal_sample": 10112,
+          "peak_state_difference": 0.003662109375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "threshold_actual",
+        "initial": 1.0,
+        "target": 0.05821032077074051,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "70060dfe74c95c065b84e34d7ba73f3ee0b945866435efa0efe91c60467cbe04",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 23742,
+            "before_first_snap_bits": 1030648242,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "bf35d200cbe9b5d93540fd29393202b54a6cfafa19e349c9422da799fa7409bc",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 23936,
+            "before_first_snap_bits": 1030648242,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "bf85a77e826b7263bea3e6849bc1ab54cfa58c9c2505843a1f04d6f0ed4056bf",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.05821032077074051,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 24104,
+            "before_first_snap_bits": 1030648242,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 194,
+          "first_unequal_sample": 23742,
+          "peak_state_difference": 3.5762786865234375e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 168,
+          "first_unequal_sample": 23936,
+          "peak_state_difference": 3.5762786865234375e-06,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "gain_actual",
+        "initial": 1.0,
+        "target": 1.640589714050293,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "fc195a9c61782f256918e74e767e4a5191b28eab91a0a8e0b2731207eb223d5f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 16347,
+            "before_first_snap_bits": 1070725912,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "15d4f9738dfa44d804ebf87b8fedc70c0169793d3cf849263c70156505eff67c",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 16512,
+            "before_first_snap_bits": 1070725912,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "1f08f77612adb1d7f023c31f9458677722619ecb3149bd6cfdd579340d4c2ed6",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 16663,
+            "before_first_snap_bits": 1070725912,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 165,
+          "first_unequal_sample": 16347,
+          "peak_state_difference": 0.00011444091796875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 151,
+          "first_unequal_sample": 16512,
+          "peak_state_difference": 0.00011444091796875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "mix_actual",
+        "initial": 1.0,
+        "target": 0.7900000214576721,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "5fc49809558038f4fe0b80d3be19077bdf8a50aaf045cc90d8290cbd4f03e4fe",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 15537,
+            "before_first_snap_bits": 1061830961,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "d0dee90223f4980cf7bdcaaa84c021e020597ff339140c18d42046dc88a4f611",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 15744,
+            "before_first_snap_bits": 1061830961,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "13ea49530ce9318fdecd424a6726d5d30f28d89b8363f837dd6f7da09f1eec2b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 15664,
+            "before_first_snap_bits": 1061830961,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 207,
+          "first_unequal_sample": 15537,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 80,
+          "first_unequal_sample": 15664,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "knee_actual",
+        "initial": 1.0,
+        "target": 0.0,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "a7878b83b5c3ad1279a437c7c2eeadfc426c59f16f4b6f0e92c08771e306e7ad",
+            "native_python_bit_exact": true,
+            "final_tail_state": 3.87187064632144e-08,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a7878b83b5c3ad1279a437c7c2eeadfc426c59f16f4b6f0e92c08771e306e7ad",
+            "native_python_bit_exact": true,
+            "final_tail_state": 3.87187064632144e-08,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "a7878b83b5c3ad1279a437c7c2eeadfc426c59f16f4b6f0e92c08771e306e7ad",
+            "native_python_bit_exact": true,
+            "final_tail_state": 3.87187064632144e-08,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "stationary_one",
+        "initial": 1.0,
+        "target": 1.0,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "zero_to_one",
+        "initial": 0.0,
+        "target": 1.0,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "c2f48213bf770f5b09c0003cc56292d11c7c953e1721b8d4e99003efcb174a42",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18533,
+            "before_first_snap_bits": 1065352256,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "407aab3652202467eff965d4a40277a21f22d0d4dc7b15085c134b81080133f7",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18688,
+            "before_first_snap_bits": 1065352256,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "ba464feb0358627de3a5ed3910a7d0b000747a7614a900cb60a0c2020f7ff79e",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18661,
+            "before_first_snap_bits": 1065352256,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 155,
+          "first_unequal_sample": 18533,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 27,
+          "first_unequal_sample": 18661,
+          "peak_state_difference": 5.7220458984375e-05,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "weight_scale",
+        "initial": 16.0,
+        "target": 32.0,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "37b730e18dcf28529ca3c27539fb4b3e90d3dbcb3611238fbee4f93da1d7e52f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 17202,
+            "before_first_snap_bits": 1107295296,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "4e1ed0c49b81f165b5cae875e69a7d7ecb4d60877b8ab61d0678d990d1dfa762",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 17408,
+            "before_first_snap_bits": 1107295296,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "fd475cc6abe247ce89788470800486ea521752a66ab5a667bd971b70a80e4601",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 17662,
+            "before_first_snap_bits": 1107295296,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 206,
+          "first_unequal_sample": 17202,
+          "peak_state_difference": 0.0018310546875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 254,
+          "first_unequal_sample": 17408,
+          "peak_state_difference": 0.0018310546875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "near_one_one_ulp",
+        "initial": 1.0,
+        "target": 1.0000001192092896,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "ad302afea49762e95fb3a093299923c1a7975b4706db63dda09c64a7747a9755",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 1.1920928955078125e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "near_one_two_ulp",
+        "initial": 1.0,
+        "target": 1.000000238418579,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "cb8bc2cfef8938d41a8c4d75adcc7825a2b628e5e5a24dc6248f25ea511614d5",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 2.384185791015625e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "near_one_below_ulp",
+        "initial": 1.0,
+        "target": 0.9999999403953552,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "aa481ed920eaddc2dd2e1cee931abdaf53082f934b91a9359d02bfdfe6427a52",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 5.960464477539063e-08,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "small_positive",
+        "initial": 1.0,
+        "target": 0.009999999776482582,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "f9f1c91c2bdda42bdf3379962d64d73c6af3bad5309541e20534f66e2566bb1f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 26499,
+            "before_first_snap_bits": 1008982730,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "6da3a5788ad07612f20da57136f38cefba54bf7b6695b4c9c0acd9af044e3f5f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 26752,
+            "before_first_snap_bits": 1008982730,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "80d3505030c5d00532458099701eb517a8198e9f1a7a29be731f5e93790085b4",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.009999999776482582,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 26653,
+            "before_first_snap_bits": 1008982730,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 253,
+          "first_unequal_sample": 26499,
+          "peak_state_difference": 8.940696716308594e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 99,
+          "first_unequal_sample": 26653,
+          "peak_state_difference": 8.940696716308594e-07,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 96000,
+        "name": "large_positive",
+        "initial": 1.0,
+        "target": 128.0,
+        "pole": 0.9994792938232422,
+        "patterns": {
+          "single": {
+            "state_sha256": "68281c03412b0d61df1f7d2117bc5815f67498a48fa22fab6f3d5bc39138ae81",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18518,
+            "before_first_snap_bits": 1124072512,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "cef70da626403e83cafa408495243c8a29d128e3d64c07a1d2baa3b9edf1ad8b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18688,
+            "before_first_snap_bits": 1124072512,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "cc14fa82645b9dc481596c6d9875636d157dbfbe04d95552228aa8a5552f8154",
+            "native_python_bit_exact": true,
+            "final_tail_state": 128.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 18661,
+            "before_first_snap_bits": 1124072512,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 170,
+          "first_unequal_sample": 18518,
+          "peak_state_difference": 0.00732421875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 27,
+          "first_unequal_sample": 18661,
+          "peak_state_difference": 0.00732421875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "threshold_actual",
+        "initial": 1.0,
+        "target": 0.05821032077074051,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "28a34ff22b55621b1a69ed76ad9fa73019692e7607d3636393c36c16b2ec2c7a",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.0583958700299263,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "28a34ff22b55621b1a69ed76ad9fa73019692e7607d3636393c36c16b2ec2c7a",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.0583958700299263,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "28a34ff22b55621b1a69ed76ad9fa73019692e7607d3636393c36c16b2ec2c7a",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.0583958700299263,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "gain_actual",
+        "initial": 1.0,
+        "target": 1.640589714050293,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "619115ff3783254d3f3a989336105ae9d1f54b74ecebd8ba4afdc6b806ab6f0f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 30035,
+            "before_first_snap_bits": 1070724952,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "779678cfb4f707e0d14a0c0016cab23b26f25e9c48fe479f7c2bd2380d4eebbf",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 30208,
+            "before_first_snap_bits": 1070724952,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "ed41f4fe33170f1b3d907c2689bd5aa3cf55d91a3e490dfd25e112e62dcf3f8c",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.640589714050293,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 30099,
+            "before_first_snap_bits": 1070724952,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 173,
+          "first_unequal_sample": 30035,
+          "peak_state_difference": 0.0002288818359375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 109,
+          "first_unequal_sample": 30099,
+          "peak_state_difference": 0.0002288818359375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "mix_actual",
+        "initial": 1.0,
+        "target": 0.7900000214576721,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "eef1c27eff2aacb2c64153c00c1dfec3a7d629267d69120f4d53302c7f6dd901",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 28413,
+            "before_first_snap_bits": 1061831921,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "ac2b991aa42ff81b4b61f316c214585ec87080b9e8298340e6c5b8e680fd4965",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 28544,
+            "before_first_snap_bits": 1061831921,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "56f3537ccf59fc5c966be0c58288bd0c6cf61af7ae6afa433fb48dc529ef0dbf",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.7900000214576721,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 28651,
+            "before_first_snap_bits": 1061831921,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 131,
+          "first_unequal_sample": 28413,
+          "peak_state_difference": 0.00011444091796875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 107,
+          "first_unequal_sample": 28544,
+          "peak_state_difference": 0.00011444091796875,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "knee_actual",
+        "initial": 1.0,
+        "target": 0.0,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "ee7cb093f96d9f02a395cfb3dd51fb1267021dc832146abc09b90fef9b5f1b1f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.00019698553660418838,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "ee7cb093f96d9f02a395cfb3dd51fb1267021dc832146abc09b90fef9b5f1b1f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.00019698553660418838,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "ee7cb093f96d9f02a395cfb3dd51fb1267021dc832146abc09b90fef9b5f1b1f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.00019698553660418838,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "stationary_one",
+        "initial": 1.0,
+        "target": 1.0,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "dd22bb2a1c9939532711f534e5b22d649a2fc040defbe270d6a5450c4fbd8087",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "zero_to_one",
+        "initial": 0.0,
+        "target": 1.0,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "77978e99fae318f5ae51116bfd6a7442f9e07b21bbbdcae5732412ea26e35a28",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9997879266738892,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "77978e99fae318f5ae51116bfd6a7442f9e07b21bbbdcae5732412ea26e35a28",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9997879266738892,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "77978e99fae318f5ae51116bfd6a7442f9e07b21bbbdcae5732412ea26e35a28",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9997879266738892,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "weight_scale",
+        "initial": 16.0,
+        "target": 32.0,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "c7e9be9e5f125141dba1bc077f6993c8e733de5f9e7ab362942a52632d40770b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 31745,
+            "before_first_snap_bits": 1107294336,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "c1a6a6fb68a52a3738f15995d7c0f8c1bbca8bac0f92e428d28aeddb6c98b037",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 31872,
+            "before_first_snap_bits": 1107294336,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "b4d751e071026eac6650227890b341f76556d09320889b44330c6c0698c245ab",
+            "native_python_bit_exact": true,
+            "final_tail_state": 32.0,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 32096,
+            "before_first_snap_bits": 1107294336,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 31745,
+          "peak_state_difference": 0.003662109375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 224,
+          "first_unequal_sample": 31872,
+          "peak_state_difference": 0.003662109375,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "near_one_one_ulp",
+        "initial": 1.0,
+        "target": 1.0000001192092896,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "ad302afea49762e95fb3a093299923c1a7975b4706db63dda09c64a7747a9755",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "9340561902867c905acaf2673cbc6126ea6a4a14c93c75b13cf90b278bd69a4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.0000001192092896,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 1.1920928955078125e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "near_one_two_ulp",
+        "initial": 1.0,
+        "target": 1.000000238418579,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "cb8bc2cfef8938d41a8c4d75adcc7825a2b628e5e5a24dc6248f25ea511614d5",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "a929ab318ce65eea1d20f7744f14f69876e270e5ea46860cd63518718e593f4f",
+            "native_python_bit_exact": true,
+            "final_tail_state": 1.000000238418579,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 2.384185791015625e-07,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "near_one_below_ulp",
+        "initial": 1.0,
+        "target": 0.9999999403953552,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "aa481ed920eaddc2dd2e1cee931abdaf53082f934b91a9359d02bfdfe6427a52",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 1,
+            "before_first_snap_bits": 1065353216,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "c416541d90abb3ce8825265570954e7eaa5f62edb8a1bf6f0537a000d533968b",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.9999999403953552,
+            "nontrivial_snaps": 1,
+            "first_nontrivial_snap_after_frame_count": 128,
+            "before_first_snap_bits": 1065353216,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": false,
+          "unequal_states": 127,
+          "first_unequal_sample": 1,
+          "peak_state_difference": 5.960464477539063e-08,
+          "first166_raw_exact": false,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "small_positive",
+        "initial": 1.0,
+        "target": 0.009999999776482582,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "e6c36ba6d64e461d86712062d2ec280b452b887818f3560b9851b07be19438b7",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.010194975882768631,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "e6c36ba6d64e461d86712062d2ec280b452b887818f3560b9851b07be19438b7",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.010194975882768631,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "e6c36ba6d64e461d86712062d2ec280b452b887818f3560b9851b07be19438b7",
+            "native_python_bit_exact": true,
+            "final_tail_state": 0.010194975882768631,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      },
+      {
+        "rate": 192000,
+        "name": "large_positive",
+        "initial": 1.0,
+        "target": 128.0,
+        "pole": 0.9997396469116211,
+        "patterns": {
+          "single": {
+            "state_sha256": "55c8d48c9168c984da23b77d177a30fe6aa1555ae7b0083431c9f6cb121f0861",
+            "native_python_bit_exact": true,
+            "final_tail_state": 127.97308349609375,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 32768
+          },
+          "fixed128": {
+            "state_sha256": "55c8d48c9168c984da23b77d177a30fe6aa1555ae7b0083431c9f6cb121f0861",
+            "native_python_bit_exact": true,
+            "final_tail_state": 127.97308349609375,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 256
+          },
+          "variable": {
+            "state_sha256": "55c8d48c9168c984da23b77d177a30fe6aa1555ae7b0083431c9f6cb121f0861",
+            "native_python_bit_exact": true,
+            "final_tail_state": 127.97308349609375,
+            "nontrivial_snaps": 0,
+            "first_nontrivial_snap_after_frame_count": -1,
+            "before_first_snap_bits": 0,
+            "calls": 231
+          }
+        },
+        "single_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        },
+        "variable_vs_fixed128": {
+          "raw_exact": true,
+          "unequal_states": 0,
+          "first_unequal_sample": null,
+          "peak_state_difference": 0.0,
+          "first166_raw_exact": true,
+          "final_tail_state_exact": true
+        }
+      }
+    ],
+    "reference_calls": 0,
+    "audio_frames": 0,
+    "retained_vectors": 0,
+    "production_acceptance": false,
+    "fresh_acceptance": false
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G037",
+    "lane": "block-size-binary-trace",
+    "decision": "Early >128 DSP-branch hypothesis rejected on inspected-route evidence; actual block-tail partition sensitivity independently verified as a reference/F030 contract caveat, not classified as a defect.",
+    "static_assertions": 20,
+    "semantic_models": 144,
+    "binary32_words_compared": 4718736,
+    "actual_four_global_targets_first166_exact": true,
+    "observed_48k_gain_single_vs128": {
+      "first_unequal_sample": 8839,
+      "peak_scalar_state_difference": 5.7220458984375e-05,
+      "single_snap_after": 8839,
+      "fixed128_snap_after": 9088
+    },
+    "minimal_production_patch": null,
+    "reference_calls": 0,
+    "audio_frames": 0,
+    "retained_vectors": 0,
+    "root_capture_proposal": "ROOT-CAPTURE-PROPOSAL.json",
+    "result_sha256": "d71b97fb28fe916d9ff103be0bf0155d166d21a373e40bcb74367b754a48ffc6",
+    "report_sha256": "d09ac112b28e81103f2e7568572537c872fbe1ff1e218a04274de25c1d0dd2b8",
+    "limitations": [
+      "Single control-lane model; no actual sixteen reciprocal trajectories or full audio.",
+      "Root, not G037, discovered and measures host preparation fix.",
+      "Normal pinned arm stereo route only; no wrapper lifecycle closure.",
+      "No generic block-invariance requirement is inferred."
+    ],
+    "pending_for_root": "Optional schedule-by-schedule normal-public-host confirmation with a stable maximum size; retain all existing waveform gates and original coordinates.",
+    "production_acceptance": false,
+    "fresh_acceptance": false
+  }
+}

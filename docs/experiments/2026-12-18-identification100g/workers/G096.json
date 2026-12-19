@@ -1,0 +1,150 @@
+{
+  "worker": "G096",
+  "experiment": "G096-button-policy-integration",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "5007a95331f2374974863bd98692e6fbe3630ac424038d4b292c7affea227d12",
+    "REPORT.md": "a17f16888fba51ec98fa9bd6139998992b06026879246824d11c73c32c1305f4",
+    "HANDOFF.json": "4c8462fce844557d204eed47bf1e412241addce5b172010344d12dc668cb3acb",
+    "FINAL-PINS.json": "d7ab9b5522d75dcdb665a2a62e63275d85cc4e83170683ee0d6b9a2b5319604f"
+  },
+  "result": {
+    "worker": "G096-button-policy-integration",
+    "complete": true,
+    "classification": "EXACT_G094_PLUS_G087_BOUNDED_REALBUTTON_POLICY_COMPATIBILITY",
+    "composition": "Exact G077 plus exact G094 pre-process real-button/helper and exact five G087 failed-request-consumption lines; G086 excluded.",
+    "candidate_source_stable": true,
+    "candidate_source_freeze_sha256": "3353bb8554be1a443c5395c0886dc5d6837e0c925881ecd6e853949fc333ae47",
+    "candidate_patch_sha256": "ab01934fa07e41503894624adaffd13dff2883980c5d0e00054d0e38d71693da",
+    "candidate_wrapper_sha256": "12cc6ce0fc4413d6dbb4b9a71dafea12dc82600284ab4e409031a7477caf6869",
+    "candidate_library_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+    "original_full_button_hash_gate_pass": true,
+    "waveform_stream_sha256": {
+      "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+      "click": "2b232230718a29c6860052b7f67c3012031b5a080576f8891a3a67a750cf62d8",
+      "no_click": "e48f2035cdca76eeed452fed23255d28754fa18bc0762b9574bd37714478bf7d"
+    },
+    "waveform_frames_per_role": 258688,
+    "no_click_hash_unchanged": true,
+    "source_minimal_and_prior14_headers_exact": true,
+    "blocked": {
+      "histories": 6,
+      "arms_per_history": 4,
+      "repetitions": 2,
+      "frames_per_complete_run": 1174784,
+      "all_engineering_pass": true,
+      "own_momentary_policy_pass": true,
+      "no_click_all_saved_scalars_hashes_exact_G087": true,
+      "first_call_consumption": true,
+      "one_reset_no_output_notice": true
+    },
+    "state": {
+      "original_prospective_aggregate_pass": false,
+      "original_synthetic_invalid_v1_tail_failures": 4,
+      "original_invalid_v1_rejected_by_both_versions": true,
+      "original_valid_source_format_rows": 20,
+      "legal_v1_replacement_rows": 4,
+      "valid_source_format_rows": 24,
+      "valid_target_loads": 48,
+      "total_executed_loads_including_invalid_and_replacements": 56,
+      "all_valid_format_compatibility_gates_pass": true,
+      "legacy_actual_v2_exact_db": 0.17805745363953207,
+      "new_actual_v2_exact_db": 0.2,
+      "v2_exact_origin_tail_format_unchanged": true,
+      "persistent_fields": 15,
+      "ordered_ids": 387,
+      "raw_chunks_retained": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "same_raw_text_and_normalized_Output_invalidation_pass": true,
+    "bounded_concurrency": true,
+    "bounded_concurrency_coverage": {
+      "coherence-serialized": {
+        "host_completed_checks": 1024,
+        "state_saves": 256,
+        "audio_blocks": 258,
+        "QM_attempts": 34,
+        "QM_commits": 1,
+        "failures": 0
+      },
+      "coherence-concurrent": {
+        "host_completed_checks": 1024,
+        "state_saves": 256,
+        "audio_blocks": 258,
+        "QM_attempts": 34,
+        "QM_commits": 1,
+        "failures": 0
+      }
+    },
+    "bounded_concurrency_coverage_correction": "PLAN prose described 4096writes/1024saves/1024processingblocks, while the immutable reused G050 quick-witness source was already reduced to1024writes/256saves/128concurrentblocks plus128warmup+2boundaryblocks. Actual pinned code/output coverage is reported here; no larger-run claim.",
+    "ABI": {
+      "vendor": "FreqHeads",
+      "uid": "FQsg",
+      "parameters": 387,
+      "persistent_fields": 15,
+      "programs": 4,
+      "base_state_version": 2,
+      "base_state_bytes": 8944,
+      "optional_exact_origin_state_bytes": 8976,
+      "reported_latency": 0
+    },
+    "valid_format_bounded_compatibility_pass": true,
+    "original_invalid_v1_expectation_failure_retained": true,
+    "original_prospective_all_gates_pass": false,
+    "G086_direct_normalized_rejection_unchanged": true,
+    "reference_host_stale_Output_getter_notification_failure_unchanged": true,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "general_race_freedom": false,
+    "tsan": false,
+    "ARM_builds": false,
+    "MPC_CPU": false,
+    "source_promotion": false,
+    "deployment": false,
+    "reference_loads": 0,
+    "reference_array_reads": 0,
+    "vendor_internal_calls": 0,
+    "GUI_actions": 0,
+    "network_calls": 0,
+    "retained_audio_vectors": 0,
+    "media_files": 0,
+    "raw_state_chunks_retained": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "limits": [
+      "G086 direct-normalized Priority/Tilt rejection stays blocker; source does not include it.",
+      "Original stale reference-host Output getter/notification failure remains blocker for broader public-workflow claims.",
+      "No full199/fresh/ARM/MPC CPU/device/vendor/GUI/network/license/crypto work; G098 owns broad replay.",
+      "G087 is explicitly OWN FOCUS momentary policy, not proven IDX blocked-request policy.",
+      "Existing normal bounded witness is not TSAN, general race freedom, arbitrary lifecycle or multiwriter-state acceptance."
+    ]
+  },
+  "handoff": {
+    "worker": "G096",
+    "complete": true,
+    "status": "Exact real-button replay and bounded OWN policy/valid-format compatibility pass; original invalid-v1 expectation aggregate retained false; independent broad/ARM review pending.",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/RESULT.json",
+    "result_sha256": "5007a95331f2374974863bd98692e6fbe3630ac424038d4b292c7affea227d12",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/REPORT.md",
+    "report_sha256": "a17f16888fba51ec98fa9bd6139998992b06026879246824d11c73c32c1305f4",
+    "candidate_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/candidate",
+    "candidate_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/candidate-g077.patch",
+    "candidate_patch_sha256": "ab01934fa07e41503894624adaffd13dff2883980c5d0e00054d0e38d71693da",
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/focus-g096-native.dylib",
+    "library_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+    "build": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/BUILD-focus-g096-native.dylib.json",
+    "source_freeze": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/PLAN-FREEZE.json",
+    "source_freeze_sha256": "3353bb8554be1a443c5395c0886dc5d6837e0c925881ecd6e853949fc333ae47",
+    "blocked_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/BLOCKED-RESULT.json",
+    "blocked_result_sha256": "fe30e003e08561d40b57c1304255924703e635928be1f5ccbb3523248d931a11",
+    "state_original_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/STATE-RESULT.json",
+    "state_valid_format_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G096-button-policy-integration/STATE-VALID-FORMAT-RESULT.json",
+    "keep_source_library_for_G098": true,
+    "no_source_promotion": true
+  }
+}

@@ -1,0 +1,2157 @@
+{
+  "worker": "G052",
+  "experiment": "G052-fractional-mix-probe",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "d6e23cb2bacc6f6bbb2698665865afd9099fd2f117d2e4cc62abfa2c063640fe",
+    "REPORT.md": "1b8578edbfc4e455b998ad9dd67c852874774df9c3c32afbffc61a6995465167",
+    "HANDOFF.json": "c9af53f3ac76993c6bac3b2e86dd7015761c91066b32522308b4f6f4e86b72b2",
+    "FINAL-PINS.json": "e190d60930eb055be31924bdefc0be2bc5be66eeebfcd8f4292a23bcd50641a5"
+  },
+  "result": {
+    "classification": "NATIVE_EXPERIMENT_PLUS_PROSPECTIVE_REFERENCE_PROBE",
+    "complete": true,
+    "generator_partition_hashes": [
+      "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+      "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5"
+    ],
+    "generator_partition_exact": true,
+    "continuous_normalized_requests_exact": true,
+    "wrong_rounded_mix_calibration_resolved": true,
+    "calibration_primary": {
+      "comparison": "rounded_minus_G030",
+      "label": "full",
+      "mode": "STEREO",
+      "rr": 0.0043131803702873926,
+      "peak": 0.01171911507844925,
+      "absolute_rms": 0.0016849248358850393,
+      "anchor_zero": false,
+      "denominator_floored": false,
+      "scalars": 65542
+    },
+    "streams": {
+      "G030": {
+        "input_hash": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+        "output_hash": "e8241b9396d7eae660433ffd0c9c3bd15ba5447e0acaed7c493724c191888d5f",
+        "frames": 32771,
+        "calls": 169,
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -38.0,
+                "text_request": "-38.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.2083333283662796,
+                "display_readback": "-38.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555553e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": 21.0,
+                "text_request": "21.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "21.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 3.0,
+                "text_request": "3.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.1833629012107849,
+                "display_readback": "3.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "7cc33b3e"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 8.0,
+                "text_request": "8.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.7222222089767456,
+                "display_readback": "8.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "8ee3383f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -4.0,
+                "text_request": "-4.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.3333333432674408,
+                "display_readback": "-4.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "abaaaa3e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 0.1,
+                "text_request": "0.1",
+                "normalized_before": 1.0,
+                "normalized_requested": 0.0010000000474974513,
+                "normalized_readback": 0.0010000000474974513,
+                "display_readback": "0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "6f12833a",
+                "normalized_requested_bits_le": "6f12833a",
+                "effective_physical_sdk": 0.10000000149011612,
+                "effective_physical_bits_le": "cdcccc3d",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 761.0,
+                "text_request": "761.0",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5267848372459412,
+                "display_readback": "761",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5fdb063f"
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 0.5,
+                "text_request": "0.5",
+                "normalized_before": 0.0010000000474974513,
+                "normalized_requested": 0.004999999888241291,
+                "normalized_readback": 0.004999999888241291,
+                "display_readback": "0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0ad7a33b",
+                "normalized_requested_bits_le": "0ad7a33b",
+                "effective_physical_sdk": 0.5,
+                "effective_physical_bits_le": "0000003f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 1.3,
+                "text_request": "1.3",
+                "normalized_before": 0.004999999888241291,
+                "normalized_requested": 0.012999999336898327,
+                "normalized_readback": 0.012999999336898327,
+                "display_readback": "1",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "f3fd543c",
+                "normalized_requested_bits_le": "f3fd543c",
+                "effective_physical_sdk": 1.2999999523162842,
+                "effective_physical_bits_le": "6666a63f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 14336,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 59.3,
+                "text_request": "59.3",
+                "normalized_before": 0.012999999336898327,
+                "normalized_requested": 0.5929999947547913,
+                "normalized_readback": 0.5929999947547913,
+                "display_readback": "59",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "d9ce173f",
+                "normalized_requested_bits_le": "d9ce173f",
+                "effective_physical_sdk": 59.29999923706055,
+                "effective_physical_bits_le": "33336d42",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 59.7,
+                "text_request": "59.7",
+                "normalized_before": 0.5929999947547913,
+                "normalized_requested": 0.597000002861023,
+                "normalized_readback": 0.597000002861023,
+                "display_readback": "60",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "fed4183f",
+                "normalized_requested_bits_le": "fed4183f",
+                "effective_physical_sdk": 59.70000076293945,
+                "effective_physical_bits_le": "cdcc6e42",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 26624,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 99.9,
+                "text_request": "99.9",
+                "normalized_before": 0.597000002861023,
+                "normalized_requested": 0.9990000128746033,
+                "normalized_readback": 0.9990000128746033,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "77be7f3f",
+                "normalized_requested_bits_le": "77be7f3f",
+                "effective_physical_sdk": 99.9000015258789,
+                "effective_physical_bits_le": "cdccc742",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          }
+        ],
+        "finite": true,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "peak_output": 0.9900000095367432,
+        "clipped_ge_0989999": 1616,
+        "clipped_ge_099": 1616,
+        "first_nonzero": 0,
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      },
+      "G029_contrast": {
+        "input_hash": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+        "output_hash": "7048beb841a68d840fe4dc5c5e49947ff7cbd5a5587d3e92b031c75fd0e71ab9",
+        "frames": 32771,
+        "calls": 169,
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -38.0,
+                "text_request": "-38.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.2083333283662796,
+                "display_readback": "-38.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555553e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": 21.0,
+                "text_request": "21.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "21.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 3.0,
+                "text_request": "3.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.1833629012107849,
+                "display_readback": "3.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "7cc33b3e"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 8.0,
+                "text_request": "8.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.7222222089767456,
+                "display_readback": "8.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "8ee3383f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -4.0,
+                "text_request": "-4.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.3333333432674408,
+                "display_readback": "-4.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "abaaaa3e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 0.1,
+                "text_request": "0.1",
+                "normalized_before": 1.0,
+                "normalized_requested": 0.0010000000474974513,
+                "normalized_readback": 0.0010000000474974513,
+                "display_readback": "0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "6f12833a",
+                "normalized_requested_bits_le": "6f12833a",
+                "effective_physical_sdk": 0.10000000149011612,
+                "effective_physical_bits_le": "cdcccc3d",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 761.0,
+                "text_request": "761.0",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5267848372459412,
+                "display_readback": "761",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5fdb063f"
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 0.5,
+                "text_request": "0.5",
+                "normalized_before": 0.0010000000474974513,
+                "normalized_requested": 0.004999999888241291,
+                "normalized_readback": 0.004999999888241291,
+                "display_readback": "0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0ad7a33b",
+                "normalized_requested_bits_le": "0ad7a33b",
+                "effective_physical_sdk": 0.5,
+                "effective_physical_bits_le": "0000003f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 1.3,
+                "text_request": "1.3",
+                "normalized_before": 0.004999999888241291,
+                "normalized_requested": 0.012999999336898327,
+                "normalized_readback": 0.012999999336898327,
+                "display_readback": "1",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "f3fd543c",
+                "normalized_requested_bits_le": "f3fd543c",
+                "effective_physical_sdk": 1.2999999523162842,
+                "effective_physical_bits_le": "6666a63f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 14336,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 59.3,
+                "text_request": "59.3",
+                "normalized_before": 0.012999999336898327,
+                "normalized_requested": 0.5929999947547913,
+                "normalized_readback": 0.5929999947547913,
+                "display_readback": "59",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "d9ce173f",
+                "normalized_requested_bits_le": "d9ce173f",
+                "effective_physical_sdk": 59.29999923706055,
+                "effective_physical_bits_le": "33336d42",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 59.7,
+                "text_request": "59.7",
+                "normalized_before": 0.5929999947547913,
+                "normalized_requested": 0.597000002861023,
+                "normalized_readback": 0.597000002861023,
+                "display_readback": "60",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "fed4183f",
+                "normalized_requested_bits_le": "fed4183f",
+                "effective_physical_sdk": 59.70000076293945,
+                "effective_physical_bits_le": "cdcc6e42",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 26624,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 99.9,
+                "text_request": "99.9",
+                "normalized_before": 0.597000002861023,
+                "normalized_requested": 0.9990000128746033,
+                "normalized_readback": 0.9990000128746033,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "77be7f3f",
+                "normalized_requested_bits_le": "77be7f3f",
+                "effective_physical_sdk": 99.9000015258789,
+                "effective_physical_bits_le": "cdccc742",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          }
+        ],
+        "finite": true,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "peak_output": 0.9900000095367432,
+        "clipped_ge_0989999": 1375,
+        "clipped_ge_099": 1375,
+        "first_nonzero": 0,
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      },
+      "G030_wrong_rounded_mix": {
+        "input_hash": "b0fe065a771a23124a62d247043d5fcdffd9d68e72d9cadbd7d2b741ce92b7d5",
+        "output_hash": "b32e9767229bd52c47d6bfacc51bafb48a65b56f65bfd67859f790eaac77a792",
+        "frames": 32771,
+        "calls": 169,
+        "events": [
+          {
+            "sample": 0,
+            "controls": [
+              {
+                "name": "bypass",
+                "physical_requested": false,
+                "text_request": "0",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Off",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "threshold",
+                "physical_requested": -38.0,
+                "text_request": "-38.0",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.2083333283662796,
+                "display_readback": "-38.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5555553e"
+              },
+              {
+                "name": "auto_gain",
+                "physical_requested": "Manual ",
+                "text_request": "Manual ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Manual ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "output",
+                "physical_requested": 21.0,
+                "text_request": "21.0",
+                "normalized_before": 0.5555555820465088,
+                "normalized_requested": null,
+                "normalized_readback": 0.9444444179534912,
+                "display_readback": "21.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "1cc7713f"
+              },
+              {
+                "name": "speed",
+                "physical_requested": 3.0,
+                "text_request": "3.0",
+                "normalized_before": 0.38431090116500854,
+                "normalized_requested": null,
+                "normalized_readback": 0.1833629012107849,
+                "display_readback": "3.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "7cc33b3e"
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority",
+                "physical_requested": 8.0,
+                "text_request": "8.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.7222222089767456,
+                "display_readback": "8.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "8ee3383f"
+              },
+              {
+                "name": "tilt",
+                "physical_requested": -4.0,
+                "text_request": "-4.0",
+                "normalized_before": 0.5,
+                "normalized_requested": null,
+                "normalized_readback": 0.3333333432674408,
+                "display_readback": "-4.0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "abaaaa3e"
+              },
+              {
+                "name": "mix",
+                "physical_requested": 0,
+                "text_request": "0",
+                "normalized_before": 1.0,
+                "normalized_requested": 0.0,
+                "normalized_readback": 0.0,
+                "display_readback": "0",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000",
+                "normalized_requested_bits_le": "00000000",
+                "effective_physical_sdk": 0.0,
+                "effective_physical_bits_le": "00000000",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "priority_freq",
+                "physical_requested": 761.0,
+                "text_request": "761.0",
+                "normalized_before": 0.5663233399391174,
+                "normalized_requested": null,
+                "normalized_readback": 0.5267848372459412,
+                "display_readback": "761",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "5fdb063f"
+              },
+              {
+                "name": "priority_type",
+                "physical_requested": "Bell ",
+                "text_request": "Bell ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Bell ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              },
+              {
+                "name": "priority_on_off",
+                "physical_requested": "On ",
+                "text_request": "On ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "On ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 4096,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 1,
+                "text_request": "1",
+                "normalized_before": 0.0,
+                "normalized_requested": 0.009999999776482582,
+                "normalized_readback": 0.009999999776482582,
+                "display_readback": "1",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0ad7233c",
+                "normalized_requested_bits_le": "0ad7233c",
+                "effective_physical_sdk": 1.0,
+                "effective_physical_bits_le": "0000803f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 8192,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 1,
+                "text_request": "1",
+                "normalized_before": 0.009999999776482582,
+                "normalized_requested": 0.009999999776482582,
+                "normalized_readback": 0.009999999776482582,
+                "display_readback": "1",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0ad7233c",
+                "normalized_requested_bits_le": "0ad7233c",
+                "effective_physical_sdk": 1.0,
+                "effective_physical_bits_le": "0000803f",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 14336,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 59,
+                "text_request": "59",
+                "normalized_before": 0.009999999776482582,
+                "normalized_requested": 0.5899999737739563,
+                "normalized_readback": 0.5899999737739563,
+                "display_readback": "59",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "3d0a173f",
+                "normalized_requested_bits_le": "3d0a173f",
+                "effective_physical_sdk": 58.999996185302734,
+                "effective_physical_bits_le": "ffff6b42",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          },
+          {
+            "sample": 20480,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 60,
+                "text_request": "60",
+                "normalized_before": 0.5899999737739563,
+                "normalized_requested": 0.6000000238418579,
+                "normalized_readback": 0.6000000238418579,
+                "display_readback": "60",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "9a99193f",
+                "normalized_requested_bits_le": "9a99193f",
+                "effective_physical_sdk": 60.000003814697266,
+                "effective_physical_bits_le": "01007042",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Soft ",
+                "text_request": "Soft ",
+                "normalized_before": 0.0,
+                "normalized_requested": null,
+                "normalized_readback": 1.0,
+                "display_readback": "Soft ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f"
+              }
+            ]
+          },
+          {
+            "sample": 26624,
+            "controls": [
+              {
+                "name": "mix",
+                "physical_requested": 100,
+                "text_request": "100",
+                "normalized_before": 0.6000000238418579,
+                "normalized_requested": 1.0,
+                "normalized_readback": 1.0,
+                "display_readback": "100",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "0000803f",
+                "normalized_requested_bits_le": "0000803f",
+                "effective_physical_sdk": 100.0,
+                "effective_physical_bits_le": "0000c842",
+                "continuous_normalized_request_exact": true
+              },
+              {
+                "name": "knee",
+                "physical_requested": "Hard ",
+                "text_request": "Hard ",
+                "normalized_before": 1.0,
+                "normalized_requested": null,
+                "normalized_readback": 0.0,
+                "display_readback": "Hard ",
+                "setter": "effString2Parameter(public physical text; SDK normalizes)",
+                "normalized_readback_bits_le": "00000000"
+              }
+            ]
+          }
+        ],
+        "finite": true,
+        "latency_values": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 1,
+          "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+        },
+        "peak_output": 0.9900000095367432,
+        "clipped_ge_0989999": 1616,
+        "clipped_ge_099": 1616,
+        "first_nonzero": 0,
+        "metadata": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "uid": "FQsg",
+          "vendor": "FreqHeads",
+          "parameters": 387,
+          "programs": 4,
+          "native_version": 505
+        }
+      }
+    },
+    "records": [
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "STEREO",
+        "rr": 0.1552184428824658,
+        "peak": 0.5151070225983858,
+        "absolute_rms": 0.060635398232289535,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "MID",
+        "rr": 0.15821064914469035,
+        "peak": 0.36963800340890884,
+        "absolute_rms": 0.044311880914112735,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full",
+        "mode": "SIDE",
+        "rr": 0.15198914538244207,
+        "peak": 0.3871219977736473,
+        "absolute_rms": 0.041389717668061383,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "STEREO",
+        "rr": 0.1552184428824658,
+        "peak": 0.5151070225983858,
+        "absolute_rms": 0.060635398232289535,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "MID",
+        "rr": 0.15821064914469035,
+        "peak": 0.36963800340890884,
+        "absolute_rms": 0.044311880914112735,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "full_alias",
+        "mode": "SIDE",
+        "rr": 0.15198914538244207,
+        "peak": 0.3871219977736473,
+        "absolute_rms": 0.041389717668061383,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "STEREO",
+        "rr": 0.11999547384133395,
+        "peak": 0.1474742889404297,
+        "absolute_rms": 0.04919415134038949,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "MID",
+        "rr": 0.12305172885223335,
+        "peak": 0.10216019675135612,
+        "absolute_rms": 0.033737178878897475,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "cold_onset257",
+        "mode": "SIDE",
+        "rr": 0.1174644185150104,
+        "peak": 0.10212723910808563,
+        "absolute_rms": 0.03580317426422438,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "STEREO",
+        "rr": 0.01700206319302168,
+        "peak": 0.017107218503952026,
+        "absolute_rms": 0.004887269580893243,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "MID",
+        "rr": 0.018498132735354746,
+        "peak": 0.011937107890844345,
+        "absolute_rms": 0.003641437510769883,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "preevent257",
+        "mode": "SIDE",
+        "rr": 0.015561591737309477,
+        "peak": 0.00816965103149414,
+        "absolute_rms": 0.003259652866714866,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "STEREO",
+        "rr": 0.2057286922846027,
+        "peak": 0.30061448365449905,
+        "absolute_rms": 0.11970609595363835,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "MID",
+        "rr": 0.15210640709106613,
+        "peak": 0.1745170745998621,
+        "absolute_rms": 0.06727680750317121,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "final257",
+        "mode": "SIDE",
+        "rr": 0.26188941676632005,
+        "peak": 0.26007743179798126,
+        "absolute_rms": 0.09901202240456923,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "STEREO",
+        "rr": 0.11999547384133395,
+        "peak": 0.1474742889404297,
+        "absolute_rms": 0.04919415134038949,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "MID",
+        "rr": 0.12305172885223335,
+        "peak": 0.10216019675135612,
+        "absolute_rms": 0.033737178878897475,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_post257",
+        "mode": "SIDE",
+        "rr": 0.1174644185150104,
+        "peak": 0.10212723910808563,
+        "absolute_rms": 0.03580317426422438,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "STEREO",
+        "rr": 0.031654209381843504,
+        "peak": 0.03293159604072571,
+        "absolute_rms": 0.009197045938483974,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "MID",
+        "rr": 0.031637534459772444,
+        "peak": 0.021797314286231995,
+        "absolute_rms": 0.006435709127455574,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event0_late1024",
+        "mode": "SIDE",
+        "rr": 0.031670233519765334,
+        "peak": 0.020395398139953613,
+        "absolute_rms": 0.006570182799692074,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "STEREO",
+        "rr": 0.017129865082961715,
+        "peak": 0.01288527250289917,
+        "absolute_rms": 0.004993046514071214,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "MID",
+        "rr": 0.019085099165432454,
+        "peak": 0.010235875844955444,
+        "absolute_rms": 0.0040013206443552125,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_post257",
+        "mode": "SIDE",
+        "rr": 0.014748868464103207,
+        "peak": 0.008059924468398094,
+        "absolute_rms": 0.0029866279635628354,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "STEREO",
+        "rr": 0.007627817237620937,
+        "peak": 0.007174082100391388,
+        "absolute_rms": 0.0021842545417001865,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "MID",
+        "rr": 0.007529378280011715,
+        "peak": 0.0043032206594944,
+        "absolute_rms": 0.001533684923205772,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event1_late1024",
+        "mode": "SIDE",
+        "rr": 0.007727346351784685,
+        "peak": 0.004769161343574524,
+        "absolute_rms": 0.0015552422509915282,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "STEREO",
+        "rr": 0.007444963483484999,
+        "peak": 0.005939900875091553,
+        "absolute_rms": 0.0021522728739847307,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "MID",
+        "rr": 0.008385258304626745,
+        "peak": 0.004009423777461052,
+        "absolute_rms": 0.0017172521210571388,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_post257",
+        "mode": "SIDE",
+        "rr": 0.006358648960194352,
+        "peak": 0.004136964678764343,
+        "absolute_rms": 0.0012974296423372061,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "STEREO",
+        "rr": 0.009028160664328324,
+        "peak": 0.009702742099761963,
+        "absolute_rms": 0.0025913764675985587,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "MID",
+        "rr": 0.008921056618968111,
+        "peak": 0.005948588252067566,
+        "absolute_rms": 0.0018223559495704994,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event2_late1024",
+        "mode": "SIDE",
+        "rr": 0.00913677656201651,
+        "peak": 0.006407020031474531,
+        "absolute_rms": 0.0018423492583895672,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "STEREO",
+        "rr": 0.08068073655285456,
+        "peak": 0.07986119389533997,
+        "absolute_rms": 0.02270677984420008,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "MID",
+        "rr": 0.09241188757889784,
+        "peak": 0.06045056697621476,
+        "absolute_rms": 0.018378608497049094,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_post257",
+        "mode": "SIDE",
+        "rr": 0.06696373794343385,
+        "peak": 0.05430471897125244,
+        "absolute_rms": 0.013335089073761974,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "STEREO",
+        "rr": 0.11337195580728149,
+        "peak": 0.22246110439300537,
+        "absolute_rms": 0.05389016784736127,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "MID",
+        "rr": 0.12016505615318245,
+        "peak": 0.14502114430069923,
+        "absolute_rms": 0.038035072692161845,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event3_late1024",
+        "mode": "SIDE",
+        "rr": 0.10765389634312882,
+        "peak": 0.11559359356760979,
+        "absolute_rms": 0.03817700140030295,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "STEREO",
+        "rr": 0.17660703088200994,
+        "peak": 0.23618105053901672,
+        "absolute_rms": 0.07615309620939292,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "MID",
+        "rr": 0.1793294412192523,
+        "peak": 0.12501919269561768,
+        "absolute_rms": 0.04261472202230847,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_post257",
+        "mode": "SIDE",
+        "rr": 0.17540633556026589,
+        "peak": 0.14381545782089233,
+        "absolute_rms": 0.06311322784677101,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "STEREO",
+        "rr": 0.1383668698203611,
+        "peak": 0.17020346596837044,
+        "absolute_rms": 0.04602001189272475,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "MID",
+        "rr": 0.13474255389639356,
+        "peak": 0.10557497385889292,
+        "absolute_rms": 0.03272541431159062,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event4_late1024",
+        "mode": "SIDE",
+        "rr": 0.14239471736234174,
+        "peak": 0.10463542025536299,
+        "absolute_rms": 0.03235566028906329,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "STEREO",
+        "rr": 0.16799070009628733,
+        "peak": 0.16903874278068542,
+        "absolute_rms": 0.05367446879456408,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "MID",
+        "rr": 0.18022302648018867,
+        "peak": 0.1281315963715315,
+        "absolute_rms": 0.042145606683287734,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_post257",
+        "mode": "SIDE",
+        "rr": 0.15266451844702275,
+        "peak": 0.083494589664042,
+        "absolute_rms": 0.03323697395486307,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "STEREO",
+        "rr": 0.2220281442068988,
+        "peak": 0.5151070225983858,
+        "absolute_rms": 0.13529842041177823,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "MID",
+        "rr": 0.21592576033674843,
+        "peak": 0.36963800340890884,
+        "absolute_rms": 0.09266378567825803,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "G029_minus_G030",
+        "label": "event5_late1024",
+        "mode": "SIDE",
+        "rr": 0.2278731194099826,
+        "peak": 0.3871219977736473,
+        "absolute_rms": 0.09858542179093291,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full",
+        "mode": "STEREO",
+        "rr": 0.0043131803702873926,
+        "peak": 0.01171911507844925,
+        "absolute_rms": 0.0016849248358850393,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full",
+        "mode": "MID",
+        "rr": 0.004231641952187066,
+        "peak": 0.00839335098862648,
+        "absolute_rms": 0.0011852047587832667,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full",
+        "mode": "SIDE",
+        "rr": 0.004397787713701156,
+        "peak": 0.007973216474056244,
+        "absolute_rms": 0.0011976065223351636,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full_alias",
+        "mode": "STEREO",
+        "rr": 0.0043131803702873926,
+        "peak": 0.01171911507844925,
+        "absolute_rms": 0.0016849248358850393,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 65542
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full_alias",
+        "mode": "MID",
+        "rr": 0.004231641952187066,
+        "peak": 0.00839335098862648,
+        "absolute_rms": 0.0011852047587832667,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "full_alias",
+        "mode": "SIDE",
+        "rr": 0.004397787713701156,
+        "peak": 0.007973216474056244,
+        "absolute_rms": 0.0011976065223351636,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 32771
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "cold_onset257",
+        "mode": "STEREO",
+        "rr": 7.914247409305908e-05,
+        "peak": 0.0001214742660522461,
+        "absolute_rms": 3.2445780856158344e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "cold_onset257",
+        "mode": "MID",
+        "rr": 7.520682296656357e-05,
+        "peak": 7.553398609161377e-05,
+        "absolute_rms": 2.061950744620099e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "cold_onset257",
+        "mode": "SIDE",
+        "rr": 8.218906170009601e-05,
+        "peak": 9.840726852416992e-05,
+        "absolute_rms": 2.505123965080198e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "preevent257",
+        "mode": "STEREO",
+        "rr": 0.0026317299928334073,
+        "peak": 0.00229470431804657,
+        "absolute_rms": 0.0007564948908305532,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "preevent257",
+        "mode": "MID",
+        "rr": 0.0026212691327180924,
+        "peak": 0.0016092583537101746,
+        "absolute_rms": 0.0005160081767312418,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "preevent257",
+        "mode": "SIDE",
+        "rr": 0.0026409344855038057,
+        "peak": 0.0016114935278892517,
+        "absolute_rms": 0.000553190818252825,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "final257",
+        "mode": "STEREO",
+        "rr": 0.0022657368037637183,
+        "peak": 0.0033768415451049805,
+        "absolute_rms": 0.0013183504168773087,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "final257",
+        "mode": "MID",
+        "rr": 0.0019530710706338736,
+        "peak": 0.001589447259902954,
+        "absolute_rms": 0.0008638451789896041,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "final257",
+        "mode": "SIDE",
+        "rr": 0.002634185172207407,
+        "peak": 0.002142183482646942,
+        "absolute_rms": 0.000995901264391703,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_post257",
+        "mode": "STEREO",
+        "rr": 7.914247409305908e-05,
+        "peak": 0.0001214742660522461,
+        "absolute_rms": 3.2445780856158344e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_post257",
+        "mode": "MID",
+        "rr": 7.520682296656357e-05,
+        "peak": 7.553398609161377e-05,
+        "absolute_rms": 2.061950744620099e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_post257",
+        "mode": "SIDE",
+        "rr": 8.218906170009601e-05,
+        "peak": 9.840726852416992e-05,
+        "absolute_rms": 2.505123965080198e-05,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_late1024",
+        "mode": "STEREO",
+        "rr": 0.002511157240524339,
+        "peak": 0.00229470431804657,
+        "absolute_rms": 0.0007296100250447626,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_late1024",
+        "mode": "MID",
+        "rr": 0.0024151825191003084,
+        "peak": 0.0016092583537101746,
+        "absolute_rms": 0.000491296570610098,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event0_late1024",
+        "mode": "SIDE",
+        "rr": 0.002600095583759421,
+        "peak": 0.0018423795700073242,
+        "absolute_rms": 0.0005394056621436005,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_post257",
+        "mode": "STEREO",
+        "rr": 0.0013507564428204188,
+        "peak": 0.0017470866441726685,
+        "absolute_rms": 0.00039372112480279004,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_post257",
+        "mode": "MID",
+        "rr": 0.0014139472110287553,
+        "peak": 0.0011302381753921509,
+        "absolute_rms": 0.0002964436347160912,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_post257",
+        "mode": "SIDE",
+        "rr": 0.0012795584928118405,
+        "peak": 0.0008225440979003906,
+        "absolute_rms": 0.0002591090418188583,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_late1024",
+        "mode": "STEREO",
+        "rr": 0.013666288888206679,
+        "peak": 0.01171911507844925,
+        "absolute_rms": 0.003913393916286651,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_late1024",
+        "mode": "MID",
+        "rr": 0.013625292116216848,
+        "peak": 0.008391737937927246,
+        "absolute_rms": 0.0027753825502952064,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event1_late1024",
+        "mode": "SIDE",
+        "rr": 0.013708153955766779,
+        "peak": 0.007950261235237122,
+        "absolute_rms": 0.002758967858374985,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_post257",
+        "mode": "STEREO",
+        "rr": 0.00887138874466586,
+        "peak": 0.007237769663333893,
+        "absolute_rms": 0.002564639758418266,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_post257",
+        "mode": "MID",
+        "rr": 0.007778767114357071,
+        "peak": 0.004133343696594238,
+        "absolute_rms": 0.0015930462534432099,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_post257",
+        "mode": "SIDE",
+        "rr": 0.009850293689377116,
+        "peak": 0.006698992103338242,
+        "absolute_rms": 0.0020098708229262536,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_late1024",
+        "mode": "STEREO",
+        "rr": 0.0050303357068145725,
+        "peak": 0.005013525485992432,
+        "absolute_rms": 0.001443870358473495,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_late1024",
+        "mode": "MID",
+        "rr": 0.005133318058133522,
+        "peak": 0.003194473683834076,
+        "absolute_rms": 0.0010486126368021366,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event2_late1024",
+        "mode": "SIDE",
+        "rr": 0.004922404783356039,
+        "peak": 0.0030499249696731567,
+        "absolute_rms": 0.0009925588899492308,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_post257",
+        "mode": "STEREO",
+        "rr": 0.004897119382515407,
+        "peak": 0.00474858283996582,
+        "absolute_rms": 0.0013782448753017502,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_post257",
+        "mode": "MID",
+        "rr": 0.005049294878023207,
+        "peak": 0.0037034600973129272,
+        "absolute_rms": 0.0010041891382222385,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_post257",
+        "mode": "SIDE",
+        "rr": 0.004740480534909591,
+        "peak": 0.002299398183822632,
+        "absolute_rms": 0.000944014359515794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_late1024",
+        "mode": "STEREO",
+        "rr": 0.0036928247853940327,
+        "peak": 0.005641639232635498,
+        "absolute_rms": 0.0017553454564554554,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_late1024",
+        "mode": "MID",
+        "rr": 0.0037426964309592746,
+        "peak": 0.0039574503898620605,
+        "absolute_rms": 0.0011846516397808933,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event3_late1024",
+        "mode": "SIDE",
+        "rr": 0.0036526072211253116,
+        "peak": 0.0050935447216033936,
+        "absolute_rms": 0.0012953139248318348,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_post257",
+        "mode": "STEREO",
+        "rr": 0.00332206132514315,
+        "peak": 0.005128622055053711,
+        "absolute_rms": 0.0014324755613843454,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_post257",
+        "mode": "MID",
+        "rr": 0.0033816289726330056,
+        "peak": 0.0021959561854600906,
+        "absolute_rms": 0.0008035890686524326,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_post257",
+        "mode": "SIDE",
+        "rr": 0.0032957418976665323,
+        "peak": 0.003574267029762268,
+        "absolute_rms": 0.0011858460451111316,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_late1024",
+        "mode": "STEREO",
+        "rr": 0.004159225544374449,
+        "peak": 0.004184514284133911,
+        "absolute_rms": 0.0013833340977152794,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_late1024",
+        "mode": "MID",
+        "rr": 0.004034471065280025,
+        "peak": 0.003061870113015175,
+        "absolute_rms": 0.0009798666666280772,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event4_late1024",
+        "mode": "SIDE",
+        "rr": 0.0042973246215090785,
+        "peak": 0.002634238451719284,
+        "absolute_rms": 0.0009764602099076677,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_post257",
+        "mode": "STEREO",
+        "rr": 0.003886430048814212,
+        "peak": 0.0035234615206718445,
+        "absolute_rms": 0.0012417477173306021,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 514
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_post257",
+        "mode": "MID",
+        "rr": 0.003910145962903522,
+        "peak": 0.002589881420135498,
+        "absolute_rms": 0.0009143974388028193,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_post257",
+        "mode": "SIDE",
+        "rr": 0.003858886369416883,
+        "peak": 0.0022836923599243164,
+        "absolute_rms": 0.0008401277982584584,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 257
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_late1024",
+        "mode": "STEREO",
+        "rr": 0.0018346233364196698,
+        "peak": 0.0033768415451049805,
+        "absolute_rms": 0.001117973761186151,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 2048
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_late1024",
+        "mode": "MID",
+        "rr": 0.0016883219148526888,
+        "peak": 0.0018106400966644287,
+        "absolute_rms": 0.0007245374513435957,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      },
+      {
+        "comparison": "rounded_minus_G030",
+        "label": "event5_late1024",
+        "mode": "SIDE",
+        "rr": 0.001967989094052698,
+        "peak": 0.002142183482646942,
+        "absolute_rms": 0.0008514169438654809,
+        "anchor_zero": false,
+        "denominator_floored": false,
+        "scalars": 1024
+      }
+    ],
+    "actual_reference_outputs": 0,
+    "interpretation": "G030 fractional-Mix native behavior is measured; G029 is a contrast, never a reference or accuracy score. Reference continuous/quantized/display-only hypotheses remain unresolved pending root public-host CASE.",
+    "limits": [
+      "One rate/one input/one control history; not full acceptance.",
+      "Some knee changes coincide with Mix events; no attempt to estimate a knee law.",
+      "Native first-nonzero at original frame is an onset observation, not independent reference API-latency measurement.",
+      "Physical text path normalizes valid fractional Mix; root reference-host normalized conversion still requires its own audit."
+    ],
+    "retained_audio_files": 0
+  },
+  "handoff": {
+    "classification": "NATIVE_EXPERIMENT_PLUS_PROSPECTIVE_REFERENCE_PROBE",
+    "case": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G052-fractional-mix-probe/CASE.json",
+    "case_sha256": "eb9cf32d1f6cd8ca9fbeb68c1f9dba9cdf408d890764d7639c09ccae9d6815c2",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G052-fractional-mix-probe/RESULT.json",
+    "reference_acquisition": "root only, separately frozen normal licensed public host",
+    "actual_native_experiment_complete": true,
+    "prospective_probe_calibrated": true,
+    "offgrid_automation": true,
+    "parameters_complete_at_zero": 12,
+    "first_actual_block": 512,
+    "hypothesis": "Display integer precision must not be interpreted as integer DSP quantization; compare root reference on complete original streams with fractional Mix unchanged.",
+    "calibrated_wrong_arm": "Mix=floor(request+0.5), all other requests and samples identical",
+    "accuracy_claim": false,
+    "production_promotion": false,
+    "no_audio_retention": true
+  }
+}

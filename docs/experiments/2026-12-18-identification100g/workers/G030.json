@@ -1,0 +1,151 @@
+{
+  "worker": "G030",
+  "experiment": "G030-integrated-native-candidate",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "f1717a9d4c3eec5bb667b1680e22171c3b65c2b6a23e86e3069774128aa4eb7a",
+    "REPORT.md": "1ee964b9908d5124578ab280494de9affa3a7276ce34b8373d22b63730a662c8",
+    "HANDOFF.json": "c49ebf9eff4a98b031ffee35f024624947240971a7d8b4d1bf96e8b6cffc694a",
+    "FINAL-PINS.json": "c7d273b0511f14fb449f48eb8fae47a852acd797401d466db017e80d832f4138"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G030",
+    "classification": "BOUNDED_COHERENT_NATIVE_INTEGRATION_PASS_NOT_PRODUCTION_ACCEPTANCE",
+    "bounded_integration_pass": true,
+    "plan_sha256": "80cd638bc730c7f585d773463ea51fe52b4acbabedfa05a9d41bb9fd77a4075a",
+    "patch_sha256": "abb2c9729a4518d7bfe5bc023dfef17cae929cebe7d374b88e6b4fa0bc311991",
+    "source_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 13,
+      "original_value_sha256": "cf0518e6b85ef31ac4ba8c196837bb8449a02d63e0c1d5cd026d5c6d812de575"
+    },
+    "source_unchanged_after_freeze": true,
+    "source_complete_owned_regular_files": true,
+    "library_sha256": "1442b5cfcef80894a970de3ecb9725b7dfef0fbc3621f87ebf84b8fe4ee93120",
+    "library": "focus-g030-native.dylib",
+    "build_include_proof": "BUILD.json",
+    "release_test_hooks_disabled": true,
+    "coverage": {
+      "ordinary_profiles": 4,
+      "ordinary_rates": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 3,
+        "original_value_sha256": "a5e649ce356739dfa3207fe16395cdde3dd91e4acec995d2da801a33f4f15e46"
+      },
+      "ordinary_configurations": 12,
+      "ordinary_native_renders": 36,
+      "ordinary_parent_comparisons": 12,
+      "ordinary_inplace_outplace_comparisons": 12,
+      "ordinary_compared_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "23ae9200c09d2a16fb6474062c05bfc83a9126a2dc84f22667576b199d1eee88"
+      },
+      "cached_original_streams": 4,
+      "cached_original_stereo_frames": 1133712,
+      "cached_original_records": 138,
+      "cached_reference_and_G011_raw_exact": 4,
+      "QM_bypass_histories": 4,
+      "QM_bypass_compared_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "e3dd56998528d3e46c5dee50019313e678beb8fbb26ce1f83e007b786edc76c2"
+      },
+      "exact_old_new_state_histories": 4,
+      "generated_legacy_v1_restores": 4,
+      "invalid_chunks_nonmutating": 20,
+      "partial_without_Output_clear": 4,
+      "public_Output_ingress_cases": 6,
+      "Output_consumer_paths": 7
+    },
+    "gates": {
+      "ordinary_raw_exact": true,
+      "inplace_raw_exact": true,
+      "all_cached_reference_raw_exact": true,
+      "all_cached_G011_raw_exact": true,
+      "all_138_original_records_retained": true,
+      "strict_losses": 0,
+      "material_regressions": 0,
+      "clipping_count_increases": 0,
+      "nested_mean_changes": 0,
+      "nested_mean_evidence": "Complete raw streams are identical to sealed G011 and references, so each original nested mean is unchanged; no aliases/windows excluded.",
+      "public_getter_display_notify_state_core_unified": true,
+      "current_double_QM_base": true,
+      "completed_identical_raw_host_write_wins": true,
+      "newer_button_survives": true,
+      "invalid_load_state_and_authority_nonmutation": true,
+      "partial_empty_origin_clear_without_external_epoch": true,
+      "audio_allocations_in_native_witness": 0
+    },
+    "composition_bridge": "G027::CommittedOutput::restoreManual used only for a successful empty-extra load, clearing origin/canonicalizing current normalized Output with unchanged HostWriteEpoch, to retain G018 partial-state policy.",
+    "metadata": {
+      "ordered_ids": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "uid": "FQsg",
+      "manufacturer": "FreqHeads",
+      "native_version": 505,
+      "state_version": 2,
+      "ordinary_bytes": 8944,
+      "optional_bytes": 8976,
+      "optional_payload": "32B FQMOv1",
+      "legacy_v1_generated_bytes": 7396,
+      "reported_signal_latency": 0,
+      "added_audio_latency": 0,
+      "new_API_onset_measurement": false
+    },
+    "limits": [
+      "Serial quiescent lifecycle; partial-state reference semantics and full refresh unqualified.",
+      "Four exclusive record reader roles; full wrapper concurrent lifecycle not tested.",
+      "Bounded audio tryRead miss may retain older coherent committed record.",
+      "Native witness meter worker stopped for exclusive notification reader2.",
+      "Neutral SDKno-op failure retained; no publicGUI/vendorneutral qualification.",
+      "No ARMexecution/CPU/device/fresh/full199/production claim; FE_TONEAREST only.",
+      "Generated v1/v2 layouts are not independent historical MPC project corpus. Old reader preserves15controls but its resave intentionally loses exact origin.",
+      "Ordinary public getters do not prove neutral QuickMatch GUI no-op; known real SDK nearzero roundtrip/neutral failure remains unresolved.",
+      "G019 ordinary held controls+deliveredOutput does not qualify explicit coefficient fullrefresh/restore/preset semantics.",
+      "Standalone G027 stress findings are inherited evidence, not a new full integrated wrapper TSan result.",
+      "Cross-version state tests here check exact payload and15controls/scalars; exhaustive restored-output waveform/lifecycle coverage remains open."
+    ],
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "ARM_execution": false,
+    "MPC_CPU": false,
+    "new_vendor_loads": 0,
+    "vendor_internal_calls": 0,
+    "production_or_worktree_or_SDK_edits": 0,
+    "Git_or_device_actions": 0,
+    "audio_retained": 0,
+    "guards": {
+      "free_bytes": 7255965696,
+      "lane_bytes": 1274313
+    }
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G030",
+    "classification": "BOUNDED_COHERENT_NATIVE_INTEGRATION_PASS_NOT_PRODUCTION_ACCEPTANCE",
+    "production_acceptance": false,
+    "authoritative_overlay": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate",
+    "minimal_main_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/candidate-main.patch",
+    "minimal_patch_base": "d2e0b405dfe35321dae5efef07e649dfbeba0d0b",
+    "patch_sha256": "abb2c9729a4518d7bfe5bc023dfef17cae929cebe7d374b88e6b4fa0bc311991",
+    "native_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/focus-g030-native.dylib",
+    "native_library_sha256": "1442b5cfcef80894a970de3ecb9725b7dfef0fbc3621f87ebf84b8fe4ee93120",
+    "bridge_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/bridge.dylib",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/RESULT.json",
+    "result_sha256": "f1717a9d4c3eec5bb667b1680e22171c3b65c2b6a23e86e3069774128aa4eb7a",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/REPORT.md",
+    "source_audit": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/SOURCE-AND-PATCH-AUDIT.json",
+    "build_include_proof": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/BUILD.json",
+    "plan_sha256": "80cd638bc730c7f585d773463ea51fe52b4acbabedfa05a9d41bb9fd77a4075a",
+    "root_action": "Review the explicit partial-origin bridge and exact composed source before any broad actual-native199/fresh/ARM/CPU qualification. Do not replace production/source automatically. No CPU optimizations or neutral-policy waiver included.",
+    "all_writers_stopped_after_final_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    "audio_retained": 0
+  }
+}

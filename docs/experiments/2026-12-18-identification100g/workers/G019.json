@@ -1,0 +1,108 @@
+{
+  "worker": "G019",
+  "experiment": "G019-coefficient-snapshot-qm",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "ca8746ab34abc6f7d3082caf8ec09869727d5222bbdd7b16d9fde41260f9c400",
+    "REPORT.md": "d821035da20fb50787649810cf2a361fbbd71342269b867ea568889d9843b092",
+    "HANDOFF.json": "e734f3d78942e7478cb2c11b8b7eb9986455de93b3963e87d58d144d65c14a6c",
+    "FINAL-PINS.json": "51940db71597c72d5affd8627b1926b3323a36b6adae205c3c63ff37545abdd1"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G019",
+    "classification": "PROVEN_CROSS_COMBINATION_DEFECT_AND_BOUNDED_DELIVERED_OUTPUT_SNAPSHOT_REPAIR",
+    "mechanism_reproduced": true,
+    "candidate_all_phase_pairs_bitexact": true,
+    "candidate_snapshot_immutable": true,
+    "candidate_immediate_postclick_snapshot_exact": true,
+    "manual_write_authority_preserved": true,
+    "all_non_grid_qm_verified": true,
+    "no_qm_baseline_controls_bitexact": true,
+    "cached_all_raw_exact_to_g011": true,
+    "cached_all_reference_exact": true,
+    "cached_controls_unchanged": true,
+    "coverage": {
+      "procedural_histories": 6,
+      "native_paired_histories": 12,
+      "cached_cases": 2,
+      "cached_frames": 394512,
+      "cached_records": 48
+    },
+    "metadata": {
+      "ordered_ids": 387,
+      "persistent_controls": 15,
+      "programs": 4,
+      "uid": "FQsg",
+      "vendor": "FreqHeads",
+      "state_version": 2,
+      "state_bytes": 8944,
+      "reported_latency": 0,
+      "added_latency": 0
+    },
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "ARM": false,
+    "MPC_CPU": false,
+    "new_reference_loads": 0,
+    "vendor_internal_calls": 0,
+    "audio_saved": 0,
+    "limits": [
+      "ordinary serial completed callback class only; G016 concurrent authority separate",
+      "binaryfullrefresh/partialrefresh/init/prepare/restore/preset reference semantics unqualified",
+      "owned setter snapshotupdate reflects coefficient-image inference, no new vendor capture",
+      "float-onlylegacychunks cannot preserve transient exactQM state",
+      "no broad175/fresh/ARM/CPU/MPC qualification",
+      "testdebugexports private only"
+    ],
+    "bounded_engineering_pass": true
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G019",
+    "created_utc": "2026-12-19T00:52:32.966512+00:00",
+    "classification": "PROVEN_CROSS_COMBINATION_DEFECT_AND_BOUNDED_DELIVERED_OUTPUT_SNAPSHOT_REPAIR",
+    "bounded_engineering_pass": true,
+    "candidate_source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/candidate",
+    "owned_merged_baseline": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/baseline",
+    "minimal_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/delivered-output.patch",
+    "minimal_patch_sha256": "d1ed7ec41184cbcd46b847ade8c7032ca216555fe87a7aff9121d5ba6285dcdf",
+    "minimal_patch_excludes_debug_exports": true,
+    "exact_tested_private_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/candidate.patch",
+    "private_libraries": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 3,
+      "original_value_sha256": "e9ffb166d3c9f2a4a438bf9cc2bd73f0aac68be270b5e908fe3a9c6514e21c90"
+    },
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/REPORT.md",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G019-coefficient-snapshot-qm/RESULT.json",
+    "scalar_audit_checks": 72,
+    "scalar_audit_all_bitexact": true,
+    "coverage": {
+      "procedural_histories": 6,
+      "native_paired_histories": 12,
+      "cached_cases": 2,
+      "cached_frames": 394512,
+      "cached_records": 48
+    },
+    "root_action": "Review separate delivered exactOutputDb snapshot and successful-owned-QM image update; reconcile only these two-file deltas with latest authority/state source, preserving387 wrapper and all metadata. Do not promote without separate lifecycle/fresh/ARM/CPU/production qualification.",
+    "source_or_device_edits": false,
+    "audio_saved": 0,
+    "new_reference_loads": 0,
+    "vendor_internal_calls": 0,
+    "retained_bytes_before_final_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "ab7cce570ccc862beed68158424ffcf2817f8db037a98eb143c3d8a942c70b04"
+    },
+    "free_bytes": 5142777856,
+    "limits": [
+      "ordinary serial completed callback class only; G016 concurrent authority separate",
+      "binaryfullrefresh/partialrefresh/init/prepare/restore/preset reference semantics unqualified",
+      "owned setter snapshotupdate reflects coefficient-image inference, no new vendor capture",
+      "float-onlylegacychunks cannot preserve transient exactQM state",
+      "no broad175/fresh/ARM/CPU/MPC qualification",
+      "testdebugexports private only"
+    ]
+  }
+}

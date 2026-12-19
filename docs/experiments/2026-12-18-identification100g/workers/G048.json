@@ -1,0 +1,621 @@
+{
+  "worker": "G048",
+  "experiment": "G048-public-speed-normalizer",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "33cf8a5e9b0d2d292e7ab0b1b060fd373c6f907fcdb9963db0fe017b2ba9bd78",
+    "REPORT.md": "e1569a34d18d7a17cfcb220d5b00caf15e0858fa548c807735994e7c00293970",
+    "HANDOFF.json": "0c7a4d218d025ac0e6c59f0192ec1a2bf876c792416d26907ec58ad47f24e233",
+    "FINAL-PINS.json": "d1d0f32648a5bbb8edf1f9a304808a8a62aa1f243566ba36ee2d3fa9c1a039ae"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G048",
+    "decision": "PASS-OWN-MOCK-ROOT-PUBLIC-QUALIFICATION-PENDING",
+    "actual_public_calls": 0,
+    "vendor_internal_calls": 0,
+    "audio_frames": 0,
+    "audio_retained": 0,
+    "sampled_table_entries": 313,
+    "decimal_cases": 3991,
+    "old_helper_effective_mismatches": 391,
+    "old_helper_max_effective_error_ms": 1.0,
+    "old_helper_first_mismatches": [
+      {
+        "request_ms": 183.1,
+        "numeric_effective_ms": 184.0,
+        "direct_effective_ms": 183.0,
+        "numeric_normalized": 0.87,
+        "direct_normalized": 0.8695757985115051
+      },
+      {
+        "request_ms": 183.2,
+        "numeric_effective_ms": 184.0,
+        "direct_effective_ms": 183.0,
+        "numeric_normalized": 0.87,
+        "direct_normalized": 0.8696669340133667
+      },
+      {
+        "request_ms": 183.3,
+        "numeric_effective_ms": 184.0,
+        "direct_effective_ms": 183.0,
+        "numeric_normalized": 0.87,
+        "direct_normalized": 0.8697580099105835
+      },
+      {
+        "request_ms": 183.4,
+        "numeric_effective_ms": 184.0,
+        "direct_effective_ms": 183.0,
+        "numeric_normalized": 0.87,
+        "direct_normalized": 0.8698490262031555
+      },
+      {
+        "request_ms": 183.5,
+        "numeric_effective_ms": 184.0,
+        "direct_effective_ms": 183.0,
+        "numeric_normalized": 0.87,
+        "direct_normalized": 0.8699399828910828
+      },
+      {
+        "request_ms": 192.1,
+        "numeric_effective_ms": 193.0,
+        "direct_effective_ms": 192.0,
+        "numeric_normalized": 0.878,
+        "direct_normalized": 0.8775844573974609
+      },
+      {
+        "request_ms": 192.2,
+        "numeric_effective_ms": 193.0,
+        "direct_effective_ms": 192.0,
+        "numeric_normalized": 0.878,
+        "direct_normalized": 0.8776713013648987
+      },
+      {
+        "request_ms": 192.3,
+        "numeric_effective_ms": 193.0,
+        "direct_effective_ms": 192.0,
+        "numeric_normalized": 0.878,
+        "direct_normalized": 0.8777581453323364
+      },
+      {
+        "request_ms": 192.4,
+        "numeric_effective_ms": 193.0,
+        "direct_effective_ms": 192.0,
+        "numeric_normalized": 0.878,
+        "direct_normalized": 0.8778448700904846
+      },
+      {
+        "request_ms": 192.5,
+        "numeric_effective_ms": 193.0,
+        "direct_effective_ms": 192.0,
+        "numeric_normalized": 0.878,
+        "direct_normalized": 0.8779315948486328
+      },
+      {
+        "request_ms": 199.1,
+        "numeric_effective_ms": 200.0,
+        "direct_effective_ms": 199.0,
+        "numeric_normalized": 0.884,
+        "direct_normalized": 0.8835581541061401
+      },
+      {
+        "request_ms": 199.2,
+        "numeric_effective_ms": 200.0,
+        "direct_effective_ms": 199.0,
+        "numeric_normalized": 0.884,
+        "direct_normalized": 0.8836419582366943
+      }
+    ],
+    "corrected_decimal_validation_failures": 0,
+    "half_boundary_cases": 1197,
+    "corrected_half_validation_failures": 0,
+    "independent_f017_forward_disagreements": 0,
+    "nominal_log400_inverse_vs_framework_order_bit_differences": 0,
+    "decimal_vs_ideal_halfup_discrepancies": 208,
+    "half_panel_vs_ideal_halfup_discrepancies": 208,
+    "half_examples": [
+      {
+        "request_ms": 1.5,
+        "ideal_half_up_ms": 2,
+        "effective_public_ms": 1.0,
+        "normalized": 0.06767378747463226
+      },
+      {
+        "request_ms": 2.5,
+        "ideal_half_up_ms": 3,
+        "effective_public_ms": 2.0,
+        "normalized": 0.15293267369270325
+      },
+      {
+        "request_ms": 3.5,
+        "ideal_half_up_ms": 4,
+        "effective_public_ms": 3.0,
+        "normalized": 0.20909127593040466
+      },
+      {
+        "request_ms": 4.5,
+        "ideal_half_up_ms": 5,
+        "effective_public_ms": 4.0,
+        "normalized": 0.251036673784256
+      },
+      {
+        "request_ms": 6.5,
+        "ideal_half_up_ms": 7,
+        "effective_public_ms": 6.0,
+        "normalized": 0.31241145730018616
+      },
+      {
+        "request_ms": 7.5,
+        "ideal_half_up_ms": 8,
+        "effective_public_ms": 7.0,
+        "normalized": 0.33629557490348816
+      },
+      {
+        "request_ms": 8.5,
+        "ideal_half_up_ms": 9,
+        "effective_public_ms": 8.0,
+        "normalized": 0.35718581080436707
+      },
+      {
+        "request_ms": 9.5,
+        "ideal_half_up_ms": 10,
+        "effective_public_ms": 9.0,
+        "normalized": 0.3757498264312744
+      },
+      {
+        "request_ms": 13.5,
+        "ideal_half_up_ms": 14,
+        "effective_public_ms": 13.0,
+        "normalized": 0.4343995749950409
+      },
+      {
+        "request_ms": 17.5,
+        "ideal_half_up_ms": 18,
+        "effective_public_ms": 17.0,
+        "normalized": 0.47771304845809937
+      }
+    ],
+    "targeted_fixture_count": 14,
+    "targeted_fixtures": [
+      {
+        "request_ms": 1.0,
+        "numeric_helper_normalized": 0.0,
+        "numeric_helper_effective_ms": 1.0,
+        "direct_text_normalized": 0.0,
+        "direct_effective_ms": 1.0
+      },
+      {
+        "request_ms": 3.7,
+        "numeric_helper_normalized": 0.2183661162853241,
+        "numeric_helper_effective_ms": 4.0,
+        "direct_text_normalized": 0.2183661162853241,
+        "direct_effective_ms": 4.0
+      },
+      {
+        "request_ms": 17.3,
+        "numeric_helper_normalized": 0.47579461336135864,
+        "numeric_helper_effective_ms": 17.0,
+        "direct_text_normalized": 0.47579461336135864,
+        "direct_effective_ms": 17.0
+      },
+      {
+        "request_ms": 399.7,
+        "numeric_helper_normalized": 1.0,
+        "numeric_helper_effective_ms": 400.0,
+        "direct_text_normalized": 0.9998747706413269,
+        "direct_effective_ms": 400.0
+      },
+      {
+        "request_ms": 197.3,
+        "numeric_helper_normalized": 0.8820423483848572,
+        "numeric_helper_effective_ms": 197.0,
+        "direct_text_normalized": 0.8820423483848572,
+        "direct_effective_ms": 197.0
+      },
+      {
+        "request_ms": 13.7,
+        "numeric_helper_normalized": 0.4368540942668915,
+        "numeric_helper_effective_ms": 14.0,
+        "direct_text_normalized": 0.4368540942668915,
+        "direct_effective_ms": 14.0
+      },
+      {
+        "request_ms": 1.1,
+        "numeric_helper_normalized": 0.015907660126686096,
+        "numeric_helper_effective_ms": 1.0,
+        "direct_text_normalized": 0.015907660126686096,
+        "direct_effective_ms": 1.0
+      },
+      {
+        "request_ms": 2.3,
+        "numeric_helper_normalized": 0.13901594281196594,
+        "numeric_helper_effective_ms": 2.0,
+        "direct_text_normalized": 0.13901594281196594,
+        "direct_effective_ms": 2.0
+      },
+      {
+        "request_ms": 399.9,
+        "numeric_helper_normalized": 1.0,
+        "numeric_helper_effective_ms": 400.0,
+        "direct_text_normalized": 0.9999582767486572,
+        "direct_effective_ms": 400.0
+      },
+      {
+        "request_ms": 76.9,
+        "numeric_helper_normalized": 0.7247820496559143,
+        "numeric_helper_effective_ms": 77.0,
+        "direct_text_normalized": 0.7247820496559143,
+        "direct_effective_ms": 77.0
+      },
+      {
+        "request_ms": 241.3,
+        "numeric_helper_normalized": 0.916,
+        "numeric_helper_effective_ms": 242.0,
+        "direct_text_normalized": 0.9156427383422852,
+        "direct_effective_ms": 241.0
+      },
+      {
+        "request_ms": 1.4,
+        "numeric_helper_normalized": 0.05615859478712082,
+        "numeric_helper_effective_ms": 1.0,
+        "direct_text_normalized": 0.05615859478712082,
+        "direct_effective_ms": 1.0
+      },
+      {
+        "request_ms": 37.2,
+        "numeric_helper_normalized": 0.6035767793655396,
+        "numeric_helper_effective_ms": 37.0,
+        "direct_text_normalized": 0.6035767793655396,
+        "direct_effective_ms": 37.0
+      },
+      {
+        "request_ms": 10.0,
+        "numeric_helper_normalized": 0.38431090116500854,
+        "numeric_helper_effective_ms": 10.0,
+        "direct_text_normalized": 0.38431090116500854,
+        "direct_effective_ms": 10.0
+      }
+    ],
+    "original_root_speed_rows": [
+      {
+        "physical_requested": 1.0,
+        "normalized_requested": 0.0,
+        "normalized_readback": 0.0,
+        "physical_readback": 1.0,
+        "display_readback": "1 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 3.7,
+        "normalized_requested": 0.2183661162853241,
+        "normalized_readback": 0.2183661162853241,
+        "physical_readback": 4.0,
+        "display_readback": "4 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 17.3,
+        "normalized_requested": 0.47579461336135864,
+        "normalized_readback": 0.47579461336135864,
+        "physical_readback": 17.0,
+        "display_readback": "17 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 399.7,
+        "normalized_requested": 1.0,
+        "normalized_readback": 1.0,
+        "physical_readback": 400.0,
+        "display_readback": "400 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 197.3,
+        "normalized_requested": 0.8820423483848572,
+        "normalized_readback": 0.8820423483848572,
+        "physical_readback": 197.0,
+        "display_readback": "197 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 13.7,
+        "normalized_requested": 0.4368540942668915,
+        "normalized_readback": 0.4368540942668915,
+        "physical_readback": 14.0,
+        "display_readback": "14 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 1.1,
+        "normalized_requested": 0.015907660126686096,
+        "normalized_readback": 0.015907660126686096,
+        "physical_readback": 1.0,
+        "display_readback": "1 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 2.3,
+        "normalized_requested": 0.13901594281196594,
+        "normalized_readback": 0.13901594281196594,
+        "physical_readback": 2.0,
+        "display_readback": "2 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 399.9,
+        "normalized_requested": 1.0,
+        "normalized_readback": 1.0,
+        "physical_readback": 400.0,
+        "display_readback": "400 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 76.9,
+        "normalized_requested": 0.7247820496559143,
+        "normalized_readback": 0.7247820496559143,
+        "physical_readback": 77.0,
+        "display_readback": "77 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 241.3,
+        "normalized_requested": 0.916,
+        "normalized_readback": 0.9160000085830688,
+        "physical_readback": 242.0,
+        "display_readback": "242 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 1.4,
+        "normalized_requested": 0.05615859478712082,
+        "normalized_readback": 0.05615859478712082,
+        "physical_readback": 1.0,
+        "display_readback": "1 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 37.2,
+        "normalized_requested": 0.6035767793655396,
+        "normalized_readback": 0.6035767793655396,
+        "physical_readback": 37.0,
+        "display_readback": "37 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      {
+        "physical_requested": 10.0,
+        "normalized_requested": 0.38431090116500854,
+        "normalized_readback": 0.38431090116500854,
+        "physical_readback": 10.0,
+        "display_readback": "10 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      }
+    ],
+    "original_root_241_3_rows": [
+      {
+        "physical_requested": 241.3,
+        "normalized_requested": 0.916,
+        "normalized_readback": 0.9160000085830688,
+        "physical_readback": 242.0,
+        "display_readback": "242 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      }
+    ],
+    "controls_rejected": {
+      "coarse-grid-substitution": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public text Speed conversion disagrees with pinned log400 prediction"
+      },
+      "raw-out-of-range": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public text API returned bad normalized Speed"
+      },
+      "raw-nan": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public text API returned bad normalized Speed"
+      },
+      "raw-infinity": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public text API returned bad normalized Speed"
+      },
+      "wrong-linear-convention": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public text Speed conversion disagrees with pinned log400 prediction"
+      },
+      "invalid-request-0.0": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request outside finite 1..400 ms"
+      },
+      "invalid-request-400.1": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request outside finite 1..400 ms"
+      },
+      "invalid-request-nan": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request outside finite 1..400 ms"
+      },
+      "invalid-request-inf": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request outside finite 1..400 ms"
+      },
+      "invalid-request-True": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request must be numeric ms"
+      },
+      "invalid-request-'241.3'": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Speed request must be numeric ms"
+      },
+      "stale-normalized-readback": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public Speed normalized readback disagrees"
+      },
+      "stale-display-readback": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Public Speed physical readback disagrees"
+      },
+      "unparseable-display-readback": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "message": "Unparseable public Speed display"
+      }
+    },
+    "all_negative_controls_rejected": true,
+    "patched_driver_setter": {
+      "actual_driver_setter_AST": true,
+      "original_speed_row": {
+        "name": "speed",
+        "physical_requested": 241.3,
+        "normalized_before": 0.38431090116500854,
+        "normalized_requested": 0.916,
+        "normalized_readback": 0.9160000085830688,
+        "physical_readback": 242.0,
+        "display_readback": "242 ms",
+        "setter": "parameters[name].get_raw_value_for(physical); parameter.raw_value=normalized"
+      },
+      "corrected_speed_row": {
+        "name": "speed",
+        "physical_requested": 241.3,
+        "normalized_before": 0.38431090116500854,
+        "normalized_requested": 0.9156427383422852,
+        "normalized_readback": 0.9156427383422852,
+        "physical_readback": 241.0,
+        "display_readback": "241 ms",
+        "setter": "get_raw_value_for_text(str(float(ms))); parameter.raw_value=normalized",
+        "protocol": "g048-public-speed-direct-text-v1",
+        "text_request": "241.3",
+        "public_expected_normalized": 0.9156427383422852,
+        "public_expected_effective_ms": 241.0,
+        "public_text_normalized": 0.9156427383422852,
+        "inverse_normalized_exact": true,
+        "speed_validation": "normalized-and-effective-ms-exact",
+        "public_effective_ms_readback": 241.0
+      },
+      "unrelated_controls_identical": [
+        "bypass",
+        "threshold",
+        "auto_gain",
+        "output",
+        "knee",
+        "priority",
+        "tilt",
+        "mix",
+        "priority_freq",
+        "priority_type",
+        "priority_on_off"
+      ],
+      "unchanged_control_count": 11,
+      "speed_numeric_helper_calls": 0,
+      "stale_physical_getter_rejected": {
+        "rejected": true,
+        "error_type": "RuntimeError",
+        "message": "Bad public Speed getter"
+      }
+    },
+    "source_and_cache_gates": {
+      "extracted_plan_and_reference_preflight_AST": true,
+      "synthetic_positive_plan_and_gate_pass": true,
+      "no_vendor_or_plugin_load_site_executed": true,
+      "disposable_mock_gate_deleted": true,
+      "expected_rejections": {
+        "plan-missing-speed-helper": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Driver source not pinned: public_speed_normalizer.py"
+        },
+        "plan-stale-speed-helper": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Changed source/data pin: <private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/public_speed_normalizer.py"
+        },
+        "gate-missing-speed-helper": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Cached gate missing/changed mandatory source: <private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/public_speed_normalizer.py"
+        },
+        "gate-stale-speed-helper": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Changed source/data pin: <private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/public_speed_normalizer.py"
+        },
+        "old-g042-driver-gate": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Driver changed since cache validation"
+        },
+        "old-driver-without-speed-helper-gate": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Driver changed since cache validation"
+        },
+        "injected-post-freeze-helper-content-change": {
+          "rejected": true,
+          "error_type": "RuntimeError",
+          "message": "Changed source/data pin: <private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/public_speed_normalizer.py"
+        }
+      },
+      "all_negative_controls_rejected": true,
+      "real_cached_qualification": false
+    },
+    "failed_unseen48_report_preserved_sha256": "4df542aed294500543f8f7fedfd413e687943d3b93bef41af88fdc52b508164e",
+    "unchanged_inputs_reverified": true,
+    "patched_driver_sha256": "edec818d1e70a4738a933dbb82a271d77960d19976416afee9abb6a7cacddf38",
+    "helper_sha256": "3aed58cbee1ca03f50998386917eb5fd47b609639ef22cfd4ae940fbf6e7afb3",
+    "patch_sha256": "41a02a3fb10c6a4cfcf5af828ffe468ff220f6020e52f09098c930332e55a1e4",
+    "test_gate_pass": true,
+    "new_cached_public_gate_required": true,
+    "fresh_or_production_acceptance": false,
+    "interpretation": "Public host event normalization correction only. FOCUS physical DSP/native Speed remain unchanged; no force242, alignment or waveform fitting."
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G048",
+    "status": "PASS-OWN-MOCK-ROOT-PUBLIC-QUALIFICATION-PENDING",
+    "conclusion": "Host Speed numeric helper is the demonstrated mock cause of241.3\u2192242. Use supported direct text normalization in NEW root driver only; existing native effective241 and all DSP stay unchanged.",
+    "helper": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/public_speed_normalizer.py",
+    "helper_sha256": "3aed58cbee1ca03f50998386917eb5fd47b609639ef22cfd4ae940fbf6e7afb3",
+    "exact_root_driver_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/root-driver.patch",
+    "patch_sha256": "41a02a3fb10c6a4cfcf5af828ffe468ff220f6020e52f09098c930332e55a1e4",
+    "patch_base": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G042-corrected-public-driver/fresh_driver.py",
+    "patch_base_sha256": "2badf0c541b40a2a9373dde833a47e798f650e994ffa2855a5764ef46b04381a",
+    "patched_driver": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/fresh_driver.py",
+    "patched_driver_sha256": "edec818d1e70a4738a933dbb82a271d77960d19976416afee9abb6a7cacddf38",
+    "plan_sha256": "2724984ea84597b81b0d8df26e33b4b0660bb5c855d90543dad46095b54ce293",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/RESULT.json",
+    "result_sha256": "33cf8a5e9b0d2d292e7ab0b1b060fd373c6f907fcdb9963db0fe017b2ba9bd78",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/REPORT.md",
+    "proposal": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G048-public-speed-normalizer/ROOT-CAPTURE-PROPOSAL.json",
+    "exact_coverage": {
+      "decimal_requests": 3991,
+      "half_boundary_requests": 1197,
+      "plan_fixture_requests": 14,
+      "old_numeric_effective_mismatches": 391,
+      "direct_validation_failures": 0,
+      "independent_f017_disagreements": 0,
+      "conversion_readback_negatives": 14,
+      "physical_getter_negatives": 1,
+      "source_cache_negatives": 7,
+      "unchanged_other_controls": 11
+    },
+    "original_failed_unseen48_report_sha256": "4df542aed294500543f8f7fedfd413e687943d3b93bef41af88fdc52b508164e",
+    "original_reporting_failure_preserved": true,
+    "new_cached_gate_required": true,
+    "mandatory_speed_helper_pin": true,
+    "root_independent_integration_review_required": true,
+    "no_public_calls_or_audio": true,
+    "no_production_edits_or_deployment": true,
+    "fresh_or_production_acceptance": false
+  }
+}

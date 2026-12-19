@@ -1,0 +1,154 @@
+{
+  "worker": "G094",
+  "experiment": "G094-button-waveform-replay",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "021936a6f397bccac3982c794c93bea83310764035eff1226ad86ce3c48c465c",
+    "REPORT.md": "ee9f1a822677b7678336f0e1c479b0b684def3b86c80188e5781bb65b3722009",
+    "HANDOFF.json": "ff5c8121d59799c58fdbba081308c00ddba083a6b802bdf624d14323a7045414",
+    "FINAL-PINS.json": "7076fd72c17c5e07029dba992a64ad15901b10168a481e61061af8b35d273991"
+  },
+  "result": {
+    "worker": "G094-button-waveform-replay",
+    "complete": true,
+    "classification": "EXACT_CACHED_PUBLIC_BUTTON_CAPTURE_MATCH_ONE_SOURCE_JUSTIFIED_CANDIDATE",
+    "created_utc": "2026-12-19T04:14:05.063301+00:00",
+    "baseline_all_three_hashes_exact": true,
+    "candidate_all_three_hashes_exact": true,
+    "baseline_stream_sha256": {
+      "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+      "click": "77a8b57169cf460cbec73d15d20cb1296ba6f9efbc123851ef9ae8382b3181bd",
+      "no_click": "e48f2035cdca76eeed452fed23255d28754fa18bc0762b9574bd37714478bf7d"
+    },
+    "candidate_stream_sha256": {
+      "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+      "click": "2b232230718a29c6860052b7f67c3012031b5a080576f8891a3a67a750cf62d8",
+      "no_click": "e48f2035cdca76eeed452fed23255d28754fa18bc0762b9574bd37714478bf7d"
+    },
+    "full_reference_sha256": "2b232230718a29c6860052b7f67c3012031b5a080576f8891a3a67a750cf62d8",
+    "frames_per_role": 258688,
+    "channels": 2,
+    "rate": 48000,
+    "block": 128,
+    "blocks_per_role": 2021,
+    "output_set_frame": 6528,
+    "click_frame": 200448,
+    "candidate_models": 1,
+    "candidate_scientific_retries": 0,
+    "exact_output_db": {
+      "baseline": 0.17805745363953207,
+      "candidate": 0.2
+    },
+    "source_diff": {
+      "modified": [
+        "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp"
+      ],
+      "added": [
+        "include/focus/button_output_codec.hpp"
+      ],
+      "existing_headers_unchanged": 14
+    },
+    "metadata": {
+      "click": {
+        "ordered_ids_verified": true,
+        "state_version": 2,
+        "state_bytes": 8944,
+        "base_state_bytes": 8944,
+        "optional_exact_origin_bytes": 0,
+        "exact_output_db": null,
+        "uid": "FQsg",
+        "vendor": "FreqHeads",
+        "parameters": 387,
+        "programs": 4,
+        "native_version": 505
+      },
+      "no_click": {
+        "ordered_ids_verified": true,
+        "state_version": 2,
+        "state_bytes": 8944,
+        "base_state_bytes": 8944,
+        "optional_exact_origin_bytes": 0,
+        "exact_output_db": null,
+        "uid": "FQsg",
+        "vendor": "FreqHeads",
+        "parameters": 387,
+        "programs": 4,
+        "native_version": 505
+      }
+    },
+    "final_state": {
+      "click": {
+        "output_normalized": 0.559259295463562,
+        "output_display": "0.2",
+        "quick_match": 0.0,
+        "latency": 0,
+        "state_inventory": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8976,
+          "base_state_bytes": 8944,
+          "optional_exact_origin_bytes": 32,
+          "exact_output_db": 0.2
+        }
+      },
+      "no_click": {
+        "output_normalized": 0.6666666865348816,
+        "output_display": "6.0",
+        "quick_match": 0.0,
+        "latency": 0,
+        "state_inventory": {
+          "ordered_ids_verified": true,
+          "state_version": 2,
+          "state_bytes": 8944,
+          "base_state_bytes": 8944,
+          "optional_exact_origin_bytes": 0,
+          "exact_output_db": null
+        }
+      }
+    },
+    "retained_failures": [
+      "Initial generator compile: cmath not found; build-only correction frozen before scientific outputs.",
+      "Final shared state audit rejected existing8976 optional exact-origin state; audit-only correction frozen before successful hash report."
+    ],
+    "reference_array_reads": 0,
+    "reference_loads": 0,
+    "vendor_calls": 0,
+    "gui_actions": 0,
+    "network_calls": 0,
+    "audio_files": 0,
+    "retained_audio_vectors": 0,
+    "latency_compensation": false,
+    "alignment_gain_phase_or_control_fitting": false,
+    "extra_frames": false,
+    "original_workflow_gates_unchanged": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "source_promotion": false,
+    "deployment": false,
+    "limits": [
+      "Development replay of one actual-click capture, not fresh/broad QuickMatch/production acceptance.",
+      "One exact rawSHA comparison supplies exact waveform identity only for this one fixed capture if it passes; no residuals invented when hashes differ.",
+      "Pre-process boundary is justified by independent actual reference first-resumed divergence plus synchronous action path, not static proof of vendor thread scheduling.",
+      "No new reference loads, broad control/limiting/Mix/automation/state/concurrency/ARM/MPC CPU coverage."
+    ]
+  },
+  "handoff": {
+    "worker": "G094-button-waveform-replay",
+    "complete": true,
+    "result": "Exact full reference stream hash matched by the ONE frozen candidate; no-click unchanged. Ready for independent source review, not production acceptance.",
+    "result_path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G094-button-waveform-replay/RESULT.json",
+    "report_path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G094-button-waveform-replay/REPORT.md",
+    "candidate_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G094-button-waveform-replay/candidate-g077.patch",
+    "candidate_library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G094-button-waveform-replay/focus-g094-native.dylib",
+    "candidate_library_sha256": "e35586babf015eb53c5507a483392852d57c9517cfe8bfca76da6f6784a6fdde",
+    "candidate_freeze_sha256": "09e06d4ae4fd6416f247015597b881f231b2a3fc6b8ac4a0f9115e40e8c0a32d",
+    "baseline_result_sha256": "93276b91f45dfe0a6b9602a0e34998cb2abc0e6d407924b712d2b72c41a41096",
+    "candidate_result_sha256": "533be9a139dfbf024333a96d735ce2b0ea9cd50897a6ef83277766916a1a0c97",
+    "preserve_existing_387_wrapper": true,
+    "do_not_promote_whole_legacy_wrapper": true,
+    "existing_headers_unchanged": 14,
+    "next_required": "Root independent source/authority review and prospectively frozen broader actual-button/control/state/concurrency/ARM/CPU coverage; do not infer broad acceptance from this single capture.",
+    "retained_libraries_reason": "Root/downstream original-frame reproduction and candidate review; no generated audio retained.",
+    "no_shared_or_production_edits": true
+  }
+}

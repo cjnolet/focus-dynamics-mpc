@@ -1,0 +1,184 @@
+{
+  "worker": "G020",
+  "experiment": "G020-exact-shelf-cache",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "4f41213400e978feaa97d214dbc5ac4f23c4dcee953614761bb2cb090262cb06",
+    "REPORT.md": "c867f2a85f1b49b4b046ea914afb7af379c9bc11c90665c5ef0299278f7404fb",
+    "HANDOFF.json": "0b21fe0c05c313dab70bb3280692d51a01c9e9f62c180e139c7201392500dfea",
+    "FINAL-PINS.json": "301a040166be1139b2d589e57d241e0c443238e503b6fd4ae761d09eb685627e"
+  },
+  "result": {
+    "task": "G020-exact-shelf-cache",
+    "decision": "retain exact optimization for independent integration review",
+    "isolated_fixed_environment_equivalence_pass": true,
+    "production_acceptance": false,
+    "baseline": "exact F030",
+    "candidate_changes": [
+      "live_shelf.hpp only"
+    ],
+    "cache_domain": "positive finite normal float gains with fixed FE_TONEAREST and fixed FTZ mode per trajectory; every prepare invalidates; reset retains coefficients and key",
+    "correctness": {
+      "pass": true,
+      "audio_channel_sample_comparisons": 1212416,
+      "core_state_comparisons": 2493,
+      "core_cases": 16,
+      "lifecycle_segments": 22,
+      "shelf_state_comparisons": 22848,
+      "shelf_output_double_comparisons": 45632,
+      "shelf_calls": 45632,
+      "invalid_gain_calls": 480,
+      "subnormal_gain_calls": 144,
+      "instrumentation": [
+        {
+          "workload": "silence",
+          "frames": 8192,
+          "baseline_calls": 122880,
+          "baseline_recomputes": 122880,
+          "candidate_calls": 122880,
+          "candidate_recomputes": 0,
+          "cache_hits": 122880,
+          "hit_fraction": 1.0
+        },
+        {
+          "workload": "neutral",
+          "frames": 8192,
+          "baseline_calls": 122880,
+          "baseline_recomputes": 122880,
+          "candidate_calls": 122880,
+          "candidate_recomputes": 0,
+          "cache_hits": 122880,
+          "hit_fraction": 1.0
+        },
+        {
+          "workload": "active",
+          "frames": 8192,
+          "baseline_calls": 122880,
+          "baseline_recomputes": 122880,
+          "candidate_calls": 122880,
+          "candidate_recomputes": 119980,
+          "cache_hits": 2900,
+          "hit_fraction": 0.023600260416666668
+        },
+        {
+          "workload": "automation",
+          "frames": 8192,
+          "baseline_calls": 122880,
+          "baseline_recomputes": 122880,
+          "candidate_calls": 122880,
+          "candidate_recomputes": 71231,
+          "cache_hits": 51649,
+          "hit_fraction": 0.42032063802083336
+        }
+      ],
+      "audio_retained": 0,
+      "fp_environment_restored": true
+    },
+    "benchmark": {
+      "silence": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.03954046875,
+        "candidate_median_seconds": 0.01714252075,
+        "paired_speedup_median": 2.3052198746984143,
+        "paired_speedup_min": 2.2877388667406415,
+        "paired_speedup_max": 2.341061761131855,
+        "paired_candidate_time_change_percent": -56.6201783353703
+      },
+      "neutral": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.0396163435,
+        "candidate_median_seconds": 0.01717078125,
+        "paired_speedup_median": 2.306393914093362,
+        "paired_speedup_min": 2.280033794040395,
+        "paired_speedup_max": 2.3260104912345714,
+        "paired_candidate_time_change_percent": -56.64224711001238
+      },
+      "active": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.04256208325,
+        "candidate_median_seconds": 0.041380114499999995,
+        "paired_speedup_median": 1.0271591972636926,
+        "paired_speedup_min": 1.0203366257243798,
+        "paired_speedup_max": 1.04119015102719,
+        "paired_candidate_time_change_percent": -2.644104705450334
+      },
+      "automation": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.04197258325,
+        "candidate_median_seconds": 0.034207405999999996,
+        "paired_speedup_median": 1.2278308893630876,
+        "paired_speedup_min": 1.2245093998035501,
+        "paired_speedup_max": 1.229625929123715,
+        "paired_candidate_time_change_percent": -18.555551598630416
+      },
+      "shelf_same_gain": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.014546416749999999,
+        "candidate_median_seconds": 0.00375705225,
+        "paired_speedup_median": 3.8708461322952585,
+        "paired_speedup_min": 3.8368675759609405,
+        "paired_speedup_max": 3.8878710517094657,
+        "paired_candidate_time_change_percent": -74.16584195957286
+      },
+      "shelf_distinct_gain": {
+        "repeats": 6,
+        "baseline_median_seconds": 0.01601359375,
+        "candidate_median_seconds": 0.0161571875,
+        "paired_speedup_median": 0.9924518957710149,
+        "paired_speedup_min": 0.9761309021467952,
+        "paired_speedup_max": 0.9983768529133826,
+        "paired_candidate_time_change_percent": 0.7605511465031967
+      }
+    },
+    "benchmark_rows": 144,
+    "benchmark_instrumented": false,
+    "compiler": "Apple clang 21.0.0, arm64-apple-darwin25.6.0",
+    "flags": [
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fdenormal-fp-math=ieee"
+    ],
+    "reference_loads": 0,
+    "cached_reference_cases": 0,
+    "source_unchanged": true,
+    "media_or_dense_vectors_retained": 0,
+    "retained_logical_bytes_before_final_reports": 829836,
+    "free_bytes": 5149007872,
+    "limitations": [
+      "No MPC/ARM Linux CPU, actual387 or device execution.",
+      "No new waveform-model or reference acceptance; all inherited F030 qualification/QuickMatch blockers remain.",
+      "FP rounding/FTZ changes within a cached trajectory and repeated floating-point exception-flag re-raising are outside this equivalence claim.",
+      "Finite-normal gain panel covers deterministic 2^-64..2^64 grid and neighboring floats, not exhaustive 2^32 input enumeration.",
+      "First subnormal probe silently converted intended subnormals to zero under ctypes/FTZ; corrected with native raw-bit ingress prospectively; both outcomes retained.",
+      "Native timing is one fixed balanced six-repeat panel on this concurrently used macOS ARM64 host."
+    ]
+  },
+  "handoff": {
+    "task": "G020-exact-shelf-cache",
+    "decision": "retain exact optimization for independent integration review",
+    "patch": "candidate.patch",
+    "patch_sha256": "b2e94cf52cf4e32ec6f3a053c7a72422c351a7c194987b79c55f1949516f1a5f",
+    "candidate_shelf": "candidate/include/focus/live_shelf.hpp",
+    "candidate_shelf_sha256": "304df6d1f3d35855a236cfc7c943ff22b4871078924a6b0d49bc9a515e0c5a2f",
+    "library": "candidate.dylib",
+    "library_sha256": "419e81dc86c164e1226ab748d2ad9237a7bdcc598a7f2dc70d0e52ce9875db06",
+    "baseline_f030_library_sha256": "4c227971ed59838f5672df1a2b9aa0a5440cf0d54cbc0308093a4e1b387fb88f",
+    "plan_freeze_sha256": "d095325295930615b31cc943e77f93703ca57c2405c71dfe9117bb2e767eaec8",
+    "correctness": "CORRECTNESS.json",
+    "timing": "BENCHMARK.json",
+    "raw_balanced_timing": "BENCHMARK-RAW.json",
+    "build_include_evidence": "BUILD.json",
+    "preparation_invalidation_required": true,
+    "reset_retains_cache": true,
+    "unsupported_input_calls_never_cached": [
+      "signed zero",
+      "negative",
+      "NaN",
+      "infinity",
+      "subnormal"
+    ],
+    "remaining_review": "Independent actual387/target numerical+CPU qualification and source promotion owned by root. Do not apply to unrelated headers or wrappers. No new reference or production acceptance.",
+    "source_integration_note": "Cache adds private Shelf state only; no DSP math/order, control rate, audio/control FIFO, exposed parameter/state format or latency changes. No wrapper copied."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "worker": "G056",
+  "experiment": "G056-editor-callback-audit",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "98f80fc5f6438748cf222ab5afa1798cf9b68b63507ebfb42df8b57d92659921",
+    "REPORT.md": "2107c41cdef3980c9848ea2e3f5789909e88bc2497834a565a7c92575b4b49e9",
+    "HANDOFF.json": "2af8226f6ce4fe93c5e586a910485b45949d56d558dbae704fcaf4844558976d",
+    "FINAL-PINS.json": "aa593170fba8491e0aff3cb6028e198a09cd39232b2c8803a535c578eb214944"
+  },
+  "result": {
+    "lane": "G056-editor-callback-audit",
+    "status": "OWN_MOCK_AUDIT_PASS_REFERENCE_UNQUALIFIED",
+    "complete": true,
+    "passed": true,
+    "plan_sha256": "efbeeb73a98b6641bd6397d5ebfc910c2d64aea981f023a1505f0abea61b4a01",
+    "source_sha256": "44e30162eb4808a02952593606be1014634062565b7066c7da97dc0b1a9e05e6",
+    "header_sha256": "00d412b63ee0e451c9d941318ab779c062cfe57c5490ab1ff31b3189400d0dc7",
+    "binary_sha256": "786c26454b40442f7269a8e5486b08e9d9b70deb890ee78c7db2e15f46bcac4b",
+    "exact_G049_source_sha256": "9828d94729d3b0d2892eb6060a79afcfcca6fb7e663082fb3f53babdae73f611",
+    "G046_capture_header_unchanged": true,
+    "G046_capture_header_sha256": "a50b1c57708da9736a6383d40f54c7e55c0a9e1a1569ad867d75ef60a5e7fb01",
+    "normal_direct_own_mock_launches": 8,
+    "vendor_loads": 0,
+    "root_mode_executed": false,
+    "audio_hardware_used": false,
+    "positive_audited_calls": 419,
+    "positive_audited_frames": 32975,
+    "positive_checks_per_kind": 838,
+    "positive_audit_failures": 0,
+    "FP_control_kind": "aarch64_FPCR_full_register_read_only",
+    "FP_control_every_before_after": "0000000001000000",
+    "byte_comparisons": {
+      "ordinary": {
+        "prefix_frames": 5248,
+        "held_minus6_same_frame_frames": 0,
+        "prefix_raw_bytes_exact": true,
+        "held_minus6_raw_bytes_exact": true,
+        "all_common_input_frames_exact": 5248,
+        "compared_bytes": 83968
+      },
+      "button": {
+        "prefix_frames": 5120,
+        "held_minus6_same_frame_frames": 3840,
+        "prefix_raw_bytes_exact": true,
+        "held_minus6_raw_bytes_exact": true,
+        "all_common_input_frames_exact": 9344,
+        "compared_bytes": 143360
+      }
+    },
+    "independent_hash_and_energy_checks_pass": true,
+    "negative_fixtures": [
+      {
+        "case": "reject-latency",
+        "returncode": 3,
+        "qualifies": false,
+        "first_failure": "reported_latency_after_not_zero",
+        "first_failure_call": 3.0,
+        "attempted_calls": 3.0,
+        "completed_calls": 2.0,
+        "frames": 256.0,
+        "raw_bytes": 4096.0
+      },
+      {
+        "case": "reject-frames",
+        "returncode": 3,
+        "qualifies": false,
+        "first_failure": "frame_count_after_not_block",
+        "first_failure_call": 3.0,
+        "attempted_calls": 3.0,
+        "completed_calls": 2.0,
+        "frames": 256.0,
+        "raw_bytes": 4096.0
+      }
+    ],
+    "portable_patch_applies_exactly_to_sealed_G049": true,
+    "raw_capture_root_only_guard_unchanged_in_reusable_source": true,
+    "single_prepare_no_padding_no_extra_resets": true,
+    "all_mock_transient_audio_deleted_casewise": true,
+    "audio_media_retained": 0,
+    "all_frozen_inputs_rechecked": true,
+    "build_commands_and_actual_include_checks": "BUILD.json",
+    "test_detail": "TEST-RESULT.json",
+    "execution_note": "First build command was terminated by an accidentally short 1-second execution timeout before build completion; rerun used identical frozen sources and completed all5variants. No source/protocol correction, failed scientific test, vendor launch or extra mock launch occurred.",
+    "limits": [
+      "Mock host validation only; no IDX workflow/audio/fresh/production qualification.",
+      "FNV diagnostic hashes do not authenticate source/binary; sealed SHA256 pins cover artifacts.",
+      "Host pacing may vary with audit overhead; waveform proof is by absolute samples, not equal wall time.",
+      "A processor call that never returns remains unbounded, as in G049.",
+      "The ordinary byte proof covers common original-frame prefixes. Button proof covers common prefixes and common held -6dB intervals at identical original frames; wall-time-dependent pause boundaries differ across launches.",
+      "Fault hooks are compile-time OWN mock fixtures; reusable binary was compiled with none of those defines.",
+      "The shipped root-only capture path is source-reviewed and byte-layout-equivalent via OWN test-only guard variants, not executed in root/plugin mode by this worker.",
+      "G046 owned-window helper is byte-unchanged; this lane validates one ordinary owned window, not a new GPU fixture."
+    ]
+  },
+  "handoff": {
+    "lane": "G056-editor-callback-audit",
+    "complete": true,
+    "status": "OWN_MOCK_AUDIT_PASS_REFERENCE_UNQUALIFIED",
+    "plan": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/PLAN-FREEZE.json",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/REPORT.md",
+    "protocol": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/PROTOCOL.md",
+    "portable_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/candidate.patch",
+    "patch_requires_adjacent_headers": [
+      "CallbackAudit.h",
+      "OwnWindowCapture.h"
+    ],
+    "reusable_host_app": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/PublicEditorHost.app",
+    "direct_executable": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/PublicEditorHost.app/Contents/MacOS/PublicEditorHost",
+    "binary_sha256": "786c26454b40442f7269a8e5486b08e9d9b70deb890ee78c7db2e15f46bcac4b",
+    "source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/PublicEditorHost.mm",
+    "source_sha256": "44e30162eb4808a02952593606be1014634062565b7066c7da97dc0b1a9e05e6",
+    "audit_header": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G056-editor-callback-audit/CallbackAudit.h",
+    "audit_header_sha256": "00d412b63ee0e451c9d941318ab779c062cfe57c5490ab1ff31b3189400d0dc7",
+    "original_G049_unchanged": true,
+    "raw_capture_root_only": true,
+    "reference_qualification": false,
+    "next": "Root prospectively registers any normal licensed reference workflow. Reuse exact host/dependencies and audit final event; no root/plugin launch or reference controls are authorized/executed by this lane.",
+    "limits": [
+      "Mock host validation only; no IDX workflow/audio/fresh/production qualification.",
+      "FNV diagnostic hashes do not authenticate source/binary; sealed SHA256 pins cover artifacts.",
+      "Host pacing may vary with audit overhead; waveform proof is by absolute samples, not equal wall time.",
+      "A processor call that never returns remains unbounded, as in G049.",
+      "The ordinary byte proof covers common original-frame prefixes. Button proof covers common prefixes and common held -6dB intervals at identical original frames; wall-time-dependent pause boundaries differ across launches.",
+      "Fault hooks are compile-time OWN mock fixtures; reusable binary was compiled with none of those defines.",
+      "The shipped root-only capture path is source-reviewed and byte-layout-equivalent via OWN test-only guard variants, not executed in root/plugin mode by this worker.",
+      "G046 owned-window helper is byte-unchanged; this lane validates one ordinary owned window, not a new GPU fixture."
+    ],
+    "all_writers_stop_after_final_pins": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    }
+  }
+}

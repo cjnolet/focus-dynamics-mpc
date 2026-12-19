@@ -1,0 +1,166 @@
+{
+  "worker": "G091",
+  "experiment": "G091-frequency-history-replay",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "ffd26e8029a146d4e5b2b81f23537d005f1b39efb32324a3f773787fdcc8988e",
+    "REPORT.md": "13a9dfb28882ecd0f8c187a790ae240e14204d3f350ac31f800c712f3f0a41d5",
+    "HANDOFF.json": "dcb8e7051db051d8beb46a3cc26ba0fd8c50b191cf55cf3830a718e523a7873b",
+    "FINAL-PINS.json": "0dec36f31f4d2dc257d6c1162b3e2efaefa93eb57b7710466525cd7d3caeffc5"
+  },
+  "result": {
+    "schema": "g091-frequency-history-replay-v1",
+    "complete": true,
+    "classification": "DEVELOPMENT_OBSERVED_PUBLIC_HISTORY_CAUSAL_CONSISTENCY_ONLY",
+    "plan_sha256": "b8207148e712364f3750ec673b694a013c3f63c1f778f0bd124a0fa8b1187b2a",
+    "baseline_reproduced": true,
+    "baseline_reference_hash_exact": false,
+    "measured_history_adapter_reference_hash_exact": true,
+    "baseline_raw_stream_sha256": "a3603fd7d7033fa490e7201e6d37d2847f2678aa9ad3c824f6e100e479971ddb",
+    "adapter_raw_stream_sha256": "79a4f4c6b8e8d10d1e0331ba89d25030f4410f23f68d0133cbb2b1469e63ab58",
+    "fixed_reference_sha256": "79a4f4c6b8e8d10d1e0331ba89d25030f4410f23f68d0133cbb2b1469e63ab58",
+    "expected_input_sha256": "2fea5d7d69c6bcc4417eea2540061de7c036c707e354f02255fc1a445557f6ae",
+    "all_original_callback_boundaries_exact": true,
+    "input_partition_hashcheck_pass": true,
+    "prefix_before_first_feedback_exact": true,
+    "original_requests_unchanged": true,
+    "original_event_count": 6,
+    "original_full_readbacks_equal_between_arms": false,
+    "coverage": {
+      "arms": 2,
+      "native_process_calls": 336,
+      "native_frames": 65542,
+      "channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "228cd69d58ae754628fd8cff058a89cfe4d877d7e6c34eb902a1f7b1e5ae184e"
+      },
+      "added_public_setters": 2,
+      "input_partition_checks": 4
+    },
+    "native_reported_latency": 0,
+    "latency_alignment_used": false,
+    "physical_dsp_changes": 0,
+    "shared_source_edits": 0,
+    "vendor_loads": 0,
+    "reference_array_reads": 0,
+    "audio_vectors_retained": 0,
+    "model_searches": 0,
+    "timing_or_gain_or_frequency_fit": false,
+    "actual_reference_manager_routing_proven": false,
+    "observed_history_causal_consistency": true,
+    "correction_selected": false,
+    "host_workaround_selected": false,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "limits": [
+      "Observed public cached state does not prove an internal DSP target or exact manager routing.",
+      "A match establishes only observed-history waveform consistency for this one DEVELOPMENT G067 stream.",
+      "Both cache-only/controller and dirty-performEdit paths remain possible from static evidence; this explicit setter arm is a hypothesis.",
+      "No production/shared source, core, wrapper, Git/index, vendor binary, device or configuration changes; no reference load, GUI, network, licensing or protection work.",
+      "No timing/frequency/gain/offset/audio search; no correction/host-workaround selection; no fresh/production/audible-identity claim.",
+      "Native reported latency0 is observed separately; no new physical/onset latency experiment is performed.",
+      "All generated audio is blockwise in memory and discarded; no media or prediction vectors retained."
+    ],
+    "execution_correction": {
+      "freeze_sha256": "8916a87b5bba1f78caa88a62998aec20f1293c2f4ad399317b232d980756fd46",
+      "reason": "Do not compare vendor and native nonendpoint normalized-frequency domains.",
+      "original_failed_attempt_preserved": "RUN-ERROR.json",
+      "aborted_original_attempt": {
+        "native_calls": 64,
+        "frames": 12800,
+        "added_setters": 0
+      },
+      "total_native_calls_including_aborted_attempt": 400,
+      "total_native_frames_including_aborted_attempt": 78342,
+      "hypothesis_or_controls_or_boundaries_changed": false
+    }
+  },
+  "handoff": {
+    "schema": "g091-handoff-v1",
+    "complete": true,
+    "classification": "DEVELOPMENT_OBSERVED_PUBLIC_HISTORY_CAUSAL_CONSISTENCY_ONLY",
+    "finding": "Only the two externally observed public frequency20 transitions are sufficient for exact complete G067 waveform-hash consistency with fixed reference; no physical DSP code change.",
+    "baseline_sha256": "a3603fd7d7033fa490e7201e6d37d2847f2678aa9ad3c824f6e100e479971ddb",
+    "diagnostic_adapter_sha256": "79a4f4c6b8e8d10d1e0331ba89d25030f4410f23f68d0133cbb2b1469e63ab58",
+    "full_frames_per_arm": 32771,
+    "channel_samples_per_arm": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "80621d1d675b22cba5572c67fdfd92fae6e2a216d227697b72b87f688297d7e2"
+    },
+    "exact_original_callbacks_per_arm": 168,
+    "feedback": [
+      {
+        "after_process_call": 63,
+        "before_next_frame": 12800,
+        "normalized": 0.0,
+        "physical_hz": 20.0
+      },
+      {
+        "after_process_call": 105,
+        "before_next_frame": 20992,
+        "normalized": 0.0,
+        "physical_hz": 20.0
+      }
+    ],
+    "all_original_control_requests_and_postsetter_readbacks_exact": true,
+    "original_event_readback_differences": [
+      {
+        "frame": 20480,
+        "name": "priority_freq",
+        "fields": {
+          "normalized_before": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "f4d18d60bcce57fc7f823247a485f75c045b9a4aa4d8b1999ef4a20bf03f5324"
+          }
+        }
+      },
+      {
+        "frame": 28672,
+        "name": "priority_freq",
+        "fields": {
+          "normalized_before": {
+            "omitted": "Dense numeric vector; no vectors or media are published.",
+            "entries": 2,
+            "original_value_sha256": "7467a8ae07d88dd0bd7b8a528b0aece36e11f49563ca8b1092409bb1a67e5344"
+          }
+        }
+      }
+    ],
+    "input_partitions_checked": 4,
+    "setup_failure_and_correction": {
+      "freeze_sha256": "8916a87b5bba1f78caa88a62998aec20f1293c2f4ad399317b232d980756fd46",
+      "reason": "Do not compare vendor and native nonendpoint normalized-frequency domains.",
+      "original_failed_attempt_preserved": "RUN-ERROR.json",
+      "aborted_original_attempt": {
+        "native_calls": 64,
+        "frames": 12800,
+        "added_setters": 0
+      },
+      "total_native_calls_including_aborted_attempt": 400,
+      "total_native_frames_including_aborted_attempt": 78342,
+      "hypothesis_or_controls_or_boundaries_changed": false
+    },
+    "source_pins_unchanged": 41,
+    "actual_reference_manager_routing_proven": false,
+    "physical_dsp_code_changes": 0,
+    "source_patch": null,
+    "production_adapter_or_workaround_selected": false,
+    "broad_or_fresh_or_hardware_or_audible_acceptance": false,
+    "reference_loads": 0,
+    "reference_array_reads": 0,
+    "audio_retained": false,
+    "recommendation": "Root may investigate ordinary licensed public notification identity/value/order and controller delivery separately. Preserve exact history consistency as DEVELOPMENT evidence; do not hard-code G067 frames or inferred frequency repair into physical DSP.",
+    "files": {
+      "report": "REPORT.md",
+      "result": "RESULT.json",
+      "plan": "PLAN-FREEZE.json",
+      "correction": "EXECUTION-CORRECTION-FREEZE.json",
+      "scalar_native": "NATIVE-ARMS-RESULT.json",
+      "scalar_signal": "SIGNAL-PARTITION-RESULT.json",
+      "original_error": "RUN-ERROR.json"
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "worker": "G033",
+  "experiment": "G033-integrated-source-review",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "12e984d4c81564b3d258b905a3de6fcc011b257722d9ac752b360855aa7bae1e",
+    "REPORT.md": "eaf5f3c4d906b5a6998bdea83289146872feaf4b359580f41c8e682ed5ee301a",
+    "HANDOFF.json": "15d68f5bb3ade56ee791a95676195272d799c031b9bb8942a84d3f9e23b79c09",
+    "FINAL-PINS.json": "5ec8c0d5d80736fce578bac7b22ce5ffb435bfefa5484ecbfb40f5618d4cf3e7"
+  },
+  "result": {
+    "worker": "G033",
+    "complete": true,
+    "classification": "BOUNDED_INDEPENDENT_SOURCE_AND_NATIVE_COMPOSITION_PASS_WITH_LIFECYCLE_BOUNDARY_UNQUALIFIED",
+    "production_acceptance": false,
+    "actionable_contract_defects_found": 0,
+    "source_audit": {
+      "base_commit": "d2e0b405dfe35321dae5efef07e649dfbeba0d0b",
+      "patched_files_exact": 12,
+      "unchanged_overlay_files_exact": 1,
+      "allowance": "documented trailing FOCUS_G004_TEST export tail omitted from main patch",
+      "G018_validator_byte_exact": true,
+      "all_13_owned_overlay_paths_observed_by_compiler": true,
+      "unexpected_focus_include_paths": [],
+      "source_pins_unchanged": 20
+    },
+    "native": {
+      "summary": true,
+      "pass": true,
+      "assertions": 3629,
+      "paired_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": null,
+        "original_value_sha256": "5a4416c0721e1a79f0ba2df7cd77ca0ffb2533acb144ec9a4e69d1211ec86a9a"
+      },
+      "processed_frames": 948590,
+      "failures": [],
+      "audio_retained": 0
+    },
+    "witnesses": [
+      {
+        "id": "actualQM-bypass-44100-0",
+        "pass": true,
+        "exact_before_db": 4.140090131350652,
+        "delivered_db": 4.140090131350652,
+        "current_db": 4.1
+      },
+      {
+        "id": "actualQM-bypass-44100-1",
+        "pass": true,
+        "exact_before_db": 4.865925942779345,
+        "delivered_db": 4.865925942779345,
+        "current_db": -8.2
+      },
+      {
+        "id": "actualQM-bypass-48000-0",
+        "pass": true,
+        "exact_before_db": 4.140341533905248,
+        "delivered_db": 4.140341533905248,
+        "current_db": 4.1
+      },
+      {
+        "id": "actualQM-bypass-48000-1",
+        "pass": true,
+        "exact_before_db": 4.866061034962119,
+        "delivered_db": 4.866061034962119,
+        "current_db": -8.2
+      },
+      {
+        "id": "actualQM-bypass-96000-0",
+        "pass": true,
+        "exact_before_db": 4.141382981263783,
+        "delivered_db": 4.141382981263783,
+        "current_db": 4.1
+      },
+      {
+        "id": "actualQM-bypass-96000-1",
+        "pass": true,
+        "exact_before_db": 4.866603152325772,
+        "delivered_db": 4.866603152325772,
+        "current_db": -8.2
+      },
+      {
+        "id": "partial-clear-44100-0",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "partial-clear-44100-1",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "partial-clear-48000-0",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "partial-clear-48000-1",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "partial-clear-96000-0",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "partial-clear-96000-1",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 3.1,
+        "current_db": 3.1
+      },
+      {
+        "id": "exact-partial-afterQM-48000",
+        "pass": true,
+        "exact_before_db": 4.140341533905248,
+        "delivered_db": 4.140341533905248,
+        "current_db": 4.140341533905248
+      },
+      {
+        "id": "exact-partial-afterQM-96000",
+        "pass": true,
+        "exact_before_db": 4.141382981263783,
+        "delivered_db": 4.141382981263783,
+        "current_db": 4.141382981263783
+      },
+      {
+        "id": "duplicate-and-invalid-48000",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 9.3,
+        "current_db": 9.3
+      },
+      {
+        "id": "duplicate-and-invalid-96000",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 9.3,
+        "current_db": 9.3
+      },
+      {
+        "id": "initial-bypass-lifecycle-48000-0",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 0,
+        "current_db": 3.141592653589793
+      },
+      {
+        "id": "initial-bypass-lifecycle-48000-1",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 0,
+        "current_db": 3.141592653589793
+      },
+      {
+        "id": "initial-bypass-lifecycle-96000-0",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 0,
+        "current_db": 3.141592653589793
+      },
+      {
+        "id": "initial-bypass-lifecycle-96000-1",
+        "pass": true,
+        "exact_before_db": 3.141592653589793,
+        "delivered_db": 0,
+        "current_db": 3.141592653589793
+      }
+    ],
+    "sanitizers": {
+      "address_undefined_pass": true,
+      "stderr_empty": true,
+      "same_scalar_ndjson_as_release": true,
+      "summary": {
+        "summary": true,
+        "pass": true,
+        "assertions": 3629,
+        "paired_channel_samples": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": null,
+          "original_value_sha256": "5a4416c0721e1a79f0ba2df7cd77ca0ffb2533acb144ec9a4e69d1211ec86a9a"
+        },
+        "processed_frames": 948590,
+        "failures": [],
+        "audio_retained": 0
+      }
+    },
+    "bounded_evidence": {
+      "actual_public_QM_immediate_bypass_histories": 6,
+      "rates": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 3,
+        "original_value_sha256": "a5e649ce356739dfa3207fe16395cdde3dd91e4acec995d2da801a33f4f15e46"
+      },
+      "mix_percent": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 2,
+        "original_value_sha256": "942f008d122d4bf1726437a95a5c0541fe835da7597ec7c4ca6ddd725e777158"
+      },
+      "requested_manual_output": [
+        "same raw normalized value",
+        "-8.23dB"
+      ],
+      "irregular_pair_blocks": {
+        "omitted": "Dense numeric vector; no vectors or media are published.",
+        "entries": 3,
+        "original_value_sha256": "bec05002de48a639fc1026433cd1e33e2b506cbd9abcb426420d564e44034134"
+      },
+      "noOutput_partial_clear_histories": 6,
+      "exact_withoutOutput_after_realQM_histories": 2,
+      "late_invalid_nonmutation_and_audio_histories": 2,
+      "duplicateOutput_lastwrite_histories": 2,
+      "initial_bypass_lifecycle_characterizations": 4
+    },
+    "open_findings": [
+      {
+        "id": "G033-LIFECYCLE-BYPASS",
+        "severity": "reference-qualification-gap",
+        "observation": "After prepare or accepted-state pending reset while Bypass=true, committed effective Output pi remains exact, while delivered image is reset to db0/Threshold0 until unbypass. This is deterministic existing source policy, not an observed violation of declared ordinary-bypass contract.",
+        "source_lines": [
+          "FOCUSDynamics.cpp:184-192",
+          "FOCUSDynamics.cpp:229-233"
+        ],
+        "next_action": "Root should explicitly qualify bypassed restore/prepare semantics through the normal public reference host before production acceptance; do not generalize ordinary-bypass cache pass to lifecycle."
+      },
+      {
+        "id": "G033-BLOCK-PARTITION",
+        "severity": "source-caveat-not-experimental-failure",
+        "observation": "End-of-call no-change snapping of four global lanes and reciprocalWeight can be sensitive to callback partition near binary32 resolution. Paired witnesses use the same partition and do not establish cross-partition invariance.",
+        "source_lines": [
+          "dynamics.hpp:198-201"
+        ],
+        "next_action": "Keep root fresh harness/layout investigation separate; no vendor evidence or correction inferred here."
+      }
+    ],
+    "failure_list": [],
+    "unqualified": [
+      "IDX fresh/cache matching and broad199 panel",
+      "arbitrary concurrent writers/readers or lifecycle/process overlap",
+      "neutral-click SDK/UI policy and origin behavior",
+      "ARM/libm/MPC CPU/device qualification",
+      "independent API/onset latency measurement",
+      "other bypassed lifecycle control images/full-refresh behavior"
+    ],
+    "source_changes": 0,
+    "vendor_loads": 0,
+    "nested_agents": 0,
+    "audio_retained": 0,
+    "raw_state_chunks_retained": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": null,
+      "original_value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "no_git_or_SDK_mutations": true,
+    "retained_bytes_before_final_metadata": 1290218,
+    "free_bytes": 8743776256
+  },
+  "handoff": {
+    "worker": "G033",
+    "complete": true,
+    "classification": "BOUNDED_INDEPENDENT_SOURCE_AND_NATIVE_COMPOSITION_PASS_WITH_LIFECYCLE_BOUNDARY_UNQUALIFIED",
+    "production_acceptance": false,
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G033-integrated-source-review/RESULT.json",
+    "result_sha256": "12e984d4c81564b3d258b905a3de6fcc011b257722d9ac752b360855aa7bae1e",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G033-integrated-source-review/REPORT.md",
+    "report_sha256": "eaf5f3c4d906b5a6998bdea83289146872feaf4b359580f41c8e682ed5ee301a",
+    "plan_sha256": "3f0da8632deff56d41b0562e4935bfd5a667d3723c8c90a3ddd1a553a5ff4ded",
+    "sealed_G030_unchanged": true,
+    "contract_defects_found": 0,
+    "root_action": "Use this as bounded independent G030 composition evidence. Preserve the lifecycle-bypass gap and callback-partition caveat; continue separate fresh/source qualification. No promotion authorized.",
+    "audio_retained": 0,
+    "all_runtime_writers_stopped": true
+  }
+}

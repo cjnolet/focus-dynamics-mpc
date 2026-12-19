@@ -1,0 +1,147 @@
+{
+  "worker": "G021",
+  "experiment": "G021-fresh-streaming-driver",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "4a3a4b6c6d73d7cc41a74591b995a846e0d196e844ac7f431df83331024ec2fc",
+    "REPORT.md": "679929f32ba81944172ca2c7f8bbc2e5db30d6e273acec0892514bf9ca5a8d84",
+    "HANDOFF.json": "01eac373a1c0193ea8806974b14c97cc3f96bb3eb207d73c816a54ea75d2478a",
+    "FINAL-PINS.json": "1e2bc68e006620b70f02c3f6e6698635beb782bfda51332546f55bb90f24a0ca"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G021",
+    "classification": "ROOT_ONLY_FRESH_STREAMING_DRIVER_OWN_NATIVE_AND_MOCK_QUALIFICATION_PASS",
+    "created_utc": "2026-12-19T01:01:06.455816+00:00",
+    "plan_sha256": "7a331490f5ed4d50b2f14c7999b8112fe98adc4deb0b1114d6fbe155a420a20d",
+    "driver_sha256": "48e0ef04fd3dc34611297ff103b9a546f9f226dfe9efc3a25ae92523cd49a5ea",
+    "coverage": {
+      "checks": 39,
+      "failed_checks": 0,
+      "native_pair_cases": 6,
+      "native_actual_instances": 12,
+      "native_original_frames_per_role": 18606,
+      "native_records_including_onset": 90,
+      "native_callbacks_per_role": 148,
+      "native_pair_raw_exact": 6,
+      "negative_delay_failed_records": 21,
+      "negative_gain_failed_records": 21,
+      "public_adapter_own_mock_frames": 4099,
+      "root_schema_corruption_rejections": 11,
+      "cached_raw_mismatch_rejections": 1
+    },
+    "all_tests_pass": true,
+    "native_complete_streams_bitexact": true,
+    "native_maximum_absolute_error": 0.0,
+    "native_strict_failed_records": 0,
+    "native_unexpected_clipping_records": 0,
+    "separate_native_onset_samples": {
+      "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+      "entries": 3,
+      "original_value_sha256": "ed707c8045c58239743ccdbea4be08c9278bd9c7fec2c1863479bc34559b01ed"
+    },
+    "native_reported_latency_each_callback": 0,
+    "external_fpcr_values": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 1,
+      "original_value_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+    },
+    "external_fpcr_leaks": 0,
+    "reference_vendor_internal_fpcr": "UNOBSERVED; no inference",
+    "candidate": {
+      "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G011-native-frequency-codec/focus-frequency-codec.dylib",
+      "library_sha256": "3eff1552c291fdf8a611f34305a8c9bd9cf30f1ed562ceb639dff2ce3c695548",
+      "quick_match": "SUSPENDED; production blocker"
+    },
+    "reference_calls": 0,
+    "vendor_loads": 0,
+    "vendor_internal_calls": 0,
+    "audio_files_retained": 0,
+    "no_full_corpus_materialized": true,
+    "source_or_git_or_device_changes": false,
+    "new_builds": 0,
+    "installs": 0,
+    "cli": {
+      "help_exit_code": 0,
+      "unauthorized_reference_exit_code": 1,
+      "unauthorized_reference_result_absent": true,
+      "error": "Reference CLI is root-only; explicit authorization flag required",
+      "default_mode": "mock",
+      "real_vendor_loads": 0
+    },
+    "retention": {
+      "bytes_before_final_artifacts": 471936,
+      "free_bytes": 5785374720,
+      "maximum_bytes": 20000000,
+      "minimum_free_bytes": 4294967296
+    },
+    "fresh_reference_qualified": false,
+    "cached_reference_qualified": false,
+    "QuickMatch_qualified": false,
+    "production_acceptance": false,
+    "audible_identity_claim": false,
+    "limitations": [
+      "No real public reference load; root must reproduce existing cached reference raw-exact before fresh",
+      "G011 is actual387 harness baseline only; select exact merged candidate and unseen histories prospectively",
+      "First stereo public callback requires >=3 frames for shape inference; no padding",
+      "Nonzero reported API latency aborts because normal Pedalboard compensates internally",
+      "Outside process FPCR observed; vendor internal FPCR and runtime module selection remain root measurements",
+      "Baseline material/nested gates unavailable unless a pinned compatible scalar baseline is supplied",
+      "Only fresh-instance ordinary streaming setter class; state/prepare/restore/QuickMatch lifecycle not claimed"
+    ]
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G021",
+    "classification": "ROOT_ONLY_FRESH_STREAMING_DRIVER_OWN_NATIVE_AND_MOCK_QUALIFICATION_PASS",
+    "directory": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver",
+    "driver": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/fresh_driver.py",
+    "driver_sha256": "48e0ef04fd3dc34611297ff103b9a546f9f226dfe9efc3a25ae92523cd49a5ea",
+    "generator": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/procedural.py",
+    "native_host": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/native_host.py",
+    "protocol": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/ROOT-PROTOCOL.md",
+    "root_plan_template": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/ROOT-PLAN.template.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/REPORT.md",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/RESULT.json",
+    "mock_scalar_report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/MOCK-REPORT.json",
+    "native_scalar_report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/NATIVE-REPORT.json",
+    "test_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/TEST-RESULT.json",
+    "preflight_result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G021-fresh-streaming-driver/PREFLIGHT-RESULT.json",
+    "candidate": {
+      "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G011-native-frequency-codec/focus-frequency-codec.dylib",
+      "library_sha256": "3eff1552c291fdf8a611f34305a8c9bd9cf30f1ed562ceb639dff2ce3c695548",
+      "quick_match": "SUSPENDED; production blocker"
+    },
+    "coverage": {
+      "checks": 39,
+      "failed_checks": 0,
+      "native_pair_cases": 6,
+      "native_actual_instances": 12,
+      "native_original_frames_per_role": 18606,
+      "native_records_including_onset": 90,
+      "native_callbacks_per_role": 148,
+      "native_pair_raw_exact": 6,
+      "negative_delay_failed_records": 21,
+      "negative_gain_failed_records": 21,
+      "public_adapter_own_mock_frames": 4099,
+      "root_schema_corruption_rejections": 11,
+      "cached_raw_mismatch_rejections": 1
+    },
+    "keep_dependencies": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G011-native-frequency-codec/focus-frequency-codec.dylib",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/parallel20d/independent-denormal-review/libfpcr_scope.dylib"
+    ],
+    "root_next_actions": [
+      "Review owned harness/protocol and select exact merged actual387 candidate (G011 here is harness baseline only)",
+      "Copy template into new prospective root plan; fill all source/native/Pedalboard/bundle pins and cached original cases",
+      "Run explicit root reference cached-validation and require every cached reference frame raw-exact at original positions",
+      "Freeze unseen procedural seed/control histories/windows and run explicit reference fresh with matching cached gate",
+      "Preserve original strict/material/nested/clipping gates and report unavailable gates, failures and Quick Match blocker"
+    ],
+    "new_reference_calls": 0,
+    "new_vendor_loads": 0,
+    "retained_audio": 0,
+    "fresh_acceptance": false,
+    "production_acceptance": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "experimental_source_only": true,
+  "production_paths_changed": false,
+  "source_candidate": "G096",
+  "original_native_sha256": "b5173ef7f3b4a5861444787cac9f11d69fae4110f77ffbf66869236468bcca64",
+  "wrapper_sha256": "12cc6ce0fc4413d6dbb4b9a71dafea12dc82600284ab4e409031a7477caf6869",
+  "files": {
+    "include/focus/quick_match_observer.hpp": "fc93e954ea4efb4ab398b41eb7c87ee0c411bf025fa19edcefb35e7cd1408e1b",
+    "include/focus/mix_control_codec.hpp": "4ca36f8c9f1008fce0aa9c407de4d4002599037f7bc51249aed1f5492e80213d",
+    "include/focus/dynamics.hpp": "b50b4b1f44f423429b9887b25c81510dcfe0ba47bbbd4cbe6284f7e19384c0e9",
+    "include/focus/state_ingress.hpp": "8abd7b99f3f787ed7879df63e9901a766be4a064665f1b99d798ef29fce9db7a",
+    "include/focus/native_db_text_codec.hpp": "93e994c27f47d6c92fdb80a90c03958f2f254064ed30bbc93df6facebe4779c4",
+    "include/focus/quick_match_authority.hpp": "9a2b9105f8bfa6e0fd848eb3b563703e691c8abad0d55d636038e35773a43652",
+    "include/focus/speed_control_codec.hpp": "a7bb20e2086c4321c1580ad80ec5f46bea0b930e6682325c71c28642ce6b2607",
+    "include/focus/committed_output.hpp": "a04396dc3d8714cadd86b1dfa0a05d3b0643832e22a20aa5a506bb94345a6e06",
+    "include/focus/live_analysis.hpp": "b9b66931252354ec2f716a7c9ede9ab3185cc8f65bfeaa77fd42f3eb4d842917",
+    "include/focus/spectrum_analyzer.hpp": "2a2c890945a6be91aa12b4e59fcc1efefef239011e49a6049f900f3ff7663d89",
+    "include/focus/frequency_control_codec.hpp": "e8a673b10a910bc97297d2c015304167dcf53cba0aed69894ca2029ce043ae6d",
+    "include/focus/live_shelf.hpp": "882a75113d01895381cc4e7af285cf6eca28e225278d3778e72e7a8023786ebb",
+    "include/focus/quick_match_state.hpp": "97c80c286db92e204d0e9c1a55de540ef6052690ea14106be912b076df2049ac",
+    "include/focus/priority_curve.hpp": "5820dce661950ffdadc7e61f160b94340e6e9e5aae3db1f1b243fe5a0ee6b689",
+    "include/focus/button_output_codec.hpp": "0785b1cef8f063f109c0c7dff42927ace7f189f7b14000da78ec5fff55f62d20",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "12cc6ce0fc4413d6dbb4b9a71dafea12dc82600284ab4e409031a7477caf6869"
+  },
+  "excluded": [
+    "vendor code, resources, disassembly and binaries",
+    "SDK implementation",
+    "reference audio and raw state chunks"
+  ],
+  "qualification": "Owned source archive only. No active target references this directory. Reproduction requires the compatible external MPC SDK and the flags/sysroot documented by G099. ARM compile/link/ABI was checked; device execution and CPU remain unqualified."
+}

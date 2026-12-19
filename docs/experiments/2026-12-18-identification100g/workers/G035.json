@@ -1,0 +1,1748 @@
+{
+  "worker": "G035",
+  "experiment": "G035-native199-third",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "20d95a8d81791165e90779fe86221afda3feb390a12b622a7e604ed3a3e354bc",
+    "REPORT.md": "f92d6f8a6e24ff49147a35998e0286165018e38074ea8a0c64f4b0934af4b9cf",
+    "HANDOFF.json": "5852cd3208eeb5f5963c9af866daaa135f738d0a482d7b7c288679e106724da4",
+    "FINAL-PINS.json": "6ce9b058b71cdeece96139a1c84fee3310e868daf25a97495bdd76d86507a257"
+  },
+  "result": {
+    "complete": true,
+    "worker": "G035",
+    "classification": "CACHED_DEVELOPMENT_NATIVE387_SHARD_QUALIFICATION_NOT_FRESH_OR_PRODUCTION",
+    "plan_sha256": "e1a5b1e96f418066b7da4fcd18f7f4c55e78aefa786536270c3e4da511634afe",
+    "library_sha256": "1442b5cfcef80894a970de3ecb9725b7dfef0fbc3621f87ebf84b8fe4ee93120",
+    "canonical_manifest_sha256": "17d4845354f39d69a3f6383a2c05e1a6ab8eb4a7a6df022065a2ef39a0669844",
+    "canonical_indices_inclusive": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 2,
+      "original_value_sha256": "2f78a75ad9049bc035d714d4c479a0b361a769acc2a1eda16ea7212a962ae912"
+    },
+    "counts": {
+      "cases": 66,
+      "renders": 67,
+      "frames": 17109840,
+      "native_calls": 133788,
+      "records": 3073,
+      "strict_records": 3073,
+      "raw_bitexact_cases": 66,
+      "numeric_exact_cases": 66,
+      "historical_adapted_core_hash_matches": 66,
+      "zero_reference_records": 64,
+      "floored_denominator_records": 72,
+      "unexpected_clipped_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": 2,
+        "original_value_sha256": "cdea65772fe171caf8e8965bdf3905df5b661526b980ab1bcd5d248a2bd95434"
+      }
+    },
+    "independent_gate_counts": {
+      "strict_losses": 0,
+      "material_regressions": 0,
+      "clipping_count_increases": 0
+    },
+    "nested_means": {
+      "shard66": {
+        "count": 66,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200",
+          "guard-auto-soft-r192000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000",
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000",
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000",
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000",
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0109332560564857,
+            "relative_rms": 0.059056549626416856,
+            "peak_error": 0.21513810815910497
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_all193_intersection": {
+        "count": 11,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 7.567079752797323e-07,
+            "relative_rms": 1.0733449290393356e-05,
+            "peak_error": 5.138191309842196e-06
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_excluding_q2_192_intersection": {
+        "count": 11,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 7.567079752797323e-07,
+            "relative_rms": 1.0733449290393356e-05,
+            "peak_error": 5.138191309842196e-06
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_all195_intersection": {
+        "count": 13,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.00010691216557839513,
+            "relative_rms": 0.0008689493800882029,
+            "peak_error": 0.0013179796246381907
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_excluding_q2_194_intersection": {
+        "count": 13,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.00010691216557839513,
+            "relative_rms": 0.0008689493800882029,
+            "peak_error": 0.0013179796246381907
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_all199_intersection": {
+        "count": 17,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0002363551909664347,
+            "relative_rms": 0.005323404303317379,
+            "peak_error": 0.0053793126169373005
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_excluding_q2_198_intersection": {
+        "count": 17,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0002363551909664347,
+            "relative_rms": 0.005323404303317379,
+            "peak_error": 0.0053793126169373005
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_canonical224_intersection": {
+        "count": 42,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200",
+          "guard-auto-soft-r192000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.009764863236779333,
+            "relative_rms": 0.051401851466824876,
+            "peak_error": 0.11285097005644015
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_seen_broad12_intersection": {
+        "count": 12,
+        "names": [
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000",
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.01299639385905605,
+            "relative_rms": 0.07258513898388569,
+            "peak_error": 0.3995867584211131
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_seen_fractional12_intersection": {
+        "count": 12,
+        "names": [
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000",
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.012959493122887642,
+            "relative_rms": 0.07231940382751993,
+            "peak_error": 0.3886944412564238
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "original_all248_intersection": {
+        "count": 66,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200",
+          "guard-auto-soft-r192000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000",
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000",
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000",
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000",
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0109332560564857,
+            "relative_rms": 0.059056549626416856,
+            "peak_error": 0.21513810815910497
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224": {
+        "count": 42,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100",
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200",
+          "guard-auto-soft-r192000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.009764863236779333,
+            "relative_rms": 0.051401851466824876,
+            "peak_error": 0.11285097005644015
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-bootstrap": {
+        "count": 12,
+        "names": [
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000",
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.01299639385905605,
+            "relative_rms": 0.07258513898388569,
+            "peak_error": 0.3995867584211131
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-speed": {
+        "count": 12,
+        "names": [
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000",
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.012959493122887642,
+            "relative_rms": 0.07231940382751993,
+            "peak_error": 0.3886944412564238
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "rate_44100": {
+        "count": 2,
+        "names": [
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0009553593851164776,
+            "relative_rms": 0.015627782385263054,
+            "peak_error": 0.007538957055658102
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "rate_48000": {
+        "count": 29,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000",
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000",
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.005770616511715687,
+            "relative_rms": 0.05030168493520661,
+            "peak_error": 0.18075203853819904
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "rate_88200": {
+        "count": 3,
+        "names": [
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.06641209601338242,
+            "relative_rms": 0.19721125507000134,
+            "peak_error": 0.6732389430205027
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "rate_96000": {
+        "count": 27,
+        "names": [
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000",
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000",
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.006331421688338442,
+            "relative_rms": 0.04872911453810283,
+            "peak_error": 0.17663381517761284
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "rate_192000": {
+        "count": 5,
+        "names": [
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-auto-soft-r192000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.03643032569855663,
+            "relative_rms": 0.10008159794264285,
+            "peak_error": 0.43067965358495713
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224_rate_44100": {
+        "count": 2,
+        "names": [
+          "guard-cold-hard-r044100",
+          "guard-cold-soft-r044100"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0009553593851164776,
+            "relative_rms": 0.015627782385263054,
+            "peak_error": 0.007538957055658102
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224_rate_48000": {
+        "count": 17,
+        "names": [
+          "gain-composition-b-r48000",
+          "gain-composition-c-r48000",
+          "cold-auto-init-a-r48000",
+          "cold-auto-init-b-r48000",
+          "cold-auto-init-c-r48000",
+          "warm-threshold-speed10-r48000",
+          "warm-threshold-speed40-r48000",
+          "warm-amplitude-rise-speed10-r48000",
+          "warm-amplitude-rise-speed40-r48000",
+          "warm-amplitude-fall-speed10-r48000",
+          "warm-amplitude-fall-speed40-r48000",
+          "guard-knee-s2h-005ms-r048000",
+          "guard-knee-h2s-005ms-r048000",
+          "auto-active-hard-manual-r048000",
+          "auto-active-hard-auto-r048000",
+          "auto-active-soft-manual-r048000",
+          "auto-active-soft-auto-r048000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0007502635452919439,
+            "relative_rms": 0.035018384425853,
+            "peak_error": 0.018576966324711546
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224_rate_88200": {
+        "count": 3,
+        "names": [
+          "guard-cold-hard-r088200",
+          "guard-cold-soft-r088200",
+          "guard-auto-hard-r088200"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.06641209601338242,
+            "relative_rms": 0.19721125507000134,
+            "peak_error": 0.6732389430205027
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224_rate_96000": {
+        "count": 15,
+        "names": [
+          "gain-composition-a-r96000",
+          "gain-composition-b-r96000",
+          "gain-composition-c-r96000",
+          "cold-auto-init-a-r96000",
+          "cold-auto-init-b-r96000",
+          "cold-auto-init-c-r96000",
+          "stress-f2-r096000-s0",
+          "stress-f3-r096000-s0",
+          "stress-f3-r096000-s1",
+          "guard-knee-s2h-020ms-r096000",
+          "guard-knee-h2s-020ms-r096000",
+          "auto-active-hard-manual-r096000",
+          "auto-active-hard-auto-r096000",
+          "auto-active-soft-manual-r096000",
+          "auto-active-soft-auto-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.0009380760247737031,
+            "relative_rms": 0.029351193778226637,
+            "peak_error": 0.015715953583518665
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_canonical224_rate_192000": {
+        "count": 5,
+        "names": [
+          "stress-f3-r192000-s0",
+          "stress-f3-r192000-s1",
+          "guard-knee-s2h-050ms-r192000",
+          "guard-knee-h2s-050ms-r192000",
+          "guard-auto-soft-r192000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.03643032569855663,
+            "relative_rms": 0.10008159794264285,
+            "peak_error": 0.43067965358495713
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-bootstrap_rate_48000": {
+        "count": 6,
+        "names": [
+          "fresh-bootstrap-01-r048000",
+          "fresh-bootstrap-02-r048000",
+          "fresh-bootstrap-03-r048000",
+          "fresh-bootstrap-04-r048000",
+          "fresh-bootstrap-05-r048000",
+          "fresh-bootstrap-06-r048000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.012894362723846186,
+            "relative_rms": 0.0720888701711045,
+            "peak_error": 0.42181882976243895
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-bootstrap_rate_96000": {
+        "count": 6,
+        "names": [
+          "fresh-bootstrap-01-r096000",
+          "fresh-bootstrap-02-r096000",
+          "fresh-bootstrap-03-r096000",
+          "fresh-bootstrap-04-r096000",
+          "fresh-bootstrap-05-r096000",
+          "fresh-bootstrap-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.013098424994265915,
+            "relative_rms": 0.07308140779666687,
+            "peak_error": 0.37735468707978725
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-speed_rate_48000": {
+        "count": 6,
+        "names": [
+          "fresh-fractional-01-r048000",
+          "fresh-fractional-02-r048000",
+          "fresh-fractional-03-r048000",
+          "fresh-fractional-04-r048000",
+          "fresh-fractional-05-r048000",
+          "fresh-fractional-06-r048000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.012871203704452465,
+            "relative_rms": 0.0718171844758106,
+            "peak_error": 0.3991812852521737
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      },
+      "case_group_root-fresh-speed_rate_96000": {
+        "count": 6,
+        "names": [
+          "fresh-fractional-01-r096000",
+          "fresh-fractional-02-r096000",
+          "fresh-fractional-03-r096000",
+          "fresh-fractional-04-r096000",
+          "fresh-fractional-05-r096000",
+          "fresh-fractional-06-r096000"
+        ],
+        "means": {
+          "baseline": {
+            "absolute_rms": 0.013047782541322819,
+            "relative_rms": 0.07282162317922924,
+            "peak_error": 0.3782075972606738
+          },
+          "candidate": {
+            "absolute_rms": 0.0,
+            "relative_rms": 0.0,
+            "peak_error": 0.0
+          }
+        },
+        "means_pass": true,
+        "partial_shard_intersection": true
+      }
+    },
+    "all_cached_baseline_shard_gates_pass": true,
+    "all_reference_records_strict": true,
+    "nonexact_cases": [],
+    "failed_case_names": [],
+    "all_metadata_reference_flags_preserved": true,
+    "all_independent_metrics_validated": true,
+    "corruption_witness_detected": true,
+    "case_results": {
+      "gain-composition-b-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-b-r48000.json",
+        "sha256": "c5719655757de7d7c5f40cc35fcb8c096516afec7598d4ac16219ccf6dbf0bb9"
+      },
+      "gain-composition-c-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-c-r48000.json",
+        "sha256": "14f196fd72d923d3dbcd9e885d7236917ec4c2b764df1308b3a1914ed39d957d"
+      },
+      "gain-composition-a-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-a-r96000.json",
+        "sha256": "375f93b1c3ff05444b3dee76e4bdac3fa9add75e2ce2b7aff24c4aa202d48ce8"
+      },
+      "gain-composition-b-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-b-r96000.json",
+        "sha256": "b97f3a6c381ac613308ede007051a44a90ca655d9e65b5883a836b05043a5354"
+      },
+      "gain-composition-c-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-c-r96000.json",
+        "sha256": "3bd4754b06ab58b7a6fa4815004b65decd68cd695f5b40922db3dc9dd4fcf9ef"
+      },
+      "cold-auto-init-a-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-a-r48000.json",
+        "sha256": "7f069101bd328c5e122f522909ae7a641227f183a1c22bbce310c4f218ec71d2"
+      },
+      "cold-auto-init-b-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-b-r48000.json",
+        "sha256": "fa7e8e0840d678b0155577774dda775748c67f80763290106b5a8a0a2ffad59f"
+      },
+      "cold-auto-init-c-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-c-r48000.json",
+        "sha256": "b7d08eb8b264a5c3f6f3c8f5f692b3099f059eced4cb7d3f043b8d404d848683"
+      },
+      "cold-auto-init-a-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-a-r96000.json",
+        "sha256": "608db261a27198bfc343f15983af0b321821377540f965d3c13876fbe12a8d6d"
+      },
+      "cold-auto-init-b-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-b-r96000.json",
+        "sha256": "b42af835b16f585103c6e2d612a1ea68b448a3ffedd363ef9db05a529fe41114"
+      },
+      "cold-auto-init-c-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-c-r96000.json",
+        "sha256": "e5654bd783fab490cea1a92afaba992f9fe2bc7023f258b8c6c6b161875b7cb8"
+      },
+      "warm-threshold-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-threshold-speed10-r48000.json",
+        "sha256": "e9e50b43b6efb273b6752853d11aa406f862b6fe828003743494a9bcb0baac97"
+      },
+      "warm-threshold-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-threshold-speed40-r48000.json",
+        "sha256": "29f3f6b9dfb64d350b46827f2da66dda48fdded1a1f3393d543c42b73a9e8a08"
+      },
+      "warm-amplitude-rise-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-rise-speed10-r48000.json",
+        "sha256": "ee2fe9a3cad9f473d4b2f011b0a0f2feda140e45f14860bb1f519b3f1212f450"
+      },
+      "warm-amplitude-rise-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-rise-speed40-r48000.json",
+        "sha256": "a33d1de65772b2f476b7ebe52f9ba9a0b76a64ec2ab18c0001ad1c3d8e78cd2b"
+      },
+      "warm-amplitude-fall-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-fall-speed10-r48000.json",
+        "sha256": "c3b053cf5d7825cefcea25dccbf8f7affc1f2f1937deee0eebe76db0a08b8bde"
+      },
+      "warm-amplitude-fall-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-fall-speed40-r48000.json",
+        "sha256": "e1a804785bcf53aa31662e4b3cb4eba20a583c7f35012dc98c017e0c42def667"
+      },
+      "stress-f2-r096000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f2-r096000-s0.json",
+        "sha256": "c8e8e44bae1a86303c6a3c95b61fb90d7679b0f2518e0a78260b3ea9dd5b6e79"
+      },
+      "stress-f3-r096000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r096000-s0.json",
+        "sha256": "50424461f6d987bb1e8fe9547e1aa7128c5ce440edfa2f903039760c4492b4ab"
+      },
+      "stress-f3-r096000-s1": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r096000-s1.json",
+        "sha256": "cec82c34b7efbb5c1a8ca3bc0a6eb4337f7c041d53ec2641e5c7be2e0a945063"
+      },
+      "stress-f3-r192000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r192000-s0.json",
+        "sha256": "03a9ce6bcff1f7e9e3b1726d220f3e67261ae16d17cf8de015944d1b06a266d7"
+      },
+      "stress-f3-r192000-s1": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r192000-s1.json",
+        "sha256": "1c8a6d9d0e06af9d52f43f2f68f01f5bb6f0b1fcbc51f877af80dca61c7ed18a"
+      },
+      "guard-knee-s2h-005ms-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-005ms-r048000.json",
+        "sha256": "3476049425807a699007aa420ea72596cc79e79d60f9f0343554ade1bf1abbb9"
+      },
+      "guard-knee-h2s-005ms-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-005ms-r048000.json",
+        "sha256": "8b294d9fe2aed197fd3d805b61e5fdc527869d1cbaf267bb170f39b0002de3ca"
+      },
+      "guard-knee-s2h-020ms-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-020ms-r096000.json",
+        "sha256": "ac79242ce300f09ada8a85fa5ff5a103bc0c1302ae10059f566827734d5c0955"
+      },
+      "guard-knee-h2s-020ms-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-020ms-r096000.json",
+        "sha256": "4034c3cf222e5c67edf3f4ef5b3f5c35a4b533513794ae81928e3da46016e8fd"
+      },
+      "guard-knee-s2h-050ms-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-050ms-r192000.json",
+        "sha256": "e01b9fa79ee8384f5019b362c6665b60cdc5fbfc33ecac7edf2208189b407fd8"
+      },
+      "guard-knee-h2s-050ms-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-050ms-r192000.json",
+        "sha256": "6b8f2bc27501cc1b94adc790a642c6b70eab85a4eb1ae8a91e0cf3f34f382481"
+      },
+      "guard-cold-hard-r044100": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-hard-r044100.json",
+        "sha256": "9f1452000544edbabad72bec7d52440c4461f3f7fc1b4da1077fd420b96fbfb4"
+      },
+      "guard-cold-soft-r044100": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-soft-r044100.json",
+        "sha256": "209eb0ba7ef8e23281f215b0110340ae109969069dad2cd4d92985f69df59bdd"
+      },
+      "guard-cold-hard-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-hard-r088200.json",
+        "sha256": "4a104c9c795804d45ae628f2ba07b751be8f1f960e1e04b9d7d07e3bd4c30edf"
+      },
+      "guard-cold-soft-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-soft-r088200.json",
+        "sha256": "ba6c3238e62ef033cc460e16594e42454dcbceb30500c91e8fba7e29d2f62264"
+      },
+      "guard-auto-hard-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-auto-hard-r088200.json",
+        "sha256": "a02ccb94ced9e718994d954e0ab18f69f17713c477530dc80fe5e9e73b43498e"
+      },
+      "guard-auto-soft-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-auto-soft-r192000.json",
+        "sha256": "e4ebdab2a021bb903a3106fd279eb3427e09e9f2b14a783c45d6110e0e75ded1"
+      },
+      "auto-active-hard-manual-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-manual-r048000.json",
+        "sha256": "478235e33f78b8e453d97a6db335ffd077997cd11c5c6c932ae0066c9435a9c7"
+      },
+      "auto-active-hard-auto-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-auto-r048000.json",
+        "sha256": "b05ccf2941688096dae5d8dca1ad28668dd92a4cff5b421d6089d3273366719e"
+      },
+      "auto-active-soft-manual-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-manual-r048000.json",
+        "sha256": "4977ced1c482ff34b74c8ead817670aca8219860ff10483e731d74c37dcaa6f4"
+      },
+      "auto-active-soft-auto-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-auto-r048000.json",
+        "sha256": "b750918fb385cf3767d46fd091280d8046be8dcd57888002208ca7784a7ea25c"
+      },
+      "auto-active-hard-manual-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-manual-r096000.json",
+        "sha256": "2962bf77f97219ea3082a7933b673b37d458e6442ca60ee78ae3287d2f53fbee"
+      },
+      "auto-active-hard-auto-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-auto-r096000.json",
+        "sha256": "c7d6f918441b6502faf9cdebd84b5d9db1c63903799102e55a98d1445eb04b17"
+      },
+      "auto-active-soft-manual-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-manual-r096000.json",
+        "sha256": "f86d59d62441b5bc93b9654e57b99dba467abe42c1a5532097c19b2ab44412b9"
+      },
+      "auto-active-soft-auto-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-auto-r096000.json",
+        "sha256": "a4795a809670676b83a2572d55120a715ee91aed8458101494a13fa42bdbeaed"
+      },
+      "fresh-bootstrap-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-01-r048000.json",
+        "sha256": "f6326934ef4e7efbf3abd4adeb7440945f2d8fc2c59fccd2db6b9948e6836f74"
+      },
+      "fresh-bootstrap-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-02-r048000.json",
+        "sha256": "f9bf09904de97756692931675f7cdb8fd3d8c1e1ca5173b5817d644cbf2459c8"
+      },
+      "fresh-bootstrap-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-03-r048000.json",
+        "sha256": "278d8894a0e49c441bc71d0af482fa9d29593450ce010e20d87089c7e6847fa2"
+      },
+      "fresh-bootstrap-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-04-r048000.json",
+        "sha256": "50b55e51e5293d67988d411fc0fe2a599e146a9369f826c152996ebdfde3b73f"
+      },
+      "fresh-bootstrap-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-05-r048000.json",
+        "sha256": "35ae3f7326a1614a1bb6ddb0ad737a084709abf0259b6ed6d40a31fe0928d65d"
+      },
+      "fresh-bootstrap-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-06-r048000.json",
+        "sha256": "c7bbda1dd80ab5cdc3d295585d5ed9541219bfed3352c013fd8a7da7d72cc767"
+      },
+      "fresh-bootstrap-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-01-r096000.json",
+        "sha256": "d83c9f51e92900ff761a89b5448bc51e85ad78546b9316224db0b9876243fb72"
+      },
+      "fresh-bootstrap-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-02-r096000.json",
+        "sha256": "1f0d1733c335769d73bc6eaeec5d98498afc1b5fdd54d0c8dcb7f6783e2d1e8e"
+      },
+      "fresh-bootstrap-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-03-r096000.json",
+        "sha256": "e98611ff8539de287d687de0fc87efd60ec4957c035d24fef1e4484e94c1e2ef"
+      },
+      "fresh-bootstrap-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-04-r096000.json",
+        "sha256": "b44466142a2defb690dfcc7d7ee56b9187a0361427f8dffa89cac3f0d9bf7133"
+      },
+      "fresh-bootstrap-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-05-r096000.json",
+        "sha256": "4723c0dd4eec2ba1d19f9a3e3ec52252c46ce5e4a65eda21d6865afb976bd91f"
+      },
+      "fresh-bootstrap-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-06-r096000.json",
+        "sha256": "0f205e13e5a5f3576c3faaf54e0d7b32c684908f592168c7ebb1a9f9eaa5d6de"
+      },
+      "fresh-fractional-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-01-r048000.json",
+        "sha256": "1710af925bc93939a1d224f6b6eabd5fc445d14baa04dbe20c1452cafa96e18f"
+      },
+      "fresh-fractional-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-02-r048000.json",
+        "sha256": "fe30a8401f89eb4d29ee38cb9a511fe52bf80a293e26cac57e2f5e8b9c2b1bb8"
+      },
+      "fresh-fractional-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-03-r048000.json",
+        "sha256": "afd1712de080bc8199a823ff2ca57acdf4cc9730a9e426f4ad97b1cdf7a695da"
+      },
+      "fresh-fractional-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-04-r048000.json",
+        "sha256": "6759b1fd435a94aab26508a3bb51e7ec090ae0dbe9fe1860f10f2aaf14e41e26"
+      },
+      "fresh-fractional-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-05-r048000.json",
+        "sha256": "6ab245f4e80aaa2469f6f302bc22d70f174e9cbdca66eb4fd46fc947a69e6fe6"
+      },
+      "fresh-fractional-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-06-r048000.json",
+        "sha256": "0d877af1ba181d51367f605024b208b2d89248d071666f84acd98796a0e25193"
+      },
+      "fresh-fractional-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-01-r096000.json",
+        "sha256": "d204bfe7fcd88ae97356739871737d17a1b6e39f9b7cf9d84fc4c665f8aa724c"
+      },
+      "fresh-fractional-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-02-r096000.json",
+        "sha256": "9a324a003be2fbf0dcba5acb1cdd346068a2558dc77ab29a2949afba700462a4"
+      },
+      "fresh-fractional-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-03-r096000.json",
+        "sha256": "4fb71fee68f4cc071947bd9b833b0102b7ea2c5e5136f78a057bc945b1f102be"
+      },
+      "fresh-fractional-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-04-r096000.json",
+        "sha256": "ec743e02ca75216eaa824527996f36071fe99e22383c33ec50c8dc1c511fda16"
+      },
+      "fresh-fractional-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-05-r096000.json",
+        "sha256": "3155b472eb1441132a3bb62d7bdf45895dfd6f56c30ebfa92d7d98da24647cd6"
+      },
+      "fresh-fractional-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-06-r096000.json",
+        "sha256": "149ed4988129495705fe5490476c6d4569b54b003e02976cc47c29aefcb3dceb"
+      }
+    },
+    "limits": [
+      "Development199 caches, not fresh/listening/hardware/production.",
+      "This shard cannot establish full199 nested means; root must combine disjoint shards.",
+      "Serial normal lifecycle only, no new restore/concurrency/QuickMatch/ARM/CPU/GUI acceptance.",
+      "Reference/API latency provenance supplied by prior work, not measured anew. Native reports zero throughout.",
+      "Codec convention mismatches remain qualification failures/diagnostics without silent waivers."
+    ],
+    "new_vendor_loads": 0,
+    "saved_audio": 0,
+    "saved_dense_vectors": 0,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "guard": {
+      "free_bytes": 9092231168,
+      "owned_bytes": 10201779
+    }
+  },
+  "handoff": {
+    "complete": true,
+    "worker": "G035",
+    "classification": "CACHED_DEVELOPMENT_NATIVE387_SHARD_QUALIFICATION_NOT_FRESH_OR_PRODUCTION",
+    "canonical_manifest": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G032-native199-first/CANONICAL199-MANIFEST.json",
+    "canonical_manifest_sha256": "17d4845354f39d69a3f6383a2c05e1a6ab8eb4a7a6df022065a2ef39a0669844",
+    "canonical_indices_inclusive": {
+      "omitted": "Dense numeric vector; no vectors or media are published.",
+      "entries": 2,
+      "original_value_sha256": "2f78a75ad9049bc035d714d4c479a0b361a769acc2a1eda16ea7212a962ae912"
+    },
+    "order": [
+      "gain-composition-b-r48000",
+      "gain-composition-c-r48000",
+      "gain-composition-a-r96000",
+      "gain-composition-b-r96000",
+      "gain-composition-c-r96000",
+      "cold-auto-init-a-r48000",
+      "cold-auto-init-b-r48000",
+      "cold-auto-init-c-r48000",
+      "cold-auto-init-a-r96000",
+      "cold-auto-init-b-r96000",
+      "cold-auto-init-c-r96000",
+      "warm-threshold-speed10-r48000",
+      "warm-threshold-speed40-r48000",
+      "warm-amplitude-rise-speed10-r48000",
+      "warm-amplitude-rise-speed40-r48000",
+      "warm-amplitude-fall-speed10-r48000",
+      "warm-amplitude-fall-speed40-r48000",
+      "stress-f2-r096000-s0",
+      "stress-f3-r096000-s0",
+      "stress-f3-r096000-s1",
+      "stress-f3-r192000-s0",
+      "stress-f3-r192000-s1",
+      "guard-knee-s2h-005ms-r048000",
+      "guard-knee-h2s-005ms-r048000",
+      "guard-knee-s2h-020ms-r096000",
+      "guard-knee-h2s-020ms-r096000",
+      "guard-knee-s2h-050ms-r192000",
+      "guard-knee-h2s-050ms-r192000",
+      "guard-cold-hard-r044100",
+      "guard-cold-soft-r044100",
+      "guard-cold-hard-r088200",
+      "guard-cold-soft-r088200",
+      "guard-auto-hard-r088200",
+      "guard-auto-soft-r192000",
+      "auto-active-hard-manual-r048000",
+      "auto-active-hard-auto-r048000",
+      "auto-active-soft-manual-r048000",
+      "auto-active-soft-auto-r048000",
+      "auto-active-hard-manual-r096000",
+      "auto-active-hard-auto-r096000",
+      "auto-active-soft-manual-r096000",
+      "auto-active-soft-auto-r096000",
+      "fresh-bootstrap-01-r048000",
+      "fresh-bootstrap-02-r048000",
+      "fresh-bootstrap-03-r048000",
+      "fresh-bootstrap-04-r048000",
+      "fresh-bootstrap-05-r048000",
+      "fresh-bootstrap-06-r048000",
+      "fresh-bootstrap-01-r096000",
+      "fresh-bootstrap-02-r096000",
+      "fresh-bootstrap-03-r096000",
+      "fresh-bootstrap-04-r096000",
+      "fresh-bootstrap-05-r096000",
+      "fresh-bootstrap-06-r096000",
+      "fresh-fractional-01-r048000",
+      "fresh-fractional-02-r048000",
+      "fresh-fractional-03-r048000",
+      "fresh-fractional-04-r048000",
+      "fresh-fractional-05-r048000",
+      "fresh-fractional-06-r048000",
+      "fresh-fractional-01-r096000",
+      "fresh-fractional-02-r096000",
+      "fresh-fractional-03-r096000",
+      "fresh-fractional-04-r096000",
+      "fresh-fractional-05-r096000",
+      "fresh-fractional-06-r096000"
+    ],
+    "library": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G030-integrated-native-candidate/focus-g030-native.dylib",
+    "library_sha256": "1442b5cfcef80894a970de3ecb9725b7dfef0fbc3621f87ebf84b8fe4ee93120",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/RESULT.json",
+    "result_sha256": "20d95a8d81791165e90779fe86221afda3feb390a12b622a7e604ed3a3e354bc",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/REPORT.md",
+    "independent_audit": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/INDEPENDENT-SAVED-LEDGER-AUDIT.json",
+    "case_results": {
+      "gain-composition-b-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-b-r48000.json",
+        "sha256": "c5719655757de7d7c5f40cc35fcb8c096516afec7598d4ac16219ccf6dbf0bb9"
+      },
+      "gain-composition-c-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-c-r48000.json",
+        "sha256": "14f196fd72d923d3dbcd9e885d7236917ec4c2b764df1308b3a1914ed39d957d"
+      },
+      "gain-composition-a-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-a-r96000.json",
+        "sha256": "375f93b1c3ff05444b3dee76e4bdac3fa9add75e2ce2b7aff24c4aa202d48ce8"
+      },
+      "gain-composition-b-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-b-r96000.json",
+        "sha256": "b97f3a6c381ac613308ede007051a44a90ca655d9e65b5883a836b05043a5354"
+      },
+      "gain-composition-c-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/gain-composition-c-r96000.json",
+        "sha256": "3bd4754b06ab58b7a6fa4815004b65decd68cd695f5b40922db3dc9dd4fcf9ef"
+      },
+      "cold-auto-init-a-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-a-r48000.json",
+        "sha256": "7f069101bd328c5e122f522909ae7a641227f183a1c22bbce310c4f218ec71d2"
+      },
+      "cold-auto-init-b-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-b-r48000.json",
+        "sha256": "fa7e8e0840d678b0155577774dda775748c67f80763290106b5a8a0a2ffad59f"
+      },
+      "cold-auto-init-c-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-c-r48000.json",
+        "sha256": "b7d08eb8b264a5c3f6f3c8f5f692b3099f059eced4cb7d3f043b8d404d848683"
+      },
+      "cold-auto-init-a-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-a-r96000.json",
+        "sha256": "608db261a27198bfc343f15983af0b321821377540f965d3c13876fbe12a8d6d"
+      },
+      "cold-auto-init-b-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-b-r96000.json",
+        "sha256": "b42af835b16f585103c6e2d612a1ea68b448a3ffedd363ef9db05a529fe41114"
+      },
+      "cold-auto-init-c-r96000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/cold-auto-init-c-r96000.json",
+        "sha256": "e5654bd783fab490cea1a92afaba992f9fe2bc7023f258b8c6c6b161875b7cb8"
+      },
+      "warm-threshold-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-threshold-speed10-r48000.json",
+        "sha256": "e9e50b43b6efb273b6752853d11aa406f862b6fe828003743494a9bcb0baac97"
+      },
+      "warm-threshold-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-threshold-speed40-r48000.json",
+        "sha256": "29f3f6b9dfb64d350b46827f2da66dda48fdded1a1f3393d543c42b73a9e8a08"
+      },
+      "warm-amplitude-rise-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-rise-speed10-r48000.json",
+        "sha256": "ee2fe9a3cad9f473d4b2f011b0a0f2feda140e45f14860bb1f519b3f1212f450"
+      },
+      "warm-amplitude-rise-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-rise-speed40-r48000.json",
+        "sha256": "a33d1de65772b2f476b7ebe52f9ba9a0b76a64ec2ab18c0001ad1c3d8e78cd2b"
+      },
+      "warm-amplitude-fall-speed10-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-fall-speed10-r48000.json",
+        "sha256": "c3b053cf5d7825cefcea25dccbf8f7affc1f2f1937deee0eebe76db0a08b8bde"
+      },
+      "warm-amplitude-fall-speed40-r48000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/warm-amplitude-fall-speed40-r48000.json",
+        "sha256": "e1a804785bcf53aa31662e4b3cb4eba20a583c7f35012dc98c017e0c42def667"
+      },
+      "stress-f2-r096000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f2-r096000-s0.json",
+        "sha256": "c8e8e44bae1a86303c6a3c95b61fb90d7679b0f2518e0a78260b3ea9dd5b6e79"
+      },
+      "stress-f3-r096000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r096000-s0.json",
+        "sha256": "50424461f6d987bb1e8fe9547e1aa7128c5ce440edfa2f903039760c4492b4ab"
+      },
+      "stress-f3-r096000-s1": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r096000-s1.json",
+        "sha256": "cec82c34b7efbb5c1a8ca3bc0a6eb4337f7c041d53ec2641e5c7be2e0a945063"
+      },
+      "stress-f3-r192000-s0": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r192000-s0.json",
+        "sha256": "03a9ce6bcff1f7e9e3b1726d220f3e67261ae16d17cf8de015944d1b06a266d7"
+      },
+      "stress-f3-r192000-s1": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/stress-f3-r192000-s1.json",
+        "sha256": "1c8a6d9d0e06af9d52f43f2f68f01f5bb6f0b1fcbc51f877af80dca61c7ed18a"
+      },
+      "guard-knee-s2h-005ms-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-005ms-r048000.json",
+        "sha256": "3476049425807a699007aa420ea72596cc79e79d60f9f0343554ade1bf1abbb9"
+      },
+      "guard-knee-h2s-005ms-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-005ms-r048000.json",
+        "sha256": "8b294d9fe2aed197fd3d805b61e5fdc527869d1cbaf267bb170f39b0002de3ca"
+      },
+      "guard-knee-s2h-020ms-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-020ms-r096000.json",
+        "sha256": "ac79242ce300f09ada8a85fa5ff5a103bc0c1302ae10059f566827734d5c0955"
+      },
+      "guard-knee-h2s-020ms-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-020ms-r096000.json",
+        "sha256": "4034c3cf222e5c67edf3f4ef5b3f5c35a4b533513794ae81928e3da46016e8fd"
+      },
+      "guard-knee-s2h-050ms-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-s2h-050ms-r192000.json",
+        "sha256": "e01b9fa79ee8384f5019b362c6665b60cdc5fbfc33ecac7edf2208189b407fd8"
+      },
+      "guard-knee-h2s-050ms-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-knee-h2s-050ms-r192000.json",
+        "sha256": "6b8f2bc27501cc1b94adc790a642c6b70eab85a4eb1ae8a91e0cf3f34f382481"
+      },
+      "guard-cold-hard-r044100": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-hard-r044100.json",
+        "sha256": "9f1452000544edbabad72bec7d52440c4461f3f7fc1b4da1077fd420b96fbfb4"
+      },
+      "guard-cold-soft-r044100": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-soft-r044100.json",
+        "sha256": "209eb0ba7ef8e23281f215b0110340ae109969069dad2cd4d92985f69df59bdd"
+      },
+      "guard-cold-hard-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-hard-r088200.json",
+        "sha256": "4a104c9c795804d45ae628f2ba07b751be8f1f960e1e04b9d7d07e3bd4c30edf"
+      },
+      "guard-cold-soft-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-cold-soft-r088200.json",
+        "sha256": "ba6c3238e62ef033cc460e16594e42454dcbceb30500c91e8fba7e29d2f62264"
+      },
+      "guard-auto-hard-r088200": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-auto-hard-r088200.json",
+        "sha256": "a02ccb94ced9e718994d954e0ab18f69f17713c477530dc80fe5e9e73b43498e"
+      },
+      "guard-auto-soft-r192000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/guard-auto-soft-r192000.json",
+        "sha256": "e4ebdab2a021bb903a3106fd279eb3427e09e9f2b14a783c45d6110e0e75ded1"
+      },
+      "auto-active-hard-manual-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-manual-r048000.json",
+        "sha256": "478235e33f78b8e453d97a6db335ffd077997cd11c5c6c932ae0066c9435a9c7"
+      },
+      "auto-active-hard-auto-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-auto-r048000.json",
+        "sha256": "b05ccf2941688096dae5d8dca1ad28668dd92a4cff5b421d6089d3273366719e"
+      },
+      "auto-active-soft-manual-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-manual-r048000.json",
+        "sha256": "4977ced1c482ff34b74c8ead817670aca8219860ff10483e731d74c37dcaa6f4"
+      },
+      "auto-active-soft-auto-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-auto-r048000.json",
+        "sha256": "b750918fb385cf3767d46fd091280d8046be8dcd57888002208ca7784a7ea25c"
+      },
+      "auto-active-hard-manual-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-manual-r096000.json",
+        "sha256": "2962bf77f97219ea3082a7933b673b37d458e6442ca60ee78ae3287d2f53fbee"
+      },
+      "auto-active-hard-auto-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-hard-auto-r096000.json",
+        "sha256": "c7d6f918441b6502faf9cdebd84b5d9db1c63903799102e55a98d1445eb04b17"
+      },
+      "auto-active-soft-manual-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-manual-r096000.json",
+        "sha256": "f86d59d62441b5bc93b9654e57b99dba467abe42c1a5532097c19b2ab44412b9"
+      },
+      "auto-active-soft-auto-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/auto-active-soft-auto-r096000.json",
+        "sha256": "a4795a809670676b83a2572d55120a715ee91aed8458101494a13fa42bdbeaed"
+      },
+      "fresh-bootstrap-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-01-r048000.json",
+        "sha256": "f6326934ef4e7efbf3abd4adeb7440945f2d8fc2c59fccd2db6b9948e6836f74"
+      },
+      "fresh-bootstrap-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-02-r048000.json",
+        "sha256": "f9bf09904de97756692931675f7cdb8fd3d8c1e1ca5173b5817d644cbf2459c8"
+      },
+      "fresh-bootstrap-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-03-r048000.json",
+        "sha256": "278d8894a0e49c441bc71d0af482fa9d29593450ce010e20d87089c7e6847fa2"
+      },
+      "fresh-bootstrap-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-04-r048000.json",
+        "sha256": "50b55e51e5293d67988d411fc0fe2a599e146a9369f826c152996ebdfde3b73f"
+      },
+      "fresh-bootstrap-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-05-r048000.json",
+        "sha256": "35ae3f7326a1614a1bb6ddb0ad737a084709abf0259b6ed6d40a31fe0928d65d"
+      },
+      "fresh-bootstrap-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-06-r048000.json",
+        "sha256": "c7bbda1dd80ab5cdc3d295585d5ed9541219bfed3352c013fd8a7da7d72cc767"
+      },
+      "fresh-bootstrap-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-01-r096000.json",
+        "sha256": "d83c9f51e92900ff761a89b5448bc51e85ad78546b9316224db0b9876243fb72"
+      },
+      "fresh-bootstrap-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-02-r096000.json",
+        "sha256": "1f0d1733c335769d73bc6eaeec5d98498afc1b5fdd54d0c8dcb7f6783e2d1e8e"
+      },
+      "fresh-bootstrap-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-03-r096000.json",
+        "sha256": "e98611ff8539de287d687de0fc87efd60ec4957c035d24fef1e4484e94c1e2ef"
+      },
+      "fresh-bootstrap-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-04-r096000.json",
+        "sha256": "b44466142a2defb690dfcc7d7ee56b9187a0361427f8dffa89cac3f0d9bf7133"
+      },
+      "fresh-bootstrap-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-05-r096000.json",
+        "sha256": "4723c0dd4eec2ba1d19f9a3e3ec52252c46ce5e4a65eda21d6865afb976bd91f"
+      },
+      "fresh-bootstrap-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-bootstrap-06-r096000.json",
+        "sha256": "0f205e13e5a5f3576c3faaf54e0d7b32c684908f592168c7ebb1a9f9eaa5d6de"
+      },
+      "fresh-fractional-01-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-01-r048000.json",
+        "sha256": "1710af925bc93939a1d224f6b6eabd5fc445d14baa04dbe20c1452cafa96e18f"
+      },
+      "fresh-fractional-02-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-02-r048000.json",
+        "sha256": "fe30a8401f89eb4d29ee38cb9a511fe52bf80a293e26cac57e2f5e8b9c2b1bb8"
+      },
+      "fresh-fractional-03-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-03-r048000.json",
+        "sha256": "afd1712de080bc8199a823ff2ca57acdf4cc9730a9e426f4ad97b1cdf7a695da"
+      },
+      "fresh-fractional-04-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-04-r048000.json",
+        "sha256": "6759b1fd435a94aab26508a3bb51e7ec090ae0dbe9fe1860f10f2aaf14e41e26"
+      },
+      "fresh-fractional-05-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-05-r048000.json",
+        "sha256": "6ab245f4e80aaa2469f6f302bc22d70f174e9cbdca66eb4fd46fc947a69e6fe6"
+      },
+      "fresh-fractional-06-r048000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-06-r048000.json",
+        "sha256": "0d877af1ba181d51367f605024b208b2d89248d071666f84acd98796a0e25193"
+      },
+      "fresh-fractional-01-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-01-r096000.json",
+        "sha256": "d204bfe7fcd88ae97356739871737d17a1b6e39f9b7cf9d84fc4c665f8aa724c"
+      },
+      "fresh-fractional-02-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-02-r096000.json",
+        "sha256": "9a324a003be2fbf0dcba5acb1cdd346068a2558dc77ab29a2949afba700462a4"
+      },
+      "fresh-fractional-03-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-03-r096000.json",
+        "sha256": "4fb71fee68f4cc071947bd9b833b0102b7ea2c5e5136f78a057bc945b1f102be"
+      },
+      "fresh-fractional-04-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-04-r096000.json",
+        "sha256": "ec743e02ca75216eaa824527996f36071fe99e22383c33ec50c8dc1c511fda16"
+      },
+      "fresh-fractional-05-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-05-r096000.json",
+        "sha256": "3155b472eb1441132a3bb62d7bdf45895dfd6f56c30ebfa92d7d98da24647cd6"
+      },
+      "fresh-fractional-06-r096000": {
+        "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/fresh-fractional-06-r096000.json",
+        "sha256": "149ed4988129495705fe5490476c6d4569b54b003e02976cc47c29aefcb3dceb"
+      }
+    },
+    "counts": {
+      "cases": 66,
+      "renders": 67,
+      "frames": 17109840,
+      "native_calls": 133788,
+      "records": 3073,
+      "strict_records": 3073,
+      "raw_bitexact_cases": 66,
+      "numeric_exact_cases": 66,
+      "historical_adapted_core_hash_matches": 66,
+      "zero_reference_records": 64,
+      "floored_denominator_records": 72,
+      "unexpected_clipped_channel_samples": {
+        "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+        "entries": 2,
+        "original_value_sha256": "cdea65772fe171caf8e8965bdf3905df5b661526b980ab1bcd5d248a2bd95434"
+      }
+    },
+    "independent_gate_counts": {
+      "strict_losses": 0,
+      "material_regressions": 0,
+      "clipping_count_increases": 0
+    },
+    "unchanged_cached_shard_regression_gates_pass": true,
+    "all_original_records_strict": true,
+    "nested_mean_groups": 28,
+    "rawexact_cases": 66,
+    "subnormal_only_cases": 0,
+    "historical_adapted_core_hash_matches": 66,
+    "corruption_witness_detected": true,
+    "corruption_gate_counts": {
+      "strict_losses": 23,
+      "material_regressions": 23,
+      "clipping_count_increases": 0
+    },
+    "event_batches": 312,
+    "normalized_setters": 3744,
+    "G012_individual_results_verified": 24,
+    "successful_run_renders": 67,
+    "conservative_attempted_render_upper_bound": 69,
+    "execution_correction": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/EXECUTION-CORRECTION.json",
+    "setup_correction": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G035-native199-third/SETUP-CORRECTION.json",
+    "root_action": "Combine disjoint 199 shard ledgers by original canonical index, retain all original windows and subgroup definitions. This cached shard does not supersede failed unseen variable block panel or grant source promotion.",
+    "audio_retained": 0,
+    "new_vendor_loads": 0,
+    "fresh_acceptance": false,
+    "production_acceptance": false,
+    "all_audio_writers_stopped": true
+  }
+}

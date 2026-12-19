@@ -1,0 +1,323 @@
+{
+  "worker": "G097",
+  "experiment": "G097-multicontrol-button-harness",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "5e5e6431a5ebfdae8ab9f175cdfa17c4f71e952d9a83333019eeeb6df2cfd8e9",
+    "REPORT.md": "2a03a16ddff21e56237af279124befaaffd6f690757377f8e5bcb098aa8615e9",
+    "HANDOFF.json": "7b2a7d9d94f7b879b71bb42b5c0dc0f97493463b1cf91bc7ad4bdabcf13ea689",
+    "FINAL-PINS.json": "7415f2f0d4308e21b2c0bbe6ce06183129d60d76ea0fc12b48e5a28f2660bd36"
+  },
+  "result": {
+    "worker": "G097-multicontrol-button-harness",
+    "complete": true,
+    "classification": "MULTICONTROL_PARKED_BUTTON_HARNESS_ENGINEERING",
+    "tests_declared": 29,
+    "tests_passed": 29,
+    "suites_executed": 1,
+    "elapsed_seconds": 15.01028662500903,
+    "valid_mapping_requests": 24,
+    "invalid_mapping_requests_rejected": 11,
+    "metadata_negatives_rejected": 8,
+    "mocked_native_cleanup_faults_passed": 5,
+    "run_cleanup_faults_passed": 5,
+    "actual_native_fixture_cases": 7,
+    "actual_native_comparator_invocations": 8,
+    "actual_native_total_stereo_frames": 5949824,
+    "actual_native_pre_post_zero_latency_checks": 92966,
+    "native_cases": {
+      "A": {
+        "case_id": "A",
+        "strict": {
+          "click": 21,
+          "no_click": 6
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 0,
+          "no_click": 116480
+        },
+        "waveform_qualification": true,
+        "negative_resolves": true,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "7356c293094c16abe6d28fcf6ac6a954864b4c9fbbf5f2298eaeaa4f72e48688",
+          "click": "7356c293094c16abe6d28fcf6ac6a954864b4c9fbbf5f2298eaeaa4f72e48688",
+          "no_click": "9ab8eb07677cbd73cf5136195061b1271df96339324b9cef7164be89261e2baa"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.5537037253379822,
+            "output_display": "-0.1"
+          },
+          "no_click": {
+            "output_normalized": 0.4444444477558136,
+            "output_display": "-6.0"
+          }
+        },
+        "public_latency_audit": true
+      },
+      "B": {
+        "case_id": "B",
+        "strict": {
+          "click": 21,
+          "no_click": 6
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 0,
+          "no_click": 116480
+        },
+        "waveform_qualification": true,
+        "negative_resolves": true,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "c0d9eef974543eaf510eb442aa850bb89f3d0ab7aa0b41b6752abdff4ed0ee1a",
+          "click": "c0d9eef974543eaf510eb442aa850bb89f3d0ab7aa0b41b6752abdff4ed0ee1a",
+          "no_click": "9398bf2464a25f34408a042d4a6b4c61ee7304abfa9c6481afd5ab411b8ea9e1"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.6037036776542664,
+            "output_display": "2.6"
+          },
+          "no_click": {
+            "output_normalized": 0.6666666865348816,
+            "output_display": "6.0"
+          }
+        },
+        "public_latency_audit": true
+      },
+      "C": {
+        "case_id": "C",
+        "strict": {
+          "click": 21,
+          "no_click": 6
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 0,
+          "no_click": 116480
+        },
+        "waveform_qualification": true,
+        "negative_resolves": true,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "cc77022841584f10c13400cec72aee2ae83af37f1ec941653bf3e3d78f69ff60",
+          "click": "cc77022841584f10c13400cec72aee2ae83af37f1ec941653bf3e3d78f69ff60",
+          "no_click": "69bfd895251674ff804b52b1900062ed7cde29def5309beb5548e99ec7ea83fa"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.7462962865829468,
+            "output_display": "10.3"
+          },
+          "no_click": {
+            "output_normalized": 0.8888888955116272,
+            "output_display": "18.0"
+          }
+        },
+        "public_latency_audit": true
+      }
+    },
+    "negative_calibrations": {
+      "wrong-control": {
+        "case_id": "B",
+        "strict": {
+          "click": 3,
+          "no_click": 3
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 504320,
+          "no_click": 504320
+        },
+        "waveform_qualification": false,
+        "negative_resolves": true,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "a57eff6321ea993baad4f841e9abe809fd33f063c305f1a24a49ef6f7df185a4",
+          "click": "c0d9eef974543eaf510eb442aa850bb89f3d0ab7aa0b41b6752abdff4ed0ee1a",
+          "no_click": "9398bf2464a25f34408a042d4a6b4c61ee7304abfa9c6481afd5ab411b8ea9e1"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.6037036776542664,
+            "output_display": "2.6"
+          },
+          "no_click": {
+            "output_normalized": 0.6666666865348816,
+            "output_display": "6.0"
+          }
+        },
+        "public_latency_audit": true
+      },
+      "shifted-click-one-block": {
+        "case_id": "A",
+        "strict": {
+          "click": 9,
+          "no_click": 9
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 18994,
+          "no_click": 116224
+        },
+        "waveform_qualification": false,
+        "negative_resolves": true,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "445185b3f6938998c5b733039ad0ec24db81377cda233101318fb3d54c0fa5a1",
+          "click": "7356c293094c16abe6d28fcf6ac6a954864b4c9fbbf5f2298eaeaa4f72e48688",
+          "no_click": "9ab8eb07677cbd73cf5136195061b1271df96339324b9cef7164be89261e2baa"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.5537037253379822,
+            "output_display": "-0.1"
+          },
+          "no_click": {
+            "output_normalized": 0.4444444477558136,
+            "output_display": "-6.0"
+          }
+        },
+        "public_latency_audit": true
+      },
+      "no-click": {
+        "case_id": "A",
+        "strict": {
+          "click": 6,
+          "no_click": 21
+        },
+        "records_per_arm": 21,
+        "full_unequal": {
+          "click": 116480,
+          "no_click": 0
+        },
+        "waveform_qualification": false,
+        "negative_resolves": false,
+        "workflow_gate": false,
+        "combined_gate": false,
+        "stream_sha256": {
+          "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+          "reference": "9ab8eb07677cbd73cf5136195061b1271df96339324b9cef7164be89261e2baa",
+          "click": "7356c293094c16abe6d28fcf6ac6a954864b4c9fbbf5f2298eaeaa4f72e48688",
+          "no_click": "9ab8eb07677cbd73cf5136195061b1271df96339324b9cef7164be89261e2baa"
+        },
+        "first_nonzero": {
+          "input": 0,
+          "reference": 0,
+          "click": 0,
+          "no_click": 0
+        },
+        "native_final": {
+          "click": {
+            "output_normalized": 0.5537037253379822,
+            "output_display": "-0.1"
+          },
+          "no_click": {
+            "output_normalized": 0.4444444477558136,
+            "output_display": "-6.0"
+          }
+        },
+        "public_latency_audit": true
+      }
+    },
+    "original07_equivalence": {
+      "exact": true,
+      "stream_sha256": {
+        "input": "cf446b73d16458e58a48f6328bf93376d51c1ad0aaadf572b67d2392c606410e",
+        "reference": "77a8b57169cf460cbec73d15d20cb1296ba6f9efbc123851ef9ae8382b3181bd",
+        "click": "77a8b57169cf460cbec73d15d20cb1296ba6f9efbc123851ef9ae8382b3181bd",
+        "no_click": "e48f2035cdca76eeed452fed23255d28754fa18bc0762b9574bd37714478bf7d"
+      },
+      "records": 42
+    },
+    "all_workflow_flags_remain_false": true,
+    "root_templates_authorized": false,
+    "root_templates": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-A-UNAUTHORIZED.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-B-UNAUTHORIZED.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-C-UNAUTHORIZED.json"
+    ],
+    "source_pins_rechecked": 42,
+    "raw_audio_or_vectors_retained": 0,
+    "temporary_directories_remaining": 0,
+    "reference_array_reads": 0,
+    "reference_loads": 0,
+    "gui_actions": 0,
+    "network_calls": 0,
+    "subagents": 0,
+    "production_or_shared_source_edits": false,
+    "latency_compensation": false,
+    "timing_gain_phase_or_output_fitting": false,
+    "extra_frames": false,
+    "fresh_reference_acceptance": false,
+    "production_acceptance": false,
+    "limitations": [
+      "Actual native self-replay and owned mock calibration qualify the harness, not IDX DSP or public control conversion.",
+      "Public callback audits and setter ledgers are synthetic metadata fixtures derived from original07; no new reference callback ran.",
+      "Root owns source/native/bundle qualification, independent adoption, concrete prospective freeze and serialized licensed reference runs.",
+      "No new cross-state/concurrency/ARM/MPC CPU/hardware/listening coverage.",
+      "SIGKILL, an unreturning native call and OS failures preventing cleanup remain outside cleanup guarantee."
+    ]
+  },
+  "handoff": {
+    "worker": "G097-multicontrol-button-harness",
+    "complete": true,
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/REPORT.md",
+    "root_usage": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-USAGE.json",
+    "candidate_patch": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/candidate.patch",
+    "templates": [
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-A-UNAUTHORIZED.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-B-UNAUTHORIZED.json",
+      "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G097-multicontrol-button-harness/ROOT-CASE-C-UNAUTHORIZED.json"
+    ],
+    "templates_authorized": false,
+    "ready_for": "Root independent source adoption and prospectively frozen serialized public real-button A/B/C comparisons; no automatic acceptance.",
+    "candidate_sha256": "e35586babf015eb53c5507a483392852d57c9517cfe8bfca76da6f6784a6fdde",
+    "all_tests_passed": true,
+    "retained_audio_bytes": 0
+  }
+}

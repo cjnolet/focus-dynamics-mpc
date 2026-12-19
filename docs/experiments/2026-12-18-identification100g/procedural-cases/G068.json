@@ -1,0 +1,522 @@
+{
+  "name": "g068-mix-zero-hot-dyadic-r48000",
+  "family": "mix_zero_transition_and_final_ceiling",
+  "rate": 48000,
+  "frames": 32771,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "dyadic_v1",
+    "seed": 681480068,
+    "shift": 16,
+    "amplitude_intervals": [
+      {
+        "start": 16384,
+        "end": 32771,
+        "gain": 4.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "threshold",
+          -36.0
+        ],
+        [
+          "auto_gain",
+          "Auto "
+        ],
+        [
+          "output",
+          12.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          12.0
+        ],
+        [
+          "mix",
+          0.0
+        ],
+        [
+          "priority_freq",
+          79.0
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ],
+        [
+          "priority_on_off",
+          "On "
+        ]
+      ]
+    },
+    {
+      "sample": 4096,
+      "controls": [
+        [
+          "threshold",
+          -48.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          -30.0
+        ],
+        [
+          "speed",
+          400.0
+        ],
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "priority",
+          -18.0
+        ],
+        [
+          "tilt",
+          -12.0
+        ],
+        [
+          "priority_freq",
+          19731.0
+        ],
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ]
+      ]
+    },
+    {
+      "sample": 8192,
+      "controls": [
+        [
+          "threshold",
+          0.0
+        ],
+        [
+          "auto_gain",
+          "Auto "
+        ],
+        [
+          "output",
+          24.0
+        ],
+        [
+          "speed",
+          10.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          12.0
+        ],
+        [
+          "tilt",
+          6.0
+        ],
+        [
+          "priority_freq",
+          997.0
+        ],
+        [
+          "priority_type",
+          "Bell "
+        ]
+      ]
+    },
+    {
+      "sample": 16384,
+      "controls": [
+        [
+          "threshold",
+          -30.0
+        ],
+        [
+          "output",
+          -18.0
+        ],
+        [
+          "speed",
+          100.0
+        ],
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "priority",
+          -12.0
+        ],
+        [
+          "tilt",
+          -6.0
+        ],
+        [
+          "priority_freq",
+          31.0
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ]
+      ]
+    },
+    {
+      "sample": 24576,
+      "controls": [
+        [
+          "output",
+          24.0
+        ]
+      ]
+    },
+    {
+      "sample": 28672,
+      "controls": [
+        [
+          "threshold",
+          -48.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          -30.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          12.0
+        ],
+        [
+          "priority_freq",
+          11731.0
+        ],
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ],
+        [
+          "priority_on_off",
+          "Off "
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_onset257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "first512",
+      "kind": "cold",
+      "start": 0,
+      "end": 512,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 32514,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_late1024",
+      "kind": "steady",
+      "start": 3072,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_pre257",
+      "kind": "preevent",
+      "start": 3839,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 4096,
+      "end": 4353,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_late1024",
+      "kind": "steady",
+      "start": 7168,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_pre257",
+      "kind": "preevent",
+      "start": 7935,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 8192,
+      "end": 8449,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_late1024",
+      "kind": "steady",
+      "start": 15360,
+      "end": 16384,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_pre257",
+      "kind": "preevent",
+      "start": 16127,
+      "end": 16384,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 16384,
+      "end": 16641,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_late1024",
+      "kind": "steady",
+      "start": 23552,
+      "end": 24576,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_pre257",
+      "kind": "preevent",
+      "start": 24319,
+      "end": 24576,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_post257",
+      "kind": "postevent",
+      "start": 24576,
+      "end": 24833,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_late1024",
+      "kind": "steady",
+      "start": 27648,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_pre257",
+      "kind": "preevent",
+      "start": 28415,
+      "end": 28672,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_post257",
+      "kind": "postevent",
+      "start": 28672,
+      "end": 28929,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_late1024",
+      "kind": "steady",
+      "start": 31747,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "input_rise_pre257_alias",
+      "kind": "preevent_alias",
+      "start": 16127,
+      "end": 16384,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "input_rise_post257_alias",
+      "kind": "postevent_alias",
+      "start": 16384,
+      "end": 16641,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    }
+  ],
+  "scientific_hypothesis": "A public target Mix0 is a cold wet-to-dry transition, not an instruction to initialize instantly dry. Once settled, changing Output, Threshold, Knee, Auto Gain and Priority should leave the dry branch unchanged apart from its final ceiling. A fixed dyadic amplitude rise at16384 produces values above1FS, separating a final-clamped dry branch from the incorrect unlimited-dry assumption. A late Output-only -18to+24dB jump at24576 tests settled dry independence without replacing original frames or fitting gain/lag.",
+  "calibration_not_part_of_reference_case": "Only the third owned G030 arm requests Mix100 at sample0; its other physical requests and input are identical. Root must capture the unchanged Mix0 CASE, not this calibration, unless separately preregistered.",
+  "reference_status": "Prospective only; root independently freezes normal licensed public-host capture and measures API/onset latency separately."
+}

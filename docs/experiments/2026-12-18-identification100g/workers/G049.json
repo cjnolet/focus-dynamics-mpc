@@ -1,0 +1,178 @@
+{
+  "worker": "G049",
+  "experiment": "G049-editor-pause-protocol",
+  "actual_worker_completed": true,
+  "original_artifact_sha256": {
+    "RESULT.json": "5dca61aaceda106385218e4a6f1a870c360299c1baade21fab8963ff76d23cbf",
+    "REPORT.md": "c963d9a681604a32b11648edab7d4d4ff2b4351109caa79b68d39d7d47dcd409",
+    "HANDOFF.json": "d4ffc12b4e63a051cd04cd1e26fa60533417e961dbe3f9eb798cd28b44ce2c12",
+    "FINAL-PINS.json": "675be47d62e12ca08e3bd767438c64488c2b10691e24b1a56d48bea21fdc2581"
+  },
+  "result": {
+    "lane": "G049-editor-pause-protocol",
+    "status": "OWN_PAUSE_RESUME_AND_NATIVE_EDITOR_MOCK_PASS_REFERENCE_UNQUALIFIED",
+    "complete": true,
+    "source_sha256": "9828d94729d3b0d2892eb6060a79afcfcca6fb7e663082fb3f53babdae73f611",
+    "binary_sha256": "1f10e9495b3179004a36a6a9520ee9a83a4e5f8ad4694f7a50ccc58c8fb27725",
+    "plan_sha256": "3d3312efd697241845b41d765a3d244eaa8aa34e71d4b26592bb5ac0035cb6f0",
+    "initial_setup_failure_retained": {
+      "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/run1/RESULT.json",
+      "status": "OWN_MOCK_ERROR_REFERENCE_UNQUALIFIED",
+      "reason": "GUI launch approval/start lag exceeded initial5second controller readiness wait. App subsequently launched correctly, consumed cleanup quit999, exited0. No scientific pause/click/capture outcome from this attempt."
+    },
+    "readiness_correction": {
+      "path": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/READINESS-CORRECTION-FREEZE.json",
+      "source_binary_changed": false,
+      "initial_controller_preserved": "control_mock.py",
+      "exact_tested_corrected_controller": "control_mock_retry.py",
+      "corrected_controller_sha256": "5ec845d78f3ccef3e531a78265ce8291d40d9722fe5ab22f8a1438fbd00d7db4"
+    },
+    "mock_launches": 3,
+    "successful_test_launches": 2,
+    "compiled_GPU_capture_adapter": true,
+    "GPU_capture_helper_sha256": "a50b1c57708da9736a6383d40f54c7e55c0a9e1a1569ad867d75ef60a5e7fb01",
+    "G046_helper_new_GPU_runtime_test": false,
+    "normal_editor_fixture_audit": {
+      "native_coordinate_hit": true,
+      "all_native_active_and_key": true,
+      "owned_button_three_down_up": true,
+      "callbacks_message_thread": true,
+      "two_public_plus6_setters": true
+    },
+    "run1_retry": {
+      "passed": true,
+      "gate_count": 24,
+      "gates": {
+        "pause_ack_complete_block": true,
+        "actions_after_pause_wait_for_ack": true,
+        "parked_through_getters_capture_3clicks": true,
+        "three_output_minus6": true,
+        "three_callback_triplets": true,
+        "callbacks_at_parked_frame": true,
+        "three_readiness_guards": true,
+        "no_readiness_timeout": true,
+        "three_native_down_up": true,
+        "no_software_fallback": true,
+        "exact_owned_capture": true,
+        "nonuniform_captures": true,
+        "resume_same_sample": true,
+        "generator_and_gain_continue": true,
+        "resumed_audio_gain": true,
+        "second_pause_and_resume": true,
+        "single_prepare": true,
+        "calls_frames_no_padding": true,
+        "callback_drops_zero": true,
+        "outside_rejected_once": true,
+        "duplicate_suppressed": true,
+        "no_notice_overflow": true,
+        "shutdown_join_under_250ms": true,
+        "no_audio_files": true
+      },
+      "scalars": {
+        "paused_next_sample": 4736.0,
+        "second_pause_next_sample": 15360.0,
+        "parked_getters": 68,
+        "paused_wall_ms": 1156.1903333067894,
+        "click_output_db": {
+          "click1": -5.999999821186044,
+          "click2": -5.999999821186044,
+          "click3": -5.999999821186044
+        },
+        "first_resumed_samples_errors": {
+          "omitted": "Private source pin table, binary extract or raw data; original artifact hash retained.",
+          "entries": 4,
+          "original_value_sha256": "6774636fa10284a76ead2c348edfa3b58f3af80abc1590cb2e543b9107476488"
+        },
+        "triplets": [
+          [
+            "gesture_begin",
+            "parameter_changed",
+            "gesture_end"
+          ],
+          [
+            "gesture_begin",
+            "parameter_changed",
+            "gesture_end"
+          ],
+          [
+            "gesture_begin",
+            "parameter_changed",
+            "gesture_end"
+          ]
+        ],
+        "shutdown_join_ms": 0.129875004291534,
+        "processed_frames": 24320.0,
+        "processed_blocks": 190.0,
+        "input_generator_expected_first_lr": {
+          "omitted": "Dense numeric vector; no vectors or media are published.",
+          "entries": 2,
+          "original_value_sha256": "572b41ee45d229943137d94431a1f54cd317fd2c02f62a3e6bf197004e9972fb"
+        }
+      }
+    },
+    "run2_paused_shutdown": {
+      "passed": true,
+      "gate_count": 7,
+      "gates": {
+        "paused_hold": true,
+        "quit_while_paused_same_frame": true,
+        "shutdown_join_under_250ms": true,
+        "single_prepare": true,
+        "mock_calls_frames_consistent": true,
+        "no_notice_overflow": true,
+        "no_audio_files": true
+      },
+      "parked_next_sample": 4096.0,
+      "processed_frames_at_shutdown": 4096.0,
+      "join_ms": 0.024458318948746,
+      "hold_ms": 390.2649583220482
+    },
+    "all_original_frozen_inputs_rechecked": true,
+    "vendor_loads": 0,
+    "root_mode_executed": false,
+    "audio_media_files_retained": 0,
+    "publication": "Owned source/patch/reports only; omit private absolute paths, binaries, objects, compiler dependency lists and reference captures if root later creates any.",
+    "limitations": [
+      "Mock qualification only. No IDX Quick Match semantic/control binding, licensed reference load/click, reference audio/latency measurement or production/DSP acceptance.",
+      "Pause is a host scheduling mechanism. Vendor/editor wall timers may continue while audio is parked; actual reference lifecycle semantics remain root-owned.",
+      "Resume acknowledgment records its worker-origin next_sample. Event frame_begin/end are the observation-time snapshot and may already have advanced after resume.",
+      "Shutdown CV wake is bounded while paused/sleeping. A processor whose processBlock never returns cannot be forcibly bounded by this join.",
+      "Existing click/capture commands are asynchronous: await completion events plus button callback/readback before resume; command_end alone acknowledges scheduling for those actions."
+    ]
+  },
+  "handoff": {
+    "lane": "G049-editor-pause-protocol",
+    "complete": true,
+    "status": "OWN_PAUSE_RESUME_AND_NATIVE_EDITOR_MOCK_PASS_REFERENCE_UNQUALIFIED",
+    "result": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/RESULT.json",
+    "report": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/REPORT.md",
+    "protocol": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/PROTOCOL.md",
+    "plan": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/PLAN-FREEZE.json",
+    "reusable_host_app": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/PublicEditorHost.app",
+    "direct_executable": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/PublicEditorHost.app/Contents/MacOS/PublicEditorHost",
+    "binary_sha256": "1f10e9495b3179004a36a6a9520ee9a83a4e5f8ad4694f7a50ccc58c8fb27725",
+    "source": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/PublicEditorHost.mm",
+    "source_sha256": "9828d94729d3b0d2892eb6060a79afcfcca6fb7e663082fb3f53babdae73f611",
+    "capture_header": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/OwnWindowCapture.h",
+    "capture_header_sha256": "a50b1c57708da9736a6383d40f54c7e55c0a9e1a1569ad867d75ef60a5e7fb01",
+    "patch_from_exact_G046_host": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/candidate.patch",
+    "patch_from_sealed_G017_host": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/g017-to-pause-capture.patch",
+    "patch_requires_adjacent_header": true,
+    "exact_tested_retry_controller": "<private-local-artifact> project 2/focus-dynamics-mpc/measurements/live-largest-errors-20261217/identification100g/G049-editor-pause-protocol/control_mock_retry.py",
+    "root_next_step": "Review pins, then prospectively register any normal licensed public-reference run. Pause audio and await worker ACK N before inspection; root manually binds actual normal Quick Match button. Await own capture/native delivery+gesture/readback before resume. Root alone owns future reference audio/latency/semantic validation.",
+    "no_reference_coordinates_supplied": true,
+    "scope": "OWN mock only; root mode NOT executed; no Waves/audio files/global input/global capture/TCC/SDK/device/shared source/Git edit.",
+    "remaining_worker_launch_budget": 0,
+    "retained_app_reason": "Root explicitly requested reusable host app for next qualified normal public reference step.",
+    "command_contract": "One outstanding increasing sequence; await command_end. pause/resume command_end waits worker ACK. Click/capture command_end acknowledges scheduling, require separate completion and readback. Authoritative worker resume origin is next_sample.",
+    "limits": [
+      "Mock qualification only. No IDX Quick Match semantic/control binding, licensed reference load/click, reference audio/latency measurement or production/DSP acceptance.",
+      "Pause is a host scheduling mechanism. Vendor/editor wall timers may continue while audio is parked; actual reference lifecycle semantics remain root-owned.",
+      "Resume acknowledgment records its worker-origin next_sample. Event frame_begin/end are the observation-time snapshot and may already have advanced after resume.",
+      "Shutdown CV wake is bounded while paused/sleeping. A processor whose processBlock never returns cannot be forcibly bounded by this join.",
+      "Existing click/capture commands are asynchronous: await completion events plus button callback/readback before resume; command_end alone acknowledges scheduling for those actions."
+    ],
+    "initial_setup_failure_retained": true,
+    "all_writers_stopped_after_final_seal": true
+  }
+}

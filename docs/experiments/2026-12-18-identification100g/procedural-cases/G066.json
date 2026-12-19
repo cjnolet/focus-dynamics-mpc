@@ -1,0 +1,440 @@
+{
+  "name": "g066-true-dc-distinct-channels-endpoint-r48000",
+  "family": "actual_dc_analysis_synthesis_endpoint_normalizer",
+  "rate": 48000,
+  "frames": 32771,
+  "max_block": 512,
+  "block_pattern": {
+    "omitted": "Dense numeric vector; no vectors or media are published.",
+    "entries": 7,
+    "original_value_sha256": "3eab06f34509d792eaac8a32aa742b249b6bef1e486f26b7b5f1cf00e0c13757"
+  },
+  "source": "procedural",
+  "generator": {
+    "kind": "tone_v1",
+    "channels": [
+      [
+        {
+          "frequency": 0,
+          "amplitude": 0.1875,
+          "phase": 1.5707963267948966
+        }
+      ],
+      [
+        {
+          "frequency": 0,
+          "amplitude": 0.125,
+          "phase": 1.5707963267948966
+        }
+      ]
+    ],
+    "amplitude_intervals": [
+      {
+        "start": 0,
+        "end": 2048,
+        "gain": 0.125
+      },
+      {
+        "start": 2048,
+        "end": 6144,
+        "gain": 1.0
+      },
+      {
+        "start": 6144,
+        "end": 10240,
+        "gain": 0.25
+      },
+      {
+        "start": 10240,
+        "end": 16384,
+        "gain": 2.0
+      },
+      {
+        "start": 16384,
+        "end": 24576,
+        "gain": 0.5
+      },
+      {
+        "start": 24576,
+        "end": 32771,
+        "gain": 1.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "sample": 0,
+      "controls": [
+        [
+          "bypass",
+          false
+        ],
+        [
+          "threshold",
+          -48.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "output",
+          0.0
+        ],
+        [
+          "speed",
+          1.0
+        ],
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          12.0
+        ],
+        [
+          "mix",
+          100.0
+        ],
+        [
+          "priority_freq",
+          43
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ],
+        [
+          "priority_on_off",
+          "On "
+        ]
+      ]
+    },
+    {
+      "sample": 4096,
+      "controls": [
+        [
+          "knee",
+          "Soft "
+        ]
+      ]
+    },
+    {
+      "sample": 8192,
+      "controls": [
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ],
+        [
+          "priority",
+          -18.0
+        ],
+        [
+          "tilt",
+          -12.0
+        ]
+      ]
+    },
+    {
+      "sample": 12288,
+      "controls": [
+        [
+          "knee",
+          "Hard "
+        ],
+        [
+          "priority_type",
+          "Lo-Shelf "
+        ],
+        [
+          "priority",
+          18.0
+        ],
+        [
+          "tilt",
+          12.0
+        ]
+      ]
+    },
+    {
+      "sample": 16384,
+      "controls": [
+        [
+          "auto_gain",
+          "Auto "
+        ],
+        [
+          "mix",
+          50.0
+        ],
+        [
+          "output",
+          6.0
+        ]
+      ]
+    },
+    {
+      "sample": 24576,
+      "controls": [
+        [
+          "knee",
+          "Soft "
+        ],
+        [
+          "priority_type",
+          "Hi-Shelf "
+        ],
+        [
+          "priority",
+          -18.0
+        ],
+        [
+          "tilt",
+          -12.0
+        ],
+        [
+          "auto_gain",
+          "Manual "
+        ],
+        [
+          "mix",
+          25.0
+        ],
+        [
+          "output",
+          -6.0
+        ]
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "full",
+      "kind": "full",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "full_alias",
+      "kind": "full_alias",
+      "start": 0,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "cold_onset257",
+      "kind": "onset",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "preevent257",
+      "kind": "preevent",
+      "start": 3839,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "final257",
+      "kind": "final",
+      "start": 32514,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_post257",
+      "kind": "postevent",
+      "start": 0,
+      "end": 257,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event0_late1024",
+      "kind": "late_dc",
+      "start": 3072,
+      "end": 4096,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_post257",
+      "kind": "postevent",
+      "start": 4096,
+      "end": 4353,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event1_late1024",
+      "kind": "late_dc",
+      "start": 7168,
+      "end": 8192,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_post257",
+      "kind": "postevent",
+      "start": 8192,
+      "end": 8449,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event2_late1024",
+      "kind": "late_dc",
+      "start": 11264,
+      "end": 12288,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_post257",
+      "kind": "postevent",
+      "start": 12288,
+      "end": 12545,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event3_late1024",
+      "kind": "late_dc",
+      "start": 15360,
+      "end": 16384,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_post257",
+      "kind": "postevent",
+      "start": 16384,
+      "end": 16641,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event4_late1024",
+      "kind": "late_dc",
+      "start": 23552,
+      "end": 24576,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_post257",
+      "kind": "postevent",
+      "start": 24576,
+      "end": 24833,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "event5_late1024",
+      "kind": "late_dc",
+      "start": 31747,
+      "end": 32771,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude_2048_post257",
+      "kind": "amplitude_transition",
+      "start": 2048,
+      "end": 2305,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude_6144_post257",
+      "kind": "amplitude_transition",
+      "start": 6144,
+      "end": 6401,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    },
+    {
+      "label": "amplitude_10240_post257",
+      "kind": "amplitude_transition",
+      "start": 10240,
+      "end": 10497,
+      "modes": [
+        "STEREO",
+        "MID",
+        "SIDE"
+      ]
+    }
+  ],
+  "scientific_hypothesis": "True constant DC with distinct L=.1875/R=.125, fixed amplitude rise/fall and Threshold-48 probes analysis/synthesis endpoint normalization without conflating a low-frequency sinusoid. Both knees, opposite Lo/Hi shelves and Tilt extremes, AutoGain and wet/dry are exercised at fixed original frames. A third G030 arm forces Priority Off for all requests while preserving the nonzero Priority/Tilt requests, testing whether this DC history can resolve that interaction. Grouped controls do not establish individual causality; late signed channel means expose DC behavior without removing or fitting it.",
+  "reference_status": "Prospective root-only complete licensed public-host reference at original sample positions, independent latency measurement; no reference outputs or IDX claim from worker."
+}
