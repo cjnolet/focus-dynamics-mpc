@@ -2,75 +2,119 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 namespace focus::live {
-// Preparation builds the tables; the audio path uses float bit decomposition.
-class SixthRoot {
-public:
-    void prepare() noexcept {
-        for (int i=0;i<=512;++i) mantissa[std::size_t(i)]=float(std::pow(1.+double(i)/512.,1./6.));
-        for (int i=0;i<255;++i) exponent[std::size_t(i)]=float(std::exp2(double(i-127)/6.));
-    }
-    float operator()(float value) const noexcept {
-        value=std::clamp(value,1e-24f,1e24f);
-        std::uint32_t bits;std::memcpy(&bits,&value,sizeof(bits));
-        const auto m=bits&0x7fffffu;const auto i=m>>14;
-        const float t=float(m&0x3fffu)*(1.f/16384.f);
-        return exponent[(bits>>23)&255u]*(mantissa[i]+t*(mantissa[i+1]-mantissa[i]));
-    }
-private:
-    std::array<float,513> mantissa{};
-    std::array<float,255> exponent{};
-};
-
-// Keep the wire output at unity while evolving a residual recurrence.
-// Preserve the initial active-to-unity projection once per reset; later
-// isolated unity crossings retain the residual, and two unity samples clear it.
-// Each channel advances these histories only when processing audio.
+// Owned equation-level reconstruction. Private diagnostic; no vendor code.
 class ShelfSection {
 public:
-    void prepare(double hz,double sr,double q) noexcept {zero=3.1415926535897932384626433832795*hz/sr;k=1./q;reset();setPoleRatio(1.);}
-    void reset() noexcept {x1={};x2={};e1={};e2={};unityRun={};seenActive={};once={};}
-    void setPoleRatio(double ratio) noexcept {
-        const double pole=zero*ratio,den=1.+pole*k+pole*pole;
-        const double difference=zero-pole,sum=zero+pole,squareDifference=difference*sum;
-        c0=(difference*k+squareDifference)/den;
-        c1=2.*squareDifference/den;
-        c2=(-difference*k+squareDifference)/den;
-        a1=2.*(pole*pole-1.)/den;a2=(1.-pole*k+pole*pole)/den;identity=ratio==1.;
+    void prepare(double mapping,const std::array<double,3>& fixed) noexcept {
+        scale=mapping;numerator=fixed;scaleSquared=scale*scale;
+        mappedNumerator=map(numerator[0],numerator[1],numerator[2]);reset();
+    }
+    void reset() noexcept {phaseCount=phaseNext=0;x1={};x2={};y1={};y2={};}
+    void setDirectGain(double g) noexcept {b0=g;b1=b2=a1=a2=0.;}
+    void setRoot(float radius,float angle) noexcept {
+        const float aa=radius*radius;
+        const float negcos=phaseNegCos(angle);
+        const float bb=radius*negcos;
+        const auto& n=mappedNumerator;
+        const auto d=map(double(aa),double(bb),1.);
+        const double inv=1./d[0];
+        b0=n[0]*inv;b1=n[1]*inv;b2=n[2]*inv;
+        a1=d[1]*inv;a2=d[2]*inv;
+        const double rb=1./std::max(b2/b0,1.);
+        const double ra=1./std::max(a2,1.);
+        b2=b2*(rb*rb);b1=rb*b1;
+        a2=a2*(ra*ra);a1=ra*a1;
+        const double norm=(a2+(a1+1.))/(b2+(b0+b1));
+        b2=b2*norm;b1=b1*norm;b0=b0*norm;
     }
     double process(double x,std::size_t c) noexcept {
-        const double e=c0*x+c1*x1[c]+c2*x2[c]-a1*e1[c]-a2*e2[c];
-        x2[c]=x1[c];x1[c]=x;
-        unityRun[c]=identity?std::min(2u,unityRun[c]+1u):0u;
-        if(!identity)seenActive[c]=true;
-        if(identity&&seenActive[c]&&!once[c]){e2[c]=e1[c];e1[c]=0.;once[c]=true;return x;}
-        if(unityRun[c]>=2u)e1[c]=e2[c]=0.;
-        else {e2[c]=e1[c];e1[c]=e;}
-        return identity?x:x+e;
+        const double feed=b1*x1[c]+b2*x2[c];
+        const double back=a2*y2[c]+a1*y1[c];
+        const double residual=feed-back;
+        const double y=residual+b0*x;
+        x2[c]=x1[c];y2[c]=y1[c];x1[c]=x;y1[c]=y;return y;
     }
+    std::array<double,5> coefficients() const noexcept {return {b2,b0,b1,a2,a1};}
 private:
-    double zero=0.,k=1.,a1=0.,a2=0.,c0=0.,c1=0.,c2=0.;bool identity=true;
-    std::array<double,2> x1{},x2{},e1{},e2{};
-    std::array<unsigned,2> unityRun{};
-    std::array<bool,2> seenActive{},once{};
+    float phaseNegCos(float angle) noexcept {
+        std::uint32_t key;std::memcpy(&key,&angle,sizeof(key));
+        const std::uint32_t exponent=key&0x7f800000u;
+        if(exponent==0 || exponent==0x7f800000u) {
+            const float cc=std::cos(angle);
+            return -2.f*cc;
+        }
+        for(std::uint32_t i=0;i<phaseCount;++i)
+            if(phaseKeys[i]==key)return phaseValues[i];
+        const float cc=std::cos(angle);
+        const float negcos=-2.f*cc;
+        phaseKeys[phaseNext]=key;phaseValues[phaseNext]=negcos;
+        phaseNext=(phaseNext+1u)&3u;
+        if(phaseCount<4u)++phaseCount;
+        return negcos;
+    }
+    std::array<std::uint32_t,4> phaseKeys{};
+    std::array<float,4> phaseValues{};
+    std::uint32_t phaseCount=0,phaseNext=0;
+    std::array<double,3> map(double A,double B,double C) const noexcept {
+        const double u=scaleSquared*A;
+        const double v=scale*B;
+        const double sum=u+C;
+        const double difference=C-u;
+        return {v+sum,difference+difference,sum-v};
+    }
+    double scale=1.,b0=1.,b1=0.,b2=0.,a1=0.,a2=0.;
+    double scaleSquared=1.;
+    std::array<double,3> numerator{},mappedNumerator{};
+    std::array<double,2> x1{},x2{},y1{},y2{};
 };
 
 class Shelf {
 public:
-    void prepare(double analogCrossoverHz,double sampleRate) noexcept {
-        constexpr std::array<double,3> qs={.5176380902050415247,.7071067811865475244,1.9318516525781365735};
-        for(std::size_t i=0;i<sections.size();++i) sections[i].prepare(analogCrossoverHz,sampleRate,qs[i]);
+    static constexpr double pi=3.1415926535897932384626433832795;
+    void prepare(double crossoverHz,double sampleRate) noexcept {
+        gainCacheValid=false;
+        const double mapping=sampleRate/(pi*double(float(crossoverHz)));
+        double angle=pi/4.;const double step=(2.*pi)/3.;
+        for(auto& section:sections) {
+            const double b=-2.*std::cos(angle);
+            section.prepare(mapping,{1.,double(float(b)),1.});angle+=step;
+        }
+        setGainRatio(1.f);
     }
     void reset() noexcept {for(auto& section:sections)section.reset();}
-    void setPoleRatio(double ratio) noexcept {for(auto& section:sections)section.setPoleRatio(ratio);}
-    double process(double x,std::size_t channel) noexcept {
-        for(auto& section:sections)x=section.process(x,channel);
-        return x;
+    void setGainRatio(float G) noexcept {
+        std::uint32_t bits;std::memcpy(&bits,&G,sizeof(bits));
+        if(gainCacheValid && bits==cachedGainBits)return;
+        constexpr float Q=0.707106769084930419921875f;
+        const float root=std::sqrt(G);
+        const float B=1.f/(root*Q);
+        const float C=1.f/G;
+        const float inv=1.f/(C+C);
+        const float real=inv*(0.f-B);
+        const float square=B*B;
+        const float fourC=C*4.f;
+        const float delta=std::abs(square-fourC);
+        const float imag=inv*std::sqrt(delta);
+        const float real2=real*real,imag2=imag*imag;
+        const float radius=std::pow(real2+imag2,float(.5/3.));
+        float angle=std::atan2(imag,real)*float(1./3.);
+        const float step=float((2.*pi)/3.);
+        for(auto& section:sections){section.setRoot(radius,angle);angle=angle+step;}
+        cachedGainBits=bits;
+        gainCacheValid=bits>=0x00800000u && bits<0x7f800000u;
     }
+    double process(double x,std::size_t c) noexcept {
+        for(auto& section:sections)x=section.process(x,c);return x;
+    }
+    const std::array<ShelfSection,3>& coefficients() const noexcept {return sections;}
 private:
     std::array<ShelfSection,3> sections{};
+    std::uint32_t cachedGainBits=0;
+    bool gainCacheValid=false;
 };
 }

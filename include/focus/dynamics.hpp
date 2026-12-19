@@ -8,9 +8,11 @@
 #include <limits>
 #include "live_analysis.hpp"
 #include "live_shelf.hpp"
+#include "priority_curve.hpp"
+#include "quick_match_observer.hpp"
 
-// PRIVATE v1 RESEARCH: zero audio FIFO/latency. Causal analysis and BW6 shelf audio
-// replace the delayed FFT path. Existing curve/envelope laws remain approximate.
+// PRIVATE F019: exact F016 plus recovered Priority/Tilt/static detector EQ.
+// G002 private observer/click integration; NOT production or public-button qualification.
 namespace focus {
 inline float quantizeThresholdDb(float db) noexcept {
     const float scaled=std::abs(10.f*std::clamp(db,-48.f,0.f));
@@ -48,73 +50,66 @@ public:
     int latencySamples() const noexcept {return 0;}
     void prepare(float sampleRate) noexcept {
         sr=std::clamp(sampleRate,8000.f,192000.f);
+        double edge=60.;
         for(std::size_t b=0;b<bands;++b) {
-            frequency[b]=float(801.8715932750625*std::pow(2.,(double(b)-7.)*.5760075835274948));
-            timeFactor[b]=std::max(1.f,std::sqrt(500.f/frequency[b]));
+            frequency[b]=float(edge*.819140237224989);
+            if(b+1<bands){crossovers[b]=double(float(edge));shelves[b].prepare(crossovers[b],sr);}
+            edge*=1.4903335588875872;
         }
-        for(std::size_t b=0;b+1<bands;++b)crossovers[b]=std::sqrt(double(frequency[b])*frequency[b+1]);
-        for(std::size_t b=0;b<bands;++b) {
-            analysis[b].prepare(b?crossovers[b-1]:0.,b+1<bands?crossovers[b]:double(sr)*.5,sr,b==0,b+1==bands);
-            for(std::size_t k=0;k<400;++k) {
-                const double ms=double(k+1);
-                attackTable[b][k]=float(1.-std::exp(-1./(double(sr)*ms*.001*double(timeFactor[b]))));
-                releaseTable[b][k]=float(1.-std::exp(-1./(double(sr)*std::max(10.,2.*ms)*.001*double(timeFactor[b]))));
-            }
-        }
-        for(std::size_t b=0;b+1<bands;++b)shelves[b].prepare(crossovers[b],sr);
-        sixthRoot.prepare();
-        for(std::size_t i=0;i<amplitudeTable.size();++i)amplitudeTable[i]=float(std::pow(10.,(-120.+.005*double(i))/20.));
+        analysis.prepare(sr);
+        for(auto& section:finalSections)section.prepare(.6367471217919398,{1.,1.,1.});
+        parameterPole=float(std::pow(.367879441,1./((double(sr)*20.)*.001)));
         for(std::size_t i=0;i<logMantissa.size();++i)logMantissa[i]=float(std::log2(1.+double(i)/1024.));
-        constexpr double sigma=1.0758604549990405;
-        for(std::size_t i=0;i<bellTable.size();++i) {const double x=double(i)/512.;bellTable[i]=float(std::exp(-.5*x*x/(sigma*sigma)));}
         controlSmoothing=1.-std::exp(-1./(double(sr)*.020));
         bypassSmoothing=1.-std::exp(-1./(double(sr)*.010));
         meterSmoothing=1.-std::exp(-1./(double(sr)*.3));
+        quickMatchObserver.prepare(double(sr));
         reset();
     }
     void reset() noexcept {
-        for(auto& filter:analysis)filter.reset();
-        for(auto& shelf:shelves) {shelf.reset();shelf.setPoleRatio(1.);}
-        energy={};reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+        analysis.reset();
+        for(auto& shelf:shelves) {shelf.reset();shelf.setGainRatio(1.f);}
+        for(auto& section:finalSections){section.reset();section.setDirectGain(1.);}
+        energy={};binaryEnvelope={};reciprocalWeight.fill(16.f);
+        reduction={};bandGain.fill(1.f);curveAmplitude.fill(1.f);
+        effectiveGain.fill(1.f);
         inputPower=outputPower=wetPower=dryWetPower=0.;gain=blend=1.;
-        virtualGain.fill(1.);virtualPower.fill(0.);
         processedOutput=std::numeric_limits<float>::quiet_NaN();
-        virtualGainTarget.fill(1.);virtualMakeup=std::numeric_limits<float>::quiet_NaN();
+        quickMatchObserver.reset();quickMatchOverrideValid=false;
         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
         initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
     }
-    void quickMatch(Parameters& p) const noexcept {
-        // Requested dry/bypass modes have no Output matching authority.
-        if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f)return;
-        // Fixed300ms quadratic functional prototype, evaluated at current blend.
-        const double m=blend;
-        if(!(m>0.) || !std::isfinite(m) || !(inputPower>1e-12) ||
-           !(wetPower>1e-12) || !std::isfinite(dryWetPower))return;
-        const double dry=1.-m;
-        const double A=m*m*wetPower;
-        const double B=2.*m*dry*dryWetPower;
-        const double C=(dry*dry-1.)*inputPower;
-        const double discriminant=B*B-4.*A*C;
-        if(!(A>0.) || !(discriminant>=0.) || !std::isfinite(discriminant))return;
-        const double q=-.5*(B+std::copysign(std::sqrt(discriminant),B));
-        const double a=!std::signbit(B)?(q!=0.?C/q:0.):q/A;
-        if(!(a>0.) || !std::isfinite(a))return;
-        const float threshold=quantizeThresholdDb(finite(p.threshold,0.f));
-        const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
-            (-threshold-14.4f)/3.05f:(-threshold-2.4f)/4.14f):0.f;
-        // Preserve a settled, already matched Output at float precision.
-        // One float amplitude ulp changes power by at most 2e+e^2. This also
-        // covers the SDK's normalized/plain zero-dB roundtrip. The requested
-        // Output must have been processed and its effective gain must have
-        // settled; an earlier equal-power history cannot approve a new knob.
-        constexpr double e=std::numeric_limits<float>::epsilon();
-        constexpr double powerRoundoff=2.*e+e*e;
-        if(p.output==processedOutput && float(gain)==amplitudeFromDb(p.output+makeup) &&
-           std::abs(outputPower-inputPower)<=powerRoundoff*std::max(inputPower,outputPower))return;
-        const double output=20.*std::log10(a)-double(makeup);
-        if(std::isfinite(output))p.output=float(counterfactualOutput(std::clamp(output,-30.,24.)));
+    // Existing wrapper previews must not consume the meter or arm an override.
+    void quickMatch(Parameters& p) const noexcept {quickMatchImpl(p,false);}
+    void applyQuickMatch(Parameters& p) const noexcept {quickMatchImpl(p,true);}
+    void resetQuickMatchRatio() const noexcept {quickMatchObserver.resetTrim();}
+    double quickMatchOffsetDb() const noexcept {return quickMatchObserver.offsetDb();}
+    // G004 transient wrapper handshake, no serialized fields.
+    void invalidateQuickMatchOutput() noexcept {quickMatchOverrideValid=false;}
+    void rebindQuickMatchOutput(float emittedRaw,float sdkRaw) noexcept {
+        if(quickMatchOverrideValid && quickMatchOverrideRaw==emittedRaw)quickMatchOverrideRaw=sdkRaw;
+    }
+    bool quickMatchOutputState(float& raw,double& exact) const noexcept {
+        if(!quickMatchOverrideValid)return false;
+        raw=quickMatchOverrideRaw;exact=quickMatchOverrideDb;return true;
+    }
+    void restoreQuickMatchOutputState(float raw,double exact) noexcept {
+        quickMatchOverrideRaw=raw;quickMatchOverrideDb=exact;quickMatchOverrideValid=true;
+    }
+    friend struct G004CoreTestAccess;
+
+    // G019 delivered target image is independent of current Output authority.
+    struct DeliveredOutputTarget { double db=0.; };
+    DeliveredOutputTarget outputTarget(float raw) const noexcept {
+        raw=std::clamp(finite(raw,0.f),-30.f,24.f);
+        return {quickMatchOverrideValid && raw==quickMatchOverrideRaw?
+            quickMatchOverrideDb:canonicalDb(raw)};
     }
     void process(float* left,float* right,std::size_t count,Parameters p) noexcept {
+        process(left,right,count,p,outputTarget(p.output));
+    }
+    void process(float* left,float* right,std::size_t count,Parameters p,
+                 DeliveredOutputTarget deliveredOutput) noexcept {
         if(!count)return;
         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
         p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
@@ -124,116 +119,139 @@ public:
         p.priority=std::clamp(finite(p.priority,0.f),-18.f,18.f);
         p.tilt=std::clamp(finite(p.tilt,0.f),-12.f,12.f);
         p.priority_freq=std::clamp(finite(p.priority_freq,1000.f),20.f,20000.f);
-        const float makeup=p.auto_gain?std::max(0.f,p.knee==Knee::Hard?
-            (-p.threshold-14.4f)/3.05f:(-p.threshold-2.4f)/4.14f):0.f;
-        const double gainTarget=amplitudeFromDb(p.output+makeup);
-        if(makeup!=virtualMakeup) {
-            for(std::size_t j=0;j<virtualNodes;++j)
-                virtualGainTarget[j]=amplitudeFromDb(float(-30.+54.*double(j)/64.)+makeup);
-            virtualMakeup=makeup;
-        }
-        const double blendTarget=p.bypass?0.:double(p.mix)*.01;
-        const double driveTarget=amplitudeFromDb(-p.threshold);
-        const double amplitudeTarget=amplitudeFromDb(p.threshold);
-        const double kneeTarget=p.knee==Knee::Soft?1.:0.;
-        if(!initialized) {
-            // Live development hypothesis: keep neutral reset control states.
-            if(p.bypass)blend=0.;initialized=true;
-        }
+        // F030 coefficient-grid precision only; public event routing stays outside DSP.
+        if(quickMatchOverrideValid && p.output!=quickMatchOverrideRaw)quickMatchOverrideValid=false;
+        const double thresholdDb=canonicalDb(p.threshold);
+        const double outputDb=deliveredOutput.db;
+        const double makeup=p.auto_gain?std::max(0.,p.knee==Knee::Hard?
+            (-thresholdDb-14.4)/3.05:(-thresholdDb-2.4)/4.14):0.;
+        const float gainTarget=float(std::pow(10.,(outputDb+makeup)*.05));
+        const double thresholdAmplitude64=std::pow(10.,thresholdDb*.05);
+        const float amplitudeTarget=float(thresholdAmplitude64);
+        const float blendTarget=float((double(p.mix)*.01)*(p.bypass?0.:1.));
+        const float kneeTarget=p.knee==Knee::Soft?1.f:0.f;
+        const std::array<float,4> globalEntry{thresholdAmplitude,gain,blend,kneeValue};
+        const auto weightEntry=reciprocalWeight;
+        initialized=true; // neutral defaults were initialized by reset(), before requested controls.
         setDesiredSpeed(p.speed);
         if(!curveValid || p.priority!=curvePriority || p.tilt!=curveTilt || p.priority_freq!=curveFrequency ||
            p.priority_type!=curveType || p.priority_on_off!=curveEnabled) {
             updateCurve(p);curvePriority=p.priority;curveTilt=p.tilt;curveFrequency=p.priority_freq;
             curveType=p.priority_type;curveEnabled=p.priority_on_off;curveValid=true;
         }
+        // F015 GetWeight operation order, including repeated binary32 norm.
+        // Keep the F016 threshold-amplitude conversion boundary fixed.
+        const auto weightTarget=priority::reciprocals(priorityCurve,thresholdAmplitude64);
+        constexpr float minimumThreshold=15.8489322662353515625f; // f32(pow(10,24/20))
         for(std::size_t i=0;i<count;++i) {
             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
-            const double mid=.5*(input[0]+input[1]);
-            thresholdDrive+=(driveTarget-thresholdDrive)*controlSmoothing;
-            thresholdAmplitude+=(amplitudeTarget-thresholdAmplitude)*controlSmoothing;
-            kneeValue+=(kneeTarget-kneeValue)*controlSmoothing;
-            const double sq=thresholdAmplitude*thresholdAmplitude,four=sq*sq;
-            const double minimumGain=four*four;
+            const double mid=(input[0]+input[1])*.5;
+            thresholdAmplitude=smooth(amplitudeTarget,thresholdAmplitude,parameterPole);
+            gain=smooth(gainTarget,gain,parameterPole);
+            blend=smooth(blendTarget,blend,parameterPole);
+            kneeValue=smooth(kneeTarget,kneeValue,parameterPole);
+            for(std::size_t b=0;b<bands;++b)
+                reciprocalWeight[b]=smooth(weightTarget[b],reciprocalWeight[b],parameterPole);
+            const float sq=thresholdAmplitude*thresholdAmplitude;
+            const float four=sq*sq,minimumGain=four*four;
+            const auto instantaneous=analysis.process(mid);
             for(std::size_t b=0;b<bands;++b) {
-                const double instantaneous=std::abs(analysis[b].process(mid))*double(detectorScale);
-                const double old=energy[b];
-                energy[b]=old+(instantaneous-old)*double(instantaneous>old?attackCoeff[b]:releaseCoeff[b]);
-                const double t=double(curveAmplitude[b])/thresholdDrive;
-                const double hard=std::min(1.,t/std::max(energy[b],1e-30));
-                const double soft=t/(t+energy[b]);
-                const double oldGain=hard+kneeValue*(soft-hard);
-                const double reciprocalGain=std::min(1.,t/std::max(energy[b]+kneeValue*t,1e-30));
-                const double shaped=(kneeValue==0. || kneeValue==1.)?oldGain:
-                    oldGain+0.0625*(reciprocalGain-oldGain);
-                bandGain[b]=float(std::clamp(std::max(minimumGain,shaped),1e-20,1.));
+                const float detector=priority::detectorMagnitude(instantaneous[b],audioEqGains[b],postEq);
+                bandGain[b]=control(detector,binaryEnvelope[b],
+                    reciprocalWeight[b],attackCoeff[b],releaseCoeff[b],
+                    minimumThreshold,kneeValue,minimumGain);
+                energy[b]=double(binaryEnvelope[b]); // preserve observer API type
+                const float master=bandGain[b]*gain;
+                const float mixed=master*blend;
+                const float dry=1.f-blend;
+                effectiveGain[b]=mixed+dry;
             }
-            // Ascending BW6 shelves: fixed zeros, envelope-controlled poles.
-            // The top-band attenuation follows the cascade (static telescope).
             double wet[2]={input[0],input[1]};
             for(std::size_t edge=0;edge+1<bands;++edge) {
-                const auto r=edge+1;
-                const float ratio=sixthRoot(bandGain[r]/bandGain[edge]);
-                shelves[edge].setPoleRatio(ratio);
-                wet[0]=shelves[edge].process(wet[0],0);wet[1]=shelves[edge].process(wet[1],1);
+                const float ratio=effectiveGain[edge]/effectiveGain[edge+1];
+                shelves[edge].setGainRatio(ratio);
+                wet[0]=shelves[edge].process(wet[0],0);
+                wet[1]=shelves[edge].process(wet[1],1);
             }
-            wet[0]*=bandGain.back();wet[1]*=bandGain.back();
-            // Live measured response starts on the event sample. These smoothers
-            // update before audio and add no audio/control staging queue.
-            gain+=(gainTarget-gain)*controlSmoothing;
-            blend+=(blendTarget-blend)*(p.bypass?bypassSmoothing:controlSmoothing);
-            double output[2];
-            for(std::size_t c=0;c<2;++c)output[c]=std::clamp(input[c]+blend*(gain*wet[c]-input[c]),-.99,.99);
+            finalSections[0].setDirectGain(double(effectiveGain[0]));
+            finalSections[1].setDirectGain(1.);finalSections[2].setDirectGain(1.);
+            for(auto& section:finalSections){wet[0]=section.process(wet[0],0);wet[1]=section.process(wet[1],1);}
+            const float dryFactor=float((1.-double(blend))*(p.bypass?1.:0.));
+            double output[2],unclippedOutput[2];
+            for(std::size_t c=0;c<2;++c) {
+                const double delta=input[c]-wet[c];
+                const double routed=wet[c]+delta*double(dryFactor);
+                unclippedOutput[c]=routed;
+                output[c]=double(std::clamp(float(routed),-.99f,.99f));
+            }
             left[i]=float(output[0]);right[i]=float(output[1]);
-            for(std::size_t j=0;j<virtualNodes;++j) {
-                virtualGain[j]+=(virtualGainTarget[j]-virtualGain[j])*controlSmoothing;
-                const double pre0=input[0]+blend*(virtualGain[j]*wet[0]-input[0]);
-                const double pre1=input[1]+blend*(virtualGain[j]*wet[1]-input[1]);
-                const double post0=std::clamp(pre0,-.99,.99),post1=std::clamp(pre1,-.99,.99);
-                const double power=.5*(post0*post0+post1*post1);
-                virtualPower[j]+=meterSmoothing*(power-virtualPower[j]);
-            }
+            // F021 taps after synthesis/bypass, before final float conversion/clamp.
+            quickMatchObserver.process({input[0],input[1],unclippedOutput[0],unclippedOutput[1]});
+            // Existing display power fields remain independent of trim semantics.
             inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
             outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);
-            wetPower+=meterSmoothing*(.5*(wet[0]*wet[0]+wet[1]*wet[1])-wetPower);
-            dryWetPower+=meterSmoothing*(.5*(input[0]*wet[0]+input[1]*wet[1])-dryWetPower);
             if((clock++&63u)==63u)for(std::size_t b=0;b<bands;++b)reduction[b]=-20.f*log10Approx(bandGain[b]);
         }
+        const std::array<float,4> globalTargets{amplitudeTarget,gainTarget,blendTarget,kneeTarget};
+        float* lanes[4]={&thresholdAmplitude,&gain,&blend,&kneeValue};
+        for(std::size_t j=0;j<4;++j)if(*lanes[j]==globalEntry[j])*lanes[j]=globalTargets[j];
+        for(std::size_t b=0;b<bands;++b)if(reciprocalWeight[b]==weightEntry[b])reciprocalWeight[b]=weightTarget[b];
     }
     const std::array<float,bands>& gainReductionDb() const noexcept {return reduction;}
     const std::array<double,bands>& detectorEnvelopes() const noexcept {return energy;}
     const std::array<float,bands>& currentBandGains() const noexcept {return bandGain;}
 private:
-    static constexpr std::size_t virtualNodes=65;
-    // W026 fixed global clipped-power counterfactual bank; no retained audio.
-    // Authority:2 first upward bracket,3 low endpoint,4 high endpoint; analytic is never selected.
-    double counterfactualOutput(double analytic,int* authority=nullptr) const noexcept {
-        for(std::size_t j=0;j+1<virtualNodes;++j) {
-            const double lower=virtualPower[j],upper=virtualPower[j+1];
-            if(lower<=inputPower && inputPower<=upper && upper>lower) {
-                const double fraction=(inputPower-lower)/(upper-lower);
-                const double lowGain=std::pow(10.,(-30.+54.*double(j)/64.)/20.);
-                const double highGain=std::pow(10.,(-30.+54.*double(j+1)/64.)/20.);
-                const double manual=lowGain+fraction*(highGain-lowGain);
-                if(authority)*authority=2;
-                return std::clamp(20.*std::log10(manual),-30.,24.);
-            }
+public:
+    bool previewQuickMatch64(const Parameters& p,double& next) const noexcept {
+        // Stronger FOCUS authority policies, not inferred vendor GUI guards.
+        if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f ||
+           !std::isfinite(p.output) || p.output!=processedOutput || !quickMatchObserver.valid())return false;
+        const double current=quickMatchOverrideValid && p.output==quickMatchOverrideRaw?
+            quickMatchOverrideDb:canonicalDb(p.output);
+        const double threshold=canonicalDb(quantizeThresholdDb(finite(p.threshold,0.f)));
+        const double makeup=p.auto_gain?std::max(0.,p.knee==Knee::Hard?
+            (-threshold-14.4)/3.05:(-threshold-2.4)/4.14):0.;
+        const float target=float(std::pow(10.,(current+makeup)*.05));
+        constexpr double neutralBound=double(std::numeric_limits<float>::epsilon());
+        if(gain==target && std::abs(double(quickMatchObserver.value())-1.)<=neutralBound) {
+            next=current;return true;
         }
-        const bool lower=std::abs(virtualPower.front()-inputPower)<=std::abs(virtualPower.back()-inputPower);
-        if(authority)*authority=lower?3:4;
-        return lower?-30.:24.;
+        next=std::clamp(current+quickMatchObserver.offsetDb(),-30.,24.);
+        if(!std::isfinite(next))return false;
+        return true;
     }
-    std::array<double,virtualNodes> virtualGain{},virtualGainTarget{},virtualPower{};
-    float virtualMakeup=std::numeric_limits<float>::quiet_NaN();
+private:
+    void quickMatchImpl(Parameters& p,bool consume) const noexcept {
+        // Stronger FOCUS authority policies, not inferred vendor GUI guards.
+        if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f ||
+           !std::isfinite(p.output) || p.output!=processedOutput || !quickMatchObserver.valid())return;
+        const double current=quickMatchOverrideValid && p.output==quickMatchOverrideRaw?
+            quickMatchOverrideDb:canonicalDb(p.output);
+        const double threshold=canonicalDb(quantizeThresholdDb(finite(p.threshold,0.f)));
+        const double makeup=p.auto_gain?std::max(0.,p.knee==Knee::Hard?
+            (-threshold-14.4)/3.05:(-threshold-2.4)/4.14):0.;
+        const float target=float(std::pow(10.,(current+makeup)*.05));
+        constexpr double neutralBound=double(std::numeric_limits<float>::epsilon());
+        if(gain==target && std::abs(double(quickMatchObserver.value())-1.)<=neutralBound) {
+            if(consume)quickMatchObserver.resetTrim();
+            return;
+        }
+        const double next=std::clamp(current+quickMatchObserver.offsetDb(),-30.,24.);
+        if(!std::isfinite(next))return;
+        p.output=float(next);
+        if(consume) {
+            // GUI direct-realworld Output need not lie on the ordinary .1dB grid.
+            quickMatchOverrideDb=next;quickMatchOverrideRaw=p.output;quickMatchOverrideValid=true;
+            quickMatchObserver.resetTrim();
+        }
+    }
+    mutable quickmatch::Observer quickMatchObserver{};
+    mutable double quickMatchOverrideDb=0.;
+    mutable float quickMatchOverrideRaw=0.f;
+    mutable bool quickMatchOverrideValid=false;
     float processedOutput=std::numeric_limits<float>::quiet_NaN();
-    static constexpr float detectorScale=1.00953175f;
+    // Old fitted detectorScale deliberately absent: 16/MinT is already in gain law.
     static float finite(float v,float fallback) noexcept {return std::isfinite(v)?v:fallback;}
-    float amplitudeFromDb(float db) const noexcept {
-        if(db==0.f)return 1.f;
-        const double position=(std::clamp(double(db),-120.,60.)+120.)*200.;
-        const auto index=std::size_t(position);if(index+1>=amplitudeTable.size())return amplitudeTable.back();
-        return float(double(amplitudeTable[index])+(position-double(index))*(double(amplitudeTable[index+1])-double(amplitudeTable[index])));
-    }
-    float power10(float value) const noexcept {return amplitudeFromDb(20.f*value);}
     float fastLog2(float value) const noexcept {
         value=std::clamp(value,1e-30f,1e30f);
         std::uint32_t bits;std::memcpy(&bits,&value,sizeof(bits));
@@ -242,63 +260,52 @@ private:
         return float(int((bits>>23)&255u)-127)+logMantissa[index]+t*(logMantissa[index+1]-logMantissa[index]);
     }
     float log10Approx(float value) const noexcept {return fastLog2(value)*.3010299956639811952f;}
-    float bellWeight(float value) const noexcept {
-        const float position=std::min(16.f,std::abs(value))*512.f;
-        const auto index=std::size_t(position);if(index+1>=bellTable.size())return bellTable.back();
-        const float t=position-float(index);return bellTable[index]+t*(bellTable[index+1]-bellTable[index]);
+    static float smooth(float target,float old,float pole) noexcept {
+        const float delta=old-target;const float product=delta*pole;
+        return target+product;
+    }
+    static float control(float x,float& envelope,float weight,float attack,float release,
+                         float threshold,float knee,float floor) noexcept {
+        const float delta=x-envelope;
+        const float rate=delta>0.f?attack:release;
+        const float change=delta*rate;envelope=envelope+change;
+        const float bias=threshold*knee;
+        const float driven=envelope*weight;
+        const float sum=driven+bias;
+        const float den=threshold>sum?threshold:sum;
+        const float ratio=threshold/den;
+        return ratio>floor?ratio:floor;
     }
     void setDesiredSpeed(float value) noexcept {
         if(value==desiredSpeed)return;desiredSpeed=value;
-        const float at=value-1.f;const auto index=std::size_t(at);const auto next=std::min(std::size_t(399),index+1);const float t=at-float(index);
+        const auto pole=[this](double ms){return std::pow(.367879441,1./((double(sr)*ms)*.001));};
+        const double attack=pole(double(value)),release=pole(std::max(2.*double(value),10.));
         for(std::size_t b=0;b<bands;++b) {
-            attackCoeff[b]=attackTable[b][index]+t*(attackTable[b][next]-attackTable[b][index]);
-            releaseCoeff[b]=releaseTable[b][index]+t*(releaseTable[b][next]-releaseTable[b][index]);
+            const double h=std::pow(std::min(double(frequency[b])/499.,1.),.5);
+            attackCoeff[b]=float(1.-std::pow(attack,h));
+            releaseCoeff[b]=float(1.-std::pow(release,h));
         }
     }
+    static double canonicalDb(float value) noexcept {
+        const double x=double(value),whole=std::floor(x);
+        return whole+.1*std::floor((x-whole)*10.+.5);
+    }
     void updateCurve(const Parameters& p) noexcept {
-        // Empirical control curves fitted through the reference public interface.
-        // Tilt pivots at 1 kHz independently of the Priority frequency control.
-        std::array<float,bands> curve{};
-        float normalize=0.f;
-        if(p.priority_type==PriorityType::Bell) {
-            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
-            for(std::size_t b=0;b<bands;++b) {
-                const float octaves=fastLog2(frequency[b]/std::clamp(p.priority_freq,20.f,20000.f));
-                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
-                const float centered=octaves-(-0.618470812487771f);
-                float weight=bellWeight(centered);
-                float shape=p.priority_on_off?std::clamp(p.priority,-18.f,18.f)*weight*(0.9741608787921046f):0.f;
-                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
-                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
-                curve[b]=shape+tiltCurve;
-                combinedEnergy+=power10(curve[b]/(22.235610575870407f));
-                tiltReferenceEnergy+=power10(tiltCurve/(22.235610575870407f));
-            }
-            normalize=(22.235610575870407f)*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
-        } else {
-            float tiltEnergy=0.f,combinedEnergy=0.f,tiltReferenceEnergy=0.f;
-            const float priority=p.priority_on_off?std::clamp(p.priority,-18.f,18.f):0.f;
-            const float amplitude=power10(priority/40.f);
-            const float center=std::clamp(p.priority_freq,20.f,20000.f)*0.7071067811865475f;
-            for(std::size_t b=0;b<bands;++b) {
-                const float ratio=frequency[b]/center,ratio2=ratio*ratio;
-                // Measured resonant shelf magnitude, with Q=1.
-                const float numerator=(amplitude-ratio2)*(amplitude-ratio2)+amplitude*ratio2;
-                const float denominator=(1.f-amplitude*ratio2)*(1.f-amplitude*ratio2)+amplitude*ratio2;
-                float shape=priority*.5f+10.f*log10Approx(numerator/denominator);
-                if(p.priority_type==PriorityType::HighShelf) shape=priority-shape;
-                const float tiltOctaves=fastLog2(frequency[b]/1000.f);
-                tiltEnergy+=power10(std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f)/10.f);
-                const float tiltCurve=std::clamp(p.tilt,-12.f,12.f)*std::clamp((tiltOctaves-(0.0f))*(0.2274437799520002f),-1.f,1.f);
-                curve[b]=shape+tiltCurve;
-                // Normalize over the sixteen processing bands.
-                {combinedEnergy+=power10(curve[b]/20.f);
-                    tiltReferenceEnergy+=power10(tiltCurve/20.f);}
-            }
-            normalize=20.f*log10Approx(combinedEnergy/std::max(tiltReferenceEnergy,1e-15f)) + (0.45191603584026113f)*10.f*log10Approx(tiltEnergy/float(bands));
-        }
-
-        for(std::size_t b=0;b<bands;++b)curveAmplitude[b]=amplitudeFromDb(curve[b]-normalize);
+        // Stage1 is the exposed point. Independent stage0/5 carry Tilt.
+        auto stages=priority::defaults();
+        const double tiltDb=canonicalDb(p.tilt);
+        stages[0].db=-tiltDb;stages[5].db=tiltDb;
+        stages[1].db=canonicalDb(p.priority);stages[1].hz=double(p.priority_freq);
+        stages[1].type=int(p.priority_type);stages[1].enabled=p.priority_on_off;
+        priorityCurve=priority::combine(stages);
+        for(std::size_t b=0;b<bands;++b)curveAmplitude[b]=float(priorityCurve.selected[b]);
+        // Audio EQ is a distinct six-stage product; its unexposed dBs retain
+        // their declared zero defaults. PostEQ0 preweights the detector.
+        auto eqStages=priority::defaults();
+        eqStages[1].hz=double(p.priority_freq);eqStages[1].type=int(p.priority_type);
+        eqStages[1].enabled=p.priority_on_off;
+        const auto audioCurve=priority::combine(eqStages);
+        for(std::size_t b=0;b<bands;++b)audioEqGains[b]=float(audioCurve.selected[b]);
     }
 
     float sr=48000.f,desiredSpeed=-1.f;
@@ -306,19 +313,24 @@ private:
     PriorityType curveType=PriorityType::Bell;
     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
     std::uint64_t clock=0;
-    double gain=1.,blend=1.,inputPower=0.,outputPower=0.;
+    float gain=1.f,blend=1.f,parameterPole=0.f;
+    double inputPower=0.,outputPower=0.;
     double wetPower=0.,dryWetPower=0.;
-    double thresholdDrive=1.,thresholdAmplitude=1.,kneeValue=1.;
+    double thresholdDrive=1.;
+    float thresholdAmplitude=1.f,kneeValue=1.f;
     double controlSmoothing=0.,bypassSmoothing=0.,meterSmoothing=0.;
-    std::array<live::AnalysisBand,bands> analysis{};
-    std::array<live::Shelf,bands-1> shelves{};live::SixthRoot sixthRoot;
+    priority::Curve priorityCurve{};
+    std::array<float,bands> audioEqGains{};
+    bool postEq=false; // declared hidden p71=0, not a new exposed control
+    live::AnalysisBank analysis{};
+    std::array<live::Shelf,bands-1> shelves{};
+    std::array<live::ShelfSection,3> finalSections{};
+    std::array<float,bands> binaryEnvelope{},reciprocalWeight{},effectiveGain{};
     std::array<double,bands> energy{};
     std::array<double,bands-1> crossovers{};
     std::array<float,bands> frequency{},timeFactor{},curveAmplitude{},bandGain{},reduction{},attackCoeff{},releaseCoeff{};
     std::array<std::array<float,400>,bands> attackTable{},releaseTable{};
-    std::array<float,36001> amplitudeTable{};
     std::array<float,1025> logMantissa{};
-    std::array<float,8193> bellTable{};
 };
 using Dynamics=LiveDynamics;
 }

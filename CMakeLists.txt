@@ -3,6 +3,9 @@ project(focus_dynamics VERSION 0.5.5 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
+# Match the measured DSP operation order in every C++ consumer.
+target_compile_options(focus INTERFACE
+  "$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-ffp-contract=off>")
 enable_testing()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 function(focus_add_test name target)
@@ -13,6 +16,8 @@ add_test(NAME focus_audio_hygiene COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_no_audio.py")
 add_test(NAME focus_audio_lifecycle COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_audio_lifecycle.py)
+add_test(NAME focus_vst3_packaging COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_vst3_packaging.py)
 add_executable(focus_render tools/render.cpp)
 target_link_libraries(focus_render PRIVATE focus)
 # Live contracts and sparse observed control anchors are the default suite.
@@ -74,11 +79,28 @@ if(FOCUS_BUILD_PLUGIN)
     FORMATS VST3
     PRODUCT_NAME "FOCUS Dynamics"
     COPY_PLUGIN_AFTER_BUILD FALSE)
+  # juce_add_plugin registers the factory manifest step before this finalizer.
+  if(APPLE)
+    get_target_property(focus_manifest_step FocusDynamics _JUCE_VST3_MANIFEST_STEP_ADDED)
+    if(NOT focus_manifest_step)
+      message(FATAL_ERROR "FOCUS requires JUCE VST3 manifest generation before finalization")
+    endif()
+    add_custom_command(TARGET FocusDynamics_VST3 POST_BUILD
+      COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/finalize_macos_vst3.py"
+        --bundle "$<TARGET_BUNDLE_DIR:FocusDynamics_VST3>"
+        --build-output "${CMAKE_CURRENT_BINARY_DIR}/FocusDynamics_artefacts"
+        --version "${PROJECT_VERSION}"
+      COMMENT "Validate and ad-hoc sign the completed owned FOCUS VST3"
+      VERBATIM)
+  endif()
   target_sources(FocusDynamics PRIVATE plugin/processor.cpp)
   target_compile_definitions(FocusDynamics PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_link_libraries(FocusDynamics PRIVATE focus juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags)
+  include(cmake/FocusExactVST3.cmake)
+  focus_enable_exact_vst3(FocusDynamics_VST3 "${CMAKE_CURRENT_SOURCE_DIR}" "${FOCUS_JUCE_SOURCE_DIR}")
 endif()
 
 find_package(Threads REQUIRED)

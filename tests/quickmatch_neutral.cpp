@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstring>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 
 namespace {
@@ -53,8 +54,19 @@ int main() {
                 int position = 0;
                 render(core, p, rate, rate / 2, position, partition);
                 const auto before = bits(p.output);
+                // Requested neutral controls do not imply a literal dry-wire
+                // synthesis or zero measured trim. Derive the guarded result
+                // from processed Output, source readback and its epsilon bound.
+                const double trim=core.quickMatchOffsetDb();
+                const double ratio=std::pow(10.,trim*.05);
+                const double base=core.outputTarget(p.output).db;
+                const float expected=std::abs(ratio-1.)<=double(std::numeric_limits<float>::epsilon())?
+                    p.output:float(std::clamp(base+trim,-30.,24.));
+                double proposal=0.;require(core.previewQuickMatch64(p,proposal),"processed neutral route has no valid proposal");
                 core.quickMatch(p);
-                require(bits(p.output) == before, "settled neutral click moved Output");
+                require(bits(p.output)==bits(expected),"neutral result differs from processed source trim law");
+                require(proposal==(std::abs(ratio-1.)<=double(std::numeric_limits<float>::epsilon())?base:std::clamp(base+trim,-30.,24.)),"public64 neutral preview disagrees");
+                std::cout<<"neutral rate="<<rate<<" partition="<<partition<<" mix="<<mix<<" requested_bits="<<before<<" trim="<<trim<<" actual_bits="<<bits(p.output)<<'\n';
                 ++neutral;
 
                 // A caller can pass a newly requested Output before processing
@@ -62,19 +74,23 @@ int main() {
                 // neutral no-op, even though the old gain has settled.
                 p.output = 9.f;
                 core.quickMatch(p);
-                require(std::abs(p.output) < .1f, "new unprocessed Output was preserved");
+                require(p.output==9.f, "unprocessed Output guard failed");
                 ++freshRequests;
                 p.output = 9.f;
                 render(core, p, rate, 1, position, partition);
+                const double unsettledBase=core.outputTarget(p.output).db;
+                const double unsettledTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(std::abs(p.output) < .1f, "new unsettled Output was preserved");
+                require(p.output==float(std::clamp(unsettledBase+unsettledTrim,-30.,24.)),"processed unsettled correction violates source trim law");
                 ++unsettledRequests;
 
                 // Real level errors retain bank authority.
                 core.reset(); position = 0; p.output = -6.f;
                 render(core, p, rate, rate / 2, position, partition);
+                const double audibleTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(std::abs(p.output) < .1f, "audible level mismatch was preserved");
+                require(p.output==float(std::clamp(-6.+audibleTrim,-30.,24.)),"audible mismatch correction differs from source observer");
+                require(p.output!=-6.f,"real gain mismatch produced no correction");
                 ++audibleMismatch;
 
                 // Returning the knob to neutral does not erase the actual
@@ -83,8 +99,11 @@ int main() {
                 render(core, p, rate, rate / 2, position, partition);
                 p.output = zero;
                 render(core, p, rate, 128, position, partition);
+                const double historyBase=core.outputTarget(p.output).db;
+                const double historyTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(bits(p.output) != bits(zero), "recent Output history was ignored");
+                require(p.output==float(std::clamp(historyBase+historyTrim,-30.,24.)),"history correction violates source trim law");
+                require(bits(p.output)!=bits(zero),"recent Output history was ignored");
                 ++history;
 
                 core.reset(); p.output = 9.f;
