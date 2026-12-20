@@ -1,6 +1,6 @@
 # Window and FFT-grid correction in 0.4.1
 
-FOCUS 0.4.1 corrects the analytic synthesis-bank grid and window. It reduces reference error substantially on fresh low-frequency and midrange checks, while preserving the existing controls, state layout, native UID `FQsg`, and reported latency. It does not establish sonic identity with IDX: 202 of the 248 original comparisons still fail the strict sample-error gate, and individual broad-suite regressions remain.
+Focus 0.4.1 corrects the analytic synthesis-bank grid and window. It reduces reference error substantially on fresh low-frequency and midrange checks, while preserving the existing controls, state layout, native UID `FQsg`, and reported latency. It does not establish sonic identity with IDX: 202 of the 248 original comparisons still fail the strict sample-error gate, and individual broad-suite regressions remain.
 
 This checkpoint contains the synthesis correction and one shared profile refit. It excludes the private Bell-profile and limiter experiments.
 

@@ -4,7 +4,7 @@ For Python-based checks and measurements, first install the pinned
 [DSP Lab experiment tools](DSP_LAB.md). Use that environment for the commands
 below; DSP Lab does not replace the plugin compiler or MPC SDK.
 
-These steps build the current **1.1.0 source**, which is not yet released. To install the existing 1.0.0 download, use the [installation guide](INSTALL.md). That release is named **FOCUS Dynamics**.
+These steps build the current **1.1.0 source**, which is not yet released. To install the existing 1.0.0 download, use the [installation guide](INSTALL.md). That release is named **Focus Dynamics**.
 
 ## What you need
 
@@ -17,8 +17,8 @@ The commands below run from a terminal and have been verified on macOS.
 ## Get the source
 
 ```sh
-git clone https://github.com/cjnolet/focus-dynamics-mpc.git
-cd focus-dynamics-mpc
+git clone https://github.com/freqheads/focus-dx-mpc.git
+cd focus-dx-mpc
 git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git ../mpc-plugin-builder-sdk
 ```
 
@@ -72,10 +72,17 @@ The desktop version is an experimental source build and is not included in the M
 
 ```sh
 cmake -S . -B build-desktop -DCMAKE_BUILD_TYPE=Release \
-  -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
+  -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_EXPERIMENTAL_I100_FEEDBACK=ON \
+  -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
 cmake --build build-desktop --target FocusDynamics_VST3 --parallel
 ```
 
 On macOS, the bundle is `build-desktop/FocusDynamics_artefacts/Release/VST3/Focus DX.vst3`. The build validates and signs it locally. Its internal build target remains `FocusDynamics_VST3`; the plugin appears as **Focus DX** in the host.
+
+The command above selects the experimental matching path, which shares the MPC input-history implementation and audio engine. The feedback option remains off by default in CMake; omitting it builds the legacy desktop delivery path, which is not qualified for the corrected combined-control behavior. The VST3 host/controller notification bridge remains experimental and is not covered by the native audio callback's bounded-operation checks.
+
+When a project or preset loads, both matching formats restore the visible controls and existing Priority/Tilt/Mix state, then initialize the new frequency-delivery history from those recalled controls. This is functional recall, not uninterrupted continuation of private feedback history or a claim of identical state behavior in other products.
+
+See [shared control delivery](SHARED-CONTROL-DELIVERY.md) for the WAV comparison results, regression coverage and qualification limits.
 
 For advanced compiler troubleshooting and the previous build setup, see the [historical build reference](reference/BUILD-DETAILS-1.0.md).

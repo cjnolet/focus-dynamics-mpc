@@ -2,7 +2,7 @@
 
 **Measurement follow-up:** [matching silent initialization](INITIALIZATION-VERIFICATION.md) revises the active-suite mean to 0.05108 versus 0.13176 for 0.2.2, a 61.2% reduction. Strict identity still fails 206/248 comparisons. The original figures below are retained as historical results.
 
-FOCUS is closer to the installed IDX Intelligent Dynamics Stereo reference, but **is not sonically identical**. Across the original 208 active-processing comparisons, mean relative waveform RMS error falls from **0.13177 to 0.05074**, a **61.5% reduction from 0.2.2**. This is an arithmetic mean of residual RMS divided by reference RMS for each clip, not a perceptual similarity percentage.
+Focus is closer to the installed IDX Intelligent Dynamics Stereo reference, but **is not sonically identical**. Across the original 208 active-processing comparisons, mean relative waveform RMS error falls from **0.13177 to 0.05074**, a **61.5% reduction from 0.2.2**. This is an arithmetic mean of residual RMS divided by reference RMS for each clip, not a perceptual similarity percentage.
 
 All 26 setting/rate averages improve or remain unchanged; the unchanged group is the output-ceiling test. Of the active clips, **176 improve, 24 regress and eight remain unchanged** under the report's numerical tolerance. The strict gate passes 42 of 248 comparisons and **fails 206**. Each regression remains in the numerical report.
 

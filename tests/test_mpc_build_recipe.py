@@ -1,4 +1,4 @@
-"""Verify FOCUS SDK integration without loading or changing an external SDK."""
+"""Verify Focus SDK integration without loading or changing an external SDK."""
 import importlib.util
 from pathlib import Path
 import tempfile

@@ -1,6 +1,6 @@
 # Spectral engine 0.2.2
 
-FOCUS now uses a streaming, phase-preserving spectral bank and a stereo-linked lookahead limiter. It is substantially closer to the installed IDX reference, but it is **not sonically identical**. The strict waveform suite still rejects 208 of 248 comparisons.
+Focus now uses a streaming, phase-preserving spectral bank and a stereo-linked lookahead limiter. It is substantially closer to the installed IDX reference, but it is **not sonically identical**. The strict waveform suite still rejects 208 of 248 comparisons.
 
 ## Measured change from 0.2.1
 

@@ -1,4 +1,4 @@
-#include "../mpc/plugins/Focus DX/src/FOCUSDynamics.cpp"
+#include "../mpc/plugins/Focus DX/src/FocusDynamics.cpp"
 #include <array>
 #include <iostream>
 
@@ -11,8 +11,8 @@ double tenth(float x){double w=std::floor(double(x));return w+.1*std::floor((dou
 
 
 int main() {
-    FOCUSDynamics adapter;
-    if(adapter.numParams()!=FOCUSDynamics::Count || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
+    FocusDynamics adapter;
+    if(adapter.numParams()!=FocusDynamics::Count || adapter.param(0).id!="output" || adapter.info().uniqueId!=MPC_FOURCC('F','Q','s','g')) return 1;
     std::array<float,512> inputL{},inputR{},actualL{},actualR{},expectedL{},expectedR{},wrongL{},wrongR{};
     int sdkAssumptionRejected=0;
     for(float rate : {8000.f,44100.f,48000.f,96000.f,192000.f}) {
@@ -28,14 +28,14 @@ int main() {
             if(configuration==7) p.priority_on_off=false;
             if(configuration==8) {p.speed=10.49f;p.mix=35.5f;p.priority_freq=120.5f;}
             adapter.prepare(rate,512);
-            adapter.set(FOCUSDynamics::SpectrumMode,float(configuration%3));
-            adapter.set(FOCUSDynamics::Output,p.output);adapter.set(FOCUSDynamics::Threshold,p.threshold);
-            adapter.set(FOCUSDynamics::AutoGain,p.auto_gain?1:0);adapter.set(FOCUSDynamics::Speed,p.speed);
-            adapter.set(FOCUSDynamics::Knee,p.knee==focus::Knee::Soft?1:0);
-            adapter.set(FOCUSDynamics::Priority,p.priority);adapter.set(FOCUSDynamics::Tilt,p.tilt);
-            adapter.set(FOCUSDynamics::Mix,p.mix);adapter.set(FOCUSDynamics::PriorityFreq,p.priority_freq);
-            adapter.set(FOCUSDynamics::PriorityType,static_cast<float>(p.priority_type));
-            adapter.set(FOCUSDynamics::PriorityOn,p.priority_on_off?1:0);adapter.set(FOCUSDynamics::Bypass,p.bypass?1:0);
+            adapter.set(FocusDynamics::SpectrumMode,float(configuration%3));
+            adapter.set(FocusDynamics::Output,p.output);adapter.set(FocusDynamics::Threshold,p.threshold);
+            adapter.set(FocusDynamics::AutoGain,p.auto_gain?1:0);adapter.set(FocusDynamics::Speed,p.speed);
+            adapter.set(FocusDynamics::Knee,p.knee==focus::Knee::Soft?1:0);
+            adapter.set(FocusDynamics::Priority,p.priority);adapter.set(FocusDynamics::Tilt,p.tilt);
+            adapter.set(FocusDynamics::Mix,p.mix);adapter.set(FocusDynamics::PriorityFreq,p.priority_freq);
+            adapter.set(FocusDynamics::PriorityType,static_cast<float>(p.priority_type));
+            adapter.set(FocusDynamics::PriorityOn,p.priority_on_off?1:0);adapter.set(FocusDynamics::Bypass,p.bypass?1:0);
             // SDK exposure is a separate public mapping from canonical delivery.
             // Gate every public mapping before comparing DSP at the values the
             // wrapper actually exposes. Keep reference/held-out waveform tests
@@ -62,8 +62,8 @@ int main() {
             // Fixed fixtures are all fresh10 or unambiguous whole-ms requests;
             // stateful fine-event/history behavior has its own qualification.
             p.speed=configuration==3?400.f:10.f;
-            p.mix=nearest(100.*double(adapter.getNormalised(FOCUSDynamics::Mix)));
-            p.priority_freq=nearest(20.*std::pow(1000.,double(adapter.getNormalised(FOCUSDynamics::PriorityFreq))));
+            p.mix=nearest(100.*double(adapter.getNormalised(FocusDynamics::Mix)));
+            p.priority_freq=nearest(20.*std::pow(1000.,double(adapter.getNormalised(FocusDynamics::PriorityFreq))));
             if(configuration==8 && (p.speed!=10.f||p.mix!=35.f||p.priority_freq!=121.f))return 4;
             // Ordinary bypass holds neutral reset defaults until an active block.
             const double outputTarget=p.bypass?0.:tenth(exposed[0]);

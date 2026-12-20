@@ -104,7 +104,7 @@ inline double priorityVisibleProfileAtHz(const std::array<float,34>& product,dou
     return db(product.back());
 }
 // The product-only query above retains its accepted endpoint behavior. Where
-// FOCUS's chart extends below that product's first sample, use the same owned
+// Focus's chart extends below that product's first sample, use the same owned
 // stage equations instead. This continuation is not reference-pixel qualified.
 inline std::array<priority::Stage,6> priorityVisibleProfileStages(float frequencyHz,float priorityDb,
                                                                float tiltDb,int type,bool enabled) noexcept {

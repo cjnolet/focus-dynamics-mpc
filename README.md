@@ -2,9 +2,9 @@
 
 **Focus DX** by **FreqHeads** is a spectral dynamics processor designed to bring punch, clarity, and definition to tracks and mixes. It uses frequency-dependent compression to control excessive energy and reveal detail, with adjustable frequency weighting to guide where the processing works hardest. Use it for subtle tonal balancing, firmer dynamic control, or a more upfront, energetic sound.
 
-The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download remains **FOCUS Dynamics 1.0.0**, under its released name.
+The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download remains **Focus Dynamics 1.0.0**, under its released name.
 
-[Download FOCUS Dynamics 1.0.0](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
+[Download Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
 
 ![Focus DX 1.1.0 MPC interface preview](docs/images/focus-dx.png)
 
@@ -29,7 +29,7 @@ The [user guide](docs/USER_GUIDE.md) explains the controls, graph, touch gesture
 
 ## MPC requirements
 
-Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Hardware verification currently covers the released **FOCUS Dynamics 1.0.0** on **MPC XL running OS 3.11.0.12**. Focus DX 1.1.0 has not yet been verified on hardware.
+Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Hardware verification currently covers the released **Focus Dynamics 1.0.0** on **MPC XL running OS 3.11.0.12**. Focus DX 1.1.0 has not yet been verified on hardware.
 
 ## License
 

@@ -10,7 +10,7 @@ A separate single-reader publication carries coherent held controls from the ser
 
 ## Direction and defaults
 
-Saved public reference metadata and actual editor captures establish the following physical defaults. FOCUS's desktop declarations, native declarations/Full Reset and core agree. This is a fresh-instance comparison; a vendor factory-preset reset was not invoked.
+Saved public reference metadata and actual editor captures establish the following physical defaults. Focus's desktop declarations, native declarations/Full Reset and core agree. This is a fresh-instance comparison; a vendor factory-preset reset was not invoked.
 
 | Shared audio control | Default |
 |---|---|
@@ -29,7 +29,7 @@ Saved public reference metadata and actual editor captures establish the followi
 
 Actual reference captures show 1 ms lower-left, 10 ms upper-left and 44 ms upper-right. Public metadata maps the maximum normalized value to 400 ms. Clockwise movement therefore increases milliseconds and slows the response; the proposed inversion is excluded. An exact 400 ms editor screenshot was not captured. Host normalization curves differ between formats; equal physical defaults do not imply equal normalized values.
 
-FOCUS-only Input trim defaults to unity. Quick Match is a momentary action, not a persistent default. Spectra remains Off by default on MPC; a saved reference editor shows live bars, but no comparable public Spectrum Mode default was established. No display-default parity claim is made for that control.
+Focus-only Input trim defaults to unity. Quick Match is a momentary action, not a persistent default. Spectra remains Off by default on MPC; a saved reference editor shows live bars, but no comparable public Spectrum Mode default was established. No display-default parity claim is made for that control.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check actual FOCUS VST3 Speed state at legal grid and off-grid requests.
+"""Check actual Focus VST3 Speed state at legal grid and off-grid requests.
 
-Uses public parameter setters and the existing own-FOCUS state decoder. No
+Uses public parameter setters and the existing own-Focus state decoder. No
 audio arrays, device, reference plugin or DSP render is needed. Run from a
 repository checkout, or pass --source-root when running a standalone copy.
 """
@@ -29,7 +29,7 @@ def existing_state_reader(root,keys):
     definitions=[n for n in ast.parse(path.read_text()).body
                  if isinstance(n,ast.FunctionDef)and n.name in names]
     if {n.name for n in definitions}!=names:
-        raise ValueError('Existing own-FOCUS state decoder functions changed')
+        raise ValueError('Existing own-Focus state decoder functions changed')
     namespace={'struct':struct,'ET':ET,'AUDIO_KEYS':set(keys)}
     exec(compile(ast.Module(body=definitions,type_ignores=[]),str(path),'exec'),namespace)
     return namespace['physical_state']
@@ -49,7 +49,7 @@ def main():
     from dsp_lab.hosts import load_plugin
     plugin=load_plugin(str(args.plugin.resolve()))
     if set(plugin.parameters)!=controls.PARAMETER_KEYS:
-        raise ValueError('Expected the twelve public FOCUS desktop audio controls')
+        raise ValueError('Expected the twelve public Focus desktop audio controls')
     grid=[k/100 for k in range(100,40001)]if args.all_grid else [1.,1.49,1.5,2.5,3.5,7.,10.,17.3,233.,399.99,400.]
     offgrid=[1.499,1.501,2.499,2.501,3.499,3.501]
     rows=[];failures=[];exposed_offgrid=[]

@@ -1,4 +1,4 @@
-"""Replay eight local frozen routing holdouts through signed FOCUS VST3/CAPI.
+"""Replay eight local frozen routing holdouts through signed Focus VST3/CAPI.
 
 No reference plugin is loaded. This writes only the requested scalar JSON
 report; all saved input/reference/prediction arrays remain in their local root.
@@ -184,11 +184,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--capture-root', '--holdout-root', dest='capture_root', type=Path, required=True,
                         help='Local directory containing frozen-predictions.json, reference-manifest.json and external arrays')
-    parser.add_argument('--plugin', type=Path, required=True, help='Actual signed FOCUS VST3 bundle')
+    parser.add_argument('--plugin', type=Path, required=True, help='Actual signed Focus VST3 bundle')
     parser.add_argument('--core-library', '--library', dest='core_library', type=Path, required=True,
                         help='Final CAPI shared library exposing focus_core_*')
     parser.add_argument('--source-root', type=Path, required=True,
-                        help='FOCUS checkout; DSP/wrapper/helper hashes are checked before and after')
+                        help='Focus checkout; DSP/wrapper/helper hashes are checked before and after')
     parser.add_argument('--controls-helper', type=Path,
                         help='Public precise setter module; defaults to SOURCE_ROOT/tools/vst3_controls.py')
     parser.add_argument('--core-helper', type=Path,
