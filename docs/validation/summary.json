@@ -1,0 +1,136 @@
+{
+  "schema": "focus-dx-validation-summary-v1",
+  "validation_date": "2026-12-20",
+  "source_version": "1.1.0",
+  "source_release_status": "unreleased",
+  "hardware_verified_release": "1.0.0",
+  "reference_target": "Installed IDX Live stereo",
+  "protocol": {
+    "input_format": "WAV",
+    "unique_sources": 22,
+    "sample_rates_hz": [
+      44100
+    ],
+    "unique_excerpt_seconds": 74.24267573696144,
+    "sampling_inventory_complete": false,
+    "actual_FLAC_coverage": false,
+    "local_copies_verified_before_decode": true,
+    "tail_seconds": 1,
+    "alignment_samples": 0,
+    "preroll_samples": 0,
+    "gain_fit": false,
+    "normalization": false,
+    "resampling": false,
+    "clipped_samples_included": true,
+    "gates": {
+      "relative_rms_max": 0.0001,
+      "peak_error_FS_max": 0.0001,
+      "both_required": true
+    },
+    "relative_rms": "sqrt(sum(error^2)/sum(reference^2)) using float64 energy; no denominator floor",
+    "zero_reference_policy": "zero error gives relative 0; nonzero error gives undefined relative and fails strict gate",
+    "hash_encoding": "interleaved frame-major LR little-endian IEEE754 float32",
+    "reported_latency_samples": 0,
+    "modeled_reference_delay_samples": 0
+  },
+  "cohorts": {
+    "fresh_new_WAV": {
+      "cases": 640,
+      "music_byte_exact": 521,
+      "complete_stream_byte_exact": 12
+    },
+    "fresh_original_failures": {
+      "cases": 8,
+      "music_byte_exact": 8,
+      "complete_stream_byte_exact": 0
+    },
+    "accepted_owned_output_replay": {
+      "cases": 944,
+      "new_reference_captures": 0,
+      "music_byte_exact": 944,
+      "complete_stream_byte_exact": 944
+    }
+  },
+  "fresh_reference": {
+    "cases": 648,
+    "music_byte_exact": 529,
+    "music_subnormal_only": 119,
+    "music_peak_error_FS_max": 1.1754921087447446e-38
+  },
+  "all_cohorts": {
+    "cases_per_format": 1592,
+    "music_byte_exact": 1473,
+    "complete_stream_byte_exact_to_respective_targets": 956,
+    "all_music_mid_side_tail_full_numerical_gates_pass": true,
+    "complete_stream_peak_error_FS_max": 1.1754940705625946e-38
+  },
+  "original_native_failures": {
+    "cases": 8,
+    "prior_cases": 944,
+    "prior_native_music_passes": 936,
+    "prior_desktop_music_byte_exact": 944,
+    "worst_relative_rms": 0.2523119911468044,
+    "worst_peak_error_FS": 0.20100893825292587,
+    "independent_maxima": true
+  },
+  "final_artifact_regression": {
+    "new_reference_captures": 0,
+    "native": {
+      "full_output_hash_matches_to_both_frozen_formats": 1592,
+      "channel_samples": 904376668,
+      "binary_sha256": "98c36bdb2b3902a5ff01fcebe95ec3bdca705f28106c2f9bfbd2c18b864928af"
+    },
+    "desktop": {
+      "full_output_hash_matches_to_both_frozen_formats": 1592,
+      "channel_samples": 904376668,
+      "binary_sha256": "0e9727b0b66d7d96277fdb2ef6e65959fd7078f64acef6cebec9f187ab378943"
+    }
+  },
+  "engineering": {
+    "forced_concurrency_regression": {
+      "normal": true,
+      "ASan_UBSan": true,
+      "TSan": true,
+      "guard_free_negative_reproduces_failure": true
+    },
+    "native_state": {
+      "uid": "FQsg",
+      "ordered_parameter_count": 387,
+      "program_count": 4,
+      "ordinary_state_version": 2,
+      "ordinary_state_bytes": 8944,
+      "cross_build_restore_scenarios": 40,
+      "cross_build_restores": 80,
+      "monitor_fields_excluded": 372,
+      "control_field_note": "14 retained settings plus cleared momentary Quick Match in the 15-field compatibility schema",
+      "control_fields_compared": 15
+    },
+    "desktop_state": {
+      "read_only_saves": 3184,
+      "public_images_unchanged": 3184,
+      "final_roots": {
+        "FocusDynamics": 1528,
+        "FocusDynamicsHistoryV1": 64
+      },
+      "failed_single_root_observer_attempt_retained": true
+    },
+    "load_scope": "Canonical control and serialized H007 recall; new private Frequency history initialized from recalled controls",
+    "matching_desktop_option": "FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON",
+    "matching_desktop_option_default": "OFF"
+  },
+  "limits": [
+    "Finite selected short-excerpt and parameter-sequence coverage; no universal or listening/ABX equivalence claim",
+    "Native hosted on Mac; no new MPC CPU/performance or 1.1.0 hardware qualification",
+    "Experimental desktop bridge retains format-specific synchronization and host callbacks",
+    "One audio actor and one serialized native control writer; unsupported overlapping control writers rejected",
+    "Arbitrary coalesced tiny raw writes and uninterrupted private-history continuation unqualified",
+    "944 accepted-output replays are not fresh installed-reference comparisons"
+  ],
+  "provenance": {
+    "owned_source_change_merge_commit": "435802a6819596b9400e86c1d145ff6e09cc092e",
+    "historical_archive_commit": "22ea31684326a17910a62c37c7a0381eb8400e55",
+    "historical_archive_url": "https://github.com/freqheads/focus-dx-mpc/tree/22ea31684326a17910a62c37c7a0381eb8400e55/docs",
+    "private_originals_plans_ledgers_raw_state_and_binary_identities_retained": true,
+    "audio_or_dense_arrays_distributed": false
+  }
+}

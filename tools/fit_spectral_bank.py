@@ -1,7 +1,9 @@
-"""Fit a stationary bank model to numerical IDX tone measurements.
+"""Reproduce a historical Standard-IDX stationary-bank calibration.
 
 This is a calibration approximation. The compiled streaming engine must still be
 checked against waveform captures; these errors do not establish sonic identity.
+The bundled scalar measurements describe the earlier Standard target, not the
+current IDX Live engine. See docs/EXPERIMENTS.md for its historical scope.
 """
 import argparse
 import json
@@ -10,8 +12,8 @@ import numpy as np
 from scipy.optimize import least_squares
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--frequency-report', type=Path, default=Path('docs/measurements/2026-12-15-frequency-grid.json'))
-parser.add_argument('--level-targets', type=Path, default=Path('docs/measurements/2026-12-15-level-targets.json'))
+parser.add_argument('--frequency-report', type=Path, default=Path('tests/fixtures/standard-idx/frequency-grid.json'))
+parser.add_argument('--level-targets', type=Path, default=Path('tests/fixtures/standard-idx/level-targets.json'))
 parser.add_argument('--out', type=Path, default=Path('measurements/spectral-fit.json'))
 a = parser.parse_args()
 r = json.loads(a.frequency_report.read_text())

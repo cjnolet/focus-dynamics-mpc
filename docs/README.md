@@ -1,13 +1,23 @@
 # Focus DX documentation
 
-Start with the guide that matches what you want to do:
+The published download is **Focus Dynamics 1.0.0**. This repository is preparing
+**Focus DX 1.1.0**, which is unreleased.
 
-- [Install](INSTALL.md): install the current Focus Dynamics 1.0.0 release, or read the precautions for testing a source build.
-- [User guide](USER_GUIDE.md): controls, defaults, touch gestures, presets and Q-Link assignments.
-- [Build from source](BUILD.md): build the main branch, which is preparing the unreleased Focus DX 1.1.0.
+## Using the plugin
 
-The [current 1.0.0 download](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) keeps its Focus Dynamics name and installation folder. The main branch's Focus DX name does not rename those published files.
+- [Install or update](INSTALL.md): downloads, exact folder names, restart and rollback.
+- [User guide](USER_GUIDE.md): controls, defaults, Priority graph, gestures and Q-Links.
+- [Release notes](../CHANGELOG.md): changes in the release and development version.
+
+## Building and contributing
+
+- [Build from source](BUILD.md): environment, MPC SDK, packaging, tests and optional VST3.
+- [Development](DEVELOPMENT.md): architecture, DSP Lab, state compatibility and interface work.
+- [Validation](VALIDATION.md): measured agreement, comparison method and remaining limits.
+- [Experiment history](EXPERIMENTS.md): useful findings, rejected approaches and archived evidence.
+
+The compact [validation data](validation/summary.json) backs the comparison figure.
+The [decision index](validation/experiment-decisions.json) records the main research milestones.
+Full earlier reports remain in the linked Git snapshot; private audio is not distributed.
 
 Return to the [project overview](../README.md).
-
-- [DSP Lab experiment setup and usage](DSP_LAB.md)

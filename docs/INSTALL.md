@@ -53,8 +53,3 @@ The three knobs control **Threshold, Speed and Tilt**. With SHIFT they control *
 The owner verified exact **Focus Dynamics 1.0.0** on **MPC XL, OS 3.11.0.12**, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 is still in development and has no version-specific hardware verification yet.
 
 Continue with the [user guide](USER_GUIDE.md).
-
-## Development measurements
-
-[DSP Lab setup](DSP_LAB.md) covers Python tools for source checks and audio
-experiments. These tools are optional for users installing a released plugin.

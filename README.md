@@ -27,6 +27,34 @@ Unreleased 1.1.0 interface preview, rendered offline.
 
 The [user guide](docs/USER_GUIDE.md) explains the controls, graph, touch gestures and Q-Link assignments.
 
+## Signal chain
+
+```mermaid
+flowchart LR
+    In["Stereo input"] --> Trim["Input gain<br/>(MPC)"]
+    Trim --> Dynamics["Stereo-linked spectral dynamics<br/>+ wet-level gain + Mix"]
+    Dynamics --> Bypass["Bypass routing"]
+    Bypass --> Protect["Peak protection"]
+    Protect --> Out["Stereo output"]
+    Shape["Threshold · Speed · Knee<br/>Priority · Tilt"] -.-> Dynamics
+    Level["Auto Gain · Output<br/>Match updates Output"] -.-> Dynamics
+```
+
+Solid arrows carry audio; dashed arrows show controls. Auto Gain and Output set
+the processed level, while Mix blends the processed band gains toward their
+unprocessed settings. Match compares the post-Input signal with the pre-protection output and
+makes a one-time Output adjustment. On MPC, Bypass skips Input gain; final peak
+protection stays active at Mix 0% and during Bypass.
+
+## Measured match to Waves IDX Live
+
+![Focus DX 1.1.0 comparison: all 648 fresh reference cases pass; 529 music outputs are byte-exact and 119 differ only by subnormal values; all 1,592 cross-format complete output hashes agree.](docs/images/idx-live-match.svg)
+
+These development-build results use 22 short, locally copied 44.1 kHz WAV
+excerpts. The native MPC library was hosted on a Mac alongside the matching
+experimental VST3. [Validation](docs/VALIDATION.md) explains the fresh-reference
+and replay counts, numerical limits, saved-state checks and remaining scope.
+
 ## MPC requirements
 
 Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Hardware verification currently covers the released **Focus Dynamics 1.0.0** on **MPC XL running OS 3.11.0.12**. Focus DX 1.1.0 has not yet been verified on hardware.
@@ -35,9 +63,4 @@ Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External
 
 Focus DX source is [MIT licensed](LICENSE). License notices accompany the plugin.
 
-## DSP experiments
-
-Development measurements use [FreqHeads DSP Lab](https://github.com/freqheads/dsp-lab).
-See [experiment setup and usage](docs/DSP_LAB.md) for the pinned installation,
-existing commands, and contribution guidance. Released plugins install normally
-without DSP Lab.
+For source builds and contributions, see the [developer guides](docs/README.md#building-and-contributing).
