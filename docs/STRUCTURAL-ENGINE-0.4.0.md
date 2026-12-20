@@ -1,6 +1,6 @@
 # Structural engine, 0.4.0 preview
 
-FOCUS 0.4 replaces the former WOLA approximation with an original analytic FIR bank, a per-sample rectified detector and measured gain laws. The integrated source and actual plugin formats were verified on December 16, 2026. Audio controls, ranges/defaults, IDs/order, native UID FQsg and reported latency are preserved. FOCUS is still not sonically identical to IDX.
+Focus 0.4 replaces the former WOLA approximation with an original analytic FIR bank, a per-sample rectified detector and measured gain laws. The integrated source and actual plugin formats were verified on December 16, 2026. Audio controls, ranges/defaults, IDs/order, native UID FQsg and reported latency are preserved. Focus is still not sonically identical to IDX.
 
 ## Measured structure
 

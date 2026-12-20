@@ -1,6 +1,6 @@
 # Limiter Mix routing correction in 0.4.2
 
-FOCUS 0.4.1 clamps partial-Mix, high-Output signals that IDX allows above unity. With Mix 75 and Output +24 dB, two procedural inputs peaking at 0.82 produced IDX peaks of 2.75983 and 4.48823; FOCUS stayed near 0.98856. The routing-only candidate reduces their relative RMS errors from 0.394390/0.515449 to 0.001188/0.001328.
+Focus 0.4.1 clamps partial-Mix, high-Output signals that IDX allows above unity. With Mix 75 and Output +24 dB, two procedural inputs peaking at 0.82 produced IDX peaks of 2.75983 and 4.48823; Focus stayed near 0.98856. The routing-only candidate reduces their relative RMS errors from 0.394390/0.515449 to 0.001188/0.001328.
 
 The measured model uses Mix before and after the existing limiter. Let `m` be the continuously smoothed Mix, `g` the smoothed wet gain, and `compressed` the compressor output:
 

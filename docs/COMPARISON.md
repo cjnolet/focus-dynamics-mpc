@@ -36,7 +36,7 @@ python tools/compare.py tune --out measurements/soft24
 
 Comparison reads the controls from the capture manifest. If `--settings` is provided, it must resolve to those same settings. Render manifests include the exact component name, host latency behavior, settings and SHA-256 hashes of input WAVs. Earlier development captures may lack hashes. Each reference file is rendered with a fresh plugin instance and reset state. Output directories must be new to avoid mixing captures. Enum strings retain IDX's trailing spaces.
 
-`list` prints the audio controls and host Bank selector, omitting generic MIDI parameters. Bank preset browsing is not implemented in FOCUS. Expand any preset into its audio controls before passing settings to the renderer; unsupported keys fail explicitly.
+`list` prints the audio controls and host Bank selector, omitting generic MIDI parameters. Bank preset browsing is not implemented in Focus. Expand any preset into its audio controls before passing settings to the renderer; unsupported keys fail explicitly.
 
 If Waves hosting is unavailable, use a licensed DAW to render stereo float32 WAVs at 48 kHz with no normalization and fresh state for each file. Supply the same settings and a manifest. Measure any residual delay separately and use `--latency` only for that uncompensated delay.
 

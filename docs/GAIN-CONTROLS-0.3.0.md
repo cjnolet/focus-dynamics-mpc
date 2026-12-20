@@ -2,7 +2,7 @@
 
 Historical checkpoint. See [the 0.4 structural engine](STRUCTURAL-ENGINE-0.4.0.md) for the current preview.
 
-FOCUS now reproduces the measured wet-gain/Mix routing and control response much more closely. It is still not sonically identical to IDX: the original static suite remains at 42 passes and 206 failures out of 248 comparisons. This preview changes gain controls, not the spectral bank or limiter.
+Focus now reproduces the measured wet-gain/Mix routing and control response much more closely. It is still not sonically identical to IDX: the original static suite remains at 42 passes and 206 failures out of 248 comparisons. This preview changes gain controls, not the spectral bank or limiter.
 
 ## Corrections
 

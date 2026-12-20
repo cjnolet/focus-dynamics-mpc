@@ -1,11 +1,11 @@
-# FOCUS: 12 tested real-music profiles match IDX Live exactly
+# Focus: 12 tested real-music profiles match IDX Live exactly
 
 The private actual VST3 matches every original sample in twelve complete
 30-second stereo music profiles. All 684 full/named music records have zero
 relative RMS and peak error. Six new profiles were compared directly with the
 running installed IDX Live; every complete stream matched exactly. The earlier
 six profiles match saved IDX complete hashes, with hash-qualified live native
-oracles supplying error scoring. The FOCUS binary is identical in both stages.
+oracles supplying error scoring. The Focus binary is identical in both stages.
 
 Each fresh profile visits twelve Priority frequencies, including 54/55/56 Hz,
 while changing Priority gain, Bell/Lo-Shelf/Hi-Shelf, On/Off, Tilt, Threshold,

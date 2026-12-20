@@ -1,4 +1,4 @@
-"""Set FOCUS public VST3 normalized values from its advertised physical units.
+"""Set Focus public VST3 normalized values from its advertised physical units.
 
 This uses JUCE's declared linear/skewed range conversions, not Pedalboard's
 numeric inversion of rounded display text. User parameter IDs, units, physical
@@ -27,7 +27,7 @@ PARAMETER_KEYS = set(CONTINUOUS_RANGES) | set(CHOICE_VALUES) | BOOLEAN_PARAMETER
 
 
 def normalized_from_physical(parameter, value):
-    """Return the normalized value for the unchanged FOCUS parameter request."""
+    """Return the normalized value for the unchanged Focus parameter request."""
     if parameter in CONTINUOUS_RANGES:
         low, high, centre = CONTINUOUS_RANGES[parameter]
         physical = float(value)
@@ -45,7 +45,7 @@ def normalized_from_physical(parameter, value):
         if not isinstance(value, bool):
             raise ValueError((parameter, value, 'expected boolean'))
         return float(value)
-    raise ValueError(f'Unknown FOCUS parameter: {parameter}')
+    raise ValueError(f'Unknown Focus parameter: {parameter}')
 
 
 def raw_controls(controls):

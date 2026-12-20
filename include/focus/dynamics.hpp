@@ -203,7 +203,7 @@ public:
 private:
 public:
     bool previewQuickMatch64(const Parameters& p,double& next) const noexcept {
-        // Stronger FOCUS authority policies, not inferred vendor GUI guards.
+        // Stronger Focus authority policies, not inferred vendor GUI guards.
         if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f ||
            !std::isfinite(p.output) || p.output!=processedOutput || !quickMatchObserver.valid())return false;
         const double current=quickMatchOverrideValid && p.output==quickMatchOverrideRaw?
@@ -222,7 +222,7 @@ public:
     }
 private:
     void quickMatchImpl(Parameters& p,bool consume) const noexcept {
-        // Stronger FOCUS authority policies, not inferred vendor GUI guards.
+        // Stronger Focus authority policies, not inferred vendor GUI guards.
         if(p.bypass || std::clamp(finite(p.mix,100.f),0.f,100.f)<=0.f ||
            !std::isfinite(p.output) || p.output!=processedOutput || !quickMatchObserver.valid())return;
         const double current=quickMatchOverrideValid && p.output==quickMatchOverrideRaw?

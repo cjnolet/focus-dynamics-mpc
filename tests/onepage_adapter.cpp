@@ -1,11 +1,11 @@
-#include "../mpc/plugins/Focus DX/src/FOCUSDynamics.cpp"
+#include "../mpc/plugins/Focus DX/src/FocusDynamics.cpp"
 #include <iostream>
 #include <memory>
 #include <stdexcept>
 
 namespace {
 void require(bool ok,const char* what){if(!ok)throw std::runtime_error(what);}
-void render(FOCUSDynamics& p,int frames,float l=.1f,float r=.05f) {
+void render(FocusDynamics& p,int frames,float l=.1f,float r=.05f) {
     std::array<float,128> a{},b{},c{},d{};
     a.fill(l);b.fill(r);
     const float* ins[]={a.data(),b.data()};float* outs[]={c.data(),d.data()};
@@ -14,32 +14,32 @@ void render(FOCUSDynamics& p,int frames,float l=.1f,float r=.05f) {
 }
 }
 int main(){try {
-    auto p=std::make_unique<FOCUSDynamics>();p->prepare(48000,128);
+    auto p=std::make_unique<FocusDynamics>();p->prepare(48000,128);
     require(p->numParams()==387,"parameter count");
     require(p->param(0).id=="output"&&p->param(12).id=="quick_match"&&p->param(13).id=="out_l"&&p->param(14).id=="out_r","old control IDs changed");
     require(p->param(199).id=="spectrum_mode"&&p->param(200).id=="ui_in_spectrum_0"&&p->param(383).id=="ui_out_spectrum_91","old display IDs changed");
     require(p->param(384).id=="input_gain"&&p->param(385).id=="in_l"&&p->param(386).id=="in_r","new controls must append");
     require(p->param(384).automatable&&!p->param(385).automatable&&!p->param(386).automatable,"meter/input automation flags");
     require(p->info().latencySamples==0,"UI introduced fixed latency");
-    p->set(FOCUSDynamics::AutoGain,0);p->set(FOCUSDynamics::InputGain,6);render(*p,48000/2);
+    p->set(FocusDynamics::AutoGain,0);p->set(FocusDynamics::InputGain,6);render(*p,48000/2);
     const float targetL=20.f*std::log10(.1f)+6,targetR=20.f*std::log10(.05f)+6;
-    require(std::abs(p->get(FOCUSDynamics::InL)-targetL)<.01f,"input L meter does not follow trim");
-    require(std::abs(p->get(FOCUSDynamics::InR)-targetR)<.01f,"input R meter incorrect");
-    require(std::abs(p->get(FOCUSDynamics::OutL)-p->get(FOCUSDynamics::InL))<.01f,"output meter does not reflect final output");
-    p->set(FOCUSDynamics::Output,-6);render(*p,48000/2);
-    require(std::abs(p->get(FOCUSDynamics::OutL)-(targetL-6))<.015f,"Output fader does not adjust output");
-    p->set(FOCUSDynamics::Bypass,1);render(*p,48000/2);
-    require(std::abs(p->get(FOCUSDynamics::InL)+20)<.01f&&std::abs(p->get(FOCUSDynamics::OutL)+20)<.01f,"Bypass must bypass trim and processing");
-    p->set(FOCUSDynamics::InputGain,4.2f);p->set(FOCUSDynamics::Bypass,0);p->set(FOCUSDynamics::Threshold,-18);
-    auto state=p->internalSaveState();p->set(FOCUSDynamics::InputGain,-12);p->set(FOCUSDynamics::Threshold,-36);
+    require(std::abs(p->get(FocusDynamics::InL)-targetL)<.01f,"input L meter does not follow trim");
+    require(std::abs(p->get(FocusDynamics::InR)-targetR)<.01f,"input R meter incorrect");
+    require(std::abs(p->get(FocusDynamics::OutL)-p->get(FocusDynamics::InL))<.01f,"output meter does not reflect final output");
+    p->set(FocusDynamics::Output,-6);render(*p,48000/2);
+    require(std::abs(p->get(FocusDynamics::OutL)-(targetL-6))<.015f,"Output fader does not adjust output");
+    p->set(FocusDynamics::Bypass,1);render(*p,48000/2);
+    require(std::abs(p->get(FocusDynamics::InL)+20)<.01f&&std::abs(p->get(FocusDynamics::OutL)+20)<.01f,"Bypass must bypass trim and processing");
+    p->set(FocusDynamics::InputGain,4.2f);p->set(FocusDynamics::Bypass,0);p->set(FocusDynamics::Threshold,-18);
+    auto state=p->internalSaveState();p->set(FocusDynamics::InputGain,-12);p->set(FocusDynamics::Threshold,-36);
     require(p->internalLoadState(state.data(),state.size()),"state load failed");
-    require(std::abs(p->get(FOCUSDynamics::InputGain)-4.2f)<.0001f&&std::abs(p->get(FOCUSDynamics::Threshold)+18)<.0001f,"gain state not restored");
-    p->set(FOCUSDynamics::Bypass,1);p->set(FOCUSDynamics::InputGain,24);
+    require(std::abs(p->get(FocusDynamics::InputGain)-4.2f)<.0001f&&std::abs(p->get(FocusDynamics::Threshold)+18)<.0001f,"gain state not restored");
+    p->set(FocusDynamics::Bypass,1);p->set(FocusDynamics::InputGain,24);
     // Compare aliasing against the same reset lifecycle out of place. Neutral
     // synthesis is a cascade and is not required to be a literal dry wire.
-    auto separate=std::make_unique<FOCUSDynamics>();separate->prepare(48000,128);
+    auto separate=std::make_unique<FocusDynamics>();separate->prepare(48000,128);
     for(int i=0;i<12;++i)separate->setNormalised(i,p->getNormalised(i));
-    separate->setNormalised(FOCUSDynamics::InputGain,p->getNormalised(FOCUSDynamics::InputGain));
+    separate->setNormalised(FocusDynamics::InputGain,p->getNormalised(FocusDynamics::InputGain));
     separate->reset();
     p->reset();
     std::array<float,128> l{},r{};for(int i=0;i<128;++i){l[i]=.001f*i;r[i]=-.002f*i;}
@@ -53,8 +53,8 @@ int main(){try {
     require(l!=orr||r!=ol,"alias oracle fails to reject swapped-channel routing calibration");
     float dryError=0;for(int i=0;i<128;++i)dryError=std::max({dryError,std::abs(l[i]-el[i]),std::abs(r[i]-er[i])});
     std::cout<<"cold neutral bypass dry discrepancy (diagnostic): "<<dryError<<'\n';
-    p->set(FOCUSDynamics::InputGain,0);p->set(FOCUSDynamics::Threshold,0);p->set(FOCUSDynamics::Output,0);p->set(FOCUSDynamics::Bypass,0);p->reset();
-    render(*p,48000/2);require(std::abs(p->get(FOCUSDynamics::InL)+20)<.01f,"zero trim changed input level");
+    p->set(FocusDynamics::InputGain,0);p->set(FocusDynamics::Threshold,0);p->set(FocusDynamics::Output,0);p->set(FocusDynamics::Bypass,0);p->reset();
+    render(*p,48000/2);require(std::abs(p->get(FocusDynamics::InL)+20)<.01f,"zero trim changed input level");
     std::cout<<"One-page adapter: persistent gain, live stereo meters, compatibility, zero latency and bypass checks passed\n";
     return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

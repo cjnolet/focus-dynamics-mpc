@@ -1,4 +1,4 @@
-"""Replay measured active control streams through actual FOCUS VST3 and core.
+"""Replay measured active control streams through actual Focus VST3 and core.
 
 Fresh plugin per case, reset=False on EVERY call, captured stable buffer, raw
 latency retained. No pre-roll, flush, output trimming, time/phase alignment or

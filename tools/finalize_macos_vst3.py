@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finalize only an owned FOCUS macOS VST3 inside the requested build output.
+"""Finalize only an owned Focus macOS VST3 inside the requested build output.
 
 Run after JUCE's factory-manifest step. No network, install, SDK or vendor edits.
 The lexical normalizer/direct semantic reader originate in sealed H074.
@@ -167,7 +167,7 @@ def owned_paths(bundle, build_output):
     except ValueError:
         raise ValueError('bundle outside requested build output')
     require(len(relative.parts) >= 2 and target.name == PRODUCT + '.vst3'
-            and target.parent.name == 'VST3', 'unexpected FOCUS bundle path')
+            and target.parent.name == 'VST3', 'unexpected Focus bundle path')
     require(target.is_dir(), 'bundle must be a directory')
     # Refuse ancestor symlinks even when their resolved destination is internal.
     current = raw_bundle
@@ -186,7 +186,7 @@ def owned_paths(bundle, build_output):
     manifest = target / 'Contents/Resources/moduleinfo.json'
     binary = target / ('Contents/MacOS/' + PRODUCT)
     require(all(path.is_file() for path in (info, manifest, binary)),
-            'incomplete FOCUS bundle')
+            'incomplete Focus bundle')
     return target, info, manifest, binary
 
 
@@ -203,23 +203,23 @@ def validate_identity(info, semantic, version):
         'CFBundlePackageType': 'BNDL',
     }
     require(all(info.get(key) == value for key, value in expected.items()),
-            'non-FOCUS or mismatched bundle identity')
+            'non-Focus or mismatched bundle identity')
     require(isinstance(semantic, dict), 'manifest must be an object')
     require(semantic.get('Name') == PRODUCT and semantic.get('Version') == version,
-            'non-FOCUS or mismatched manifest identity')
+            'non-Focus or mismatched manifest identity')
     require(isinstance(semantic.get('Factory Info'), dict)
             and semantic['Factory Info'].get('Vendor') == COMPANY,
-            'non-FOCUS factory vendor')
+            'non-Focus factory vendor')
     classes = semantic.get('Classes')
     require(isinstance(classes, list) and len(classes) == len(CLASS_IDS)
             and all(isinstance(row, dict) for row in classes),
-            'unexpected FOCUS factory classes')
+            'unexpected Focus factory classes')
     require({row.get('CID') for row in classes} == set(CLASS_IDS),
-            'unexpected FOCUS Freq/Fdyn class IDs')
+            'unexpected Focus Freq/Fdyn class IDs')
     require(all(row.get('Name') == PRODUCT and row.get('Vendor') == COMPANY
                 and row.get('Version') == version
                 and row.get('Category') == CLASS_IDS[row['CID']] for row in classes),
-            'non-FOCUS class identity')
+            'non-Focus class identity')
 
 
 def finalize(bundle, build_output, version):
@@ -254,7 +254,7 @@ def main():
     try:
         print(json.dumps(finalize(args.bundle, args.build_output, args.version), sort_keys=True))
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
-        print('FOCUS VST3 finalization failed: ' + str(error), file=sys.stderr)
+        print('Focus VST3 finalization failed: ' + str(error), file=sys.stderr)
         return 1
     return 0
 

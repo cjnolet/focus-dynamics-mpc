@@ -32,7 +32,7 @@ function(focus_enable_exact_vst3 target project_root juce_root)
     --source "${juce_root}/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp"
     --destination "${generated}" RESULT_VARIABLE status)
   if(NOT status EQUAL 0)
-    message(FATAL_ERROR "Reviewed FOCUS VST3 wrapper generation failed")
+    message(FATAL_ERROR "Reviewed Focus VST3 wrapper generation failed")
   endif()
   add_library(${client} INTERFACE)
   foreach(prop IN ITEMS INTERFACE_COMPILE_DEFINITIONS INTERFACE_COMPILE_FEATURES

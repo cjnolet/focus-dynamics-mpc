@@ -1,6 +1,6 @@
 # Stationary-burst stability repair
 
-FOCUS could generate a loud late burst while processing a quiet, stationary input with unchanged controls. The selected E056 repair changes the audio shelves' residual histories at unity crossings. It preserves the initial active-to-unity projection once per reset, retains the residual through later isolated unity samples, and clears it after two consecutive unity samples. The shelf geometry, compression controls, Quick Match action and zero added signal latency remain unchanged.
+Focus could generate a loud late burst while processing a quiet, stationary input with unchanged controls. The selected E056 repair changes the audio shelves' residual histories at unity crossings. It preserves the initial active-to-unity projection once per reset, retains the residual through later isolated unity samples, and clears it after two consecutive unity samples. The shelf geometry, compression controls, Quick Match action and zero added signal latency remain unchanged.
 
 The procedural regression reproduces a future/recent output-power ratio of **25.9826** on the previous core at 96 kHz, including output at the ceiling. The repaired core measures **1.00510** with a peak of **0.07365**. It passes at 44.1, 48 and 96 kHz in normal and ASan/UBSan builds. The dependency-free test generates and discards 128-frame blocks; it writes no audio files. Its small PCG generator was independently checked against the procedural Python generator. It uses GCC/Clang's 128-bit unsigned integer support in the desktop test, outside the MPC runtime.
 

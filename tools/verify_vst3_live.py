@@ -1,4 +1,4 @@
-"""Replay twelve frozen local Live holdouts through actual signed FOCUS VST3/CAPI.
+"""Replay twelve frozen local Live holdouts through actual signed Focus VST3/CAPI.
 
 No reference plugin or audio device is opened. Uses original physical controls,
 event frames, partial blocks and reset=False protocol with zero alignment/gain

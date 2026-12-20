@@ -1,6 +1,6 @@
 # Focus DX 1.1.0
 
-**Unreleased source version.** The current public download is still **FOCUS Dynamics 1.0.0**, using its original name and installation folder.
+**Unreleased source version.** The current public download is still **Focus Dynamics 1.0.0**, using its original name and installation folder.
 
 **Focus DX** by **FreqHeads** is a spectral dynamics processor designed to bring punch, clarity, and definition to tracks and mixes. It uses frequency-dependent compression to control excessive energy and reveal detail, with adjustable frequency weighting to guide where the processing works hardest. Use it for subtle tonal balancing, firmer dynamic control, or a more upfront, energetic sound.
 
@@ -30,10 +30,10 @@ Positive Tilt asks for more low-frequency compression. Turning Priority Off disa
 
 ## Installation and help
 
-The published 1.0.0 download requires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support enabled. Follow the [installation guide](https://github.com/cjnolet/focus-dynamics-mpc/blob/main/docs/INSTALL.md) for its complete folder-copy instructions and original FOCUS Dynamics folder name. Save your project before restarting the MPC app.
+The published 1.0.0 download requires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support enabled. Follow the [installation guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/INSTALL.md) for its complete folder-copy instructions and original Focus Dynamics folder name. Save your project before restarting the MPC app.
 
 Before testing a 1.1.0 source build, read that guide's source-build notes. Back up the old plugin folder outside `VST2 Plugins` and keep only one old/new folder installed. Saved-project discovery across the rename has not been verified on hardware.
 
-[User guide](https://github.com/cjnolet/focus-dynamics-mpc/blob/main/docs/USER_GUIDE.md) · [Build from source](https://github.com/cjnolet/focus-dynamics-mpc/blob/main/docs/BUILD.md) · [Current 1.0.0 download](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0)
+[User guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/USER_GUIDE.md) · [Build from source](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/BUILD.md) · [Current 1.0.0 download](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0)
 
-FOCUS Dynamics 1.0.0 was verified on MPC XL, OS 3.11.0.12. Focus DX 1.1.0 has not yet been verified on hardware. Source is MIT licensed, and license notices accompany the plugin.
+Focus Dynamics 1.0.0 was verified on MPC XL, OS 3.11.0.12. Focus DX 1.1.0 has not yet been verified on hardware. Source is MIT licensed, and license notices accompany the plugin.
