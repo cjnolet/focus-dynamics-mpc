@@ -1,4 +1,4 @@
-#include "../mpc/plugins/Focus DX/src/FOCUSDynamics.cpp"
+#include "../mpc/plugins/Focus DX/src/FocusDynamics.cpp"
 #include <array>
 #include <cstring>
 #include <iostream>
@@ -8,11 +8,11 @@
 // A single friend declaration gives tests lifecycle and drain access. Pending
 // notifications are produced only by public actions, never injected.
 struct FocusQuickMatchTestAccess {
-    static void stopWorker(FOCUSDynamics& plugin) {
+    static void stopWorker(FocusDynamics& plugin) {
         plugin.stopMeters.store(true, std::memory_order_release);
         if (plugin.meterThread.joinable()) plugin.meterThread.join();
     }
-    static void drain(FOCUSDynamics& plugin) {
+    static void drain(FocusDynamics& plugin) {
         plugin.publishMatchNotifications();
     }
 };
@@ -36,21 +36,21 @@ struct Event { int index; float value; };
 class Fixture {
 public:
     Fixture(int sampleRate, bool mirror) : rate(sampleRate), reflecting(mirror) {
-        auto owned = std::make_unique<FOCUSDynamics>();
+        auto owned = std::make_unique<FocusDynamics>();
         // The worker is joined while SDK host_/effect_ are still null. This
         // avoids racing their non-atomic assignment in the owned test host.
         FocusQuickMatchTestAccess::stopWorker(*owned);
         plugin = owned.get();
-        effect = FOCUSDynamics::installOutputIngress(mpc::detail::createEffect(owned.release(), &callback));
+        effect = FocusDynamics::installOutputIngress(mpc::detail::createEffect(owned.release(), &callback));
         require(effect != nullptr, "SDK effect allocation failed");
         effect->user = this;
         effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
         effect->dispatcher(effect, effSetBlockSize, 0, 128, nullptr, 0);
         effect->dispatcher(effect, effMainsChanged, 0, 1, nullptr, 0);
-        plugin->set(FOCUSDynamics::Threshold, 0);
-        plugin->set(FOCUSDynamics::AutoGain, 0);
-        plugin->set(FOCUSDynamics::PriorityOn, 0);
-        plugin->set(FOCUSDynamics::Output, -6);
+        plugin->set(FocusDynamics::Threshold, 0);
+        plugin->set(FocusDynamics::AutoGain, 0);
+        plugin->set(FocusDynamics::PriorityOn, 0);
+        plugin->set(FocusDynamics::Output, -6);
     }
     ~Fixture() {
         if (effect) effect->dispatcher(effect, effClose, 0, 0, nullptr, 0);
@@ -58,9 +58,9 @@ public:
     Fixture(const Fixture&) = delete;
     Fixture& operator=(const Fixture&) = delete;
 
-    float output() const { return effect->getParameter(effect, FOCUSDynamics::Output); }
-    float trigger() const { return effect->getParameter(effect, FOCUSDynamics::QuickMatch); }
-    void setOutput(float db) { setHost(FOCUSDynamics::Output, plugin->param(FOCUSDynamics::Output).toNormalised(db)); }
+    float output() const { return effect->getParameter(effect, FocusDynamics::Output); }
+    float trigger() const { return effect->getParameter(effect, FocusDynamics::QuickMatch); }
+    void setOutput(float db) { setHost(FocusDynamics::Output, plugin->param(FocusDynamics::Output).toNormalised(db)); }
     void setHost(int index, float normalized) { effect->setParameter(effect, index, normalized); }
     void process(int frames = 128, bool silence = false) {
         std::array<float, 128> left{}, right{};
@@ -89,7 +89,7 @@ public:
         (void)silence;
         // A parked click has NO intervening audio: each distinct assignment
         // uses the preceding coherent cache. Audio consumes ratio reset later.
-        setHost(FOCUSDynamics::QuickMatch, 1);
+        setHost(FocusDynamics::QuickMatch, 1);
         require(trigger() == 0, "serial click did not clear Quick Match synchronously");
     }
     void changedClick() {
@@ -111,11 +111,11 @@ public:
         unsigned outputCount = 0, resetCount = 0;
         for (unsigned i = 0; i < count; ++i) {
             const auto event = events[i];
-            if (event.index == FOCUSDynamics::Output) {
+            if (event.index == FocusDynamics::Output) {
                 ++outputCount;
                 require(event.value == expectedOutput, "deferred Output payload is stale");
             } else {
-                require(event.index == FOCUSDynamics::QuickMatch && event.value == 0,
+                require(event.index == FocusDynamics::QuickMatch && event.value == 0,
                         "Quick Match notification must be explicit zero");
                 ++resetCount;
             }
@@ -133,7 +133,7 @@ public:
                 && state[4] == 2 && state[5] == 0 && state[6] == 0 && state[7] == 0,
                 "state format changed");
     }
-    FOCUSDynamics* plugin = nullptr;
+    FocusDynamics* plugin = nullptr;
 private:
     static VstIntPtr callback(AEffect* effect, VstInt32 opcode, VstInt32 index,
                              VstIntPtr, void*, float value) {
@@ -142,7 +142,7 @@ private:
         auto& self = *static_cast<Fixture*>(effect->user);
         if (opcode == audioMasterAutomate) {
             if (self.processing) self.audioNotification = true;
-            require(index == FOCUSDynamics::Output || index == FOCUSDynamics::QuickMatch,
+            require(index == FocusDynamics::Output || index == FocusDynamics::QuickMatch,
                     "unexpected notification from focused drain");
             require(self.count < self.events.size(), "notification overflow");
             require(std::isfinite(value) && value >= 0 && value <= 1, "invalid normalized payload");
@@ -183,7 +183,7 @@ void pendingNewClick(int rate, bool mirror) {
     f.warm();
     f.changedClick();
     const float a = f.output();
-    f.setHost(FOCUSDynamics::QuickMatch, 1);
+    f.setHost(FocusDynamics::QuickMatch, 1);
     const float second=f.output();
     require(second!=a,"second distinct parked click did not commit cached trim");
     require(f.trigger()==0,"synchronous serial click did not clear momentary");
@@ -198,7 +198,7 @@ void coalescing(int rate, bool mirror) {
     f.changedClick();
     f.setOutput(-9);
     f.changedClick();
-    f.plugin->set(FOCUSDynamics::Bypass, 1);
+    f.plugin->set(FocusDynamics::Bypass, 1);
     f.process(); // last-PROCESSED Bypass invalidates the cache (current alone does not).
     const float latest = f.output();
     f.click();
@@ -208,8 +208,8 @@ void coalescing(int rate, bool mirror) {
 }
 void unchanged(int rate, bool mirror, int kind) {
     Fixture f(rate, mirror);
-    if (kind == 0) f.plugin->set(FOCUSDynamics::Mix, 0);
-    if (kind == 1) f.plugin->set(FOCUSDynamics::Bypass, 1);
+    if (kind == 0) f.plugin->set(FocusDynamics::Mix, 0);
+    if (kind == 1) f.plugin->set(FocusDynamics::Bypass, 1);
     // A cold/invalid cache is the fourth no-action policy, not an assumed
     // neutral requested knob image whose synthesis may still have history.
     if(kind!=3)f.warm(kind == 2);

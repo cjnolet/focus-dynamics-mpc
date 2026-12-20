@@ -10,6 +10,7 @@
 #include "public_frequency_egress.hpp"
 #include "feedback_intent.hpp"
 #include <focus/history_native.hpp>
+#include <focus/control_delivery.hpp>
 #include <focus/dynamics.hpp>
 #include <pluginterfaces/vst/ivstparameterchanges.h>
 #include <pluginterfaces/vst/ivsteditcontroller.h>
@@ -152,65 +153,48 @@ inline Delivery dispatchPrivateHypothesisDirectPerformEdit(
     return result;
 }
 
-// INPUT-ONLY delivery shadow. A controller cache update can also set the JUCE
-// parameter while stopped; it must not leak into later CURRENT delivery merely
-// because a getter changed. Only an ordinary input queue fact advances shadow.
-// Source prefix order below is P/F/Shape/On, NOT original user queue order.
+// VST3 transport adapter around the shared, format-neutral delivery model.
+// Original host facts and actual controller egress stay in this thin wrapper.
 class IncomingImage {
 public:
     void initialise(const std::array<juce::RangedAudioParameter*,12>& parameters) noexcept {
+        focus::controlDelivery::OriginalImage image;
         for(unsigned i=0;i<12;++i) {
-            normalized_[i]=parameters[i]->getValue();
-            physical_[i]=parameters[i]->convertFrom0to1(normalized_[i]);
+            const float normalized=parameters[i]->getValue();
+            image[i]={normalized,parameters[i]->convertFrom0to1(normalized)};
         }
-        sourcePriority_=h007::reset(0,normalized_[6]);
-        sourceShape_=unsigned(physical_[10]);sourceOn_=physical_[11]>.5f;
+        shared.initialiseFresh(image,{declaredFreshIntegerProfile});
+    }
+    void initialiseCanonical(const std::array<juce::RangedAudioParameter*,12>& parameters,
+                             const h007::Delivery& priorityHistory) noexcept {
+        focus::controlDelivery::OriginalImage image;
+        for(unsigned i=0;i<12;++i) {
+            const float normalized=parameters[i]->getValue();
+            image[i]={normalized,parameters[i]->convertFrom0to1(normalized)};
+        }
+        shared.initialiseCanonical(image,{declaredFreshIntegerProfile},priorityHistory);
     }
     void capture(const InputBatch& batch) noexcept {
-        batch_=batch;seen_.fill(false);noticeCount_=0;
-        supported_=supported_ && batch.valid && declaredFreshIntegerProfile;
-        if(!supported_)return;
-        // Preserve original selected point order; all records are already copied.
+        focus::controlDelivery::Batch original;
+        original.valid=batch.valid;
         for(unsigned n=0;n<batch.count;++n) {
-            const auto& fact=batch.points[n];if(!fact.selected)continue;
-            const unsigned i=unsigned(fact.parameterIndex);
-            normalized_[i]=float(fact.originalNormalized);physical_[i]=fact.physical;seen_[i]=true;
+            const auto& fact=batch.points[n];
+            original.append({static_cast<focus::controlDelivery::Parameter>(fact.parameterIndex),
+                {float(fact.originalNormalized),fact.physical},fact.selected});
         }
-        if(seen_[9] && (std::floor(physical_[9])!=physical_[9] || physical_[9]<20.f || physical_[9]>20000.f))supported_=false;
+        shared.captureOriginal(original);
     }
     void overlayFrequency(focus::Parameters& p)const noexcept {
-        // ONLY frequency is written by the egress. Keep H100's ordinary
-        // output/history consumption and all other delivery fields unchanged.
-        // The complete resulting Parameters object is frozen before egress.
-        p.priority_freq=physical_[9];
+        p.priority_freq=shared.freezeFrequency(p.priority_freq);
     }
-    bool supported()const noexcept{return supported_;}
-    bool saw(unsigned i)const noexcept{return seen_[i];}
-    void makeSourceNotices() noexcept {
-        noticeCount_=0;if(!supported_)return;
-        // Fixed source dispatcher prefix; the capture/replay retains USER order.
-        const unsigned indices[]={6,9,10,11};
-        for(unsigned prefix=0;prefix<4;++prefix){
-            const unsigned i=indices[prefix];if(!seen_[i])continue;bool entered=false;
-            if(prefix==0){const auto old=sourcePriority_.held;h007::write(sourcePriority_,0,normalized_[6]);entered=std::abs(sourcePriority_.held-old)>=1.e-10;}
-            if(prefix==1){frequency_.writeRaw(float(i005::sourceInverse(physical_[9])/1000.));entered=frequency_.drain().callback;}
-            if(prefix==2){const auto next=unsigned(physical_[10]);entered=next!=sourceShape_;sourceShape_=next;}
-            if(prefix==3){const bool next=physical_[11]>.5f;entered=next!=sourceOn_;sourceOn_=next;}
-            auto intent=i011::makeIntent(frequency_,{i011::Trigger(prefix),entered,prefix,sourceOn_,sourceShape_},false);
-            if(intent.notify)notices_[noticeCount_++]={intent,frequency_};
-        }
-    }
-    struct Notice {i011::NotifyIntent intent; i005::FrequencyHistory history{};};
-    unsigned noticeCount()const noexcept{return noticeCount_;}
-    const Notice& notice(unsigned i)const noexcept{return notices_[i];}
+    bool supported()const noexcept{return shared.supported();}
+    bool saw(unsigned i)const noexcept{return shared.saw(static_cast<focus::controlDelivery::Parameter>(i));}
+    void makeSourceNotices() noexcept {shared.makeBandNotices();}
+    using Notice=focus::controlDelivery::IncomingImage::Notice;
+    unsigned noticeCount()const noexcept{return shared.noticeCount();}
+    const Notice& notice(unsigned i)const noexcept{return shared.notice(i);}
 private:
-    InputBatch batch_{};
-    std::array<float,12>normalized_{},physical_{};
-    std::array<bool,12>seen_{};
-    h007::Delivery sourcePriority_{};
-    i005::FrequencyHistory frequency_{};
-    std::array<Notice,4>notices_{};unsigned noticeCount_=0,sourceShape_=0;
-    bool sourceOn_=true,supported_=true;
+    focus::controlDelivery::IncomingImage shared;
 };
 struct Provider {
     virtual ~Provider()=default;

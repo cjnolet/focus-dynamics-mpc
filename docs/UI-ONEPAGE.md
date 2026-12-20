@@ -1,8 +1,8 @@
-# FOCUS — single-page MPC UI
+# Focus — single-page MPC UI
 
 The single-page UI originated in the 0.5.4/0.5.5 lineage. Its historical Knee-only integration results are recorded in [SONIC-UI-0.5.5.md](SONIC-UI-0.5.5.md); that document does not describe the current DSP checkpoint. The release source includes the [H100 checkpoint and opt-in desktop I100 experiment](I100-BUILDABLE-INTEGRATION.md). Sonic identity across all controls, hosts and lifecycle paths has not been established.
 
-![Single-page FOCUS MPC preview](images/mpc-one-page.png)
+![Single-page Focus MPC preview](images/mpc-one-page.png)
 
 The preview is rendered from the actual skin assets with native-plugin meter, curve and spectrum values while processing generated tones. It is not a screenshot from MPC hardware.
 
@@ -20,7 +20,7 @@ The 0.5.2 layout improved label legibility on the MPC screen. Version 0.5.3 reta
 
 ## Layout and interaction
 
-All touchscreen controls fit on the FOCUS page. The header, graph toolbar and graph have separate rows. Frequency and Priority values sit close to their captions; Off/Live/Freeze remain visible without a Spectra caption. Threshold and Tilt share the screen centerline. The 128 px Threshold knob is the main control; the mirrored 112 px Speed and Mix knobs have Knee and Auto Gain below them. Captions sit above all three knobs, and numeric values and units are stacked on their faces. Speed and Mix are centered over their full switch-and-label rows; the two column centers mirror each other about the screen center. The Tilt wheel sits 4 px above the lower switch centerline. It is 36 px high, with a rounded metal surface, perspective grip ridges and a purple index. Its separate Tilt caption uses the same font as Threshold; a 16 px gap separates the caption from its dB readout, and an 8 px gap separates the text row from the wheel. Switch captions sit 12 px from their controls.
+All touchscreen controls fit on the Focus page. The header, graph toolbar and graph have separate rows. Frequency and Priority values sit close to their captions; Off/Live/Freeze remain visible without a Spectra caption. Threshold and Tilt share the screen centerline. The 128 px Threshold knob is the main control; the mirrored 112 px Speed and Mix knobs have Knee and Auto Gain below them. Captions sit above all three knobs, and numeric values and units are stacked on their faces. Speed and Mix are centered over their full switch-and-label rows; the two column centers mirror each other about the screen center. The Tilt wheel sits 4 px above the lower switch centerline. It is 36 px high, with a rounded metal surface, perspective grip ridges and a purple index. Its separate Tilt caption uses the same font as Threshold; a 16 px gap separates the caption from its dB readout, and an 8 px gap separates the text row from the wheel. Switch captions sit 12 px from their controls.
 
 - Input and Output have blue and purple stereo meters, matching the corresponding spectral bars. Drag the gain handle directly on either meter vertically; the precise gain readout is below it. Each strip has one shared −60…+24 dB scale. Meter bars and the gain handle use the same vertical mapping, so equal readings align, including the shared 0 dB line. Meter readings retain their existing −60…+6 dBFS range; gain retains −30…+24 dB and its precise numeric readout. The visual frames do not quantize the actual gain.
 - Knee (Hard/Soft), Auto Gain (Off/On), and Priority (Off/On) are compact switches. Their current state is printed inside the switch; tap to alternate states.

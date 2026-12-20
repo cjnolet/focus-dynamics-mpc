@@ -28,6 +28,11 @@ add_executable(focus_live_controls_test tests/live_controls_observed.cpp)
 target_link_libraries(focus_live_controls_test PRIVATE focus)
 focus_add_test(focus_live_controls_test focus_live_controls_test)
 
+# Shared input-history and stale-feedback regressions have no vendor dependency.
+add_executable(focus_control_delivery_test tests/control_delivery.cpp)
+target_link_libraries(focus_control_delivery_test PRIVATE focus)
+focus_add_test(focus_control_delivery_test focus_control_delivery_test)
+
 # The archived Standard goldens encode a different engine and latency model.
 # Opt in only with a separately frozen Standard include directory; never bind
 # them to Live headers through the default focus interface target.
@@ -84,7 +89,7 @@ if(FOCUS_BUILD_PLUGIN)
   if(APPLE)
     get_target_property(focus_manifest_step FocusDynamics _JUCE_VST3_MANIFEST_STEP_ADDED)
     if(NOT focus_manifest_step)
-      message(FATAL_ERROR "FOCUS requires JUCE VST3 manifest generation before finalization")
+      message(FATAL_ERROR "Focus requires JUCE VST3 manifest generation before finalization")
     endif()
     add_custom_command(TARGET FocusDynamics_VST3 POST_BUILD
       COMMAND "${Python3_EXECUTABLE}"
@@ -92,7 +97,7 @@ if(FOCUS_BUILD_PLUGIN)
         --bundle "$<TARGET_BUNDLE_DIR:FocusDynamics_VST3>"
         --build-output "${CMAKE_CURRENT_BINARY_DIR}/FocusDynamics_artefacts"
         --version "${PROJECT_VERSION}"
-      COMMENT "Validate and ad-hoc sign the completed owned FOCUS VST3"
+      COMMENT "Validate and ad-hoc sign the completed owned Focus VST3"
       VERBATIM)
   endif()
   target_sources(FocusDynamics PRIVATE plugin/processor.cpp)
@@ -101,7 +106,7 @@ if(FOCUS_BUILD_PLUGIN)
   target_link_libraries(FocusDynamics PRIVATE focus juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags)
   if(FOCUS_EXPERIMENTAL_I100_FEEDBACK)
-    message(WARNING "I100 feedback is experimental: fresh integer-Hz profiles only; state/lifecycle, concurrent writers, other hosts and MPC are unqualified")
+    message(WARNING "Experimental desktop feedback is enabled for integer-Hz profiles. General VST3 state/lifecycle, uninterrupted feedback-history restoration, concurrent VST3 writers, other hosts and MPC hardware remain unqualified.")
     foreach(feedback_target IN ITEMS FocusDynamics FocusDynamics_VST3)
       target_include_directories(${feedback_target} PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/plugin/i100"
@@ -122,6 +127,15 @@ endif()
 find_package(Threads REQUIRED)
 if(TARGET focus_mpc_test)
   target_link_libraries(focus_mpc_test PRIVATE Threads::Threads)
+endif()
+if(FOCUS_MPC_SDK_DIR)
+  foreach(delivery_case IN ITEMS native_control_delivery native_control_restore native_control_cut)
+    add_executable(focus_${delivery_case}_test "tests/${delivery_case}.cpp")
+    target_include_directories(focus_${delivery_case}_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+    target_link_libraries(focus_${delivery_case}_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+    focus_add_test(focus_${delivery_case}_test focus_${delivery_case}_test)
+  endforeach()
+  target_compile_definitions(focus_native_control_cut_test PRIVATE FOCUS_NATIVE_CONTROL_CUT_TEST=1)
 endif()
 option(FOCUS_BUILD_SKIN_PREVIEW "Build the native skin renderer" OFF)
 if(FOCUS_BUILD_PLUGIN AND FOCUS_BUILD_SKIN_PREVIEW)

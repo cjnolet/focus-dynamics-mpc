@@ -17,7 +17,7 @@ static VstIntPtr host(AEffect*,VstInt32 op,VstInt32,VstIntPtr,void* ptr,float) {
  switch(op) {
   case audioMasterVersion:return 2400;case audioMasterCurrentId:return 0x46517367;
   case audioMasterGetSampleRate:return (VstIntPtr)hostRate;case audioMasterGetBlockSize:return hostBlock;
-  case audioMasterGetVendorString:case audioMasterGetProductString:if(ptr)std::strcpy((char*)ptr,"FOCUS ABI validation");return 1;
+  case audioMasterGetVendorString:case audioMasterGetProductString:if(ptr)std::strcpy((char*)ptr,"Focus ABI validation");return 1;
   case audioMasterIOChanged:++ioChanged;return 1;case audioMasterUpdateDisplay:return 1;default:return 0;
  }
 }

@@ -1,10 +1,10 @@
-"""Check FOCUS VST3 state, physical controls, zero latency and renderer parity.
+"""Check Focus VST3 state, physical controls, zero latency and renderer parity.
 
-The public FOCUS parameter state exposes float values more precisely than knob
+The public Focus parameter state exposes float values more precisely than knob
 labels. Gate requested-to-exposed mappings separately, then compare DSP at the
 exposed values. Also retain every original-request comparison. IDX reference
 comparisons must keep their original requested settings and do not use this
-FOCUS-only state decoder.
+Focus-only state decoder.
 """
 import argparse
 import json
@@ -26,30 +26,30 @@ def require(condition, message):
 
 
 def juce_xml(data):
-    require(data[:4] == b'VC2!' and len(data) >= 8, 'Expected own FOCUS JUCE XML state')
+    require(data[:4] == b'VC2!' and len(data) >= 8, 'Expected own Focus JUCE XML state')
     size = struct.unpack('<I', data[4:8])[0]
-    require(0 < size <= len(data)-8, 'Invalid own FOCUS state XML length')
+    require(0 < size <= len(data)-8, 'Invalid own Focus state XML length')
     return ET.fromstring(data[8:8+size].decode('utf-8').rstrip('\0'))
 
 
 def component_bytes(text):
     # JUCE MemoryBlock's public legacy encoding stores little-endian 6-bit
-    # groups after a decimal byte count. This decodes only our FOCUS state.
+    # groups after a decimal byte count. This decodes only our Focus state.
     size, payload = text.split('.', 1)
     size = int(size)
-    require(0 < size < 65536, 'Unexpected own FOCUS component state size')
+    require(0 < size < 65536, 'Unexpected own Focus component state size')
     alphabet = '.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+'
     accumulator = bits = 0
     result = bytearray()
     for char in payload:
-        require(char in alphabet, 'Invalid own FOCUS state encoding')
+        require(char in alphabet, 'Invalid own Focus state encoding')
         accumulator |= alphabet.index(char) << bits
         bits += 6
         while bits >= 8:
             result.append(accumulator & 255)
             accumulator >>= 8
             bits -= 8
-    require(len(result) >= size, 'Truncated own FOCUS component state')
+    require(len(result) >= size, 'Truncated own Focus component state')
     return bytes(result[:size])
 
 
@@ -57,11 +57,11 @@ def physical_state(plugin):
     outer = juce_xml(plugin.raw_state)
     require(outer.tag == 'VST3PluginState', 'Expected public VST3 state container')
     body = outer.findtext('IComponent')
-    require(body is not None, 'Missing public FOCUS component state')
+    require(body is not None, 'Missing public Focus component state')
     root = juce_xml(component_bytes(body))
-    require(root.tag == 'FocusDynamics', 'This decoder accepts only own FOCUS parameter state')
+    require(root.tag == 'FocusDynamics', 'This decoder accepts only own Focus parameter state')
     raw = {node.attrib['id']: float(node.attrib['value']) for node in root.findall('PARAM')}
-    require(set(raw) == AUDIO_KEYS, 'Own FOCUS state parameter inventory changed')
+    require(set(raw) == AUDIO_KEYS, 'Own Focus state parameter inventory changed')
     result = dict(raw)
     choices = {'auto_gain': ['Manual ', 'Auto '], 'knee': ['Hard ', 'Soft '],
                'priority_type': ['Bell ', 'Lo-Shelf ', 'Hi-Shelf '],

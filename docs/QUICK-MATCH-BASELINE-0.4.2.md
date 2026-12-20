@@ -1,10 +1,10 @@
 # Quick Match A/B audit, 0.4.2 baseline
 
-The user clarified that Quick Match sets Output to match input for a quick A/B comparison. This audit tests that function directly in the actual native FOCUS plugin, separately from exact IDX editor behavior.
+The user clarified that Quick Match sets Output to match input for a quick A/B comparison. This audit tests that function directly in the actual native Focus plugin, separately from exact IDX editor behavior.
 
-Quick Match met the one-click level goal in the normal cases with Mix 100. Partial Mix and strong limiting exposed limits to that workflow. This audit used the actual FOCUS 0.4.2 native MPC ABI: 24 cases at 48/96 kHz and 72 button actions.
+Quick Match met the one-click level goal in the normal cases with Mix 100. Partial Mix and strong limiting exposed limits to that workflow. This audit used the actual Focus 0.4.2 native MPC ABI: 24 cases at 48/96 kHz and 72 button actions.
 
-All 72 actions preserved persistent parameters 1–11, changed only Output (index 0), reset Quick Match (index 12) to zero, moved Output in the correction direction, and respected its -30 to +24 dB range. All 13 parameter IDs and saved-state recall remained intact. The independently traced FOCUS meter predicted each Output setting within 0.00000382 dB. These control checks are separate from achieving a level match.
+All 72 actions preserved persistent parameters 1–11, changed only Output (index 0), reset Quick Match (index 12) to zero, moved Output in the correction direction, and respected its -30 to +24 dB range. All 13 parameter IDs and saved-state recall remained intact. The independently traced Focus meter predicted each Output setting within 0.00000382 dB. These control checks are separate from achieving a level match.
 
 The level goal was within 0.1 dB of input in a trailing 1-second stereo RMS window after 2 seconds of settling. One click met it in 12/24 cases: all 10 normal Manual/Auto cases, plus 2 Mix 0 cases already at the input level. The normal cases were within 0.00549 dB after one click. Ten reachable partial-Mix/limiter cases missed that one-click goal; two over-unity cases were constrained by the limiter and Output range.
 
@@ -23,7 +23,7 @@ Positive residual means output louder than input. By click 3, 16/24 cases were w
 
 Output controls the wet contribution, so applying the overall measured offset does not exactly invert a partial Mix. Limiting can flatten Output's response: the first reduction in the boosted Mix 100 case left audio level unchanged, while click 3 matched it. In the over-unity case, input RMS exceeded the limiter ceiling. At Mix 0, small Output drift of about 0.01 dB had no audible dry-path effect; it followed the phases of current-input and delayed-output exponential meters.
 
-Each fresh instance received 3 seconds of stable procedural tone/bus input. A click acted after its 128-frame trigger block. Actual native audio fed an independent trace of FOCUS's nominal 300 ms exponential stereo-power meter; each reported RMS window used the final second of a subsequent 2-second settle. No waveform alignment or gain fit was used. The exact IDX Quick Match action, algorithm and window remain unverified. Production code, artifacts and devices were unchanged; no IDX queries or raw audio writes occurred.
+Each fresh instance received 3 seconds of stable procedural tone/bus input. A click acted after its 128-frame trigger block. Actual native audio fed an independent trace of Focus's nominal 300 ms exponential stereo-power meter; each reported RMS window used the final second of a subsequent 2-second settle. No waveform alignment or gain fit was used. The exact IDX Quick Match action, algorithm and window remain unverified. Production code, artifacts and devices were unchanged; no IDX queries or raw audio writes occurred.
 
 The native artifact SHA-256 is `748b4502ac14db0fa0ce70cc0cccaaf17d077442a275c723e51ab14a44467142`; native and DSP source hashes matched before/after. No automate/display callbacks were observed by this test host; MPC UI behavior was not tested.
 

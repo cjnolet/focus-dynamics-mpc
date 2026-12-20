@@ -1,4 +1,4 @@
-// Shared FOCUS core -> IDX-compatible threshold/priority dynamics -> output.
+// Shared Focus core -> IDX-compatible threshold/priority dynamics -> output.
 // Output is parameter zero so the MPC's load-time parameter nudge is harmless.
 // Audio controls retain their IDX names, physical units and defaults.
 #include "mpc_plugin.h"
@@ -15,6 +15,11 @@ extern void focus_h050_pin_hook(int);
 extern void focus_h050_writer_hook(int);
 #endif
 #include "../../../../include/focus/history_publication.hpp"
+#include "../../../../include/focus/control_delivery_publication.hpp"
+#include "../../../../include/focus/committed_frequency.hpp"
+#if defined(FOCUS_NATIVE_CONTROL_CUT_TEST)
+extern void focus_native_control_cut_hook(void*);
+#endif
 #if defined(FOCUS_H031_TEST)
 extern void focus_h031_pin_hook(int);
 #endif
@@ -36,7 +41,7 @@ extern void focus_h020_audio_boundary(int);
 #if defined(FOCUS_G027_TEST)
 extern void focus_g027_output_boundary(int);
 #endif
-class FOCUSDynamics final : public mpc::Plugin {
+class FocusDynamics final : public mpc::Plugin {
 public:
     enum { Output, Threshold, AutoGain, Speed, Knee, Priority, Tilt, Mix,
            PriorityFreq, PriorityType, PriorityOn, Bypass, QuickMatch, OutL, OutR, CurveStart, CurvePoints=184,
@@ -51,7 +56,7 @@ public:
         info.latencySamples=0;info.tailSamples=44100;
         return info;
     }
-    FOCUSDynamics() : mpc::Plugin(makeInfo()) {
+    FocusDynamics() : mpc::Plugin(makeInfo()) {
         using namespace mpc;
         addParam(floatParam("output","Output",-30,24,0,"dB",1));
         addParam(floatParam("threshold","Threshold",-48,0,0,"dB",1));
@@ -101,7 +106,9 @@ public:
             while(!stopMeters.load(std::memory_order_acquire)) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(33));
                 if(stopMeters.load(std::memory_order_acquire)) break;
-                bool changed=publishCurve();
+                const bool frequencyChanged=frequencyNotifications.exchange(false,std::memory_order_acq_rel);
+                if(frequencyChanged)notifyHostParameterChanged(PriorityFreq);
+                bool changed=publishCurve() || frequencyChanged;
                 changed=publishSpectra() || changed;
                 if(metersDirty.exchange(false,std::memory_order_acq_rel)) {
                     notifyHostParameterChanged(OutL);notifyHostParameterChanged(OutR);
@@ -113,34 +120,61 @@ public:
             }
         });
     }
-    ~FOCUSDynamics() override {
+    ~FocusDynamics() override {
         stopMeters.store(true,std::memory_order_release);
         if(meterThread.joinable())meterThread.join();
     }
     // Owned calls hide nonvirtual SDK accessors. SDK internals still use their
     // mirror; public hooks, formatValue and saveExtraState cover those read paths.
     float getNormalised(int i) const {
-        return i==Output?outputAuthority.read(1).normalized:mpc::Plugin::getNormalised(i);
+        if(i==Output)return outputAuthority.read(1).normalized;
+        if(i==PriorityFreq && deliveryInitialized)return frequencyAuthority.read(1).normalized;
+        return mpc::Plugin::getNormalised(i);
     }
     float get(int i) const {return param(i).toPlain(getNormalised(i));}
     void setNormalised(int i,float n) {
+        ControlOperation operation(*this,userControl(i));if(!operation)return;
         if(!std::isfinite(n))return;
+        if(i==PriorityFreq) {
+            n=mpc::clamp(n,0.f,1.f);
+            FrequencyAuthority::Record committed;
+            if(frequencyAuthority.hostWrite(n,focus::nativePriorityFrequency(n),ingressEpoch(),committed)!=FrequencyAuthority::Result::Written) {
+                deliveryFailures.fetch_add(1,std::memory_order_relaxed);return;
+            }
+            focus::QuickMatchAuthority::OwnedWrite owned(this);
+            mpc::Plugin::setNormalised(i,n);
+            if(!historyMirror) {
+                captureSharedControl(i,n);publishCurveTargets();completeSaveOperation();
+            }
+            return;
+        }
         if(i!=Output){mpc::Plugin::setNormalised(i,n);return;}
         n=mpc::clamp(n,0.f,1.f);
         outputAuthority.hostWrite(n,param(Output).toPlain(n));matchAuthority.outputWritten();
         focus::QuickMatchAuthority::OwnedWrite owned(this);
         mpc::Plugin::setNormalised(i,n); // exact ingress n, mirror only
-        if(!historyMirror)completeSaveOperation();
+        if(!historyMirror){captureSharedControl(i,n);completeSaveOperation();}
     }
     void set(int i,float plain) {
         if(!std::isfinite(plain))return;
         if(i>=0 && i<numParams())setNormalised(i,param(i).toNormalised(plain));
     }
     void notifyHostParameterChanged(int i) {
-        if(host_ && effect_)host_(effect_,audioMasterAutomate,i,0,nullptr,i==Output?outputAuthority.read(2).normalized:getNormalised(i));
+        if(host_ && effect_) {
+            const float normalized=i==Output?outputAuthority.read(2).normalized:
+                i==PriorityFreq?frequencyAuthority.read(2).normalized:getNormalised(i);
+            host_(effect_,audioMasterAutomate,i,0,nullptr,normalized);
+        }
     }
     void parameterChanged(int index,float plain) override {
+        ControlOperation operation(*this,userControl(index));if(!operation)return;
         if(focus::QuickMatchAuthority::isOwned(this))return;
+        if(index==PriorityFreq) {
+            const float normalized=mpc::Plugin::getNormalised(PriorityFreq);
+            FrequencyAuthority::Record committed;
+            if(frequencyAuthority.hostWrite(normalized,focus::nativePriorityFrequency(normalized),ingressEpoch(),committed)!=FrequencyAuthority::Result::Written)
+                deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+        }
         if((index>=Priority && index<=Mix) && !historyMirror) {
             const auto raw=mpc::Plugin::getNormalised(index);
             const auto applied=historyPublication.apply(index-Priority,raw,raw);
@@ -162,9 +196,11 @@ public:
             if(plain>=.5f)performSerialCachedClick();
             else matchAuthority.buttonWritten(false);
         }
-        if(userControl(index) && !historyMirror)
+        if(userControl(index) && !historyMirror) {
+            captureSharedControl(index,mpc::Plugin::getNormalised(index));
             completeSaveOperation((index>=Priority && index<=Mix)?index-Priority:-1,
                                   mpc::Plugin::getNormalised(index));
+        }
     }
     // Only effGetChunk below is a supported save entry in this prototype.
     // The inherited internalSaveState() bypass is deliberately not qualified.
@@ -180,7 +216,7 @@ public:
         // Invalid nonempty payload never reaches this hook through G018 ingress.
     }
     static AEffect* installOutputIngress(AEffect* e) noexcept {
-        if(e){auto* p=static_cast<FOCUSDynamics*>(e->object);
+        if(e){auto* p=static_cast<FocusDynamics*>(e->object);
             p->originalDispatcher=e->dispatcher;p->originalSet=e->setParameter;p->originalGet=e->getParameter;
             e->dispatcher=&ingressDispatcher;e->setParameter=&ingressSet;e->getParameter=&ingressGet;}
         return e;
@@ -190,16 +226,25 @@ private:
     AEffectSetParameterProc originalSet=nullptr;
     AEffectGetParameterProc originalGet=nullptr;
     static void ingressSet(AEffect* e,VstInt32 i,float n) {
-        auto* p=static_cast<FOCUSDynamics*>(e->object);
+        auto* p=static_cast<FocusDynamics*>(e->object);
+        ControlOperation operation(*p,userControl(i));if(!operation)return;
         if(!std::isfinite(n))return;
-        if(i==Output)p->setNormalised(i,n);else p->originalSet(e,i,n);
+        if(i==Output || i==PriorityFreq)p->setNormalised(i,n);else p->originalSet(e,i,n);
     }
     static float ingressGet(AEffect* e,VstInt32 i) {
-        auto* p=static_cast<FOCUSDynamics*>(e->object);
-        return i==Output?p->outputAuthority.read(3).normalized:p->originalGet(e,i);
+        auto* p=static_cast<FocusDynamics*>(e->object);
+        if(i==Output)return p->outputAuthority.read(3).normalized;
+        if(i==PriorityFreq)return p->frequencyAuthority.read(3).normalized;
+        return p->originalGet(e,i);
     }
     static VstIntPtr ingressDispatcher(AEffect* e,VstInt32 opcode,VstInt32 index,VstIntPtr value,void* ptr,float opt) {
-        auto* p=static_cast<FOCUSDynamics*>(e->object);const auto original=p->originalDispatcher;
+        auto* p=static_cast<FocusDynamics*>(e->object);const auto original=p->originalDispatcher;
+        // An ignored program request must not canonicalize from a stale SDK
+        // frequency mirror and undo a newer committed feedback value.
+        if(opcode==effSetProgram && (value<0 || value>=p->numPrograms()))return 0;
+        const bool mutation=(opcode==effString2Parameter && userControl(index)) ||
+            opcode==effSetProgram || opcode==effSetChunk;
+        ControlOperation operation(*p,mutation);if(!operation)return 0;
         if(opcode==effString2Parameter && ptr) {
             const auto* text=static_cast<const char*>(ptr);char* end=nullptr;
             const double parsed=std::strtod(text,&end);
@@ -232,6 +277,7 @@ private:
                             const auto applied=p->historyPublication.apply(index-Priority,request,p->mpc::Plugin::getNormalised(index));
                             if(applied==h031::Applied::Accepted)p->publishCurveTargets();
                             else p->historyPublicationFailures.fetch_add(1);
+                            p->captureSharedControl(index,request);
                             p->completeSaveOperation(index-Priority,request);
                         }
                         return ok;
@@ -271,7 +317,7 @@ private:
         }catch(...){p->historyMirror=false;return 0;}
     }
     struct FrozenSdk {
-        const FOCUSDynamics& p;const std::array<float,387>& raw;
+        const FocusDynamics& p;const std::array<float,387>& raw;
         float getNormalised(int i)const noexcept{return raw[std::size_t(i)];}
         const mpc::Param& param(int i)const{return p.param(i);}
     };
@@ -282,6 +328,7 @@ private:
             snapshot.history[a]=restored?(*restored)[a]:h007::reset(a,snapshot.publicRaw[a]);
         }
         historyPublication.resetQuiescent(snapshot);audioHistory=snapshot;
+        initializeDeliveryQuiescent(snapshot);
         h050::Snapshot desired;desired.history=snapshot.history;
         captureSaveControls(desired);desiredSave.resetQuiescent(desired);
         publishCurveTargets();
@@ -313,21 +360,33 @@ private:
         // NonRT serialized, non-reentrant public save entry. No finite retry
         // refusal for legitimate contention. A stalled/unfair scheduler can
         // delay save indefinitely; writer/audio never wait for this reader.
-        if(!desiredSave.beginSave())return 0; // invalid reentrant contract only
+        if(controlOwner==this)return 0; // unsupported save reentry inside a control mutation
         h050::Snapshot desired;h050::Path path;
-        do {
+        FrequencyAuthority::Record frequency;
+        for(;;) {
+            const auto before=controlSequence.load(std::memory_order_seq_cst);
+            if(before&1u){std::this_thread::yield();continue;}
+            if(!desiredSave.beginSave())return 0; // invalid reentrant saver contract
+            do {
 #if defined(FOCUS_H050_TEST)
-            path=desiredSave.stepSave(desired,[](int stage){focus_h050_pin_hook(stage);});
+                path=desiredSave.stepSave(desired,[](int stage){focus_h050_pin_hook(stage);});
 #else
-            path=desiredSave.stepSave(desired);
+                path=desiredSave.stepSave(desired);
 #endif
-        } while(path==h050::Path::Pending);
+            } while(path==h050::Path::Pending);
+            frequency=frequencyAuthority.read(4);
+            if(controlSequence.load(std::memory_order_seq_cst)==before)break;
+        }
+        // Stable even transaction witness binds every desired user field to
+        // this frequency value. Audio feedback is the only concurrent user-
+        // field writer; save may starve under continuous control transactions.
         const auto& output=desired.output;
         std::array<float,387> raw;
         // Non-user monitors are independent atomic SDK samples, explicitly
         // outside the coherent desired-control transaction.
         for(int i=0;i<387;++i)raw[i]=mpc::Plugin::getNormalised(i);
         for(std::size_t k=0;k<userIndices.size();++k)raw[userIndices[k]]=desired.user[k];
+        raw[PriorityFreq]=frequency.normalized;
         const FrozenSdk snapshot{*this,raw};
         h007::Bytes extra;
         if(output.exactOrigin())focus::QuickMatchState::encode({output.normalized,output.effectiveDb},extra);
@@ -376,6 +435,7 @@ public:
     }
     bool formatValue(int index,float plain,std::string& out) override {
         if(index==Output){out=param(index).display(get(Output));return true;}
+        if(index==PriorityFreq){out=param(index).display(float(frequencyAuthority.read(3).physicalHz));return true;}
         if(index!=Threshold)return false;
         out=param(index).display(focus::quantizeThresholdDb(plain));return true;
     }
@@ -409,11 +469,52 @@ public:
         // Audio uses the exact same committed target regardless of origin.
         dsp.restoreQuickMatchOutputState(param(Output).toPlain(outputAtEntry.normalized),outputAtEntry.effectiveDb);
 
+        focus::controlDelivery::Batch original;
+        {
+            SharedIngress::Pin pin;
+            if(sharedIngress.tryPin(0,pin)) {
+                audioIngress=pin.value();
+                if(!ingressCursor.select(audioIngress,original))deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+            }
+        }
+#if defined(FOCUS_NATIVE_CONTROL_CUT_TEST)
+        focus_native_control_cut_hook(this);
+#endif
+        FrequencyAuthority::Record currentFrequency;
+        const bool frequencyRead=frequencyAuthority.tryRead(0,currentFrequency);
+        // A Host record names the other-control context that preceded its
+        // frequency write. Do not combine a future context with an older pin,
+        // consume its token, or let old notices overwrite that future request.
+        // Equal-epoch records coexisted with these other controls and remain
+        // eligible under the existing coexisting-cut delivery contract.
+        const bool frequencyAtCut=frequencyRead &&
+            !(currentFrequency.origin==FrequencyAuthority::Origin::Host &&
+              currentFrequency.sourceControlEpoch>audioIngress.epoch);
+        if(frequencyAtCut) {
+            audioFrequency=currentFrequency;
+            if(audioFrequency.token!=consumedFrequencyToken) {
+                // Keep only the latest F fact eligible for this control cut,
+                // including feedback
+                // committed after the preceding block was already frozen.
+                unsigned count=0;
+                for(unsigned n=0;n<original.count;++n)
+                    if(original.points[n].parameter!=ControlParameter::priorityFrequency)
+                        original.points[count++]=original.points[n];
+                original.count=count;
+                original.append({ControlParameter::priorityFrequency,
+                    {audioFrequency.normalized,float(audioFrequency.physicalHz)},true});
+                consumedFrequencyToken=audioFrequency.token;
+            }
+        }
+        sharedDelivery.captureOriginal(original);
+        const auto& image=audioIngress.original;
+        auto physical=[&image](ControlParameter i){return image[unsigned(i)].physical;};
+
         const float inputDb=get(InputGain);
         // A zero-dB value must survive the SDK's normalized float roundtrip.
         const float safeDb=std::isfinite(inputDb) && std::abs(inputDb)>54.f*std::numeric_limits<float>::epsilon()?std::clamp(inputDb,-30.f,24.f):0.f;
         const double target=safeDb==0.f?1.:std::pow(10.,double(safeDb)/20.);
-        const bool bypass=getBool(Bypass);float inputPeaks[2]={0,0};
+        const bool bypass=physical(ControlParameter::bypass)>.5f;float inputPeaks[2]={0,0};
         for(int i=0;i<ctx.numFrames;++i) {
             const float l=ctx.numInputs>0 && ctx.inputs[0]?ctx.inputs[0][i]:0.f;
             const float r=ctx.numInputs>1 && ctx.inputs[1]?ctx.inputs[1][i]:l;
@@ -425,13 +526,42 @@ public:
             inputPeaks[1]=std::max(inputPeaks[1],std::abs(right[i]));
         }
         focus::Parameters p;
-        p.output=param(Output).toPlain(outputNormAtEntry);p.threshold=get(Threshold);p.auto_gain=getInt(AutoGain)==1;
-        p.speed=speedControl.fromNormalized(getNormalised(Speed));p.knee=getInt(Knee)==1?focus::Knee::Soft:focus::Knee::Hard;
-        // ONE bounded audio acquisition. Conflict retains all three axes/history.
+        p.output=param(Output).toPlain(outputNormAtEntry);p.threshold=physical(ControlParameter::threshold);p.auto_gain=physical(ControlParameter::autoGain)>.5f;
+        p.speed=speedControl.fromNormalized(image[unsigned(ControlParameter::speed)].normalized);
+        p.knee=physical(ControlParameter::knee)>.5f?focus::Knee::Soft:focus::Knee::Hard;
+        // A SINGLE ingress snapshot supplies all cumulative P/T/Mix targets.
+        // The old history read remains diagnostic-only for existing test seams.
         {h031::Publication<>::Pin pin;if(historyPublication.tryPin(0,pin))audioHistory=pin.value();}
-        p.priority=float(audioHistory.history[0].held);p.tilt=float(audioHistory.history[1].held);p.mix=float(audioHistory.history[2].held);p.priority_freq=focus::nativePriorityFrequency(getNormalised(PriorityFreq));
-        p.priority_type=static_cast<focus::PriorityType>(getInt(PriorityType));
-        p.priority_on_off=getInt(PriorityOn)==1;p.bypass=getBool(Bypass);
+        p.priority=physical(ControlParameter::priority);p.tilt=physical(ControlParameter::tilt);p.mix=physical(ControlParameter::mix);
+        p.priority_freq=sharedDelivery.freezeFrequency(float(audioFrequency.physicalHz));
+        p.priority_type=static_cast<focus::PriorityType>(int(physical(ControlParameter::priorityShape)));
+        p.priority_on_off=physical(ControlParameter::priorityEnabled)>.5f;p.bypass=physical(ControlParameter::bypass)>.5f;
+        // Current delivery is frozen before passive notices can update the
+        // public authority. The echo enters only a later audio block.
+        sharedDelivery.makeBandNotices();
+        if(frequencyAtCut) {
+            auto expected=currentFrequency;
+            for(unsigned n=0;n<sharedDelivery.noticeCount();++n) {
+                const auto& notice=sharedDelivery.notice(n);
+                const double hz=focus::controlDelivery::source::sourceForward(
+                    focus::controlDelivery::source::stateFromRaw(notice.intent.sourceFrameworkRaw));
+                if(hz!=notice.history.physicalHz || hz<20. || hz>20000. || std::floor(hz)!=hz) {
+                    deliveryFailures.fetch_add(1,std::memory_order_relaxed);continue;
+                }
+                const float normalized=param(PriorityFreq).toNormalised(float(hz));
+                if(focus::nativePriorityFrequency(normalized)!=hz) {
+                    deliveryFailures.fetch_add(1,std::memory_order_relaxed);continue;
+                }
+                FrequencyAuthority::Record committed;
+                const auto result=frequencyAuthority.tryFeedback(expected,normalized,hz,audioIngress.epoch,committed);
+                if(result==FrequencyAuthority::Result::Written) {
+                    expected=committed;audioFrequency=committed;
+                    frequencyNotifications.store(true,std::memory_order_release);
+                    curveRefresh.store(true,std::memory_order_release);
+                } else if(result==FrequencyAuthority::Result::Conflict)break;
+                else deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+            }
+        }
         // H013 serial control actions already committed before process entry.
 
         // Ordinary bypass holds the last active resolved image, including64-bit
@@ -480,6 +610,114 @@ private:
 #else
     h050::Assisted<> desiredSave;
 #endif
+    using ControlParameter=focus::controlDelivery::Parameter;
+    using SharedIngress=focus::controlDelivery::IngressPublication<2>;
+    using FrequencyAuthority=focus::controlDelivery::CommittedFrequency<>;
+    SharedIngress sharedIngress;
+    focus::controlDelivery::IngressSnapshot audioIngress{};
+    focus::controlDelivery::IngressCursor ingressCursor;
+    focus::controlDelivery::IncomingImage sharedDelivery;
+    FrequencyAuthority frequencyAuthority;
+    FrequencyAuthority::Record audioFrequency{};
+    std::uint32_t consumedFrequencyToken=0;
+    bool deliveryInitialized=false; // constructor/quiescent lifecycle only
+    std::atomic<std::uint32_t> deliveryFailures{0},controlSequence{0};
+    // Reject unsupported overlapping control actors before SDK/history writes.
+    // Audio never waits on this guard. Same-thread SDK nesting uses TLS owner.
+    std::atomic<std::uint32_t> controlWriterClaim{0},controlWriterRejections{0};
+    std::uint32_t controlDepth=0; // accessed only by the claimed control actor
+    static inline thread_local const FocusDynamics* controlOwner=nullptr;
+    std::atomic<bool> frequencyNotifications{false};
+    class ControlOperation {
+    public:
+        ControlOperation(FocusDynamics& value,bool enabled)noexcept:owner(value),active(enabled) {
+            if(!active)return;
+            if(controlOwner==&owner) {
+                ++owner.controlDepth; // same-thread nested SDK callback only
+            } else {
+                std::uint32_t vacant=0;
+                if(!owner.controlWriterClaim.compare_exchange_strong(vacant,1,std::memory_order_acquire)) {
+                    allowed=false;active=false;
+                    owner.controlWriterRejections.fetch_add(1,std::memory_order_relaxed);return;
+                }
+                const auto seq=owner.controlSequence.load(std::memory_order_seq_cst);
+                if((seq&1u) || seq>=0xfffffffeu) {
+                    owner.controlWriterClaim.store(0,std::memory_order_release);
+                    allowed=false;active=false;owner.deliveryFailures.fetch_add(1,std::memory_order_relaxed);return;
+                }
+                owner.controlDepth=1;
+                owner.controlSequence.store(seq+1u,std::memory_order_seq_cst);
+            }
+            previous=controlOwner;controlOwner=&owner;
+        }
+        ~ControlOperation() {
+            if(!active)return;
+            controlOwner=previous;
+            if(--owner.controlDepth==0) {
+                owner.controlSequence.fetch_add(1,std::memory_order_seq_cst);
+                owner.controlWriterClaim.store(0,std::memory_order_release);
+            }
+        }
+        explicit operator bool()const noexcept{return allowed;}
+        ControlOperation(const ControlOperation&)=delete;
+        ControlOperation& operator=(const ControlOperation&)=delete;
+    private:
+        FocusDynamics& owner;const FocusDynamics* previous=nullptr;
+        bool active=false,allowed=true;
+    };
+    static int sharedIndex(int native)noexcept {
+        constexpr int map[]={3,1,2,4,5,6,7,8,9,10,11,0};
+        return native>=0 && native<12?map[native]:-1;
+    }
+    std::uint32_t ingressEpoch()const noexcept {
+        return deliveryInitialized?sharedIngress.writerSnapshot().epoch:0;
+    }
+    void captureSharedControl(int native,float originalNormalized)noexcept {
+        const int logical=sharedIndex(native);if(logical<0 || !deliveryInitialized)return;
+        float physical=mpc::Plugin::get(native);
+        if(native>=Priority && native<=Mix)
+            physical=float(historyPublication.writerSnapshot().history[native-Priority].held);
+        else if(native==PriorityFreq)physical=focus::nativePriorityFrequency(originalNormalized);
+        else if(native==Speed)physical=std::clamp(physical,1.f,400.f);
+        if(sharedIngress.apply(ControlParameter(logical),{originalNormalized,physical})!=focus::controlDelivery::PublicationResult::Accepted)
+            deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+    }
+    void initializeDeliveryQuiescent(const h031::Snapshot& history)noexcept {
+        focus::controlDelivery::OriginalImage original;
+        // A valid partial restore may omit Frequency. Its SDK mirror can still
+        // contain an older request than committed feedback. Full restores and
+        // programs already updated this authority through their callbacks.
+        FrequencyAuthority::Record recalledFrequency;
+        if(deliveryInitialized)recalledFrequency=frequencyAuthority.read(1);
+        for(int native=0;native<12;++native) {
+            float raw=mpc::Plugin::getNormalised(native);
+            float physical=mpc::Plugin::get(native);
+            if(native>=Priority && native<=Mix)physical=float(history.history[native-Priority].held);
+            else if(native==PriorityFreq) {
+                if(deliveryInitialized) {raw=recalledFrequency.normalized;physical=float(recalledFrequency.physicalHz);}
+                else physical=focus::nativePriorityFrequency(raw);
+            }
+            else if(native==Speed)physical=std::clamp(physical,1.f,400.f);
+            original[unsigned(sharedIndex(native))]={raw,physical};
+        }
+        const auto frequency=original[unsigned(ControlParameter::priorityFrequency)];
+        if(deliveryInitialized) {
+            // The meter worker remains live during quiescent audio state/program
+            // loads. Preserve authority hazards/tokens; only its constructor
+            // initialization may reset every reader channel.
+            FrequencyAuthority::Record restored;
+            if(frequencyAuthority.hostWrite(frequency.normalized,frequency.physical,0,restored)!=FrequencyAuthority::Result::Written)
+                deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+        } else if(!frequencyAuthority.initialiseQuiescent(frequency.normalized,frequency.physical))
+            deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+        // This publication has audio/control readers only, both quiescent here.
+        if(!sharedIngress.resetQuiescent(original))deliveryFailures.fetch_add(1,std::memory_order_relaxed);
+        ingressCursor.resetQuiescent();audioIngress=sharedIngress.writerSnapshot();
+        audioFrequency=frequencyAuthority.read(0);consumedFrequencyToken=audioFrequency.token;
+        if(deliveryInitialized)sharedDelivery.initialiseCanonical(original,{true},history.history[0]);
+        else sharedDelivery.initialiseFresh(original,{true});
+        deliveryInitialized=true;frequencyNotifications.store(false,std::memory_order_release);
+    }
     h031::Publication<> historyPublication;
     h031::Snapshot audioHistory{}; // only audio; quiescent initialization above
     bool historyMirror=false; // only the serialized control writer/lifecycle
@@ -530,6 +768,9 @@ private:
             if(!curveTargetsPublication.tryPin(pin) || !pin.value().valid)return false;
             target=pin.value().processed;
         }
+        // Meter owns authority reader2; never touch the control-only ingress
+        // or h031 writer mirror from this thread.
+        target.priority_freq=float(frequencyAuthority.read(2).physicalHz);
         const std::array<float,5> controls{{target.priority_freq,target.priority,target.tilt,float(target.priority_type),target.priority_on_off?1.f:0.f}};
         if(!curveRefresh.exchange(false,std::memory_order_acq_rel) && curveKnown && controls==lastCurveControls)return false;
         curveKnown=true;lastCurveControls=controls;
@@ -592,9 +833,9 @@ private:
     std::thread meterThread;
 };
 static AEffect* createSdkEffect(audioMasterCallback host)
-MPC_PLUGIN_ENTRY_BODY(FOCUSDynamics)
+MPC_PLUGIN_ENTRY_BODY(FocusDynamics)
 extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host) {
-    return FOCUSDynamics::installOutputIngress(createSdkEffect(host));
+    return FocusDynamics::installOutputIngress(createSdkEffect(host));
 }
 #if defined(__APPLE__)
 extern "C" MPC_EXPORT AEffect* main_macho(audioMasterCallback host){return VSTPluginMain(host);}
@@ -611,54 +852,54 @@ struct G004CoreTestAccess {
 };
 }
 struct FocusQuickMatchTestAccess {
-    static void state(FOCUSDynamics& p,double* out) {
+    static void state(FocusDynamics& p,double* out) {
         out[0]=p.matchAuthority.outputGeneration();out[1]=p.appliedOutputGeneration;
-        out[2]=p.get(FOCUSDynamics::Output);focus::G004CoreTestAccess::state(p.dsp,out);
+        out[2]=p.get(FocusDynamics::Output);focus::G004CoreTestAccess::state(p.dsp,out);
     }
-    static void drain(FOCUSDynamics& p){p.publishMatchNotifications();}
-    static focus::CommittedOutput::Record authority(FOCUSDynamics& p){return p.outputAuthority.read(1);}
-    static void stopWorker(FOCUSDynamics& p){p.stopMeters.store(true);if(p.meterThread.joinable())p.meterThread.join();}
-    static bool exactCommit(FOCUSDynamics& p,double db){auto old=p.outputAuthority.read(1);focus::CommittedOutput::Record out;const bool ok=p.outputAuthority.quickMatch(old,p.param(0).toNormalised(float(db)),db,out);if(ok)p.completeSaveOperation();return ok;}
-    static void historyState(FOCUSDynamics& p,double* out) {
+    static void drain(FocusDynamics& p){p.publishMatchNotifications();}
+    static focus::CommittedOutput::Record authority(FocusDynamics& p){return p.outputAuthority.read(1);}
+    static void stopWorker(FocusDynamics& p){p.stopMeters.store(true);if(p.meterThread.joinable())p.meterThread.join();}
+    static bool exactCommit(FocusDynamics& p,double db){auto old=p.outputAuthority.read(1);focus::CommittedOutput::Record out;const bool ok=p.outputAuthority.quickMatch(old,p.param(0).toNormalised(float(db)),db,out);if(ok)p.completeSaveOperation();return ok;}
+    static void historyState(FocusDynamics& p,double* out) {
         h031::Publication<>::Pin pin;
         if(!p.historyPublication.tryPin(1,pin)){for(int i=0;i<10;++i)out[i]=NAN;return;}
         for(int a=0;a<2;++a){const auto& d=pin.value().history[a];out[a*5]=d.raw;out[a*5+1]=d.shell;out[a*5+2]=d.framework;out[a*5+3]=d.physical;out[a*5+4]=d.held;}
     }
-    static void audioHistoryState(FOCUSDynamics& p,double* out) {
+    static void audioHistoryState(FocusDynamics& p,double* out) {
         for(int a=0;a<2;++a){const auto& d=p.audioHistory.history[a];out[a*5]=d.raw;out[a*5+1]=d.shell;out[a*5+2]=d.framework;out[a*5+3]=d.physical;out[a*5+4]=d.held;}
     }
-    static void allHistoryState(FOCUSDynamics& p,double* out) {
+    static void allHistoryState(FocusDynamics& p,double* out) {
         h031::Publication<>::Pin pin;
         if(!p.historyPublication.tryPin(1,pin)){for(int i=0;i<15;++i)out[i]=NAN;return;}
         for(int a=0;a<3;++a){const auto& d=pin.value().history[a];out[a*5]=d.raw;out[a*5+1]=d.shell;out[a*5+2]=d.framework;out[a*5+3]=d.physical;out[a*5+4]=d.held;}
     }
-    static void allAudioHistoryState(FOCUSDynamics& p,double* out) {
+    static void allAudioHistoryState(FocusDynamics& p,double* out) {
         for(int a=0;a<3;++a){const auto& d=p.audioHistory.history[a];out[a*5]=d.raw;out[a*5+1]=d.shell;out[a*5+2]=d.framework;out[a*5+3]=d.physical;out[a*5+4]=d.held;}
     }
-    static std::uint32_t historyErrors(FOCUSDynamics& p){return p.historyPublicationFailures.load();}
-    static float mirror(FOCUSDynamics& p){return p.mpc::Plugin::getNormalised(0);}
-    static void poison(FOCUSDynamics& p,float n){p.values_[0]->store(n);}
-    static float processed(FOCUSDynamics& p){return focus::G004CoreTestAccess::processed(p.dsp);}
-    static void notify(FOCUSDynamics& p){p.notifyHostParameterChanged(0);}
-    static void setPlain(FOCUSDynamics& p,float value){p.set(0,value);}
+    static std::uint32_t historyErrors(FocusDynamics& p){return p.historyPublicationFailures.load();}
+    static float mirror(FocusDynamics& p){return p.mpc::Plugin::getNormalised(0);}
+    static void poison(FocusDynamics& p,float n){p.values_[0]->store(n);}
+    static float processed(FocusDynamics& p){return focus::G004CoreTestAccess::processed(p.dsp);}
+    static void notify(FocusDynamics& p){p.notifyHostParameterChanged(0);}
+    static void setPlain(FocusDynamics& p,float value){p.set(0,value);}
 
 };
-extern "C" MPC_EXPORT void focus_g004_state(AEffect* e,double* out) {FocusQuickMatchTestAccess::state(*static_cast<FOCUSDynamics*>(e->object),out);}
-extern "C" MPC_EXPORT void focus_g004_drain(AEffect* e) {FocusQuickMatchTestAccess::drain(*static_cast<FOCUSDynamics*>(e->object));}
+extern "C" MPC_EXPORT void focus_g004_state(AEffect* e,double* out) {FocusQuickMatchTestAccess::state(*static_cast<FocusDynamics*>(e->object),out);}
+extern "C" MPC_EXPORT void focus_g004_drain(AEffect* e) {FocusQuickMatchTestAccess::drain(*static_cast<FocusDynamics*>(e->object));}
 #endif
 
 // Test snapshot is called only by the serialized control writer, quiescent
 // with audio when reading the final three instrumentation counters.
 extern "C" MPC_EXPORT void focus_h020_snapshot(AEffect* e,double* out) {
-    static_cast<FOCUSDynamics*>(e->object)->serialSnapshot(out);
+    static_cast<FocusDynamics*>(e->object)->serialSnapshot(out);
 }
 
 #if defined(FOCUS_G004_TEST)
-extern "C" MPC_EXPORT void focus_h007_stop(AEffect* e){FocusQuickMatchTestAccess::stopWorker(*static_cast<FOCUSDynamics*>(e->object));}
-extern "C" MPC_EXPORT void focus_h007_history(AEffect* e,double* out){FocusQuickMatchTestAccess::historyState(*static_cast<FOCUSDynamics*>(e->object),out);}
-extern "C" MPC_EXPORT int focus_h007_exact(AEffect* e,double db){return FocusQuickMatchTestAccess::exactCommit(*static_cast<FOCUSDynamics*>(e->object),db);}
+extern "C" MPC_EXPORT void focus_h007_stop(AEffect* e){FocusQuickMatchTestAccess::stopWorker(*static_cast<FocusDynamics*>(e->object));}
+extern "C" MPC_EXPORT void focus_h007_history(AEffect* e,double* out){FocusQuickMatchTestAccess::historyState(*static_cast<FocusDynamics*>(e->object),out);}
+extern "C" MPC_EXPORT int focus_h007_exact(AEffect* e,double db){return FocusQuickMatchTestAccess::exactCommit(*static_cast<FocusDynamics*>(e->object),db);}
 #endif
 
 #if defined(FOCUS_G004_TEST)
-extern "C" MPC_EXPORT void focus_h053_history(AEffect* e,double* out){FocusQuickMatchTestAccess::allHistoryState(*static_cast<FOCUSDynamics*>(e->object),out);}
+extern "C" MPC_EXPORT void focus_h053_history(AEffect* e,double* out){FocusQuickMatchTestAccess::allHistoryState(*static_cast<FocusDynamics*>(e->object),out);}
 #endif

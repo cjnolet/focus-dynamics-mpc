@@ -1,6 +1,6 @@
 # Focus DX user guide
 
-This guide describes the controls shared by the current **FOCUS Dynamics 1.0.0** release and the main branch's **Focus DX 1.1.0** development version. Focus DX 1.1.0 is unreleased. See [Install](INSTALL.md) for the current download.
+This guide describes the controls shared by the current **Focus Dynamics 1.0.0** release and the main branch's **Focus DX 1.1.0** development version. Focus DX 1.1.0 is unreleased. See [Install](INSTALL.md) for the current download.
 
 ## Start with a track
 
@@ -109,4 +109,4 @@ Use the MPC's preset/program selector to choose a starting point, then adjust it
 
 ## Hardware scope
 
-Released FOCUS Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 has not yet been verified on hardware.
+Released Focus Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 has not yet been verified on hardware.

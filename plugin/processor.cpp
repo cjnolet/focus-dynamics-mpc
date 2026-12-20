@@ -1,5 +1,6 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <focus/dynamics.hpp>
+#include <focus/control_delivery.hpp>
 #include <focus/speed_control_codec.hpp>
 #include <atomic>
 #include <focus/desktop_output_parameter.hpp>
@@ -110,7 +111,7 @@ class Processor final : public juce::AudioProcessor {
 #endif
 public:
  Processor():AudioProcessor(BusesProperties().withInput("Input",juce::AudioChannelSet::stereo(),true).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,nullptr,"FocusDynamics",layout(historyGroup)){
-  const char* ids[]={"bypass","threshold","auto_gain","output","speed","knee","priority","tilt","mix","priority_freq","priority_type","priority_on_off"};
+  const auto& ids=focus::controlDelivery::parameterIds;
   for(unsigned i=0;i<12;++i)values[i]=state.getRawParameterValue(ids[i]);output=static_cast<h038::DesktopOutputParameter*>(state.getParameter("output"));audioOutput=output->controlRecord();history[0]=static_cast<h057::HistoryParameter*>(state.getParameter("priority"));history[1]=static_cast<h057::HistoryParameter*>(state.getParameter("tilt"));history[2]=static_cast<h057::HistoryParameter*>(state.getParameter("mix"));
 #if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
   std::array<juce::RangedAudioParameter*,12> parameters{};for(unsigned i=0;i<12;++i)parameters[i]=state.getParameter(ids[i]);i090Image.initialise(parameters);
@@ -180,7 +181,13 @@ public:
   // includes APVTS callbacks; allocation/callback exceptions are not rollback.
   state.replaceState(staged.ordinary);h038::DesktopOutputParameter::Record restored;
   const bool ok=output->tryRestoreQuiescent(staged.normalized,staged.effectiveDb,staged.origin,restored);
-  if(!ok)return;historyGroup.restoreQuiescent(complete.history);for(int a=0;a<3;++a)history[a]->restoreRawQuiescent(complete.history.publicRaw[a]);initializeLifecycle();lastStateAccepted=true;
+  if(!ok)return;historyGroup.restoreQuiescent(complete.history);for(int a=0;a<3;++a)history[a]->restoreRawQuiescent(complete.history.publicRaw[a]);initializeLifecycle();
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+  std::array<juce::RangedAudioParameter*,12> restoredParameters{};
+  for(unsigned i=0;i<12;++i)restoredParameters[i]=state.getParameter(focus::controlDelivery::parameterIds[i]);
+  i090Image.initialiseCanonical(restoredParameters,historyGroup.controlSnapshot().history[0]);
+#endif
+  lastStateAccepted=true;
  }
  // Owned read-only diagnostic seams: caller must be the control actor/quiescent.
  h038::DesktopOutputParameter::Record outputRecord()const{return output->controlRecord();}

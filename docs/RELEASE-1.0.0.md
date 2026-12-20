@@ -1,4 +1,4 @@
-# FOCUS Dynamics 1.0.0
+# Focus Dynamics 1.0.0
 
 The first stable MPC release combines the causal spectral-dynamics engine with the single-page FreqHeads UI. It retains the sample-exact desktop experiment in source behind its existing opt-in flag; that desktop path is not enabled in the MPC package.
 
@@ -16,7 +16,7 @@ Native UID FQsg, manufacturer FreqHeads, 387 ordered parameter IDs, four program
 
 The accepted preview passed native/ARM builds, 18 configured tests, 96 bit-exact native/core comparisons, 19 host checks, three sanitizer targets and 58 native graph-state captures/renders. The owner accepted the installed preview on MPC XL. These finite results do not certify universal or audible identity with IDX Live. Gen1, MPC Sample hardware, measured MPC CPU and device roundtrip latency are unverified.
 
-The visual profile is a control weighting before shared detector normalization; it is not output EQ or live gain reduction. FOCUS's 20–49 Hz extension is inferred from the same physical response because the reference graph does not show that interval. A tiny inherited display-publication deadband remains recorded in the [Priority-line evidence](MPC-IDX-PRIORITY-LINE.md).
+The visual profile is a control weighting before shared detector normalization; it is not output EQ or live gain reduction. Focus's 20–49 Hz extension is inferred from the same physical response because the reference graph does not show that interval. A tiny inherited display-publication deadband remains recorded in the [Priority-line evidence](MPC-IDX-PRIORITY-LINE.md).
 
 See [installation](INSTALL.md), [controls](USER_GUIDE.md), [build instructions](BUILD.md) and [matching history](EXPERIMENTAL-IDX-LIVE-H100.md).
 

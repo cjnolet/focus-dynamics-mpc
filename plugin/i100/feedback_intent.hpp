@@ -5,39 +5,13 @@
 #include <cstddef>
 #include <cstdint>
 #include "frequency_history_codec.hpp"
+#include <focus/frequency_notice.hpp>
 
 namespace i011 {
-enum class Trigger : unsigned { priority, frequency, shape, onOff, otherEntered };
-struct EnteredBandUpdate {
-    Trigger trigger;
-    bool entered;
-    unsigned batchOrder; // Caller-provided order metadata, never a timer.
-    bool on;
-    unsigned shape;
-};
-struct NotifyIntent {
-    bool notify = false;
-    float sourceFrameworkRaw = 0.f;
-    bool touch = false, release = false;
-    Trigger trigger = Trigger::priority;
-    unsigned batchOrder = 0;
-};
-// Finite serial input precondition inherited from the pinned source contract.
-// The complete frequency state is const. No setter, callback, delay, queue,
-// coefficient update or On/Off/Shape admission is performed here.
-inline NotifyIntent makeIntent(const i005::FrequencyHistory& storedFrequency,
-                               EnteredBandUpdate update,
-                               bool gestureGuard167) noexcept {
-    NotifyIntent intent;
-    intent.trigger = update.trigger;
-    intent.batchOrder = update.batchOrder;
-    if (update.entered && storedFrequency.physicalHz < 55.) {
-        intent.notify = true;
-        intent.sourceFrameworkRaw = float(storedFrequency.frameworkState * double(float(.001)));
-        intent.touch = intent.release = !gestureGuard167;
-    }
-    return intent;
-}
+using focus::controlDelivery::Trigger;
+using focus::controlDelivery::EnteredBandUpdate;
+using focus::controlDelivery::NotifyIntent;
+using focus::controlDelivery::makeIntent;
 
 // Explicit test-host policies, not assertions about a vendor or actual host.
 // This host preserves every intent until its bounded queue is full. Actual

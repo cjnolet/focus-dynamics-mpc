@@ -1,4 +1,4 @@
-# FOCUS 0.5.5: single-page MPC UI and Knee correction
+# Focus 0.5.5: single-page MPC UI and Knee correction
 
 Version 0.5.5 combines the user-confirmed 0.5.4 touchscreen layout with the independently reviewed fractional-Knee transition correction. It retains the installed 0.5.0 outer audio shelf endpoints. The full 0.5.2 transplant and later experimental DSP candidate failed individual regression guards against the installed engine and are excluded.
 
@@ -21,7 +21,7 @@ The actual 387-parameter MPC wrapper was replayed against 199 existing private I
 
 All three mean gates also pass when excluding the previously declared q2 stress case. A strict pass requires both relative RMS and peak error at most `1e-4`. Every full and named view preserves strict passes and limits any RR or peak increase to `max(0.001, 0.05 × baseline)` with the previously frozen floating-point allowances. The positive deltas remain in the ledger; a passing material guard does not mean every sample improves.
 
-The sparse observed Knee regression performs 61,451 checks. Its six-anchor error norm is 0.9404003143 times the frozen prior norm, about 5.96% lower for that restricted anchor set. This is a small partial correction. It is not a percentage of perceptual similarity, and FOCUS is not sonically identical to IDX.
+The sparse observed Knee regression performs 61,451 checks. Its six-anchor error norm is 0.9404003143 times the frozen prior norm, about 5.96% lower for that restricted anchor set. This is a small partial correction. It is not a percentage of perceptual similarity, and Focus is not sonically identical to IDX.
 
 ## Compatibility and engineering
 

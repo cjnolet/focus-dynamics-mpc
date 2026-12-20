@@ -19,6 +19,6 @@ The user's [walkthrough link at 4:27](https://www.youtube.com/watch?v=c0GnjVWbz8
 
 Use raw unshifted output for new latency checks. When comparing the old 0.4.2 engine, remove only its declared delay from that comparator. Never insert a copied signal delay, optimize alignment per case, fit arbitrary gain, alter requested reference settings or omit failures. Strict waveform identity needs both relative RMS and peak error at most 1e-4. All eight new active cases still fail that gate despite lower mean errors.
 
-The earlier Standard-IDX GUI feasibility attempt exposed no usable Quick Match public action/accessibility control, and macOS denied window capture. That denial was respected. Exact reference Quick Match remains unverified; the new functional audit is of FOCUS itself.
+The earlier Standard-IDX GUI feasibility attempt exposed no usable Quick Match public action/accessibility control, and macOS denied window capture. That denial was respected. Exact reference Quick Match remains unverified; the new functional audit is of Focus itself.
 
 See [the current latency/engine report](LOW-LATENCY-0.5.0.md) and [independent fresh validation](LIVE-INDEPENDENT-VALIDATION-0.5.0.md). Historical Standard reports are retained as dated evidence, not current Live acceptance results.

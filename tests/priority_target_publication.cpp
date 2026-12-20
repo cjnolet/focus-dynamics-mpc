@@ -1,4 +1,4 @@
-#include "../mpc/plugins/Focus DX/src/FOCUSDynamics.cpp"
+#include "../mpc/plugins/Focus DX/src/FocusDynamics.cpp"
 #include <iostream>
 #include <memory>
 #include <stdexcept>
@@ -17,11 +17,11 @@ bool sameTarget(const focus::Parameters& a,const focus::Parameters& b) {
 // All control operations below are serialized; this test never borrows either
 // reader channel of the audio/history publication.
 struct FocusQuickMatchTestAccess {
-    static void stopWorker(FOCUSDynamics& p) {
+    static void stopWorker(FocusDynamics& p) {
         p.stopMeters.store(true,std::memory_order_release);
         if(p.meterThread.joinable())p.meterThread.join();
     }
-    static void startDisplayWorker(FOCUSDynamics& p) {
+    static void startDisplayWorker(FocusDynamics& p) {
         // SDK host/effect pointers were assigned while the original worker was
         // joined. Exercise the actual publisher concurrently without racing
         // that unrelated host binding or adding a second publication reader.
@@ -33,17 +33,17 @@ struct FocusQuickMatchTestAccess {
             }
         });
     }
-    static bool cacheAvailable(FOCUSDynamics& p) {
+    static bool cacheAvailable(FocusDynamics& p) {
         focus::TrimPublication::Pin pin;
         return p.curveTargetsPublication.tryPin(pin) && pin.value().valid;
     }
-    static focus::Parameters target(FOCUSDynamics& p) {
+    static focus::Parameters target(FocusDynamics& p) {
         focus::TrimPublication::Pin pin;
         require(p.curveTargetsPublication.tryPin(pin) && pin.value().valid,"missing display target");
         return pin.value().processed;
     }
-    static void render(FOCUSDynamics& p) {p.publishCurve();}
-    template<class Change> static void whilePinned(FOCUSDynamics& p,Change change) {
+    static void render(FocusDynamics& p) {p.publishCurve();}
+    template<class Change> static void whilePinned(FocusDynamics& p,Change change) {
         focus::TrimPublication::Pin pin;
         require(p.curveTargetsPublication.tryPin(pin) && pin.value().valid,"missing pinned target");
         const auto before=pin.value().processed;
@@ -56,17 +56,17 @@ namespace {
 class Fixture {
 public:
     Fixture() {
-        auto owned=std::make_unique<FOCUSDynamics>();
+        auto owned=std::make_unique<FocusDynamics>();
         FocusQuickMatchTestAccess::stopWorker(*owned);
         plugin=owned.get();
-        effect=FOCUSDynamics::installOutputIngress(mpc::detail::createEffect(owned.release(),&callback));
+        effect=FocusDynamics::installOutputIngress(mpc::detail::createEffect(owned.release(),&callback));
         require(effect!=nullptr,"effect creation failed");effect->user=this;
-        for(int a=0;a<2;++a)history[a]=h007::reset(a,plugin->getNormalised(FOCUSDynamics::Priority+a));
+        for(int a=0;a<2;++a)history[a]=h007::reset(a,plugin->getNormalised(FocusDynamics::Priority+a));
         require(plugin->numParams()==387 && effect->numPrograms==4,"parameter/program inventory changed");
-        const auto& speed=plugin->param(FOCUSDynamics::Speed);
+        const auto& speed=plugin->param(FocusDynamics::Speed);
         require(speed.min==1 && speed.max==400 && speed.def==10,"physical Speed range/default changed");
-        for(int i=0;i<FOCUSDynamics::CurvePoints;++i) {
-            const auto& param=plugin->param(FOCUSDynamics::CurveStart+i);
+        for(int i=0;i<FocusDynamics::CurvePoints;++i) {
+            const auto& param=plugin->param(FocusDynamics::CurveStart+i);
             require(param.id=="ui_curve_"+std::to_string(i) && param.min==-18 && param.max==18,
                     "legacy curve ID/range changed");
         }
@@ -74,31 +74,31 @@ public:
     ~Fixture(){if(effect)effect->dispatcher(effect,effClose,0,0,nullptr,0);}
     void raw(int index,float value) {
         effect->setParameter(effect,index,value);
-        if(index==FOCUSDynamics::Priority || index==FOCUSDynamics::Tilt)
-            h007::write(history[index-FOCUSDynamics::Priority],index-FOCUSDynamics::Priority,value);
+        if(index==FocusDynamics::Priority || index==FocusDynamics::Tilt)
+            h007::write(history[index-FocusDynamics::Priority],index-FocusDynamics::Priority,value);
     }
     void text(int index,const char* value) {
         float request=0;
-        require(h007::textRaw(index-FOCUSDynamics::Priority,value,request),"model text conversion failed");
+        require(h007::textRaw(index-FocusDynamics::Priority,value,request),"model text conversion failed");
         require(effect->dispatcher(effect,effString2Parameter,index,0,const_cast<char*>(value),0)==1,
                 "public text setter failed");
-        h007::write(history[index-FOCUSDynamics::Priority],index-FOCUSDynamics::Priority,request);
+        h007::write(history[index-FocusDynamics::Priority],index-FocusDynamics::Priority,request);
     }
-    void frequency(float hz) {raw(FOCUSDynamics::PriorityFreq,plugin->param(FOCUSDynamics::PriorityFreq).toNormalised(hz));}
+    void frequency(float hz) {raw(FocusDynamics::PriorityFreq,plugin->param(FocusDynamics::PriorityFreq).toNormalised(hz));}
     void verify() {
         const auto target=FocusQuickMatchTestAccess::target(*plugin);
         require(target.priority==float(history[0].held) && target.tilt==float(history[1].held),
                 "display used raw rather than held Priority/Tilt");
-        const float hz=focus::nativePriorityFrequency(plugin->getNormalised(FOCUSDynamics::PriorityFreq));
+        const float hz=focus::nativePriorityFrequency(plugin->getNormalised(FocusDynamics::PriorityFreq));
         require(target.priority_freq==hz && std::floor(hz)==hz,"display frequency differs from native one-Hz target");
-        require(int(target.priority_type)==plugin->getInt(FOCUSDynamics::PriorityType) &&
-                target.priority_on_off==(plugin->getInt(FOCUSDynamics::PriorityOn)==1),
+        require(int(target.priority_type)==plugin->getInt(FocusDynamics::PriorityType) &&
+                target.priority_on_off==(plugin->getInt(FocusDynamics::PriorityOn)==1),
                 "shape/enable setter did not publish target");
-        const auto expected=focus::ui::priorityVisibleProfileCurve<FOCUSDynamics::CurvePoints>(
+        const auto expected=focus::ui::priorityVisibleProfileCurve<FocusDynamics::CurvePoints>(
             hz,float(history[0].held),float(history[1].held),int(target.priority_type),target.priority_on_off);
         FocusQuickMatchTestAccess::render(*plugin);
-        for(int i=0;i<FOCUSDynamics::CurvePoints;++i) {
-            const float actual=plugin->get(FOCUSDynamics::CurveStart+i);
+        for(int i=0;i<FocusDynamics::CurvePoints;++i) {
+            const float actual=plugin->get(FocusDynamics::CurveStart+i);
             maxError=std::max(maxError,std::abs(double(actual)-expected[std::size_t(i)]));
             require(std::abs(actual-expected[std::size_t(i)])<=.00101f,"published line differs from held visible Priority profile");
             ++points;
@@ -116,14 +116,14 @@ public:
     }
     void program(int index) {
         effect->dispatcher(effect,effSetProgram,0,index,nullptr,0);
-        for(int a=0;a<2;++a)history[a]=h007::reset(a,plugin->getNormalised(FOCUSDynamics::Priority+a));
+        for(int a=0;a<2;++a)history[a]=h007::reset(a,plugin->getNormalised(FocusDynamics::Priority+a));
     }
     void resume(float rate) {
         effect->dispatcher(effect,effSetSampleRate,0,0,nullptr,rate);
         effect->dispatcher(effect,effSetBlockSize,0,128,nullptr,0);
         effect->dispatcher(effect,effMainsChanged,0,1,nullptr,0);
     }
-    FOCUSDynamics* plugin=nullptr;
+    FocusDynamics* plugin=nullptr;
     std::array<h007::Delivery,2> history{};
     unsigned cases=0,points=0,callbackChecks=0,liveCallbacks=0;
     bool liveControlChanges=false; // Set before worker start; cleared after join.
@@ -133,8 +133,8 @@ private:
         if(opcode==audioMasterVersion)return 2400;
         if(!effect || !effect->user)return 0;
         auto& f=*static_cast<Fixture*>(effect->user);
-        if(opcode==audioMasterAutomate && index>=FOCUSDynamics::CurveStart &&
-           index<FOCUSDynamics::CurveStart+FOCUSDynamics::CurvePoints) {
+        if(opcode==audioMasterAutomate && index>=FocusDynamics::CurveStart &&
+           index<FocusDynamics::CurveStart+FocusDynamics::CurvePoints) {
             if(f.liveControlChanges)++f.liveCallbacks;
             else {
                 // With the writer parked, a failed new read would mean the
@@ -152,15 +152,15 @@ private:
 
 int main(){try {
     Fixture f;f.verify(); // Constructor publishes before the worker starts.
-    f.raw(FOCUSDynamics::Priority,float((-12.049+18.)/36.));
-    f.raw(FOCUSDynamics::Tilt,float((6.029+12.)/24.));
-    require(std::abs(f.plugin->get(FOCUSDynamics::Priority)-float(f.history[0].held))>.01f,
+    f.raw(FocusDynamics::Priority,float((-12.049+18.)/36.));
+    f.raw(FocusDynamics::Tilt,float((6.029+12.)/24.));
+    require(std::abs(f.plugin->get(FocusDynamics::Priority)-float(f.history[0].held))>.01f,
             "off-grid fixture does not distinguish raw gain and held gain");
     for(int type=0;type<3;++type)for(float hz:{20.f,55.f,1000.f,19999.6f}) {
-        f.raw(FOCUSDynamics::PriorityType,float(type)*.5f);f.frequency(hz);f.verify();
+        f.raw(FocusDynamics::PriorityType,float(type)*.5f);f.frequency(hz);f.verify();
     }
-    f.text(FOCUSDynamics::Priority,"-6.05 dB");f.text(FOCUSDynamics::Tilt,"-3.15 dB");f.verify();
-    for(float enabled:{0.f,1.f}) {f.raw(FOCUSDynamics::PriorityOn,enabled);f.verify();}
+    f.text(FocusDynamics::Priority,"-6.05 dB");f.text(FocusDynamics::Tilt,"-3.15 dB");f.verify();
+    for(float enabled:{0.f,1.f}) {f.raw(FocusDynamics::PriorityOn,enabled);f.verify();}
     const auto saved=f.save();const auto savedHistory=f.history;
     FocusQuickMatchTestAccess::whilePinned(*f.plugin,[&]{f.program(2);});f.verify();
     FocusQuickMatchTestAccess::whilePinned(*f.plugin,[&]{f.load(saved);});
@@ -172,12 +172,12 @@ int main(){try {
     f.liveControlChanges=true;
     FocusQuickMatchTestAccess::startDisplayWorker(*f.plugin);
     for(unsigned i=0;i<100;++i) {
-        f.raw(FOCUSDynamics::Priority,float((i*17u)%1001u)/1000.f);
-        f.raw(FOCUSDynamics::Tilt,float((i*31u)%1001u)/1000.f);
-        f.raw(FOCUSDynamics::PriorityType,float(i%3u)*.5f);
+        f.raw(FocusDynamics::Priority,float((i*17u)%1001u)/1000.f);
+        f.raw(FocusDynamics::Tilt,float((i*31u)%1001u)/1000.f);
+        f.raw(FocusDynamics::PriorityType,float(i%3u)*.5f);
         f.frequency(i%2u?55.f:1234.4f);
-        f.text(FOCUSDynamics::Priority,i%2u?"-12.05 dB":"6.15 dB");
-        f.text(FOCUSDynamics::Tilt,i%2u?"3.15 dB":"-6.05 dB");
+        f.text(FocusDynamics::Priority,i%2u?"-12.05 dB":"6.15 dB");
+        f.text(FocusDynamics::Tilt,i%2u?"3.15 dB":"-6.05 dB");
         f.program(int(i%4u));f.load(saved);f.history=savedHistory;
         if(i%5u==0)f.resume(i%2u?48000.f:96000.f);
     }

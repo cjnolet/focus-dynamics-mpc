@@ -1,12 +1,12 @@
 # Install on MPC
 
-The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download is **FOCUS Dynamics 1.0.0**. The steps below install that released version, using its original name and folder.
+The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download is **Focus Dynamics 1.0.0**. The steps below install that released version, using its original name and folder.
 
 For building the main branch, see the separate [build guide](BUILD.md).
 
 ## Download
 
-Open the [1.0.0 release](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) and download **`focus-dynamics-1.0.0-mpc.zip`**. This combined MPC package contains the complete plugin folder for the folder-copy installation below.
+Open the [1.0.0 release](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) and download **`focus-dynamics-1.0.0-mpc.zip`**. This combined MPC package contains the complete plugin folder for the folder-copy installation below.
 
 The release also offers CPU-specific archives for OpenMPC catalog installers. Follow the chosen installer's instructions when using those archives.
 
@@ -16,7 +16,7 @@ The release also offers CPU-specific archives for OpenMPC catalog installers. Fo
 2. Unzip the combined MPC package. Keep the complete **`FreqHeads - VST - FOCUS Dynamics`** folder together.
 3. Copy that folder into **`VST2 Plugins`** at the root of your USB drive, SD card or internal drive. Create `VST2 Plugins` if needed. Move any existing copy to a backup location outside `VST2 Plugins` before replacing it.
 4. Save your current project, then restart the MPC app so it rescans the plugin and interface.
-5. Add **FOCUS Dynamics** as an insert effect from **External Plugins**.
+5. Add **Focus Dynamics** as an insert effect from **External Plugins**.
 
 The folder should be arranged like this:
 
@@ -50,6 +50,6 @@ The three knobs control **Threshold, Speed and Tilt**. With SHIFT they control *
 
 ## Verified hardware
 
-The owner verified exact **FOCUS Dynamics 1.0.0** on **MPC XL, OS 3.11.0.12**, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 is still in development and has no version-specific hardware verification yet.
+The owner verified exact **Focus Dynamics 1.0.0** on **MPC XL, OS 3.11.0.12**, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 is still in development and has no version-specific hardware verification yet.
 
 Continue with the [user guide](USER_GUIDE.md).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build FOCUS with its reviewed floating-point recipe and an external MPC SDK."""
+"""Build Focus with its reviewed floating-point recipe and an external MPC SDK."""
 import argparse
 import importlib.util
 from pathlib import Path
@@ -21,12 +21,12 @@ def build(sdk, project, sdk_args):
         sys.dont_write_bytecode = previous_bytecode_policy
     flags = getattr(module, "COMMON_FLAGS", None)
     if not isinstance(flags, list) or not all(isinstance(f, str) for f in flags) or not callable(getattr(module, "main", None)):
-        raise ValueError("MPC SDK build interface changed; review the FOCUS build recipe")
+        raise ValueError("MPC SDK build interface changed; review the Focus build recipe")
     if "-ffast-math" in flags or "-Ofast" in flags:
-        raise ValueError("SDK flags conflict with the reviewed FOCUS floating-point recipe")
+        raise ValueError("SDK flags conflict with the reviewed Focus floating-point recipe")
     # Only this loaded module changes. The SDK checkout and environment stay intact.
     module.COMMON_FLAGS = flags + list(FP_FLAGS)
-    print("FOCUS native/ARM flags: " + " ".join(FP_FLAGS), flush=True)
+    print("Focus native/ARM flags: " + " ".join(FP_FLAGS), flush=True)
     return module.main([str(Path(project).resolve()), *sdk_args])
 
 def main(argv=None):

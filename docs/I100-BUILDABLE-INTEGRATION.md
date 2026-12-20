@@ -50,5 +50,5 @@ preview is the H100 native candidate, not this sample-exact VST3. Reported MPC
 Priority display and Threshold dial issues are being addressed separately.
 The user has put release/catalog publication on hold.
 
-FOCUS-owned source is MIT licensed by the owner's choice. External JUCE and SDK
+Focus-owned source is MIT licensed by the owner's choice. External JUCE and SDK
 licenses remain applicable; their implementations are not bundled here.
