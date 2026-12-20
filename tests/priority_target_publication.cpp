@@ -94,13 +94,13 @@ public:
         require(int(target.priority_type)==plugin->getInt(FOCUSDynamics::PriorityType) &&
                 target.priority_on_off==(plugin->getInt(FOCUSDynamics::PriorityOn)==1),
                 "shape/enable setter did not publish target");
-        const auto expected=focus::ui::priorityDspThresholdCurve<FOCUSDynamics::CurvePoints>(
+        const auto expected=focus::ui::priorityVisibleProfileCurve<FOCUSDynamics::CurvePoints>(
             hz,float(history[0].held),float(history[1].held),int(target.priority_type),target.priority_on_off);
         FocusQuickMatchTestAccess::render(*plugin);
         for(int i=0;i<FOCUSDynamics::CurvePoints;++i) {
             const float actual=plugin->get(FOCUSDynamics::CurveStart+i);
             maxError=std::max(maxError,std::abs(double(actual)-expected[std::size_t(i)]));
-            require(std::abs(actual-expected[std::size_t(i)])<=.00101f,"published line differs from held DSP target");
+            require(std::abs(actual-expected[std::size_t(i)])<=.00101f,"published line differs from held visible Priority profile");
             ++points;
         }
         ++cases;

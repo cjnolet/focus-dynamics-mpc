@@ -1,11 +1,20 @@
-# Install the local preview
+# Install FOCUS Dynamics 1.0.0
 
-FOCUS 0.5.0 is an experimental zero-added-latency build targeting IDX LIVE behavior. Local tests pass; no MPC hardware installation or roundtrip/CPU validation has occurred.
+Download `focus-dynamics-1.0.0-mpc.zip` from the [1.0.0 release](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0). It contains both ARM builds, the touchscreen skin, license notices and installation instructions.
 
-For standalone MPC, use `mpc/plugins/FOCUS Dynamics/dist/focus-dynamics-0.5.0-mpc.zip`. It contains ARM32/ARM64 and the existing touchscreen/Q-Link mappings. MPC OS **3.10.1 or later** is required. Enable **Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support**, and copy `FreqHeads - VST - FOCUS Dynamics` into `VST2 Plugins` on the chosen drive. Keep the folder name intact. When testing on hardware, save/reload a project and verify every control and CPU load.
+1. Unzip it and copy `FreqHeads - VST - FOCUS Dynamics` into `VST2 Plugins` at the root of your chosen USB drive, SD card or internal drive. Keep the folder name intact. Back up an existing copy before replacing it.
+2. Use MPC OS **3.10.1 or later** and enable **Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support**.
+3. Save your project and restart the MPC app so it rescans the plugin and skin. Unsaved edits are lost during a restart.
+4. Load FOCUS under **External Plugins** as an insert effect. After an update, remove and re-add an existing instance if its skin does not refresh. Test audio, controls and project save/reload before a performance.
 
-This effect also supports **MPC Sample Knob FX**, firmware **1.4.0 or later**. Enable **MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support**, and install through its microSD card in **SD Card Access** mode. Only the three normal knobs and their three SHIFT mappings are available there.
+The release also provides `FOCUS-Dynamics-1.0.0-mpc-armv7.zip` and `FOCUS-Dynamics-1.0.0-mpc-aarch64.zip` for OpenMPC catalog tooling. The combined SDK ZIP above is the direct folder-copy package; do not mix individual files from different packages or preview versions.
 
-The optional macOS package is `dist/focus-dynamics-0.5.0-macos-vst3.zip`. Its signed `FOCUS Dynamics.vst3` can be copied to the user's VST3 directory when a desktop installation is desired. Local verification loads the build directly and does not require installation.
+## MPC Sample
 
-Both builds preserve parameter IDs and saved values. The new causal DSP and zero latency intentionally differ from older FOCUS renders. Bypass/Mix 0 retain Live's final ±0.99 guard. Remaining transient/Priority/Tilt/Quick Match limitations are in the [current report](LOW-LATENCY-0.5.0.md).
+This effect supports Knob FX on firmware **1.4.0 or later**. Enable **MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support**, and install through the microSD card in **SD Card Access** mode. The three knobs control Threshold, Speed and Tilt; SHIFT accesses Output, Mix and Auto Gain. MPC Sample does not use the touchscreen skin. This mapping is built but has not been verified on MPC Sample hardware.
+
+## Compatibility
+
+The release preserves native UID `FQsg`, FreqHeads branding, all 387 parameter IDs/order, four programs and state version 2. Ordinary/default state chunks remain 8,944 bytes; optional control-history extensions can be longer. Very old implementations can reject those extensions. The causal DSP has zero reported/measured fixed plugin latency in local native checks; device roundtrip latency is separate.
+
+The desktop VST3 remains an optional experimental source build, documented in [BUILD.md](BUILD.md). It is not needed for standalone MPC.

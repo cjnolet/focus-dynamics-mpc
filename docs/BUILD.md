@@ -28,7 +28,7 @@ The commands above build native, ARM32 and ARM64, validate skins/identity, and p
 
 ## Desktop VST3
 
-The current sample-exact experiment has a reproducible, explicit `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` build option. It defaults OFF; see [the integration and qualification limits](I100-BUILDABLE-INTEGRATION.md). This is not a 1.0 release.
+The current sample-exact experiment has a reproducible, explicit `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` build option. It defaults OFF; see [the integration and qualification limits](I100-BUILDABLE-INTEGRATION.md). The MPC 1.0.0 release leaves this desktop experiment opt-in and does not ship a desktop binary.
 
 This experimental checkpoint was reviewed against **JUCE 8.0.12**; JUCE is not downloaded or bundled. Its VST3 client source must have SHA-256 `16031325b31be2e32b23689f07338bd6c631941475b9bbf87d176d1f2565c202`. A matching version label alone is insufficient: source contents and line endings are part of the pin. A different source revision requires review and an intentional pin update; configuration rejects it automatically.
 
@@ -58,7 +58,7 @@ python tools/measure_latency.py --core build/libfocus_automation_core.dylib \
 
 This generates its own impulses and conditioned side probes at several rates/buffer sizes. Active peak movement is reported separately from fixed I/O latency. It does not measure MPC/audio-interface roundtrip.
 
-Run `python tools/validate_vst3.py --plugin ... --exe build/focus_render` directly. It generates one deterministic probe at a time in memory; no pre-generated WAV corpus is needed. `--inputs` optionally reads existing local fixtures without changing them. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Quick Match has a separate host at `tools/verify_native_quickmatch.cpp`, taking a native library and optional expected version (`500`, or `402` for the archived baseline).
+Run `python tools/validate_vst3.py --plugin ... --exe build/focus_render` directly. It generates one deterministic probe at a time in memory; no pre-generated WAV corpus is needed. `--inputs` optionally reads existing local fixtures without changing them. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Current 387-parameter Quick Match checks use the configured `focus_quickmatch_notifications_test` and `focus_live_quickmatch_test` targets, together with the current native automation and meter-aware host checks above. `tools/verify_native_quickmatch.cpp` is historical 13-parameter tooling for older versions; do not use it to qualify the 1.0.0 native adapter.
 
 `tools/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
 

@@ -1,5 +1,7 @@
 # MPC DSP target display correction
 
+> Historical checkpoint: this report describes the normalized-threshold diagnostic view introduced before the current Priority-line correction. The current UI uses the [reference-matched Priority/Tilt profile](MPC-IDX-PRIORITY-LINE.md). The normalization measurements below still describe internal DSP behavior.
+
 Changing a Priority shelf previously shifted the plotted line to force it through the gain-control bullseye. That display-only offset could give the opposite sign from the engine's relative threshold targets. The line now uses the engine's actual normalized Priority/Tilt weighting path, all 16 band selections and the real detector-band centers. Audio processing is unchanged.
 
 The left axis shows relative threshold targets from -48 to +48 dB. The right axis shows requested Priority gain from -18 to +18 dB; the bullseye edits that value independently. Shared normalization genuinely changes other bands, including the opposite shelf range. Negative plotted values lower a band's threshold and positive values raise it relative to flat Priority. Values between detector bands are interpolated in log frequency. These are static targets, not live gain reduction, smoothed current weights or an EQ transfer curve.

@@ -1,14 +1,16 @@
-# FOCUS 0.5.5 — single-page MPC UI
+# FOCUS — single-page MPC UI
 
-The single-page UI originated in the 0.5.4/0.5.5 lineage. Its historical Knee-only integration results are recorded in [SONIC-UI-0.5.5.md](SONIC-UI-0.5.5.md); that document does not describe the current DSP checkpoint. The current unreleased source includes the [H100 checkpoint and opt-in desktop I100 experiment](I100-BUILDABLE-INTEGRATION.md). Sonic identity across all controls, hosts and lifecycle paths has not been established.
+The single-page UI originated in the 0.5.4/0.5.5 lineage. Its historical Knee-only integration results are recorded in [SONIC-UI-0.5.5.md](SONIC-UI-0.5.5.md); that document does not describe the current DSP checkpoint. The release source includes the [H100 checkpoint and opt-in desktop I100 experiment](I100-BUILDABLE-INTEGRATION.md). Sonic identity across all controls, hosts and lifecycle paths has not been established.
 
 ![Single-page FOCUS MPC preview](images/mpc-one-page.png)
 
 The preview is rendered from the actual skin assets with native-plugin meter, curve and spectrum values while processing generated tones. It is not a screenshot from MPC hardware.
 
-## Current graph correction
+## Current Priority line
 
-The unreleased graph now plots the engine's normalized per-band threshold targets on a +/-48 dB left axis. The separate gain-control bullseye uses the +/-18 dB right axis. Shared DSP normalization can move the opposite frequency range when a shelf changes; the display preserves that behavior and removes the artificial bullseye-anchoring offset. Speed retains the verified 10 ms default and increases milliseconds clockwise. The image above predates this correction. [Validation and limits](MPC-DSP-TARGET-DISPLAY.md).
+The purple line now follows the raw Priority/Tilt profile identified in controlled IDX Live editor captures. Bell, shelf and Tilt changes use the 34-point profile interpolated in dB over log frequency, with no artificial handle anchor or shared detector-normalization shift. Values outside the +/-18 dB graph viewport select transparent frames and explicit visibility guards. Opaque background crops restore the plot gutters after the curve and before the bullseye. Below the first raw sample near 49 Hz, the same stage response continues analytically instead of holding a false flat segment. This extra interval is inferred, while the previously qualified sampled path above it is unchanged. The existing frequency chart and touch mappings remain unchanged.
+
+Left dB ticks are baked into the background, replacing the opaque custom-axis component that covered the earlier labels. The extra right-hand dB scale and both upper graph captions are removed; the main Priority gain readout remains. The image above predates these changes. [Reference evidence, validation and limits](MPC-IDX-PRIORITY-LINE.md).
 
 ## Readability update
 
@@ -42,4 +44,4 @@ Generate the artwork using `tools/build_onepage_skin.py --sdk <SDK>`. `tools/bui
 
 Build all SDK targets and run the meter-aware simulator adapter (`tools/validate_mpc_host.py`), native automation checks, adapter tests and `tests/test_onepage_skin.py`. The simulator adapter excludes only known non-automatable live monitor values from state equality checks; persistent controls, including Input and Spectrum Mode, remain checked.
 
-UI0.5.4 was installed on the MPC XL on 2026-12-17; all 53 runtime files were read back and byte-verified, and the user confirmed that knob dragging works. A later H100 0.5.5 preview was installed and auditioned, followed by a control-display preview. The corrected DSP-target graph described above has not been installed or verified on hardware. The desktop VST3 editor has not been redesigned; release 1.0 and catalog submission remain on hold.
+UI0.5.4 was installed on the MPC XL on 2026-12-17; all 53 runtime files were read back and byte-verified, and the user confirmed that knob dragging works. A later H100 0.5.5 preview was installed and auditioned, followed by a control-display preview. The first corrected Priority-profile preview was installed, its 54 runtime files read back and verified, and the app restarted with owner approval. The owner then reported a flat low-Bell tail and purple-curve overflow at extreme shelf gains. The follow-up source addresses these with a low-frequency continuation and stronger clipping guards; it has now been installed with fresh owner approval, all 56 runtime files read back exactly, and the app restarted. The owner accepted the follow-up hardware UI and requested release 1.0.0. The desktop VST3 editor has not been redesigned. Versioned release validation is recorded separately.
