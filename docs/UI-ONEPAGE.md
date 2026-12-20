@@ -1,10 +1,14 @@
 # FOCUS 0.5.5 — single-page MPC UI
 
-This version combines the hardware-confirmed 0.5.4 UI with the independently reviewed fractional-Knee transition correction. It retains the 0.5.0 causal engine and outer audio shelf endpoints (base `206d847`); one DSP header changes. The later experimental DSP candidate is excluded. [Regression evidence and limits](SONIC-UI-0.5.5.md). Sonic identity with IDX has not been established.
+The single-page UI originated in the 0.5.4/0.5.5 lineage. Its historical Knee-only integration results are recorded in [SONIC-UI-0.5.5.md](SONIC-UI-0.5.5.md); that document does not describe the current DSP checkpoint. The current unreleased source includes the [H100 checkpoint and opt-in desktop I100 experiment](I100-BUILDABLE-INTEGRATION.md). Sonic identity across all controls, hosts and lifecycle paths has not been established.
 
 ![Single-page FOCUS MPC preview](images/mpc-one-page.png)
 
 The preview is rendered from the actual skin assets with native-plugin meter, curve and spectrum values while processing generated tones. It is not a screenshot from MPC hardware.
+
+## Current graph correction
+
+The unreleased graph now plots the engine's normalized per-band threshold targets on a +/-48 dB left axis. The separate gain-control bullseye uses the +/-18 dB right axis. Shared DSP normalization can move the opposite frequency range when a shelf changes; the display preserves that behavior and removes the artificial bullseye-anchoring offset. Speed retains the verified 10 ms default and increases milliseconds clockwise. The image above predates this correction. [Validation and limits](MPC-DSP-TARGET-DISPLAY.md).
 
 ## Readability update
 
@@ -28,9 +32,9 @@ Four Q-Link groups provide Speed/Knee/Threshold/Tilt; Mix/Auto Gain; Priority Sh
 
 Input trim is the only new audio control. It defaults to unity, smooths in amplitude over 20 ms, and is bypassed with the processor. The input meters show post-trim audio; output meters show final output. The existing Output parameter controls the output handle. The display analyzer adds no signal delay.
 
-The first 13 core audio/action parameter IDs and their order remain unchanged. Display IDs from the existing UI lineage are preserved through index 383. Input gain (`input_gain`) is appended at 384, followed by display-only input meters (`in_l`, `in_r`) at 385/386: 387 parameters in total. UID `FQsg`, FreqHeads manufacturer, four programs and state version 2 are retained. Current state chunks contain 8944 bytes; persistent controls are checked separately from live monitor readings, which change while audio runs.
+The first 13 core audio/action parameter IDs and their order remain unchanged. Display IDs from the existing UI lineage are preserved through index 383. Input gain (`input_gain`) is appended at 384, followed by display-only input meters (`in_l`, `in_r`) at 385/386: 387 parameters in total. UID `FQsg`, FreqHeads manufacturer, four programs and state version 2 are retained. Ordinary/default state chunks contain 8944 bytes; optional control-history and Output extensions can produce longer chunks. Persistent controls are checked separately from live monitor readings, which change while audio runs.
 
-At unity Input, local native/core audio comparisons remain bit-identical at the exposed controls across five rates, eight configurations and variable block sizes. This does not assert identity with Waves IDX. The inherited core's bypass transition and final ±0.99 guard remain in effect.
+The current native/core audit passes 96 bit-exact comparisons at 44.1/48/96 kHz, including fixed and irregular blocks, in-place processing, reset and state events. This does not assert identity with Waves IDX. The inherited core's bypass transition and final ±0.99 guard remain in effect.
 
 ## Build and verification
 
@@ -38,4 +42,4 @@ Generate the artwork using `tools/build_onepage_skin.py --sdk <SDK>`. `tools/bui
 
 Build all SDK targets and run the meter-aware simulator adapter (`tools/validate_mpc_host.py`), native automation checks, adapter tests and `tests/test_onepage_skin.py`. The simulator adapter excludes only known non-automatable live monitor values from state equality checks; persistent controls, including Input and Spectrum Mode, remain checked.
 
-UI0.5.4 was installed on the MPC XL on 2026-12-17; all 53 runtime files were read back and byte-verified, and the user confirmed that knob dragging works. Version 0.5.5 has not been installed on hardware. Its updated DSP still needs hardware project-migration and CPU validation. The desktop VST3 editor has not been redesigned.
+UI0.5.4 was installed on the MPC XL on 2026-12-17; all 53 runtime files were read back and byte-verified, and the user confirmed that knob dragging works. A later H100 0.5.5 preview was installed and auditioned, followed by a control-display preview. The corrected DSP-target graph described above has not been installed or verified on hardware. The desktop VST3 editor has not been redesigned; release 1.0 and catalog submission remain on hold.

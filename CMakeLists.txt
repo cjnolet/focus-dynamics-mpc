@@ -152,6 +152,11 @@ if(FOCUS_MPC_SDK_DIR)
   target_include_directories(focus_quickmatch_notifications_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
   target_link_libraries(focus_quickmatch_notifications_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
   focus_add_test(focus_quickmatch_notifications_test focus_quickmatch_notifications_test)
+
+  add_executable(focus_priority_target_publication_test tests/priority_target_publication.cpp)
+  target_include_directories(focus_priority_target_publication_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_priority_target_publication_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  focus_add_test(focus_priority_target_publication_test focus_priority_target_publication_test)
 endif()
 
 # Procedural recent-history Quick Match regression; future errors are diagnostic.

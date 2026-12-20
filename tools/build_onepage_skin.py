@@ -21,8 +21,8 @@ def build(sdk,root):
         data=ui.label_data(kind,colour,size,align,text if kind=='Text' else None)
         style=get(data,'textStyle');face=get(style,'font');put(face,'name','Roboto');put(face,'style','Bold' if kind!='Text' or name=='level 0' else 'Medium')
         return ui.entry(name,'Label',data,bounds,'No','Show','Always',remap=[('Data',handle)] if handle else ())
-    def definition(name,children,actions=None):
-        value=ui.component_definition(ui.control_actions('knob overlay') if actions is None else actions,children,'00000000')
+    def definition(name,children,actions=None,background='00000000'):
+        value=ui.component_definition(ui.control_actions('knob overlay') if actions is None else actions,children,background)
         old=next((x for x in defs if get(x,'key')==name),None)
         if old is None:defs.append(ui.obj(('key',name),('value',value)))
         else:put(old,'value',value)
@@ -140,6 +140,12 @@ def build(sdk,root):
     speed=knob('Speed')
     # A single clear graph and two integrated meter/fader strips.
     graphX,graphY,graphW,graphH=192,144,920,180
+    # The line and the XY gain handle deliberately use different dB scales.
+    # An opaque native component replaces the old baked-in left-axis labels,
+    # retaining all existing PNGs and the raw Parameter 8/5 touch mapping.
+    dsp_axis=definition('OnePageDspThresholdAxis',[
+        label('DSP threshold level '+str(db),f'{db:+d}' if db else '0',f'0 {12+(48-db)/96*180-11:g} 38 22',16,purple,align='right')
+        for db in [48,32,16,0,-16,-32,-48]],[],background='ff111620')
     for kind,colour,up in [('input',(64,164,255),True),('processed',(173,131,255),False)]:
         im=Image.new('RGBA',(10,90*73));d=ImageDraw.Draw(im)
         for frame in range(1,73):
@@ -217,7 +223,14 @@ def build(sdk,root):
     for db in [-18,-12,-6,0,6,12,18]:
         y=graphY+(18-db)/36*graphH;dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if db==0 else '#222d40');dr.text((180,y),f'{db:+d}' if db else '0',font=font(18,False),fill='#c4cede',anchor='rm')
     bg.save(out/'onepage-surface.png')
-    children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority control','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
+    children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
+    children += [ui.entry('DSP threshold axis',dsp_axis,ui.obj(('version',1),('handleName','Data')),'142 132 42 204','No','Show','Always'),
+                 label('DSP threshold caption','DSP thresholds','192 122 180 18',14,purple),
+                 label('Priority gain axis caption','Priority gain','954 122 158 18',14,white,align='right'),
+                 label('DSP target range caption','Static targets; ±48 dB display limit','192 366 340 18',14,muted)]
+    for db in [18,12,6,0,-6,-12,-18]:
+        y=graphY+(18-db)/36*graphH
+        children.append(label('Priority gain level '+str(db),f'{db:+d}' if db else '0',f'1116 {y-11:g} 28 22',14,white))
     for kind,start,y in [('input',200,234),('processed',292,144)]:
         for i in range(92):children.append(ui.entry(kind.title()+' spectrum '+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-spectrum-{kind}.png'),('numFrames',73),('handleName',f'Parameter {start+i}')),f'{192+i*10} {y} 10 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199']))
     for active in (False,True):

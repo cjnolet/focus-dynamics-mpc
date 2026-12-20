@@ -54,6 +54,9 @@ public:
         for(auto& slot:slots_)slot=writer_;
         current_.store(0,std::memory_order_seq_cst);
     }
+    // The ONE serialized writer only; never a reader/audio/lifecycle-overlap
+    // accessor. A separate UI publication can copy the accepted held targets.
+    Snapshot writerSnapshot() const noexcept {return writer_;}
     Publication(const Publication&)=delete;
     Publication& operator=(const Publication&)=delete;
 
