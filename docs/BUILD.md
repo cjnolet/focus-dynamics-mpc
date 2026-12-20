@@ -58,6 +58,8 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
+The skin tests check that every PNG stays below 16,384 pixels per side. The curve and gain/meter filmstrips are split into spatial tiles that retain every animation frame and the original pixels; gain faders use one continuous drag surface across the tiles. These checks run without Pillow.
+
 Keep the test report if you need help with a failed build. Installation and project save/reload on your own MPC are separate checks.
 
 ## Optional desktop VST3

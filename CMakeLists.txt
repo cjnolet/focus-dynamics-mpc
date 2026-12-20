@@ -185,3 +185,9 @@ add_test(NAME focus_priority_control_geometry COMMAND "${Python3_EXECUTABLE}" -m
 
 add_test(NAME focus_mpc_build_recipe COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_mpc_build_recipe.py)
+
+# Filmstrip height, pixel fidelity and touch routing need no Pillow or SDK.
+add_test(NAME focus_skin_tiles COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_skin_tiles.py)
+add_test(NAME focus_onepage_skin COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_onepage_skin.py)

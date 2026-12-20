@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,struct,unittest
-from PIL import Image
+from skin_tiles import filmstrip, reconstructed_rows
 S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
 def walk(v):
     if isinstance(v,dict):
@@ -17,11 +17,11 @@ class OnePageSkin(unittest.TestCase):
         self.assertTrue({f'Parameter {i}' for i in [0,1,2,3,4,6,7,9,10,11,12,199,384]}<=handles)
         pad=next(n['componentData']['data'] for n in self.top if n['componentData']['type']=='XYPad');self.assertEqual((pad['xPositionHandle'],pad['yPositionHandle']),('Parameter 8','Parameter 5'))
     def test_meter_color_and_bindings(self):
-        meters=[n['componentData'] for n in self.nodes if ' meter ' in n.get('componentData',{}).get('name','')];self.assertEqual(len(meters),4)
-        self.assertEqual({m['data']['handleName'] for m in meters},{'Parameter 13','Parameter 14','Parameter 385','Parameter 386'})
-        for m in meters:
-            self.assertEqual(m['type'],'Image');self.assertEqual(m['data']['imageType'],'FilmStrip');im=Image.open(S/m['data']['image']);self.assertEqual(im.size,(12,360*133));im.close()
-        a=Image.open(S/'onepage-input-meter.png');o=Image.open(S/'onepage-output-meter.png');b=a.getpixel((1,132*360+349));p=o.getpixel((1,132*360+349));a.close();o.close();self.assertEqual(b[:3],(64,164,255));self.assertEqual(p[:3],(173,131,255))
+        meters=[n for n in self.nodes if ' meter ' in n.get('componentData',{}).get('name','')];self.assertEqual(len(meters),4)
+        self.assertEqual({filmstrip(m,self.tree)['handleName'] for m in meters},{'Parameter 13','Parameter 14','Parameter 385','Parameter 386'})
+        for name,colour in [('input',(64,164,255)),('output',(173,131,255))]:
+            w,h,rows=reconstructed_rows(S/f'onepage-{name}-meter.png')
+            self.assertEqual((w,h),(12,360*133));self.assertEqual(tuple(rows[132*360+349][4:7]),colour)
     def test_top_level_bounds_and_single_qlink_map(self):
         for n in self.top:
             x,y,w,h=map(float,n['bounds']['bounds'].split());self.assertGreaterEqual(min(x,y,w,h),0);self.assertLessEqual(x+w,1280);self.assertLessEqual(y+h,628)
@@ -40,7 +40,7 @@ class OnePageSkin(unittest.TestCase):
     def test_gain_caps_and_swapped_priority_match_positions(self):
         definitions={n['key']:n['value'] for n in self.tree['pageData']['componentDefinitions']['localComponentDefinitions']}
         for name in ['Input','Output']:
-            children=definitions['OnePage'+name+'Strip']['componentsData'];cap=next(n for n in children if n['componentData']['name']==name+' gain cap');x,y,w,h=map(int,cap['bounds']['bounds'].split());self.assertEqual(cap['componentData']['data']['dragOrientation'],'Vertical')
+            children=definitions['OnePage'+name+'Strip']['componentsData'];cap=next(n for n in children if n['componentData']['name']==name+' gain cap');x,y,w,h=map(int,cap['bounds']['bounds'].split());drag=definitions[cap['componentData']['type']]['componentsData'][-1];self.assertEqual(drag['componentData']['data']['dragOrientation'],'Vertical');self.assertEqual(drag['bounds']['bounds'],'0 0 56 360')
             for meter in [n for n in children if ' meter ' in n['componentData']['name']]:
                 mx,my,mw,mh=map(int,meter['bounds']['bounds'].split());self.assertEqual((y,h),(my,mh));self.assertTrue(x<=mx and mx+mw<=x+w)
         shape=next(n for n in self.top if n['componentData']['name']=='Priority Shape');priority=next(n for n in self.top if n['componentData']['name']=='Priority On/Off');match=next(n for n in self.top if n['componentData']['name']=='Quick Match')
