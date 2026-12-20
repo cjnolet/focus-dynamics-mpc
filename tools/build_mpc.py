@@ -32,7 +32,7 @@ def build(sdk, project, sdk_args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", type=Path, required=True)
-    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1] / "mpc/plugins/FOCUS Dynamics")
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1] / "mpc/plugins/Focus DX")
     args, remaining = parser.parse_known_args(argv)
     return build(args.sdk, args.project, remaining)
 

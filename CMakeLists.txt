@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 1.0.0 LANGUAGES CXX)
+project(focus_dynamics VERSION 1.1.0 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
@@ -78,7 +78,7 @@ if(FOCUS_BUILD_PLUGIN)
     PLUGIN_MANUFACTURER_CODE Freq
     PLUGIN_CODE Fdyn
     FORMATS VST3
-    PRODUCT_NAME "FOCUS Dynamics"
+    PRODUCT_NAME "Focus DX"
     COPY_PLUGIN_AFTER_BUILD FALSE)
   # juce_add_plugin registers the factory manifest step before this finalizer.
   if(APPLE)

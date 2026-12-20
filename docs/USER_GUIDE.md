@@ -1,44 +1,112 @@
-# FOCUS Dynamics controls
+# Focus DX user guide
 
-FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. The MPC 1.0.0 release targets IDX Live behavior; complete sonic identity is not certified. The desktop VST3 remains an experimental source build. The MPC has a single touchscreen page with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
+This guide describes the controls shared by the current **FOCUS Dynamics 1.0.0** release and the main branch's **Focus DX 1.1.0** development version. Focus DX 1.1.0 is unreleased. See [Install](INSTALL.md) for the current download.
 
-| IDX control / JSON key | Range / choices | Default |
+## Start with a track
+
+Choose **Full Reset**, play a representative section and lower Threshold until the amount of control feels useful. Start with Soft Knee and the default 10 ms Speed. Adjust Priority or Tilt to guide the frequency balance, then use Match and Bypass to compare levels and tone.
+
+## Controls and defaults
+
+These are the **Full Reset** settings.
+
+| Control | Range or choices | Default |
 |---|---|---|
-| Bypass / `bypass` | false, true | false |
-| Threshold / `threshold` | -48 to 0 dB, effective 0.1 dB ticks | 0 dB |
-| Auto Gain / `auto_gain` | `Manual `, `Auto ` | `Auto ` |
-| Output / `output` | -30 to +24 dB | 0 dB |
-| Speed / `speed` | 1 to 400 ms | 10 ms |
-| Knee / `knee` | `Hard `, `Soft ` | `Soft ` |
-| Priority / `priority` | -18 to +18 dB | 0 dB |
-| Tilt / `tilt` | -12 to +12 dB | 0 dB |
-| Mix / `mix` | 0 to 100 percent | 100 percent |
-| Priority Freq / `priority_freq` | 20 to 20000 Hz | 1000 Hz |
-| Priority Type / `priority_type` | `Bell `, `Lo-Shelf `, `Hi-Shelf ` | `Bell ` |
-| Priority On/Off / `priority_on_off` | `Off `, `On ` | `On ` |
+| Input | −30 to +24 dB | 0 dB |
+| Threshold | −48 to 0 dB | 0 dB |
+| Speed | 1 to 400 ms | 10 ms |
+| Knee | Hard, Soft | Soft |
+| Priority gain | −18 to +18 dB | 0 dB |
+| Priority frequency | 20 Hz to 20 kHz | 1 kHz |
+| Priority shape | Bell, Low-Shelf, High-Shelf | Bell |
+| Priority | Off, On | On |
+| Tilt | −12 to +12 dB | 0 dB |
+| Auto Gain | Off, On | On |
+| Output | −30 to +24 dB | 0 dB |
+| Mix | 0 to 100% | 100% |
+| Bypass | Off, On | Off |
+| Spectrum | Off, Live, Freeze | Off |
+| Match / Quick Match | Press to adjust Output | Momentary action |
 
-Trailing spaces in enum strings come from IDX's VST3 interface and are intentionally preserved in settings files. Frequency and speed use physical units; they are not normalized values. Knob movement curves and display quantization are framework-specific; the control contract shares the same physical values and ranges.
+**Threshold** sets the amount of dynamic control. Lower values produce stronger compression; 0 dB stops dynamic attenuation. On the touchscreen, the dial runs from **0 dB at the left end to −48 dB at the right end**: turn clockwise or drag upward for more compression.
 
-Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Speed defaults to 10 ms; clockwise movement increases milliseconds from 1 to 400 and slows the response, matching the observed IDX Live direction. Speed controls detector response; Knee selects the Hard or smooth Soft transfer curve. The priority band shifts the frequency-dependent threshold, with its overall profile normalized. Its frequency and gain correspond to dragging the graph handle; its three shapes correspond to the shape selector. Positive Tilt favors low-frequency attenuation. Priority On/Off disables the shaped priority band; Tilt remains active independently of Priority Frequency. These are approximations of IDX's behavior, pending further characterization.
+**Speed** controls how quickly the processing reacts and recovers. **Clockwise increases the time from 1 to 400 ms and makes the response slower.** The default is **10 ms**.
 
-Auto Gain applies threshold-dependent makeup and remains separate from Quick Match. Output and automatic makeup affect only the wet signal, before Mix blends it with dry audio. Combined wet gain and Mix each follow a measured 20 ms smoothing response. The Live engine's final sample guard clips to ±0.99 after Mix, including Mix 0 and Bypass. It has no lookahead. Bypass blends toward dry without adding signal buffering.
+**Knee** changes how compression engages. Soft eases into the action; Hard gives a firmer transition.
 
-`Dynamics::quickMatch(parameters)` proposes an Output adjustment from a filtered rectified input/output observer. The wrappers apply the match through their serialized authority path, retaining Output precision and observer state where supported. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
+**Input** sets the level feeding the effect. **Output** adjusts the processed level. **Mix** sets the balance from the dry setting at 0% to full processing at 100%. Output and Auto Gain act on the processed level before that balance. Watch the meters while setting gain.
 
-The earlier core prototype's Amount, Input and Delta controls are absent from the shared IDX control contract. The MPC adapter separately provides a FOCUS-only Input trim that defaults to unity. IDX factory Bank presets, MIDI controls and visual meters remain unavailable. Four original FOCUS starting presets are included on MPC. Saved settings from the previous prototype require updating to the new parameter names and units.
+Use **Bypass** for an A/B comparison of the effect.
 
-See [BUILD.md](BUILD.md) for rendering audio and [COMPARISON.md](COMPARISON.md) for direct reference comparisons. Listening on level-matched music and hardware testing are still required.
+Peak protection remains active at **Mix 0%** and with **Bypass on**, so very hot signals may still be limited.
 
-The 0.5.0 engine reports and measures zero added plugin latency. It targets IDX LIVE instead of copying standard IDX's delay. Filter phase and attack/release still affect timing; device/audio-interface roundtrip is separate. See [the current report](LOW-LATENCY-0.5.0.md).
+## Priority, Tilt and the graph
 
-The causal detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix are smoothed; Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
+Drag the bullseye horizontally to choose Priority frequency and vertically to set Priority gain. The readouts above the graph show the requested frequency and gain.
 
-Mix blends dry with the gain-adjusted wet path before the final guard. Quick Match applies a bounded Output change for a quick A/B comparison using its measured observer; Auto Gain remains a separate threshold-dependent control. The [72-check recent-level report](QUICK-MATCH-RECENT-VALIDATION.md) belongs to the predecessor, not this observer. [Current checkpoint evidence](EXPERIMENTAL-IDX-LIVE-H100.md) distinguishes captured button workflows from unqualified GUI, state and hardware paths. Later audio can change the level offset.
+Choose **Bell** to shape a region around the selected frequency, **Low-Shelf** for the low side, or **High-Shelf** for the high side. Lowering the profile in a region asks for relatively more compression there; raising it asks for relatively less. Priority changes how compression is distributed across frequencies, so moving a shelf can also change the balance elsewhere.
 
-The MPC purple line shows the **Priority/Tilt control profile before detector normalization**, matching the qualified IDX Live editor captures. It uses the engine's 34 raw magnitude samples, converted to dB and interpolated over log frequency. It adds neither a global bullseye offset nor the detector's shared normalization shift. Bell and shelf changes therefore retain their local profile shape. Outside the +/-18 dB view, transparent frames and explicit visibility conditions hide curve columns; background masks restore the plot gutters. Below the first raw sample near 49 Hz, the same stage response continues toward its low-frequency limit instead of holding a flat edge value. That extra interval is inferred from the owned response rather than observed reference pixels.
+**Tilt** changes the broad balance independently of the selected Priority shape. Turn it right toward positive values for **more low-frequency compression**, which can make the result brighter. Negative values favor more high-frequency compression.
 
-The bullseye edits requested Priority frequency and gain. Shelves reach half their asymptotic amount at their corner, and independent Tilt also shapes the line, so it need not pass through the bullseye. The engine's 55 Hz corner floor is retained. Priority Off removes the stored shaped band while leaving Tilt active. Left dB ticks are built into the background; the additional right scale and upper graph captions are removed. The main Priority readout remains.
+The purple line is a **Priority/Tilt control profile**. It shows your settings; actual compression depends on the music and Threshold. It is not an output EQ curve or a gain-reduction meter. The graph displays **±18 dB** and clips the parts of the curve outside that view.
 
-This is a control profile, not output EQ or measured gain reduction. Actual dynamics still normalizes weights across detector bands and can affect processing outside the selected region. Audio behavior is unchanged by this display correction. [Reference comparison and limits](MPC-IDX-PRIORITY-LINE.md).
+The bullseye is an editing handle. A shelf's corner and an independent Tilt setting can keep the curve from passing through it. The processing has a **55 Hz minimum corner frequency**: requested settings below 55 Hz retain that effective corner, while the handle still shows the requested frequency.
 
-The Threshold touchscreen dial runs from 0.0 dB at its left end to -48.0 dB at its right end: turn it up for more compression. Q-Links and Knob FX retain the host's original direction; the numeric dB setting remains the same. See [the unreleased control corrections and hardware checks](MPC-CONTROL-FIXES.md).
+Turning **Priority Off** disables the shaped Priority band and grays its controls while retaining their settings. **Tilt remains active**, so the gray profile can still slope. **Spectrum remains independent** and continues to follow its own Off/Live/Freeze setting.
+
+## Auto Gain and Quick Match
+
+**Auto Gain** applies automatic makeup as Threshold moves deeper. Leave it on when you want help maintaining the general level while adjusting compression.
+
+**Match**, also called **Quick Match**, makes a one-time adjustment to the Output control using the audio currently playing. Play a representative section, let the level settle, then press Match for a useful A/B comparison. Output stays at the new setting until you change it or press Match again.
+
+Auto Gain and Match can be used together. After changing Threshold, Mix or the material, let the new sound settle before matching again. Match needs a useful active signal; it may make no adjustment during silence, with Bypass on, or at the dry Mix setting. Check the comparison by ear rather than treating either function as a guarantee of identical loudness.
+
+## Touch gestures and meters
+
+- Drag the **Threshold, Speed or Mix** knob face, number or unit vertically.
+- Drag the graph **bullseye** left/right for frequency and up/down for Priority gain.
+- Drag the **Input and Output meter handles** vertically to set gain; their readouts show the gain settings.
+- Drag the **Tilt thumbwheel** horizontally.
+- Tap the shape icons, Priority, Knee, Auto Gain, Bypass or Spectrum controls to change their settings.
+
+Input is blue and Output is purple. **Live** updates the spectrum traces, **Freeze** holds the last traces while audio processing continues, and **Off** hides the traces. Spectrum starts Off.
+
+## Q-Link assignments
+
+The assignments retain the MPC's original parameter direction. On Q-Links and Knob FX, turning Threshold upward moves its value **toward 0 dB for less compression**. Use its numeric dB readout when comparing that movement with the touchscreen's clockwise-for-more dial.
+
+In the plugin's **Screen mode**, the four groups are:
+
+| Q-Link numbers | Assignments in number order |
+|---|---|
+| 13–16 | Speed, Knee, Threshold, Tilt |
+| 9–12 | Mix, Auto Gain, unassigned, unassigned |
+| 5–8 | Match, Priority shape, Priority On/Off, unassigned |
+| 1–4 | Input, Output, unassigned, unassigned |
+
+The retained **Program mode** assignments are:
+
+| Q-Link numbers | Assignments in number order |
+|---|---|
+| 1–4 | Output, Threshold, Auto Gain, Speed |
+| 5–8 | Knee, unassigned, Tilt, Mix |
+| 9–12 | Unassigned, Priority shape, Priority On/Off, Bypass |
+| 13–16 | Match, unassigned, unassigned, unassigned |
+
+On **MPC Sample**, Knob FX maps the three knobs to Threshold, Speed and Tilt; SHIFT maps them to Output, Mix and Auto Gain. This mapping has not been verified on MPC Sample hardware.
+
+## Starting presets
+
+Use the MPC's preset/program selector to choose a starting point, then adjust it for your track.
+
+| Preset | Threshold | Speed | Knee | Auto Gain | Mix |
+|---|---|---|---|---|---|
+| Full Reset | 0 dB | 10 ms | Soft | On | 100% |
+| Gentle Control | −12 dB | 20 ms | Soft | On | 100% |
+| Bus Focus | −24 dB | 10 ms | Soft | On | 75% |
+| Fast Hard | −18 dB | 3 ms | Hard | On | 100% |
+
+## Hardware scope
+
+Released FOCUS Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 has not yet been verified on hardware.

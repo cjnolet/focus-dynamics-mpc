@@ -11,7 +11,7 @@ def build(sdk,root):
     sys.path.insert(0,str(sdk/'tools'))
     import gen_ui as ui,make_ui_kit as kit
     from PIL import Image,ImageDraw,ImageFont,ImageOps
-    out=root/'mpc/plugins/FOCUS Dynamics/skins';out.mkdir(parents=True,exist_ok=True)
+    out=root/'mpc/plugins/Focus DX/skins';out.mkdir(parents=True,exist_ok=True)
     get=lambda o,k:next(v for key,v in o if key==k)
     def put(o,k,v):
         for i,(key,_) in enumerate(o):
@@ -214,7 +214,7 @@ def build(sdk,root):
     inputStrip=channel_strip('Input',385,'#40a4ff');outputStrip=channel_strip('Output',13,'#ad83ff')
     bg=Image.new('RGBA',(1280,628),'#111620');dr=ImageDraw.Draw(bg)
     dr.rectangle((0,0,1279,72),fill='#181f2c');dr.line((24,72,1256,72),fill='#2b3546')
-    dr.text((32,17),'FOCUS DYNAMICS',font=font(30),fill='#f0f1f7')
+    dr.text((32,17),'Focus DX',font=font(30),fill='#f0f1f7')
     logo=Image.open(root/'assets/freqheads-logo.png').convert('RGBA')
     visible=logo.getchannel('A').point(lambda a:255 if a>=32 else 0).getbbox()
     # Ignore faint transparent-edge noise when sizing and centering the visible brand.
@@ -232,13 +232,12 @@ def build(sdk,root):
     for target_db,y in priority_axis_ticks(graphY,graphH):
         dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if target_db==0 else '#222d40')
         dr.text((180,y),f'{target_db:+g}' if target_db else '0',font=font(18,False),fill='#ad83ff',anchor='rm')
-    dr.text((192,375),f'Priority profile; ±{PRIORITY_PROFILE_AXIS_DB:g} dB display limit',font=font(14,False),fill='#c4cede',anchor='lm')
     bg.save(out/'onepage-surface.png')
     # Exact opaque copies restore only the gutters around the plot. They are
     # painted after curve strips and before the editing handle and controls.
     curve_masks=[('Priority plot top guard','onepage-curve-guard-top.png',(184,128,936,16)),('Priority plot bottom guard','onepage-curve-guard-bottom.png',(184,324,936,40))]
     for _,filename,(x,y,w,h) in curve_masks:bg.crop((x,y,x+w,y+h)).save(out/filename)
-    children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
+    children=[native('Bypass',bypass,'762 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'354 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'354 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'534 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
     for kind,start,y in [('input',200,234),('processed',292,144)]:
         for i in range(92):children.append(ui.entry(kind.title()+' spectrum '+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-spectrum-{kind}.png'),('numFrames',73),('handleName',f'Parameter {start+i}')),f'{192+i*10} {y} 10 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199']))
     for active in (False,True):
@@ -253,8 +252,8 @@ def build(sdk,root):
         image='priority-puck.png' if active else 'priority-puck-inactive.png'
         children.append(ui.entry(name,'XYPad',ui.obj(('version',1),('xPositionHandle','Parameter 8'),('yPositionHandle','Parameter 5'),('image',image)),'192 144 920 180','Yes' if active else 'No','Hide','Always',invalidating=[gate]))
     children.append(ui.entry('Priority disabled touch shield',priorityTouchShield,ui.obj(('version',1),('handleName','Data')),'192 144 920 180','No','Show','Always',invalidating=['IndexedEnabling/0/2/Parameter 10']))
-    children += [native('Input',inputStrip,'8 80 128 544',384),native('Output',outputStrip,'1144 80 128 544',0),native('Threshold',threshold,'544 368 192 168',1),native('Speed',speed,'202 388 160 160',3),native('Knee',knee,'188 574 188 44',4),native('Tilt',tilt,'496 538 288 78',6),native('Auto Gain',auto,'880 574 236 44',2),native('Quick Match',quick,'346 14 112 44',12),native('Mix',mix,'918 388 160 160',7)]
-    tab=get(page,'tabs')[0];put(tab,'tabName','FOCUS');put(tab,'componentDefinition',ui.component_definition([],children,'ff10141e',bg_image='onepage-surface.png'));put(tab,'qlinkBoundsData',['186 366 600 254','878 386 240 234','344 12 540 48','6 78 1268 548']);put(page,'tabs',[tab])
+    children += [native('Input',inputStrip,'8 80 128 544',384),native('Output',outputStrip,'1144 80 128 544',0),native('Threshold',threshold,'544 368 192 168',1),native('Speed',speed,'202 388 160 160',3),native('Knee',knee,'188 574 188 44',4),native('Tilt',tilt,'496 538 288 78',6),native('Auto Gain',auto,'880 574 236 44',2),native('Quick Match',quick,'202 14 112 44',12),native('Mix',mix,'918 388 160 160',7)]
+    tab=get(page,'tabs')[0];put(tab,'tabName','Focus DX');put(tab,'componentDefinition',ui.component_definition([],children,'ff10141e',bg_image='onepage-surface.png'));put(tab,'qlinkBoundsData',['186 366 600 254','878 386 240 234','200 12 540 48','6 78 1268 548']);put(page,'tabs',[tab])
     lookup={get(d,'key'):d for d in defs};needed=set()
     def refs(v):
         if isinstance(v,ui.Obj):
@@ -265,7 +264,7 @@ def build(sdk,root):
             for item in v:refs(item)
     refs(get(tab,'componentDefinition'));put(get(page,'componentDefinitions'),'localComponentDefinitions',[d for d in defs if get(d,'key') in needed]);(out/'TUI.json').write_text(ui.dump_json(tree)+'\n')
     q=json.loads((out/'Q-Links.json').read_text());qmap=q['Screen Mode Q-Links']['map'][0];qmap['Tab']=qmap['SubTab']=1;qmap['Bank Direction']='RowTopDown';order=[13,14,15,16,9,10,11,12,5,6,7,8,1,2,3,4];values=[3,4,1,6,7,2,-1,-1,12,9,10,-1,384,0,-1,-1];qmap['Q-Links']={f'Q-Link {k}':v for k,v in zip(order,values)};q['Screen Mode Q-Links']['map']=[qmap];(out/'Q-Links.json').write_text(json.dumps(q,indent=2)+'\n')
-    layout={'kit':'violet','qlinkGroups':'rows','pages':[{'name':'FOCUS','controls':[{'param':name,'widget':widget} for name,widget in [('Threshold','knob'),('Speed','knob'),('Tilt','fader'),('Mix','knob'),('Knee','switch'),('Auto Gain','switch'),('Priority Type','switch'),('Priority On/Off','switch'),('Input','fader'),('Output','fader'),('Quick Match','switch'),('Bypass','switch')]]}]};(root/'mpc/plugins/FOCUS Dynamics/ui.json').write_text(json.dumps(layout,indent=2)+'\n')
+    layout={'kit':'violet','qlinkGroups':'rows','pages':[{'name':'Focus DX','controls':[{'param':name,'widget':widget} for name,widget in [('Threshold','knob'),('Speed','knob'),('Tilt','fader'),('Mix','knob'),('Knee','switch'),('Auto Gain','switch'),('Priority Type','switch'),('Priority On/Off','switch'),('Input','fader'),('Output','fader'),('Quick Match','switch'),('Bypass','switch')]]}]};(root/'mpc/plugins/Focus DX/ui.json').write_text(json.dumps(layout,indent=2)+'\n')
     # Ship only artwork reachable from this native page and its overlays.
     references=set()
     def image_refs(v):
@@ -277,6 +276,6 @@ def build(sdk,root):
     image_refs(tree)
     for asset in out.glob('*.png'):
         if asset.name not in references:asset.unlink()
-    print('Generated one-page FOCUS UI, four colored stereo meters, Input/Output gain faders.')
+    print('Generated one-page Focus DX UI, four colored stereo meters, Input/Output gain faders.')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--sdk',type=Path,required=True);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();build(a.sdk,a.root)

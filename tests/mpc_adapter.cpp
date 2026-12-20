@@ -1,4 +1,4 @@
-#include "../mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp"
+#include "../mpc/plugins/Focus DX/src/FOCUSDynamics.cpp"
 #include <array>
 #include <iostream>
 

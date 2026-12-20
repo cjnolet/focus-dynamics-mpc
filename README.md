@@ -1,25 +1,36 @@
-# FreqHeads FOCUS Dynamics
+# Focus DX
 
-FOCUS is a stereo spectral dynamics effect for standalone Akai MPC. Shape frequency-dependent compression with a draggable Priority band, Bell/Low-Shelf/High-Shelf modes and independent Tilt. Speed, Knee, Auto Gain, Quick Match, Output and Mix provide quick control over dynamics and level. The causal engine adds zero samples of plugin signal latency.
+**Focus DX** by **FreqHeads** is a spectral dynamics processor designed to bring punch, clarity, and definition to tracks and mixes. It uses frequency-dependent compression to control excessive energy and reveal detail, with adjustable frequency weighting to guide where the processing works hardest. Use it for subtle tonal balancing, firmer dynamic control, or a more upfront, energetic sound.
 
-[Download 1.0.0](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) · [Installation](docs/INSTALL.md) · [Controls](docs/USER_GUIDE.md) · [Release notes](docs/RELEASE-1.0.0.md)
+The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download remains **FOCUS Dynamics 1.0.0**, under its released name.
 
-![FOCUS MPC interface](docs/images/mpc-1.0.png)
+[Download FOCUS Dynamics 1.0.0](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
 
-The image is an offline render of the owned MPC skin with actual native control values. It is not a device screenshot.
+![Focus DX 1.1.0 MPC interface preview](docs/images/focus-dx.png)
 
-## Standalone MPC
+Unreleased 1.1.0 interface preview, rendered offline.
 
-- One touchscreen page, four Q-Link groups, draggable meter gain handles and live input/output spectra.
-- Threshold turns from 0 to −48 dB for more compression; Speed defaults to 10 ms.
-- Priority frequency/gain control, three shapes, independent Tilt, and a profile display with plot clipping.
-- Four starting presets, saved-control recall, and the existing FreqHeads/FQsg identity with 387 ordered parameters.
-- ARM32 and ARM64 builds; MPC OS 3.10.1 or later with External Plugin Support enabled. MPC Sample uses the six Knob FX mappings on firmware 1.4.0 or later.
+## Shape the sound
 
-Version 1.0.0 was verified by the owner on MPC XL after installation, complete 56-file readback and app restart. [Validation](docs/measurements/2026-12-20-release-1.0.0.json) records the versioned artifacts and test scope. Gen1 hardware, device roundtrip latency and measured MPC CPU benchmarks are not established.
+- Set Threshold, Speed and Knee for gentle control or a firmer response.
+- Guide frequency weighting with Bell, Low-Shelf or High-Shelf Priority and independent Tilt.
+- Use Auto Gain while adjusting compression, then press Match for a level comparison.
+- Blend with Mix and set Input/Output gain using the meter handles.
+- Work from one touchscreen page, four Q-Link groups and four starting presets.
 
-## Source and validation
+## Get started
 
-Owned FOCUS source is MIT licensed. [Build instructions](docs/BUILD.md) cover procedural core tests, the external MPC Plugin SDK, native/ARM builds and an optional experimental desktop VST3. Third-party notices accompany the MPC package. The desktop I100 feedback experiment remains an explicit build option; the MPC release does not enable it.
+1. Follow the [installation guide](docs/INSTALL.md) for the current release.
+2. Choose **Full Reset** and play a representative section of your track.
+3. Turn the touchscreen Threshold dial clockwise for more compression. Adjust Speed to suit the movement of the sound; clockwise is slower.
+4. Shape Priority or Tilt, press **Match**, and use **Bypass** to compare at a useful listening level.
 
-FOCUS was developed against IDX Live controls and finite audio/editor comparisons. Complete sonic identity across every setting, signal, host and lifecycle is not certified. The matching history and retained failures remain in [the H100 checkpoint](docs/EXPERIMENTAL-IDX-LIVE-H100.md), [desktop experiment](docs/I100-BUILDABLE-INTEGRATION.md) and [Priority display evidence](docs/MPC-IDX-PRIORITY-LINE.md). Licensed reference audio, vendor images, binaries and proprietary SDK implementation are not distributed in this repository.
+The [user guide](docs/USER_GUIDE.md) explains the controls, graph, touch gestures and Q-Link assignments.
+
+## MPC requirements
+
+Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Hardware verification currently covers the released **FOCUS Dynamics 1.0.0** on **MPC XL running OS 3.11.0.12**. Focus DX 1.1.0 has not yet been verified on hardware.
+
+## License
+
+Focus DX source is [MIT licensed](LICENSE). License notices accompany the plugin.

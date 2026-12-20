@@ -1,20 +1,55 @@
-# Install FOCUS Dynamics 1.0.0
+# Install on MPC
 
-Download `focus-dynamics-1.0.0-mpc.zip` from the [1.0.0 release](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0). It contains both ARM builds, the touchscreen skin, license notices and installation instructions.
+The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download is **FOCUS Dynamics 1.0.0**. The steps below install that released version, using its original name and folder.
 
-1. Unzip it and copy `FreqHeads - VST - FOCUS Dynamics` into `VST2 Plugins` at the root of your chosen USB drive, SD card or internal drive. Keep the folder name intact. Back up an existing copy before replacing it.
-2. Use MPC OS **3.10.1 or later** and enable **Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support**.
-3. Save your project and restart the MPC app so it rescans the plugin and skin. Unsaved edits are lost during a restart.
-4. Load FOCUS under **External Plugins** as an insert effect. After an update, remove and re-add an existing instance if its skin does not refresh. Test audio, controls and project save/reload before a performance.
+For building the main branch, see the separate [build guide](BUILD.md).
 
-The release also provides `FOCUS-Dynamics-1.0.0-mpc-armv7.zip` and `FOCUS-Dynamics-1.0.0-mpc-aarch64.zip` for OpenMPC catalog tooling. The combined SDK ZIP above is the direct folder-copy package; do not mix individual files from different packages or preview versions.
+## Download
+
+Open the [1.0.0 release](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) and download **`focus-dynamics-1.0.0-mpc.zip`**. This combined MPC package contains the complete plugin folder for the folder-copy installation below.
+
+The release also offers CPU-specific archives for OpenMPC catalog installers. Follow the chosen installer's instructions when using those archives.
+
+## Folder-copy installation
+
+1. Use MPC OS **3.10.1 or later**. Open **Preferences → Enhancements (Beta)** and enable both **Enable Enhancements** and **External Plugin Support**.
+2. Unzip the combined MPC package. Keep the complete **`FreqHeads - VST - FOCUS Dynamics`** folder together.
+3. Copy that folder into **`VST2 Plugins`** at the root of your USB drive, SD card or internal drive. Create `VST2 Plugins` if needed. Move any existing copy to a backup location outside `VST2 Plugins` before replacing it.
+4. Save your current project, then restart the MPC app so it rescans the plugin and interface.
+5. Add **FOCUS Dynamics** as an insert effect from **External Plugins**.
+
+The folder should be arranged like this:
+
+```text
+<drive>/VST2 Plugins/FreqHeads - VST - FOCUS Dynamics/
+```
+
+Keep the released folder name intact. The Focus DX name on the main branch does not change the 1.0.0 download or the name shown by that installed release.
+
+## Check the installation
+
+Play audio through the effect and check Input/Output meters, Threshold, Speed, Mix and the Priority shapes. Save a test project, reopen it and check your settings.
+
+If the plugin is missing, check the folder placement, both enhancement switches and the MPC OS version, then restart the app. If an older interface remains after an update, try a new instance first. Save the plugin preset or note your settings before removing an existing instance, then re-add it in a test copy of the project.
+
+To uninstall, remove the plugin's folder from `VST2 Plugins`. Projects using it need the plugin installed to reproduce its processing.
+
+## Testing an unreleased source build
+
+Focus DX 1.1.0 builds from the main branch use **`FreqHeads - VST - Focus DX`**. Follow the [build guide](BUILD.md) to create a source build; there is no published 1.1.0 download yet.
+
+Before testing it, save copies of your projects and plugin presets/settings. Move the old **`FreqHeads - VST - FOCUS Dynamics`** folder to a backup location **outside `VST2 Plugins`**, and keep the original 1.0.0 download. Keep only one of the old/new plugin folders installed while testing.
+
+Saved-project discovery across the product and folder rename has not been verified on hardware. Test with project copies. Keep the old folder and original projects available so you can restore the released setup.
 
 ## MPC Sample
 
-This effect supports Knob FX on firmware **1.4.0 or later**. Enable **MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support**, and install through the microSD card in **SD Card Access** mode. The three knobs control Threshold, Speed and Tilt; SHIFT accesses Output, Mix and Auto Gain. MPC Sample does not use the touchscreen skin. This mapping is built but has not been verified on MPC Sample hardware.
+The release includes Knob FX mappings for MPC Sample firmware **1.4.0 or later**. Enable **MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support** and use **SD Card Access** mode to install through the microSD card. MPC Sample uses Knob FX rather than the touchscreen page.
 
-## Compatibility
+The three knobs control **Threshold, Speed and Tilt**. With SHIFT they control **Output, Mix and Auto Gain**. MPC Sample hardware has not been verified.
 
-The release preserves native UID `FQsg`, FreqHeads branding, all 387 parameter IDs/order, four programs and state version 2. Ordinary/default state chunks remain 8,944 bytes; optional control-history extensions can be longer. Very old implementations can reject those extensions. The causal DSP has zero reported/measured fixed plugin latency in local native checks; device roundtrip latency is separate.
+## Verified hardware
 
-The desktop VST3 remains an optional experimental source build, documented in [BUILD.md](BUILD.md). It is not needed for standalone MPC.
+The owner verified exact **FOCUS Dynamics 1.0.0** on **MPC XL, OS 3.11.0.12**, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 is still in development and has no version-specific hardware verification yet.
+
+Continue with the [user guide](USER_GUIDE.md).

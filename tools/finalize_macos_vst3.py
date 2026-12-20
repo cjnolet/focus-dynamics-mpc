@@ -141,7 +141,7 @@ def normalize_once(text):
     return normalized, removed, strict_semantics
 
 
-PRODUCT = 'FOCUS Dynamics'
+PRODUCT = 'Focus DX'
 BUNDLE_ID = 'audio.freqheads.focusdynamics'
 COMPANY = 'FreqHeads'
 CLASS_IDS = {

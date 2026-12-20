@@ -1,6 +1,6 @@
 from pathlib import Path
 import ast,json,math,struct,unittest,zlib
-S=Path(__file__).resolve().parents[1]/'mpc/plugins/FOCUS Dynamics/skins'
+S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
 def png_rows(path):
     b=path.read_bytes();assert b[:8]==bytes([137,80,78,71,13,10,26,10]);at=8;compressed=b''
     while at<len(b):
@@ -102,7 +102,7 @@ class PriorityGeometry(unittest.TestCase):
                 frame=math.floor(normalized*242+.5);target_y=(18-target_db)/36*180
                 self.assertLessEqual(min(abs(y-target_y) for y in opaque[frame]),1.000001)
 ROOT = Path(__file__).resolve().parents[1]
-SKIN = ROOT / 'mpc/plugins/FOCUS Dynamics/skins'
+SKIN = ROOT / 'mpc/plugins/Focus DX/skins'
 GUARDS = [
     ('Priority plot top guard', 'onepage-curve-guard-top.png', (184, 128, 936, 16)),
     ('Priority plot bottom guard', 'onepage-curve-guard-bottom.png', (184, 324, 936, 40)),

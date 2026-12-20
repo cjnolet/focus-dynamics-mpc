@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,struct,unittest
 from PIL import Image
-S=Path(__file__).resolve().parents[1]/'mpc/plugins/FOCUS Dynamics/skins'
+S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
 def walk(v):
     if isinstance(v,dict):
         yield v
@@ -12,7 +12,7 @@ class OnePageSkin(unittest.TestCase):
     def setUp(self):
         self.tree=json.loads((S/'TUI.json').read_text());self.tabs=self.tree['pageData']['tabs'];self.nodes=list(walk(self.tree));self.top=self.tabs[0]['componentDefinition']['componentsData']
     def test_everything_is_on_one_page(self):
-        self.assertEqual(len(self.tabs),1);self.assertEqual(self.tabs[0]['tabName'],'FOCUS')
+        self.assertEqual(len(self.tabs),1);self.assertEqual(self.tabs[0]['tabName'],'Focus DX')
         handles={n['value'] for n in self.nodes if n.get('key')=='Data' and isinstance(n.get('value'),str)}
         self.assertTrue({f'Parameter {i}' for i in [0,1,2,3,4,6,7,9,10,11,12,199,384]}<=handles)
         pad=next(n['componentData']['data'] for n in self.top if n['componentData']['type']=='XYPad');self.assertEqual((pad['xPositionHandle'],pad['yPositionHandle']),('Parameter 8','Parameter 5'))

@@ -138,7 +138,7 @@ public:
 #else
 // I090_EMPTY_DEFAULT
 #endif
- const juce::String getName()const override{return "FOCUS Dynamics";}
+ const juce::String getName()const override{return "Focus DX";}
  bool acceptsMidi()const override{return false;}bool producesMidi()const override{return false;}double getTailLengthSeconds()const override{return 1.;}
  int getNumPrograms()override{return 1;}int getCurrentProgram()override{return 0;}void setCurrentProgram(int)override{}const juce::String getProgramName(int)override{return "Full Reset";}void changeProgramName(int,const juce::String&)override{}
  bool isBusesLayoutSupported(const BusesLayout& b)const override{return b.getMainInputChannelSet()==juce::AudioChannelSet::stereo()&&b.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
@@ -214,7 +214,7 @@ private:
 class Editor final : public juce::AudioProcessorEditor, private juce::Timer {
 public:
     explicit Editor(Processor& owner) : AudioProcessorEditor(owner), processor(owner), controls(owner) {
-        title.setText("FreqHeads | FOCUS Dynamics", juce::dontSendNotification);
+        title.setText("FreqHeads | Focus DX", juce::dontSendNotification);
         title.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(title);
         match.setButtonText("Quick Match");
