@@ -18,25 +18,33 @@ Supply an external MPC Plugin SDK checkout:
 
 ```sh
 export MPC_SDK_DIR=/path/to/mpc-plugin-builder-sdk
-python3 "$MPC_SDK_DIR/tools/build.py" 'mpc/plugins/FOCUS Dynamics'
-"$MPC_SDK_DIR/.sdk-tools/host_sim" 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib' test --seconds 3
+python3 tools/build_mpc.py --sdk "$MPC_SDK_DIR" --verbose
+python3 tools/validate_mpc_host.py --sdk "$MPC_SDK_DIR" \
+  --plugin 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib'
 python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
 ```
 
-This builds native, ARM32 and ARM64, validates skins/identity, and packages `FreqHeads - VST - FOCUS Dynamics`. UID, parameter IDs/order and Knob FX mappings must remain stable. Local simulator timing is desktop CPU, not a device deadline. Hardware save/reload and CPU testing remain separate from the chosen local matching workflow.
+The commands above build native, ARM32 and ARM64, validate skins/identity, and package `FreqHeads - VST - FOCUS Dynamics`. The owned build entry point adds contraction-off, no-fast-math and IEEE-denormal flags to the loaded SDK builder in memory, matching the reviewed native recipe without editing the SDK checkout. The validated toolchain is Clang/Zig; other toolchains require separate qualification. UID, parameter IDs/order and Knob FX mappings must remain stable. The host adapter checks all fifteen persistent controls while excluding named, nonautomatable meter/curve/spectrum outputs from saved-value equality. The unmodified SDK simulator treats four live meter updates as state failures; retain that diagnostic separately. Quick Match is a momentary action whose readback and saved value return to zero, as checked by the native automation audit. Local simulator timing is desktop CPU, not a device deadline. Hardware save/reload and CPU testing remain separate from the chosen local matching workflow.
 
 ## Desktop VST3
 
-Supply JUCE 8; it is not downloaded or bundled:
+The current sample-exact experiment has a reproducible, explicit `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` build option. It defaults OFF; see [the integration and qualification limits](I100-BUILDABLE-INTEGRATION.md). This is not a 1.0 release.
+
+This experimental checkpoint was reviewed against **JUCE 8.0.12**; JUCE is not downloaded or bundled. Its VST3 client source must have SHA-256 `16031325b31be2e32b23689f07338bd6c631941475b9bbf87d176d1f2565c202`. A matching version label alone is insufficient: source contents and line endings are part of the pin. A different source revision requires review and an intentional pin update; configuration rejects it automatically.
+
+FOCUS generates its target-scoped wrapper into the build tree, outside the JUCE checkout. Only history-aware parameters opt into bit-exact normalized delivery. The original JUCE checkout and its interface target remain unchanged, and ordinary parameters retain JUCE's approximate-equality behavior. RTTI must remain enabled for the marker lookup. The generated upstream implementation is a disposable build artifact and is excluded from this repository. The hardened generator rejects output anywhere inside the resolved JUCE checkout and refuses to overwrite different existing content.
+
+Use a separate build directory:
 
 ```sh
 cmake -S . -B build -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
 cmake --build build --target FocusDynamics_VST3 --parallel
-codesign --force --deep --sign - 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
 codesign --verify --deep --strict 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3'
 ```
 
-On this Mac the compiler additionally needs `CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1` and the matching `-isystem` CMake flag. Other toolchains should use their normal configuration. A sanitizer build uses `-fsanitize=address,undefined -fno-omit-frame-pointer`, `-O1 -g` and, on this macOS platform, `ASAN_OPTIONS=detect_leaks=0`.
+On the measured Mac the compiler additionally needs `CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1` and the matching `-isystem` CMake flag. Other toolchains should use their normal configuration. A sanitizer build uses `-fsanitize=address,undefined -fno-omit-frame-pointer`, `-O1 -g` and, on this macOS platform, `ASAN_OPTIONS=detect_leaks=0`.
+
+The macOS post-build finalizer runs after JUCE manifest generation, validates strict JSON and identity, then applies the ad-hoc signature. These build checks do not establish sonic identity. The reviewed full build and actual public-host tests were macOS arm64; other desktop platforms remain unqualified for this wrapper change. See [the experimental checkpoint](EXPERIMENTAL-IDX-LIVE-H100.md).
 
 ## Signal timing and wrapper verification
 
