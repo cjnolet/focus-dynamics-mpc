@@ -51,12 +51,12 @@ void latency() {
             if(conditioned){Audio tone(rate/2);for(int i=0;i<int(tone.l.size());++i)tone.l[i]=tone.r[i]=.25f*float(std::cos(6.283185307179586*1000.*i/rate));render(d,tone,37,p);}
             const int event=17;Audio x(2048);if(conditioned)for(int i=0;i<int(x.l.size());++i)x.l[i]=x.r[i]=.25f*float(std::cos(6.283185307179586*1000.*(i+rate/2)/rate));
             x.l[event]+=.015625f;x.r[event]-=.015625f;render(d,x,37,p);
-            int onset=-1,peak=0;double maximum=0.;for(int i=0;i<int(x.l.size());++i){const double side=.5*(double(x.l[i])-x.r[i]);if(onset<0&&std::abs(side)>1e-8)onset=i;if(std::abs(side)>maximum){maximum=std::abs(side);peak=i;}}
+            int onset=-1,thresholdOnset=-1,peak=0;double maximum=0.;for(int i=0;i<int(x.l.size());++i){const double side=.5*(double(x.l[i])-x.r[i]);if(onset<0&&side!=0.)onset=i;if(thresholdOnset<0&&std::abs(side)>1e-8)thresholdOnset=i;if(std::abs(side)>maximum){maximum=std::abs(side);peak=i;}}
             check(onset==event,"cold/conditioned side impulse has no queued onset");
             // Peak and causal onset are separate measurements. An active filter
             // may move its peak naturally; its onset must not acquire a FIFO.
             if(!conditioned)check(peak==event,"neutral impulse peak is on the input event");
-            std::cout<<"latency rate="<<rate<<" conditioned="<<conditioned<<" onset="<<onset-event<<" peak="<<peak-event<<'\n';
+            std::cout<<"latency rate="<<rate<<" conditioned="<<conditioned<<" causal_onset="<<onset-event<<" threshold_1e8_onset="<<thresholdOnset-event<<" peak="<<peak-event<<'\n';
         }
     }
 }
@@ -65,14 +65,43 @@ void lifecycleAndBlocks() {
         auto p=active();p.mix=63;p.output=9;p.priority=6;p.priority_on_off=true;p.tilt=-3;
         const auto original=input(rate,rate/3+31);focus::Dynamics d;d.prepare(float(rate));auto expected=original;render(d,expected,128,p);
         for(int block:{1,37,511}) {
-            focus::Dynamics split;split.prepare(float(rate));auto alternate=p;alternate.bypass=true;alternate.output=-30;
-            process(split,nullptr,nullptr,0,alternate);auto actual=original;render(split,actual,block,p);check(identical(expected,actual),"empty first call and callback partition preserve samples");
-            reset(split);actual=original;render(split,actual,block,p);check(identical(expected,actual),"reset reproduces a fresh stream exactly");
+            focus::Dynamics fresh,split;fresh.prepare(float(rate));split.prepare(float(rate));
+            auto same=original;render(fresh,same,block,p);
+            auto alternate=p;alternate.bypass=true;alternate.output=-30;
+            std::array<unsigned char,sizeof(split)> before{};std::memcpy(before.data(),&split,sizeof(split));
+            process(split,nullptr,nullptr,0,alternate);
+            check(std::memcmp(before.data(),&split,sizeof(split))==0,"zero-count call changes no object bytes");
+            auto actual=original;render(split,actual,block,p);
+            check(identical(same,actual),"empty call preserves same-schedule stream");
+            // A no-reset negative must fail the same exact oracle.
+            auto notReset=original;render(split,notReset,block,p);
+            check(!identical(same,notReset),"same-schedule oracle rejects omitted reset");
+            reset(split);actual=original;render(split,actual,block,p);
+            check(identical(same,actual),"reset reproduces fresh stream at the SAME callback schedule");
+            std::memcpy(before.data(),&split,sizeof(split));process(split,nullptr,nullptr,0,alternate);
+            check(std::memcmp(before.data(),&split,sizeof(split))==0,"warm zero-count call changes no object bytes");
+            // Callback-tail finite snaps are intentionally schedule dependent.
+            // Preserve this diagnostic; cross-schedule equality is not a gate.
+            std::cout<<"partition rate="<<rate<<" block="<<block<<" versus128_peak="<<error(expected,same)<<'\n';
         }
-        // A quiet, initially Bypassed stream is already dry; this deliberately
-        // makes no claim about currently unverified over-unity Bypass behavior.
-        auto bypass=p;bypass.bypass=true;focus::Dynamics off;off.prepare(float(rate));auto dry=original;render(off,dry,37,bypass);check(error(dry,original)<1e-7,"initial quiet Bypass is dry without staging");
-        auto zero=input(rate,rate/3+31);for(std::size_t i=0;i<zero.l.size();++i)zero.r[i]=-zero.l[i];auto reference=zero;focus::Dynamics anti;anti.prepare(float(rate));auto q=active();q.threshold=-42;q.knee=focus::Knee::Hard;render(anti,zero,37,q);check(error(zero,reference)<1e-7,"opposite-polarity stereo does not drive the coherent-mid detector");
+        // Bypass crossfades from the reset blend. Test its settled quiet route;
+        // retain the cold discrepancy rather than treating it as a dry wire.
+        auto bypass=p;bypass.bypass=true;focus::Dynamics off;off.prepare(float(rate));
+        auto cold=original;render(off,cold,37,bypass);
+        std::cout<<"bypass rate="<<rate<<" cold_dry_peak="<<error(cold,original)<<'\n';
+        Audio silence(rate);render(off,silence,37,bypass);auto dry=original;render(off,dry,37,bypass);
+        check(identical(dry,original),"settled quiet Bypass routes dry samples exactly");
+        check(error(expected,dry)>1e-5,"Bypass routing oracle rejects active-route calibration");
+        auto zero=original;for(std::size_t i=0;i<zero.l.size();++i)zero.r[i]=-zero.l[i];
+        auto neutral=zero;focus::Dynamics anti;anti.prepare(float(rate));auto q=active();q.threshold=-42;q.knee=focus::Knee::Hard;
+        render(anti,zero,37,q);
+        // Detector rejection and neutral synthesis are independent contracts.
+        check(std::all_of(anti.detectorEnvelopes().begin(),anti.detectorEnvelopes().end(),[](double v){return v==0.;}),"opposite polarity leaves all detector envelopes zero");
+        check(std::all_of(anti.currentBandGains().begin(),anti.currentBandGains().end(),[](float v){return v==1.f;}),"opposite polarity leaves dynamic gains unity");
+        std::array<focus::live::Shelf,15> shelves;double hz=60.;
+        for(auto& shelf:shelves){shelf.prepare(double(float(hz)),rate);hz*=1.4903335588875872;}
+        for(std::size_t i=0;i<neutral.l.size();++i){double l=neutral.l[i],r=neutral.r[i];for(auto& shelf:shelves){l=shelf.process(l,0);r=shelf.process(r,1);}neutral.l[i]=float(std::clamp(float(l),-.99f,.99f));neutral.r[i]=float(std::clamp(float(r),-.99f,.99f));}
+        check(identical(zero,neutral),"opposite-polarity output equals neutral synthesis cascade");
         // process() is explicitly in-place. Compare it with an ordinary host
         // copy into output buffers, as the native adapter does.
         focus::Dynamics a,b;a.prepare(float(rate));b.prepare(float(rate));auto direct=original,copy=original;

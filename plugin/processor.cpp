@@ -1,12 +1,33 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <focus/dynamics.hpp>
+#include <focus/speed_control_codec.hpp>
 #include <atomic>
+#include <focus/desktop_output_parameter.hpp>
+#include <focus/desktop_xml_state_v2.hpp>
+#include <focus/trim_publication.hpp>
+#include <focus/button_output_codec.hpp>
 #include <cstring>
 #include <limits>
+#include <focus/history_parameter.hpp>
+#include <focus/desktop_history_state.hpp>
 
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+#include "i090_private_feedback.hpp"
+#else
+// I090_EMPTY_DEFAULT
+#endif
+namespace h040 {
+// The desktop parameter keeps JUCE's public continuous physical/normalised law.
+// Audio re-enters the source public-text law, whose normalised channel is float.
+inline float sourceSpeedNormalized(float physical) noexcept {
+ const double state=std::log(double(physical))/std::log(std::pow(400.,.001));
+ return float(std::clamp(state/1000.,0.,1.));
+}
+}
 namespace {
+// Exact H002/main parameter layout, except the explicit output-only branch.
 using State = juce::AudioProcessorValueTreeState;
-State::ParameterLayout layout() {
+State::ParameterLayout layout(h062::HistoryGroup& historyGroup) {
     State::ParameterLayout result;
     auto continuous = [&](const char* id, const char* name, float low, float high,
                           float step, float initial, const char* unit, float centre = 0.f) {
@@ -42,6 +63,12 @@ State::ParameterLayout layout() {
             range.skew = originalRange.skew;
             range.symmetricSkew = originalRange.symmetricSkew;
         }
+        const int historyAxis=std::strcmp(id,"priority")==0?0:(std::strcmp(id,"tilt")==0?1:(std::strcmp(id,"mix")==0?2:-1));
+        if(historyAxis>=0){result.add(std::make_unique<h057::HistoryParameter>(id,name,range,initial,unit,historyAxis,historyGroup));return;}
+        if (std::strcmp(id, "output") == 0) {
+            result.add(std::make_unique<h038::DesktopOutputParameter>(range, initial));
+            return;
+        }
         result.add(std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID{id, 1}, name, range, initial,
             juce::AudioParameterFloatAttributes()
@@ -75,93 +102,118 @@ State::ParameterLayout layout() {
     return result;
 }
 
+
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+class Processor final : public juce::AudioProcessor, public juce::VST3ClientExtensions, public i090::Provider {
+#else
 class Processor final : public juce::AudioProcessor {
+#endif
 public:
-    Processor() : AudioProcessor(BusesProperties().withInput("Input", juce::AudioChannelSet::stereo(), true)
-                                                 .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-                  state(*this, nullptr, "FocusDynamics", layout()) {
-        const char* ids[] = {"bypass", "threshold", "auto_gain", "output", "speed", "knee",
-                            "priority", "tilt", "mix", "priority_freq", "priority_type", "priority_on_off"};
-        for (std::size_t i = 0; i < values.size(); ++i) values[i] = state.getRawParameterValue(ids[i]);
-    }
-    const juce::String getName() const override { return "FOCUS Dynamics"; }
-    bool acceptsMidi() const override { return false; }
-    bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 1.; } // IIR decay, independent of fixed signal latency.
-    int getNumPrograms() override { return 1; }
-    int getCurrentProgram() override { return 0; }
-    void setCurrentProgram(int) override {}
-    const juce::String getProgramName(int) override { return "Full Reset"; }
-    void changeProgramName(int, const juce::String&) override {}
-    bool isBusesLayoutSupported(const BusesLayout& buses) const override {
-        return buses.getMainInputChannelSet() == juce::AudioChannelSet::stereo()
-            && buses.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
-    }
-    void prepareToPlay(double sampleRate, int) override {
-        dsp.prepare(static_cast<float>(sampleRate));
-        setLatencySamples(dsp.latencySamples());
-        matchCorrection.store(0.f);
-    }
-    void releaseResources() override {}
-    void reset() override {
-        dsp.reset();
-        matchCorrection.store(0.f);
-    }
-    juce::AudioProcessorParameter* getBypassParameter() const override { return state.getParameter("bypass"); }
-    void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override { processAudio(buffer,false); }
-    void processBlockBypassed(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override { processAudio(buffer,true); }
-    void processAudio(juce::AudioBuffer<float>& buffer,bool forceBypass) {
-        juce::ScopedNoDenormals noDenormals;
-        if (buffer.getNumChannels() != 2) { buffer.clear(); return; }
-        focus::Parameters p;
-        p.bypass = forceBypass || value(0) > .5f;
-        p.threshold = value(1);
-        p.auto_gain = value(2) > .5f;
-        p.output = value(3);
-        p.speed = value(4);
-        p.knee = value(5) > .5f ? focus::Knee::Soft : focus::Knee::Hard;
-        p.priority = value(6);
-        p.tilt = value(7);
-        p.mix = value(8);
-        p.priority_freq = value(9);
-        p.priority_type = static_cast<focus::PriorityType>(juce::jlimit(0, 2, static_cast<int>(value(10))));
-        p.priority_on_off = value(11) > .5f;
-        dsp.process(buffer.getWritePointer(0), buffer.getWritePointer(1),
-                    static_cast<std::size_t>(buffer.getNumSamples()), p);
-        if (p.bypass) matchCorrection.store(0.f, std::memory_order_relaxed);
-        else {
-            float previous = p.output;
-            dsp.quickMatch(p);
-            matchCorrection.store(p.output - previous, std::memory_order_relaxed);
-        }
-    }
-    void applyQuickMatch() {
-        auto* output = state.getParameter("output");
-        const float target = juce::jlimit(-30.f, 24.f, value(3) + matchCorrection.load(std::memory_order_relaxed));
-        output->beginChangeGesture();
-        output->setValueNotifyingHost(output->convertTo0to1(target));
-        output->endChangeGesture();
-    }
-    bool hasEditor() const override { return true; }
-    juce::AudioProcessorEditor* createEditor() override;
-    void getStateInformation(juce::MemoryBlock& data) override {
-        if (auto xml = state.copyState().createXml()) copyXmlToBinary(*xml, data);
-    }
-    void setStateInformation(const void* data, int bytes) override {
-        if (auto xml = getXmlFromBinary(data, bytes))
-            if (xml->hasTagName(state.state.getType())) state.replaceState(juce::ValueTree::fromXml(*xml));
-    }
+ Processor():AudioProcessor(BusesProperties().withInput("Input",juce::AudioChannelSet::stereo(),true).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,nullptr,"FocusDynamics",layout(historyGroup)){
+  const char* ids[]={"bypass","threshold","auto_gain","output","speed","knee","priority","tilt","mix","priority_freq","priority_type","priority_on_off"};
+  for(unsigned i=0;i<12;++i)values[i]=state.getRawParameterValue(ids[i]);output=static_cast<h038::DesktopOutputParameter*>(state.getParameter("output"));audioOutput=output->controlRecord();history[0]=static_cast<h057::HistoryParameter*>(state.getParameter("priority"));history[1]=static_cast<h057::HistoryParameter*>(state.getParameter("tilt"));history[2]=static_cast<h057::HistoryParameter*>(state.getParameter("mix"));
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+  std::array<juce::RangedAudioParameter*,12> parameters{};for(unsigned i=0;i<12;++i)parameters[i]=state.getParameter(ids[i]);i090Image.initialise(parameters);
+#else
+// I090_EMPTY_DEFAULT
+#endif
+ }
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+ juce::VST3ClientExtensions* getVST3ClientExtensions()override{return this;}
+ void setIComponentHandler(Steinberg::FUnknown* handler)override{i090Handlers.replaceUnknown(handler);}
+ void i090CaptureOriginalInput(const i090::InputBatch& batch)noexcept override{i090Image.capture(batch);}
+ void i090FreezeCurrentDelivery()noexcept override{
+  i090Current=i090ConsumeOrdinaryDelivery();i090CurrentReady=true;
+  i090Image.makeSourceNotices();
+ }
+ void i090DispatchPrivate(const i090::ActualControllerAccess& controller)noexcept override{
+  if(!i090Image.supported())return;
+  auto* frequency=state.getParameter("priority_freq");
+  for(unsigned n=0;n<i090Image.noticeCount();++n){
+   const auto notice=i090Image.notice(n); // copy; host reentrancy never aliases source model
+   i090LastDelivery=i090::dispatchPrivateHypothesisDirectPerformEdit(i090Handlers,controller,*frequency,notice.intent,notice.history,true);
+  }
+ }
+
+#else
+// I090_EMPTY_DEFAULT
+#endif
+ const juce::String getName()const override{return "FOCUS Dynamics";}
+ bool acceptsMidi()const override{return false;}bool producesMidi()const override{return false;}double getTailLengthSeconds()const override{return 1.;}
+ int getNumPrograms()override{return 1;}int getCurrentProgram()override{return 0;}void setCurrentProgram(int)override{}const juce::String getProgramName(int)override{return "Full Reset";}void changeProgramName(int,const juce::String&)override{}
+ bool isBusesLayoutSupported(const BusesLayout& b)const override{return b.getMainInputChannelSet()==juce::AudioChannelSet::stereo()&&b.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
+ void prepareToPlay(double r,int)override{rate=float(r);dsp.prepare(rate);setLatencySamples(dsp.latencySamples());initializeLifecycle();}
+ void releaseResources()override{}void reset()override{dsp.reset();initializeLifecycle();}
+ juce::AudioProcessorParameter*getBypassParameter()const override{return state.getParameter("bypass");}
+ void processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer&)override{processAudio(b,false);}
+ void processBlockBypassed(juce::AudioBuffer<float>& b,juce::MidiBuffer&)override{processAudio(b,true);}
+ focus::Parameters requested()const noexcept{
+  focus::Parameters p;p.bypass=value(0)>.5f;p.threshold=value(1);p.auto_gain=value(2)>.5f;p.output=output->convertFrom0to1(audioOutput.normalized);p.speed=value(4);p.knee=value(5)>.5f?focus::Knee::Soft:focus::Knee::Hard;p.priority=float(audioHistory.history[0].held);p.tilt=float(audioHistory.history[1].held);p.mix=float(audioHistory.history[2].held);p.priority_freq=value(9);p.priority_type=focus::PriorityType(juce::jlimit(0,2,int(value(10))));p.priority_on_off=value(11)>.5f;return p;
+ }
+ void processAudio(juce::AudioBuffer<float>& b,bool forceBypass){
+  juce::ScopedNoDenormals denormals;if(b.getNumChannels()!=2){b.clear();return;}
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+  auto p=i090CurrentReady?i090Current:i090ConsumeOrdinaryDelivery();i090CurrentReady=false;
+  p.bypass=p.bypass||forceBypass;auto image=p;
+#else
+  h038::DesktopOutputParameter::Record observed;if(output->tryAudio(observed))audioOutput=observed;
+  {h031::Publication<1>::Pin pin;if(historyGroup.tryAudio(pin))audioHistory=pin.value();}
+  if(audioOutput.resetEpoch!=consumedReset){dsp.resetQuickMatchRatio();consumedReset=audioOutput.resetEpoch;++resetCount;}
+  dsp.restoreQuickMatchOutputState(output->convertFrom0to1(audioOutput.normalized),audioOutput.effectiveDb);
+  auto p=requested();p.speed=speedControl.fromNormalized(h040::sourceSpeedNormalized(p.speed));p.bypass=p.bypass||forceBypass;auto image=p;
+#endif
+  if(p.bypass){image=delivered;image.bypass=true;}else{delivered=p;deliveredOutput={audioOutput.effectiveDb};}
+  dsp.process(b.getWritePointer(0),b.getWritePointer(1),std::size_t(b.getNumSamples()),image,deliveredOutput);
+  focus::TrimPublication::Snapshot s;double proposal=0;s.valid=dsp.previewQuickMatch64(p,proposal);s.trim=dsp.quickMatchOffsetDb();s.processed=p;s.blockEpoch=++blockEpoch;trim.publish(s);
+ }
+ // Each distinct invocation commits separately, even with no intervening audio.
+ void applyQuickMatch(){focus::TrimPublication::Pin pin;if(trim.tryPin(pin))cache=pin.value();if(cache.valid&&std::isfinite(cache.trim))output->commitClick(focus::buttonOutputTarget(output->controlRecord().effectiveDb+cache.trim));}
+ bool drainOutputNotifications(){return output->drainNotification();}
+ bool hasEditor()const override{return true;}juce::AudioProcessorEditor*createEditor()override;
+ void getStateInformation(juce::MemoryBlock& data)override{juce::ValueTree tree;if(h062::desktopHistory::save(state,*output,historyGroup.controlSnapshot(),tree).ok)if(auto xml=tree.createXml())copyXmlToBinary(*xml,data);}
+ void setStateInformation(const void*data,int bytes)override{
+  lastStateAccepted=false;if(!data||bytes<10)return;const auto*p=static_cast<const unsigned char*>(data);const auto magic=juce::ByteOrder::littleEndianInt(p),n=juce::ByteOrder::littleEndianInt(p+4);
+  if(magic!=0x21324356u||n==0||n>65536||std::uint64_t(n)+9!=std::uint64_t(bytes)||p[8+n]!=0||std::memchr(p+8,0,n))return;
+  juce::ValueTree parsed;if(!h062::desktopHistory::parseXml(juce::String::fromUTF8(reinterpret_cast<const char*>(p+8),int(n)),parsed).ok)return;
+  h062::desktopHistory::Staged complete;if(!h062::desktopHistory::stage(parsed,state,complete).ok)return;const auto& staged=complete.base;
+  // Entire schema validated before any mutation. External lifecycle quiescence
+  // includes APVTS callbacks; allocation/callback exceptions are not rollback.
+  state.replaceState(staged.ordinary);h038::DesktopOutputParameter::Record restored;
+  const bool ok=output->tryRestoreQuiescent(staged.normalized,staged.effectiveDb,staged.origin,restored);
+  if(!ok)return;historyGroup.restoreQuiescent(complete.history);for(int a=0;a<3;++a)history[a]->restoreRawQuiescent(complete.history.publicRaw[a]);initializeLifecycle();lastStateAccepted=true;
+ }
+ // Owned read-only diagnostic seams: caller must be the control actor/quiescent.
+ h038::DesktopOutputParameter::Record outputRecord()const{return output->controlRecord();}
+ focus::TrimPublication::Snapshot cached()const{return cache;}
+ std::uint64_t resets()const{return resetCount;}std::uint64_t consumed()const{return consumedReset;}
+ bool stateAccepted()const{return lastStateAccepted;}State&parameters(){return state;}
+ h031::Snapshot historySnapshot()const{return historyGroup.controlSnapshot();}
+ h031::Snapshot audioHistorySnapshot()const{return audioHistory;}
 private:
-    float value(std::size_t i) const noexcept { return values[i]->load(std::memory_order_relaxed); }
-    State state;
-    std::array<std::atomic<float>*, 12> values{};
-    focus::Dynamics dsp;
-    std::atomic<float> matchCorrection{0.f};
+#if defined(FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT) && FOCUS_I090_PRIVATE_HYPOTHESIS_DIRECT_PERFORM_EDIT
+ focus::Parameters i090ConsumeOrdinaryDelivery(){
+  h038::DesktopOutputParameter::Record observed;if(output->tryAudio(observed))audioOutput=observed;
+  {h031::Publication<1>::Pin pin;if(historyGroup.tryAudio(pin))audioHistory=pin.value();}
+  if(audioOutput.resetEpoch!=consumedReset){dsp.resetQuickMatchRatio();consumedReset=audioOutput.resetEpoch;++resetCount;}
+  dsp.restoreQuickMatchOutputState(output->convertFrom0to1(audioOutput.normalized),audioOutput.effectiveDb);
+  auto p=requested();p.speed=speedControl.fromNormalized(h040::sourceSpeedNormalized(p.speed));  if(i090Image.supported())i090Image.overlayFrequency(p);
+  return p;
+ }
+ i090::HandlerSlot i090Handlers;i090::IncomingImage i090Image;
+ focus::Parameters i090Current{};bool i090CurrentReady=false;
+ i090::Delivery i090LastDelivery{};
+
+#else
+// I090_EMPTY_DEFAULT
+#endif
+ void initializeLifecycle(){audioHistory=historyGroup.controlSnapshot();speedControl.reset();delivered={};deliveredOutput={};trim.reset();cache={};blockEpoch=0;audioOutput=output->controlRecord();consumedReset=audioOutput.resetEpoch;resetCount=0;dsp.restoreQuickMatchOutputState(output->convertFrom0to1(audioOutput.normalized),audioOutput.effectiveDb);}
+ float value(unsigned i)const noexcept{return values[i]->load(std::memory_order_relaxed);}
+ h062::HistoryGroup historyGroup;h031::Snapshot audioHistory{};State state;std::array<h057::HistoryParameter*,3>history{};std::array<std::atomic<float>*,12>values{};h038::DesktopOutputParameter*output=nullptr;focus::Dynamics dsp;focus::NativeSpeedControlCodec speedControl;focus::TrimPublication trim;focus::TrimPublication::Snapshot cache{};h038::DesktopOutputParameter::Record audioOutput{};focus::Parameters delivered{};focus::Dynamics::DeliveredOutputTarget deliveredOutput{};float rate=48000;std::uint64_t consumedReset=0,resetCount=0;std::uint32_t blockEpoch=0;bool lastStateAccepted=false;
 };
 
-class Editor final : public juce::AudioProcessorEditor {
+class Editor final : public juce::AudioProcessorEditor, private juce::Timer {
 public:
-    explicit Editor(Processor& owner) : AudioProcessorEditor(owner), controls(owner) {
+    explicit Editor(Processor& owner) : AudioProcessorEditor(owner), processor(owner), controls(owner) {
         title.setText("FreqHeads | FOCUS Dynamics", juce::dontSendNotification);
         title.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(title);
@@ -172,6 +224,7 @@ public:
         setSize(580, 560);
         setResizable(true, true);
         setResizeLimits(480, 420, 1000, 1000);
+        startTimerHz(30);
     }
     void paint(juce::Graphics& g) override { g.fillAll(juce::Colour(0xff202428)); }
     void resized() override {
@@ -183,6 +236,8 @@ public:
         controls.setBounds(area);
     }
 private:
+    void timerCallback() override { processor.drainOutputNotifications(); }
+    Processor& processor;
     juce::Label title;
     juce::TextButton match;
     juce::GenericAudioProcessorEditor controls;

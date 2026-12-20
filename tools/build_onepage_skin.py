@@ -29,11 +29,11 @@ def build(sdk,root):
         return name
     def native(name,kind,bounds,index):
         return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data',f'Parameter {index}')])
-    def face_drag(bounds):
+    def face_drag(bounds,handle='Data'):
         # ValueSlider supplies a rectangular, relative vertical drag surface.
         # Its transparent text keeps the separate artwork/readouts visible.
         style=get(ui.label_data('Value','00000000',26,'horizontallyCentred verticallyCentred'),'textStyle')
-        data=ui.obj(('version',4),('knobType','ValueSlider'),('textStyle',style),('dragOrientation','Vertical'),('handleName','Data'))
+        data=ui.obj(('version',4),('knobType','ValueSlider'),('textStyle',style),('dragOrientation','Vertical'),('handleName',handle))
         return ui.entry('Full-face drag','Knob',data,bounds,'No','Show','Always')
     # Readouts occupy the faces; position indicators stay on the outer rings.
     def readout_knob_art(filename,size):
@@ -151,7 +151,7 @@ def build(sdk,root):
     for filename,colour in [('onepage-curve.png','#b69aff'),('onepage-curve-inactive.png','#858b96')]:
         im=Image.new('RGBA',(5,180*241));d=ImageDraw.Draw(im)
         for frame in range(241):
-            y=frame*180+min(178,max(1,round((1-frame/240)*179)));d.rectangle((0,y-1,4,y+1),fill=colour)
+            y=frame*180+min(179,max(0,round((1-frame/240)*180)));d.rectangle((0,max(frame*180,y-1),4,min(frame*180+179,y+1)),fill=colour)
         im.save(out/filename)
     puck=Image.open(out/'priority-puck.png').convert('RGBA')
     grey=ImageOps.grayscale(puck).point(lambda v:round(v*.7))
@@ -161,7 +161,10 @@ def build(sdk,root):
         pts=[(2,7),(11,7),(25,22),(34,22)] if kind=='lowpass' else [(2,22),(11,22),(25,7),(34,7)]
         d.line(pts,fill='#d1d9e8',width=2);im.save(out/f'onepage-tilt-{kind}.png')
     tilt=definition('OnePageTiltWheel',[label('name','Tilt','48 0 64 28',26,white,align='right'),label('value',None,'128 0 112 28',26,white,'Value','WithSuffix[ dB]/Parameter 6'),ui.entry('Low-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-lowpass.png')),'0 40 36 28','No','Show','Always'),ui.entry('Tilt wheel','Knob',ui.knob_filmstrip_data('onepage-tilt-wheel.png',127,'Horizontal'),'48 36 192 36','No','Show','Always'),ui.entry('High-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-highpass.png')),'252 40 36 28','No','Show','Always')])
-    threshold=definition('OnePageThresholdLarge',[label('name','Threshold','32 4 128 32',26,white,align='horizontallyCentred verticallyCentred'),ui.entry('Threshold knob','Knob',ui.knob_filmstrip_data('onepage-threshold-knob.png',127),'32 36 128 128','No','Show','Always'),label('value',None,'48 78 96 40',32,white,'Value',align='horizontallyCentred'),label('unit','dB','72 110 48 26',20,muted,align='horizontallyCentred'),face_drag('32 36 128 128')])
+    # Reverse only Threshold's visual/touch handle; retain its physical dB readout.
+    thresholdKnob=ui.knob_filmstrip_data('onepage-threshold-knob.png',127)
+    put(thresholdKnob,'handleName','Invert/Parameter 1')
+    threshold=definition('OnePageThresholdLarge',[label('name','Threshold','32 4 128 32',26,white,align='horizontallyCentred verticallyCentred'),ui.entry('Threshold knob','Knob',thresholdKnob,'32 36 128 128','No','Show','Always'),label('value',None,'48 78 96 40',32,white,'Value',align='horizontallyCentred'),label('unit','dB','72 110 48 26',20,muted,align='horizontallyCentred'),face_drag('32 36 128 128','Invert/Parameter 1')])
     mix=knob('Mix')
     def channel_strip(name,start,colour):
         # One spatial dB law covers both meter levels and gain positions.
@@ -214,7 +217,7 @@ def build(sdk,root):
     for db in [-18,-12,-6,0,6,12,18]:
         y=graphY+(18-db)/36*graphH;dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if db==0 else '#222d40');dr.text((180,y),f'{db:+d}' if db else '0',font=font(18,False),fill='#c4cede',anchor='rm')
     bg.save(out/'onepage-surface.png')
-    children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority','500 88 80 32',22,muted),label('Priority gain',None,'580 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','646 90 40 28',20,muted)]
+    children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority control','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
     for kind,start,y in [('input',200,234),('processed',292,144)]:
         for i in range(92):children.append(ui.entry(kind.title()+' spectrum '+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-spectrum-{kind}.png'),('numFrames',73),('handleName',f'Parameter {start+i}')),f'{192+i*10} {y} 10 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199']))
     for active in (False,True):

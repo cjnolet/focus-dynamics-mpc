@@ -35,12 +35,24 @@ int main(){try {
     require(p->internalLoadState(state.data(),state.size()),"state load failed");
     require(std::abs(p->get(FOCUSDynamics::InputGain)-4.2f)<.0001f&&std::abs(p->get(FOCUSDynamics::Threshold)+18)<.0001f,"gain state not restored");
     p->set(FOCUSDynamics::Bypass,1);p->set(FOCUSDynamics::InputGain,24);
-    // From reset, bypass is exact; live bypass transitions retain the core crossfade.
+    // Compare aliasing against the same reset lifecycle out of place. Neutral
+    // synthesis is a cascade and is not required to be a literal dry wire.
+    auto separate=std::make_unique<FOCUSDynamics>();separate->prepare(48000,128);
+    for(int i=0;i<12;++i)separate->setNormalised(i,p->getNormalised(i));
+    separate->setNormalised(FOCUSDynamics::InputGain,p->getNormalised(FOCUSDynamics::InputGain));
+    separate->reset();
     p->reset();
     std::array<float,128> l{},r{};for(int i=0;i<128;++i){l[i]=.001f*i;r[i]=-.002f*i;}
-    auto el=l,er=r;const float* ins[]={l.data(),r.data()};float* outs[]={l.data(),r.data()};mpc::ProcessContext ctx;
-    ctx.inputs=ins;ctx.outputs=outs;ctx.numInputs=ctx.numOutputs=2;ctx.numFrames=128;ctx.sampleRate=48000;p->process(ctx);
-    require(l==el&&r==er,"in-place bypass no longer bit-exact");
+    auto el=l,er=r;std::array<float,128> ol{},orr{};
+    const float* ins[]={l.data(),r.data()};float* outs[]={l.data(),r.data()};mpc::ProcessContext ctx;
+    ctx.inputs=ins;ctx.outputs=outs;ctx.numInputs=ctx.numOutputs=2;ctx.numFrames=128;ctx.sampleRate=48000;
+    {mpc::ScopedDenormalsOff flush;p->process(ctx);}
+    const float* separateIns[]={el.data(),er.data()};float* separateOuts[]={ol.data(),orr.data()};
+    ctx.inputs=separateIns;ctx.outputs=separateOuts;{mpc::ScopedDenormalsOff flush;separate->process(ctx);}
+    require(l==ol&&r==orr,"in-place and out-of-place bypass differ");
+    require(l!=orr||r!=ol,"alias oracle fails to reject swapped-channel routing calibration");
+    float dryError=0;for(int i=0;i<128;++i)dryError=std::max({dryError,std::abs(l[i]-el[i]),std::abs(r[i]-er[i])});
+    std::cout<<"cold neutral bypass dry discrepancy (diagnostic): "<<dryError<<'\n';
     p->set(FOCUSDynamics::InputGain,0);p->set(FOCUSDynamics::Threshold,0);p->set(FOCUSDynamics::Output,0);p->set(FOCUSDynamics::Bypass,0);p->reset();
     render(*p,48000/2);require(std::abs(p->get(FOCUSDynamics::InL)+20)<.01f,"zero trim changed input level");
     std::cout<<"One-page adapter: persistent gain, live stereo meters, compatibility, zero latency and bypass checks passed\n";

@@ -67,6 +67,18 @@ class OnePageSkin(unittest.TestCase):
                     hit=next(n for n in reversed(children) if (lambda r:r[0]<=px<r[0]+r[2] and r[1]<=py<r[1]+r[3])(list(map(float,n['bounds']['bounds'].split()))))
                     data=hit['componentData']
                     self.assertIn(data['type'],['Knob','Slider'],'The face/readout intercepts touch without editing the knob')
-                    self.assertEqual(data['data']['handleName'],'Data')
+                    self.assertEqual(data['data']['handleName'],'Invert/Parameter 1' if name=='Threshold' else 'Data')
                     self.assertEqual(data['data'].get('dragOrientation',data['data'].get('direction')),'Vertical')
+    def test_threshold_touch_direction_keeps_physical_readout(self):
+        definitions={n['key']:n['value'] for n in self.tree['pageData']['componentDefinitions']['localComponentDefinitions']}
+        children=definitions['OnePageThresholdLarge']['componentsData']
+        controls=[n['componentData']['data'] for n in children if n['componentData']['type']=='Knob']
+        self.assertEqual(len(controls),2)
+        self.assertTrue(all(c['handleName']=='Invert/Parameter 1' for c in controls))
+        film=next(c for c in controls if c['knobType']=='FilmStrip')
+        self.assertFalse(film['invert'],'The inverted handle must not invert its filmstrip twice')
+        readout=next(n['componentData']['data'] for n in children if n['componentData']['name']=='value')
+        self.assertEqual((readout['type'],readout['handleName']),('Value','Data'))
+        parent=next(n for n in self.top if n['componentData']['name']=='Threshold')
+        self.assertEqual(parent['handle remapping']['map'],[{'key':'Data','value':'Parameter 1'}])
 if __name__=='__main__':unittest.main()

@@ -1,6 +1,6 @@
 # FOCUS Dynamics controls
 
-FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. The control contract follows the installed IDX Intelligent Dynamics Stereo VST3. The MPC has MAIN and PRIORITY touchscreen pages with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
+FreqHeads FOCUS includes a stereo DSP core, native MPC adapter, desktop VST3 and command-line renderer. This unreleased checkpoint targets the installed IDX LIVE Intelligent Dynamics Stereo VST3. The MPC has a single touchscreen page with Q-Link groups; the desktop VST3 has a generic parameter panel and Quick Match button.
 
 | IDX control / JSON key | Range / choices | Default |
 |---|---|---|
@@ -23,7 +23,7 @@ Lower Threshold to increase attenuation. Zero disables dynamic attenuation. Spee
 
 Auto Gain uses separately measured makeup curves: `max(0, (-threshold - 2.4) / 4.14)` dB for Soft knee and `max(0, (-threshold - 14.4) / 3.05)` dB for Hard knee. Output and automatic makeup affect only the wet signal, before Mix blends it with dry audio. Combined wet gain and Mix each follow a measured 20 ms smoothing response. The Live engine's final sample guard clips to ±0.99 after Mix, including Mix 0 and Bypass. It has no lookahead. Bypass blends toward dry without adding signal buffering.
 
-`Dynamics::quickMatch(parameters)` adjusts Output using recent stereo input/output power. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
+`Dynamics::quickMatch(parameters)` proposes an Output adjustment from a filtered rectified input/output observer. The wrappers apply the match through their serialized authority path, retaining Output precision and observer state where supported. The desktop wrapper publishes the changed Output value to the host; the MPC exposes a momentary Quick Match action. `gainReductionDb()` exposes band reductions for a future spectrum graph. These methods must be read on the audio thread or via a synchronized copy.
 
 The previous Amount, Input and Delta controls have been removed from the public parameter contract. IDX factory Bank presets, MIDI controls and visual meters remain unavailable. Four original FOCUS starting presets are included on MPC. Saved settings from the previous prototype require updating to the new parameter names and units.
 
@@ -33,4 +33,8 @@ The 0.5.0 engine reports and measures zero added plugin latency. It targets IDX 
 
 The causal detector updates continuously. Threshold, Knee, Output/Auto Gain and Mix are smoothed; Threshold displays use the same effective tenth-dB values as the DSP. Finite waveform differences remain.
 
-Mix blends dry with the gain-adjusted wet path before the final guard. Quick Match estimates a legal Output against recent levels, including partial Mix, limiting and the preceding control history. The [procedural validation](QUICK-MATCH-RECENT-VALIDATION.md) passes 72/72 recent-level checks within ±0.1 dB. Later audio can change level; let major control changes settle before an A/B comparison. Exact IDX LIVE button behavior remains unverified.
+Mix blends dry with the gain-adjusted wet path before the final guard. Quick Match applies a bounded Output change for a quick A/B comparison using its measured observer; Auto Gain remains a separate threshold-dependent control. The [72-check recent-level report](QUICK-MATCH-RECENT-VALIDATION.md) belongs to the predecessor, not this observer. [Current checkpoint evidence](EXPERIMENTAL-IDX-LIVE-H100.md) distinguishes captured button workflows from unqualified GUI, state and hardware paths. Later audio can change the level offset.
+
+The MPC graph line is a **Priority control curve**, anchored to the bullseye's requested frequency and Priority value. Its shape follows the current Priority and Tilt equations, with a common vertical reference at the handle; shelves and Tilt can extend beyond the visible +/-18 dB range and are clipped there. It is not an EQ response, the normalized per-band compression threshold, or a live gain-reduction trace. The dynamics distributes relative threshold weight across bands, so protecting one region can increase processing elsewhere. Actual reduction also depends on the input, Threshold, Speed, Knee and Mix. Below 55 Hz the editing handle retains its declared frequency while the audio kernel limits its corner to 55 Hz. With Priority Off the gray curve omits the stored Priority shape; independent Tilt remains visible.
+
+The Threshold touchscreen dial runs from 0.0 dB at its left end to -48.0 dB at its right end: turn it up for more compression. Q-Links and Knob FX retain the host's original direction; the numeric dB setting remains the same. See [the unreleased control corrections and hardware checks](MPC-CONTROL-FIXES.md).

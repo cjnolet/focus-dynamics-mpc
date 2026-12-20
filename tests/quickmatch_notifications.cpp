@@ -6,7 +6,7 @@
 #include <stdexcept>
 
 // A single friend declaration gives tests lifecycle and drain access. Pending
-// notifications are produced only by real process() calls, never injected.
+// notifications are produced only by public actions, never injected.
 struct FocusQuickMatchTestAccess {
     static void stopWorker(FOCUSDynamics& plugin) {
         plugin.stopMeters.store(true, std::memory_order_release);
@@ -41,7 +41,7 @@ public:
         // avoids racing their non-atomic assignment in the owned test host.
         FocusQuickMatchTestAccess::stopWorker(*owned);
         plugin = owned.get();
-        effect = mpc::detail::createEffect(owned.release(), &callback);
+        effect = FOCUSDynamics::installOutputIngress(mpc::detail::createEffect(owned.release(), &callback));
         require(effect != nullptr, "SDK effect allocation failed");
         effect->user = this;
         effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
@@ -86,18 +86,28 @@ public:
             process(std::min(128, rate / 2 - at), silence);
     }
     void click(bool silence = false) {
+        (void)silence;
+        // A parked click has NO intervening audio: each distinct assignment
+        // uses the preceding coherent cache. Audio consumes ratio reset later.
         setHost(FOCUSDynamics::QuickMatch, 1);
-        process(128, silence);
-        require(trigger() == 0, "real process did not consume Quick Match");
+        require(trigger() == 0, "serial click did not clear Quick Match synchronously");
     }
     void changedClick() {
         const float before = output();
         click();
         require(output() != before, "fixture did not create actual Output change");
     }
+    std::vector<std::uint8_t> save(){
+        void* data=nullptr;const auto size=effect->dispatcher(effect,effGetChunk,0,0,&data,0);
+        require(size>0&&data,"public effGetChunk failed");
+        const auto* bytes=static_cast<const std::uint8_t*>(data);return {bytes,bytes+size};
+    }
+    bool load(const std::vector<std::uint8_t>& data){return effect->dispatcher(effect,effSetChunk,0,data.size(),const_cast<std::uint8_t*>(data.data()),0)==1;}
     void drain(unsigned outputs, unsigned resets, float expectedOutput) {
         count = 0;
-        FocusQuickMatchTestAccess::drain(*plugin);
+        // Exercise the actual deferred publisher on a separate nonaudio
+        // thread after host binding, with no effIdle or test-injected flags.
+        std::thread publisher([&]{FocusQuickMatchTestAccess::drain(*plugin);});publisher.join();
         unsigned outputCount = 0, resetCount = 0;
         for (unsigned i = 0; i < count; ++i) {
             const auto event = events[i];
@@ -118,7 +128,7 @@ public:
         for (int i = 0; i < 387; ++i) require(plugin->param(i).id == expectedId(i), "ordered ID changed");
         require(std::strcmp(plugin->info().vendor, "FreqHeads") == 0 && effect->uniqueID == MPC_FOURCC('F','Q','s','g')
                 && effect->version == 505 && effect->initialDelay == 0, "identity or latency changed");
-        const auto state = plugin->internalSaveState();
+        const auto state = save();
         require(state.size() == 8944 && std::memcmp(state.data(), "MPCP", 4) == 0
                 && state[4] == 2 && state[5] == 0 && state[6] == 0 && state[7] == 0,
                 "state format changed");
@@ -155,13 +165,13 @@ void latestOutput(int rate, bool mirror, bool restoreState) {
     f.metadata();
     f.setOutput(9);
     const float b = f.output();
-    auto saved = f.plugin->internalSaveState();
+    auto saved = f.save();
     f.setOutput(-6);
     f.warm();
-    f.changedClick(); // A is published by actual processing, not test injection.
+    f.changedClick(); // Real public click produces A synchronously; audio only consumes reset.
     require(f.output() != b, "A and B must be distinct");
     if (restoreState)
-        require(f.plugin->internalLoadState(saved.data(), saved.size()), "state restore failed");
+        require(f.load(saved), "state restore failed");
     else f.setOutput(9);
     require(f.output() == b, "newer B missing before drain");
     f.drain(1, 1, b);
@@ -174,12 +184,13 @@ void pendingNewClick(int rate, bool mirror) {
     f.changedClick();
     const float a = f.output();
     f.setHost(FOCUSDynamics::QuickMatch, 1);
-    f.drain(1, 0, a);
-    require(f.trigger() == 1, "old reset erased newer unconsumed click");
+    const float second=f.output();
+    require(second!=a,"second distinct parked click did not commit cached trim");
+    require(f.trigger()==0,"synchronous serial click did not clear momentary");
+    f.drain(1,1,second);
     f.process();
-    require(f.trigger() == 0, "next process did not consume newer click");
-    f.drain(f.output() != a ? 1 : 0, 1, f.output());
-    f.drain(0, 0, f.output());
+    require(f.output()==second,"audio reset generated an extra Output commit");
+    f.drain(0,0,second);
 }
 void coalescing(int rate, bool mirror) {
     Fixture f(rate, mirror);
@@ -188,6 +199,7 @@ void coalescing(int rate, bool mirror) {
     f.setOutput(-9);
     f.changedClick();
     f.plugin->set(FOCUSDynamics::Bypass, 1);
+    f.process(); // last-PROCESSED Bypass invalidates the cache (current alone does not).
     const float latest = f.output();
     f.click();
     require(f.output() == latest, "bypass changed Output");
@@ -198,11 +210,12 @@ void unchanged(int rate, bool mirror, int kind) {
     Fixture f(rate, mirror);
     if (kind == 0) f.plugin->set(FOCUSDynamics::Mix, 0);
     if (kind == 1) f.plugin->set(FOCUSDynamics::Bypass, 1);
-    if (kind == 3) f.setOutput(0);
-    f.warm(kind == 2);
+    // A cold/invalid cache is the fourth no-action policy, not an assumed
+    // neutral requested knob image whose synthesis may still have history.
+    if(kind!=3)f.warm(kind == 2);
     const float before = f.output();
     f.click(kind == 2);
-    require(f.output() == before, "guard or neutral click changed Output");
+    require(f.output() == before, "invalid processed-route/cold-cache click changed Output");
     f.drain(0, 1, before);
     f.drain(0, 0, before);
 }
