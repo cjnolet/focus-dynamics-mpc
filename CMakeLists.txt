@@ -8,6 +8,11 @@ target_compile_options(focus INTERFACE
   "$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-ffp-contract=off>")
 enable_testing()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+execute_process(COMMAND "${Python3_EXECUTABLE}" -c "import dsp_lab"
+  RESULT_VARIABLE FOCUS_DSP_LAB_IMPORT OUTPUT_QUIET ERROR_QUIET)
+if(NOT FOCUS_DSP_LAB_IMPORT EQUAL 0)
+  message(FATAL_ERROR "Install DSP Lab with ${Python3_EXECUTABLE} -m pip install -r ${CMAKE_CURRENT_SOURCE_DIR}/requirements-dsp-lab.txt")
+endif()
 function(focus_add_test name target)
   add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tools/audio_test.py" -- $<TARGET_FILE:${target}>)

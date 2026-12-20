@@ -5,6 +5,8 @@ latency retained. No pre-roll, flush, output trimming, time/phase alignment or
 scalar gain fitting. Reference agreement is diagnostic; wrapper/core parity is
 the integration gate. No reference plugin is loaded or raw audio published.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import argparse
 import hashlib
 import json
@@ -14,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from pedalboard import load_plugin
+from dsp_lab.hosts import load_plugin
 
 if __package__:
     from .core_host import Core, DEFAULTS
@@ -43,10 +45,6 @@ class Case:
     baseline_conditioned: dict | None = None
     reference_repeat: dict | None = None
     reference_parameter_readbacks: list | None = None
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def load_json(path):

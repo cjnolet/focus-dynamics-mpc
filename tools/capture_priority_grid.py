@@ -2,7 +2,7 @@ import json,hashlib,argparse
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
-from pedalboard import load_plugin
+from dsp_lab.hosts import load_plugin
 from compare import DEFAULTS
 from verify_reference import SHELL, COMPONENT
 

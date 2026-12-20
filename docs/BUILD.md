@@ -1,5 +1,9 @@
 # Build Focus DX from source
 
+For Python-based checks and measurements, first install the pinned
+[DSP Lab experiment tools](DSP_LAB.md). Use that environment for the commands
+below; DSP Lab does not replace the plugin compiler or MPC SDK.
+
 These steps build the current **1.1.0 source**, which is not yet released. To install the existing 1.0.0 download, use the [installation guide](INSTALL.md). That release is named **FOCUS Dynamics**.
 
 ## What you need

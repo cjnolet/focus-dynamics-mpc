@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
-from pedalboard import load_plugin
+from dsp_lab.hosts import load_plugin
 from scipy.signal import resample_poly
 from vst3_controls import set_controls_precisely
 from compare import AUDIO_KEYS, DEFAULTS, SR, candidate, probe as procedural_probe, read, settings

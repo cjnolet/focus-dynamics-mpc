@@ -9,3 +9,5 @@ Start with the guide that matches what you want to do:
 The [current 1.0.0 download](https://github.com/cjnolet/focus-dynamics-mpc/releases/tag/v1.0.0) keeps its FOCUS Dynamics name and installation folder. The main branch's Focus DX name does not rename those published files.
 
 Return to the [project overview](../README.md).
+
+- [DSP Lab experiment setup and usage](DSP_LAB.md)
