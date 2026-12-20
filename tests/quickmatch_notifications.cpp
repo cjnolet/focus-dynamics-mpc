@@ -127,7 +127,7 @@ public:
         require(plugin->numParams() == 387 && effect->numPrograms == 4, "inventory changed");
         for (int i = 0; i < 387; ++i) require(plugin->param(i).id == expectedId(i), "ordered ID changed");
         require(std::strcmp(plugin->info().vendor, "FreqHeads") == 0 && effect->uniqueID == MPC_FOURCC('F','Q','s','g')
-                && effect->version == 505 && effect->initialDelay == 0, "identity or latency changed");
+                && effect->version == 10000 && effect->initialDelay == 0, "identity or latency changed");
         const auto state = save();
         require(state.size() == 8944 && std::memcmp(state.data(), "MPCP", 4) == 0
                 && state[4] == 2 && state[5] == 0 && state[6] == 0 && state[7] == 0,

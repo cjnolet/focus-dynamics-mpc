@@ -1,5 +1,7 @@
 # Unreleased MPC control corrections
 
+> Historical control-display checkpoint: the current Priority-line behavior is described in [MPC-IDX-PRIORITY-LINE.md](MPC-IDX-PRIORITY-LINE.md). Threshold touch-direction checks below remain applicable.
+
 The touchscreen Threshold dial now reads **0.0 dB at its left end and -48.0 dB
 at its right end**. Increasing its touch position means more compression.
 The physical dB parameter, saved settings and automation stay intact. This uses

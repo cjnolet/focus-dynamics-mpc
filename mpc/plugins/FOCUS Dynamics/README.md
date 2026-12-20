@@ -1,27 +1,37 @@
-# FreqHeads FOCUS Dynamics 0.5.5 — standalone MPC
+# FreqHeads FOCUS Dynamics 1.0.0
 
-Experimental spectral dynamics for standalone MPC, using the 0.5.0 causal filter geometry plus a verified fractional-Knee transition correction and stationary-burst repair informed by IDX LIVE Intelligent Dynamics Stereo. It contains no Waves plugin, captured reference audio or impulse table and does not require Waves at runtime. Exact sonic identity with IDX has not been achieved.
+FOCUS is a stereo spectral dynamics effect for standalone MPC. It adds zero samples of plugin signal latency in native tests. Shape frequency-dependent compression with Priority frequency/gain, Bell/Low-Shelf/High-Shelf modes and independent Tilt.
 
-Version 0.5.5 retains the 0.5.4 touch update, which makes the complete Threshold, Speed and Mix knob faces draggable, including their numbers and units. Drag vertically from any part of a knob face.
+## Controls
 
-The 0.5.3 layout enlarges Threshold to 128 px and Speed/Mix to 112 px, with each value and unit on its knob face. It also raises the Tilt wheel 4 px and enlarges and vertically centers the FreqHeads logo. Audio processing and parameter IDs are unchanged.
+All controls fit on one touchscreen page. Drag the Priority bullseye, Threshold/Speed/Mix faces or readouts, and Input/Output handles on the meters. The four Q-Link groups cover dynamics, mix/makeup, Priority/Match, and gain.
 
-All touchscreen controls fit on one FOCUS page. Captions sit above the knobs; purple outer rings and light indices show their positions. Threshold is centered above Tilt, with Speed and Mix mirrored at the sides, each centered over its full Knee or Auto Gain switch-and-label row. The Tilt wheel has a rounded metal surface, purple index, separate caption matching Threshold, and a 36 px profile with an 8 px text-to-wheel gap. Bypass sits next to Priority; Match sits at the left of the header. Switches print their current state. Blue Input and purple Output stereo meters match the spectral colors. Drag each gain handle directly on its meter; read the exact gain below it. Each strip uses one shared −60…+24 dB scale, with meter bars and handles aligned to the same markings. Both default handles align with 0 dB. Meter readings retain −60…+6 dBFS; Input/Output gain retains −30…+24 dB. Visual frames do not quantize actual gain.
+| Control | Range | Default |
+|---|---|---|
+| Threshold | 0 to −48 dB, clockwise for more compression | 0 dB |
+| Speed | 1 to 400 ms; clockwise slows response | 10 ms |
+| Knee / Auto Gain | Hard or Soft / Off or On | Soft / On |
+| Priority gain / frequency | ±18 dB / 20 Hz to 20 kHz | 0 dB / 1 kHz |
+| Priority shape / enable | Bell, Low-Shelf, High-Shelf / Off or On | Bell / On |
+| Tilt | ±12 dB | 0 dB |
+| Input / Output | −30 to +24 dB | 0 dB |
+| Mix / Bypass | 0–100% / Off or On | 100% / Off |
+| Spectrum | Off, Live or Freeze | Off |
 
-Threshold, Speed and Mix use rotary knobs. Auto Gain displays On or Off inside its switch. Knee, Auto Gain and Priority On/Off use compact switches. Tilt uses a horizontal knurled wheel with low-pass/high-pass curve icons indicating tilt direction. These icons do not add separate filters. Priority Shape buttons (low shelf, bell, high shelf) sit beside Priority On/Off in the header. The button labelled Match sits on the left of the header; Bypass sits immediately to the right of Priority. Drag the graph point for Priority frequency and gain. Spectra Off/Live/Freeze and Bypass remain on the same page.
+Quick Match adjusts Output for an A/B comparison. Auto Gain is a separate threshold-dependent makeup control. Four original starting presets are included. Input trim is a FOCUS-only control.
 
-Q-Link groups: Speed/Knee/Threshold/Tilt; Mix/Auto Gain; Priority Shape/On-Off/Match; Input/Output. Remaining functions use visible touch buttons or the graph.
+The purple line is the Priority/Tilt profile before detector normalization, not output EQ or measured gain reduction. Shelves and Tilt need not pass through the bullseye. The engine retains its 55 Hz corner floor. Below the first raw sample near 49 Hz the same response continues analytically; this extra interval is inferred rather than directly qualified by reference pixels. Transparent frames, visibility conditions and opaque gutters constrain the line to its ±18 dB viewport. Left dB ticks remain; extra right labels and upper graph captions are removed.
 
-Input trim defaults to 0 dB, smooths over 20 ms and is bypassed with the processor. Input meters show post-trim audio and Output meters show final output. The accepted fractional-Knee correction changes one DSP header and retains zero added fixed signal latency. At unity Input, local native/core comparisons remain bit-identical at the exposed controls. The inherited bypass crossfade and final ±0.99 guard still apply. The display analyzer defaults to Off.
+## Installation and recall
 
-UID FQsg, four programs, existing audio parameter IDs/order and state version 2 remain unchanged. Existing UI lineage IDs through 383 are retained. Input gain is appended at 384 and two input meter readings at 385/386 (387 parameters total). State chunks are now 8944 bytes; persistent controls restore independently of changing live monitor readings. Hardware project migration remains untested.
+Follow INSTALL.txt. Requires MPC OS 3.10.1 or later and Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support. Save your project before restarting the MPC app, then load FOCUS under External Plugins.
 
-Match adjusts Output for level comparison; partial Mix, clipping and the exact IDX action/window remain matching limitations. Alternative shelf endpoints and the rejected analytic fractional-Speed law remain excluded. The stationary-burst repair preserves the original shelf geometry; see docs/LIVE-STABILITY-100-EXPERIMENTS.md in the repository for its scope and retained diagnostic failures. Desktop VST3 UI is unchanged.
+MPC Sample uses Knob FX on firmware 1.4.0 or later with Custom Plug-In Support enabled, installed through microSD in SD Card Access mode. Knobs are Threshold/Speed/Tilt; SHIFT is Output/Mix/Auto Gain. Its touchscreen skin is not used.
 
-Native, ARM32 and ARM64 builds and local validation are provided. This UI preview has not been installed on hardware. Test touchscreen dragging, Q-Links, project save/reload and CPU on the MPC before relying on it.
+Identity remains FreqHeads/FQsg, 387 ordered parameters, four programs and state v2. Ordinary chunks contain 8944 bytes; optional history extensions can be longer and very old readers can reject them.
 
-MPC OS 3.10.1+ and Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support are required. Copy `FreqHeads - VST - FOCUS Dynamics` into `VST2 Plugins` on the chosen drive.
+## Verification and limits
 
-This effect also supports MPC Sample Knob FX with firmware 1.4.0+ and Custom Plug-In Support enabled in MIDI Config → Dev Enhancements (Beta), installed through microSD in SD Card Access mode. MPC Sample uses the permanent three-knob/SHIFT mapping in plugin.json rather than this touchscreen skin.
+The final display preview was accepted on MPC XL after all runtime files were read back and the app restarted. Release validation records versioned artifact checks separately. Gen1, MPC Sample hardware, measured MPC CPU and audio-interface roundtrip are not verified. Complete sonic identity with IDX Live for all settings and signals is not certified.
 
-Original DSP and FOCUS UI artwork; existing SDK notices are retained. The FreqHeads logo was provided by the user. No Waves artwork is included. See repository docs/UI-ONEPAGE.md for layout, compatibility and verification details.
+Owned FOCUS source is MIT licensed; see Content/LICENSE.txt and preserve Content/THIRD_PARTY_NOTICES.txt. Source, build instructions and detailed validation: https://github.com/cjnolet/focus-dynamics-mpc

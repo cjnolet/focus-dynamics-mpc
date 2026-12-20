@@ -47,7 +47,7 @@ public:
         mpc::PluginInfo info;
         info.name="FOCUS Dynamics"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=505; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=10000; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.latencySamples=0;info.tailSamples=44100;
         return info;
     }
@@ -487,7 +487,7 @@ private:
     std::vector<std::uint8_t> coherentStateBuffer; // one serialized save channel
     focus::TrimPublication trimPublication;
     // Independent ONE control writer -> ONE meter-worker reader. Its processed
-    // payload is a requested DSP TARGET image, never live gain reduction. This
+    // payload is a held Priority/Tilt control image, never live gain reduction. This
     // instance is never reset while live; lifecycle changes publish normally.
     focus::TrimPublication curveTargetsPublication;
     focus::TrimPublication::Snapshot controlCache{}; // control writer only
@@ -523,7 +523,7 @@ private:
     bool publishCurve() {
         // The worker is the sole reader of this independent publication. Release
         // its pin before curve maths/host callbacks; a conflicting read skips
-        // one UI tick. Static normalized threshold targets are not measured GR.
+        // one UI tick. The visible Priority profile is not measured gain reduction.
         focus::Parameters target;
         {
             focus::TrimPublication::Pin pin;
@@ -533,7 +533,7 @@ private:
         const std::array<float,5> controls{{target.priority_freq,target.priority,target.tilt,float(target.priority_type),target.priority_on_off?1.f:0.f}};
         if(!curveRefresh.exchange(false,std::memory_order_acq_rel) && curveKnown && controls==lastCurveControls)return false;
         curveKnown=true;lastCurveControls=controls;
-        const auto curve=focus::ui::priorityDspThresholdCurve<CurvePoints>(controls[0],controls[1],controls[2],int(controls[3]),controls[4]>.5f);
+        const auto curve=focus::ui::priorityVisibleProfileCurve<CurvePoints>(controls[0],controls[1],controls[2],int(controls[3]),controls[4]>.5f);
         bool changed=false;
         for(int i=0;i<CurvePoints;++i) {
             const float db=curve[std::size_t(i)];

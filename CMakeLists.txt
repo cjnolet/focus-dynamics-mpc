@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 0.5.5 LANGUAGES CXX)
+project(focus_dynamics VERSION 1.0.0 LANGUAGES CXX)
 add_library(focus INTERFACE)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
@@ -169,6 +169,14 @@ target_link_libraries(focus_quickmatch_neutral_test PRIVATE focus)
 focus_add_test(focus_quickmatch_neutral_test focus_quickmatch_neutral_test)
 
 # Static MPC editing-curve geometry and owned-kernel shape, no reference audio.
+add_executable(focus_priority_low_extension_test tests/priority_low_extension.cpp)
+target_link_libraries(focus_priority_low_extension_test PRIVATE focus)
+focus_add_test(focus_priority_low_extension_test focus_priority_low_extension_test)
+
+add_executable(focus_priority_visible_profile_test tests/priority_visible_profile.cpp)
+target_link_libraries(focus_priority_visible_profile_test PRIVATE focus)
+focus_add_test(focus_priority_visible_profile_test focus_priority_visible_profile_test)
+
 add_executable(focus_priority_control_display_test tests/priority_control_display.cpp)
 target_link_libraries(focus_priority_control_display_test PRIVATE focus)
 focus_add_test(focus_priority_control_display_test focus_priority_control_display_test)

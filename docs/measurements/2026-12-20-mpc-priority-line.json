@@ -1,0 +1,199 @@
+{
+  "scope": "MPC visible Priority/Tilt profile and label correction; no audio DSP changes or sonic-identity claim",
+  "source_base_commit": "9f8a5783198134ce0f845beda9affc5b32d63404",
+  "reference_editor": {
+    "captures": 61,
+    "unique_requested_settings": 55,
+    "qualified_captures": 58,
+    "qualified_unique_settings": 52,
+    "ambiguous_captures": 3,
+    "ambiguous_reason": "Negative 20 kHz was requested; public readback at 20 Hz conflicts with the visible 20 kHz control position. These captures are excluded from strict model tests for either frequency.",
+    "model": "34-point raw magnitude profile, interpolated in dB over log frequency",
+    "points_scored": 26398,
+    "maximum_error_pixels": 0.9105151914797318,
+    "worst_capture_rms_pixels": 0.36551849722682467,
+    "pooled_rms_pixels": 0.17386975535801272,
+    "per_capture_gates": {
+      "maximum_pixels": 1,
+      "rms_pixels": 0.5
+    },
+    "all_58_qualified_pass": true,
+    "repeat_pairs_exact": 6,
+    "one_shared_marker_geometry": true,
+    "per_case_fitted_parameters": false,
+    "vendor_images_or_traces_published": false
+  },
+  "display": {
+    "range_db": [
+      -18,
+      18
+    ],
+    "frames": 243,
+    "transparent_frames": [
+      0,
+      242
+    ],
+    "visible_frames": [
+      1,
+      241
+    ],
+    "left_ticks_baked": true,
+    "right_db_axis": false,
+    "upper_graph_captions": false,
+    "main_priority_readout_retained": true,
+    "curve_formula_has_handle_anchor": false,
+    "curve_formula_has_detector_normalization": false,
+    "existing_20_to_20k_Hz_XY_mapping_preserved": true,
+    "low_frequency_extension": "Below the first raw sample at 49.148414611816406 Hz only, evaluate the same six-stage physical response with the existing 55 Hz floor and binary32 stage results and ordered products. This extra visible interval is inferred, not directly qualified by reference pixels.",
+    "common_sampled_db_log_frequency_path_unchanged": true,
+    "transparent_frames_also_hidden_by_explicit_visibility": true,
+    "range_gate": "RangedEnabling/1/241/243/Parameter N",
+    "opaque_gutter_masks": [
+      [
+        184,
+        128,
+        936,
+        16
+      ],
+      [
+        184,
+        324,
+        936,
+        40
+      ]
+    ],
+    "guard_order": "All curve strips, opaque guards, then both XY pads.",
+    "guard_touch_passthrough": true,
+    "unique_curve_asset_names": true,
+    "hardware_cache_cause_established": false
+  },
+  "checks": {
+    "ctest_targets_passed": 18,
+    "ctest_execution": "First 11 passing results retained. The interrupted long Quick Match test and remaining indices 12 through 18 resumed successfully.",
+    "native_arm32_arm64_build_pass": true,
+    "native_core_comparisons": 96,
+    "native_core_maximum_absolute_error": 0,
+    "host_checks_passed": 19,
+    "host_warnings": 0,
+    "host_failures": 0,
+    "geometry_tests_passed": 8,
+    "existing_skin_tests_passed": 8,
+    "compatibility_entry_repeats_same_eight_skin_tests": true,
+    "owned_low_extension_visible_profile_and_publication_asan_ubsan_pass": true,
+    "low_extension_control_cases": 1260,
+    "owned_common_region_columns_bit_exact": 201600,
+    "owned_analytical_low_columns": 30240,
+    "analytical_stage_vertices_exact": 257040,
+    "analytical_product_vertices_exact": 42840,
+    "maximum_first_sample_join_error_db": 1.373643135238467e-06,
+    "independent_source_runtime_parameter_archive_reviews_pass": true,
+    "actual_native_preview_study": "58 actual native getter/state captures and saved-value renders pass the existing publication tolerance and desktop geometry checks.",
+    "actual_native_preview_states": 58,
+    "actual_native_curve_points": 10672,
+    "actual_native_non_neutral_on_off_pairs_recomputed": 28,
+    "actual_native_publication_tolerance_encoded_monitor_db": 0.00101,
+    "desktop_visible_curve_columns": 9972,
+    "desktop_clipped_curve_columns": 700,
+    "desktop_guard_pixels_exact_to_background": 3040128,
+    "desktop_maximum_visible_physical_position_error_pixels": 0.8797420660654325,
+    "actual_native_tilted_off_arrays_exact": false,
+    "actual_native_tilted_off_diagnostic": "An exact-array diagnostic fails because the unchanged publisher skips changes at or below 0.001 encoded monitor dB. All captured points pass the pre-existing 0.00101 bound; the maximum cross-history Tilt-only spread corresponds to 0.0092893 display pixels. Neutral Tilt 0 Off arrays are exactly flat. This diagnostic failure is retained.",
+    "desktop_unobscured_stroke_columns_checked": 9912
+  },
+  "identity": {
+    "manufacturer": "FreqHeads",
+    "uid": "FQsg",
+    "version": "0.5.5",
+    "native_version": 505,
+    "parameter_count": 387,
+    "ordered_ids_preserved": true,
+    "program_count": 4,
+    "ordinary_state_version": 2,
+    "ordinary_state_bytes": 8944,
+    "reported_and_measured_fixed_latency_samples": 0,
+    "sample_rates_checked": [
+      44100,
+      48000,
+      96000
+    ]
+  },
+  "package": {
+    "sha256": "4dd363437c3f6f507d01cdcc64fbbc29863bb97e1367ac86299203d31d2df88f",
+    "bytes": 1448611,
+    "runtime_files": 56,
+    "supplemental_documents": 2,
+    "all_runtime_hashes_verified": true
+  },
+  "limits": [
+    "Finite static visible-stroke comparison; not proof of all drag histories, render sizes or complete UI pixel identity.",
+    "Three public/GUI frequency conflicts remain excluded; negative 20 kHz is not jointly qualified.",
+    "The existing FOCUS 20 Hz to 20 kHz chart differs from the reference visible span; its analytical continuation below 49.148 Hz is inferred, not directly reference-qualified.",
+    "Clipped and occluded stroke regions are tracked separately.",
+    "No universal audible-identity or measured MPC CPU claim. The owner accepted the final preview UI and authorized release 1.0.0; version-specific release checks are separate.",
+    "The cause of hardware purple-curve overflow is not established. The desktop renderer explicitly clips entries, so successful desktop rendering does not prove the MPC fix. The owner subsequently accepted the follow-up preview on hardware; that finite check does not establish every possible firmware/render state."
+  ],
+  "runtime_source_sha256": {
+    "include/focus/priority_control_display.hpp": "5e465e3a4e633494293db73e6d15040442d52533d3340f74aec4bcce7cb59c9e",
+    "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "cc4f714f35a5a35a776c32819484de971c5b59cdd4450e3ada16d3b4b3097e26",
+    "mpc/plugins/FOCUS Dynamics/skins/TUI.json": "fcfefd08a54538443a4db1714b7f34e4fbc6859d0b9947e483cc4574664b4885",
+    "mpc/plugins/FOCUS Dynamics/skins/onepage-surface.png": "6e3f30d85bb43c09122ca7f4debfcd94597f0a961f8b053ad64eb785bc1a830a",
+    "mpc/plugins/FOCUS Dynamics/skins/onepage-curve-243-edgeguard.png": "bf07689cdcbda556547f63edee9f39c6cd3b2a56ff9582c8afead80f8b77b799",
+    "mpc/plugins/FOCUS Dynamics/skins/onepage-curve-inactive-243-edgeguard.png": "fa5a232b4efdd3c6bea6bcb7d2a7e8ca82eb03b4c1ec931f9f26f29ca8751cd6",
+    "mpc/plugins/FOCUS Dynamics/skins/onepage-curve-guard-top.png": "a36c91cbca98e90dd490d57f0afd5e32ea83d4b5b31e4b76f98a3690fc6c86aa",
+    "mpc/plugins/FOCUS Dynamics/skins/onepage-curve-guard-bottom.png": "4f24dfa865837d48fe8772c3057b1c3ba1802667125d9427b18c8cec6c93fc6c"
+  },
+  "installation": {
+    "followup_preview_installed": true,
+    "runtime_files_readback_verified": 56,
+    "all_runtime_hashes_match_package": true,
+    "app_restart_completed": true,
+    "fresh_install_and_saved_project_restart_approval_received": true,
+    "followup_owner_hardware_verification_pending": false,
+    "release_1_0_and_catalog_held": false,
+    "owner_hardware_feedback": "Looks good; continue with release 1.0.0",
+    "version_specific_release_validation": "Recorded separately; this file describes the accepted0.5.5preview."
+  },
+  "prior_installed_preview": {
+    "package": {
+      "sha256": "63bfd58fe20c7b52a58b4c72ef726d41aa1e078f9bedfe639fa7b6865f60afa0",
+      "bytes": 1442702,
+      "runtime_files": 54,
+      "supplemental_documents": 2,
+      "all_runtime_hashes_verified": true
+    },
+    "checks": {
+      "ctest_targets_passed": 17,
+      "extra_owned_interpolation_assertion_rebuilt_and_targeted_ctest_passed": true,
+      "native_arm32_arm64_build_pass": true,
+      "native_core_comparisons": 96,
+      "native_core_maximum_absolute_error": 0,
+      "host_checks_passed": 19,
+      "host_warnings": 0,
+      "host_failures": 0,
+      "geometry_tests_passed": 4,
+      "actual_native_preview_states": 5,
+      "owned_helper_and_publication_asan_ubsan_pass": true,
+      "SDK_transport_checks_passed": 360005
+    },
+    "runtime_source_sha256": {
+      "include/focus/priority_control_display.hpp": "5c85da0badc0d05dcef118c6f397e69cd2b72239c9725565e3240e2b41c5e69d",
+      "mpc/plugins/FOCUS Dynamics/src/FOCUSDynamics.cpp": "cc4f714f35a5a35a776c32819484de971c5b59cdd4450e3ada16d3b4b3097e26",
+      "mpc/plugins/FOCUS Dynamics/skins/TUI.json": "66a1a2520c7ce71ecaae522dd555715e38e16cb977b03a2a19eeca7263e88335",
+      "mpc/plugins/FOCUS Dynamics/skins/onepage-surface.png": "6e3f30d85bb43c09122ca7f4debfcd94597f0a961f8b053ad64eb785bc1a830a",
+      "mpc/plugins/FOCUS Dynamics/skins/onepage-curve.png": "bf07689cdcbda556547f63edee9f39c6cd3b2a56ff9582c8afead80f8b77b799",
+      "mpc/plugins/FOCUS Dynamics/skins/onepage-curve-inactive.png": "fa5a232b4efdd3c6bea6bcb7d2a7e8ca82eb03b4c1ec931f9f26f29ca8751cd6"
+    },
+    "installation": {
+      "preview_installed": true,
+      "runtime_files_readback_verified": 54,
+      "app_restart_completed": true,
+      "owner_visual_audio_project_verification_pending": true,
+      "release_1_0_and_catalog_held": true
+    },
+    "owner_feedback": [
+      "Bell at 50 Hz and below looked like a shelf because the display held the first sample below 49 Hz.",
+      "The purple curve itself crossed the plot boundary at extreme signed shelf gains."
+    ],
+    "owner_hardware_acceptance": false
+  }
+}

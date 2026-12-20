@@ -2,6 +2,11 @@
 from pathlib import Path
 import argparse,json,math,sys
 
+# These are drawing scales only; neither changes parameter or DSP semantics.
+PRIORITY_PROFILE_AXIS_DB=18.
+def priority_axis_ticks(graph_y,graph_height):
+    return [(step*PRIORITY_PROFILE_AXIS_DB/3.,graph_y+(3-step)*graph_height/6.) for step in range(3,-4,-1)]
+
 def build(sdk,root):
     sys.path.insert(0,str(sdk/'tools'))
     import gen_ui as ui,make_ui_kit as kit
@@ -21,12 +26,19 @@ def build(sdk,root):
         data=ui.label_data(kind,colour,size,align,text if kind=='Text' else None)
         style=get(data,'textStyle');face=get(style,'font');put(face,'name','Roboto');put(face,'style','Bold' if kind!='Text' or name=='level 0' else 'Medium')
         return ui.entry(name,'Label',data,bounds,'No','Show','Always',remap=[('Data',handle)] if handle else ())
-    def definition(name,children,actions=None,background='00000000'):
-        value=ui.component_definition(ui.control_actions('knob overlay') if actions is None else actions,children,background)
+    def definition(name,children,actions=None,background='00000000',ignore_mouse=False):
+        value=ui.component_definition(ui.control_actions('knob overlay') if actions is None else actions,children,background,ignore_mouse=ignore_mouse)
         old=next((x for x in defs if get(x,'key')==name),None)
         if old is None:defs.append(ui.obj(('key',name),('value',value)))
         else:put(old,'value',value)
         return name
+    def static_image(name,image,bounds):
+        # Bind static artwork to a real boolean model, valid in either state.
+        # The decoration has neither touch actions nor a hardware focus stop.
+        width,height=bounds.split()[2:]
+        artwork=ui.entry('Artwork','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',image)),f'0 0 {width} {height}','No','Show','Always')
+        kind=definition('OnePage'+name.replace(' ',''),[artwork],[],ignore_mouse=True)
+        return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'No','Show','Always',remap=[('Data','Parameter 10')],invalidating=['RangedEnabling/0/1/2/Parameter 10'])
     def native(name,kind,bounds,index):
         return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data',f'Parameter {index}')])
     def face_drag(bounds,handle='Data'):
@@ -140,12 +152,6 @@ def build(sdk,root):
     speed=knob('Speed')
     # A single clear graph and two integrated meter/fader strips.
     graphX,graphY,graphW,graphH=192,144,920,180
-    # The line and the XY gain handle deliberately use different dB scales.
-    # An opaque native component replaces the old baked-in left-axis labels,
-    # retaining all existing PNGs and the raw Parameter 8/5 touch mapping.
-    dsp_axis=definition('OnePageDspThresholdAxis',[
-        label('DSP threshold level '+str(db),f'{db:+d}' if db else '0',f'0 {12+(48-db)/96*180-11:g} 38 22',16,purple,align='right')
-        for db in [48,32,16,0,-16,-32,-48]],[],background='ff111620')
     for kind,colour,up in [('input',(64,164,255),True),('processed',(173,131,255),False)]:
         im=Image.new('RGBA',(10,90*73));d=ImageDraw.Draw(im)
         for frame in range(1,73):
@@ -154,10 +160,11 @@ def build(sdk,root):
                 y=89-j if up else j;d.line((0,base+y,9,base+y),fill=(*colour,round(38+96*(j+1)/max(1,h))))
             edge=90-h if up else h-1;d.line((0,base+edge,9,base+edge),fill=(*colour,225))
         im.save(out/f'onepage-spectrum-{kind}.png')
-    for filename,colour in [('onepage-curve.png','#b69aff'),('onepage-curve-inactive.png','#858b96')]:
-        im=Image.new('RGBA',(5,180*241));d=ImageDraw.Draw(im)
-        for frame in range(241):
-            y=frame*180+min(179,max(0,round((1-frame/240)*180)));d.rectangle((0,max(frame*180,y-1),4,min(frame*180+179,y+1)),fill=colour)
+    # New filenames avoid reusing assets from earlier 241/243-frame skins.
+    for filename,colour in [('onepage-curve-243-edgeguard.png','#b69aff'),('onepage-curve-inactive-243-edgeguard.png','#858b96')]:
+        im=Image.new('RGBA',(5,180*243));d=ImageDraw.Draw(im)
+        for frame in range(1,242):
+            y=frame*180+min(179,max(0,round((1-(frame-1)/240)*180)));d.rectangle((0,max(frame*180,y-1),4,min(frame*180+179,y+1)),fill=colour)
         im.save(out/filename)
     puck=Image.open(out/'priority-puck.png').convert('RGBA')
     grey=ImageOps.grayscale(puck).point(lambda v:round(v*.7))
@@ -220,24 +227,26 @@ def build(sdk,root):
     dr.rounded_rectangle((184,136,1120,332),6,fill='#090f19')
     for hz in [20,50,100,200,500,1000,2000,5000,10000,20000]:
         x=graphX+graphW*math.log(hz/20)/math.log(1000);dr.line((x,graphY,x,graphY+graphH),fill='#222d40');dr.text((x,348),str(hz) if hz<1000 else f'{hz/1000:g}k',font=font(18,False),fill='#c4cede',anchor='mm')
-    for db in [-18,-12,-6,0,6,12,18]:
-        y=graphY+(18-db)/36*graphH;dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if db==0 else '#222d40');dr.text((180,y),f'{db:+d}' if db else '0',font=font(18,False),fill='#c4cede',anchor='rm')
+    # Permanent pixels do not depend on a custom component's Data model.
+    # The visible Priority profile and editing handle both use dB on the same scale.
+    for target_db,y in priority_axis_ticks(graphY,graphH):
+        dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if target_db==0 else '#222d40')
+        dr.text((180,y),f'{target_db:+g}' if target_db else '0',font=font(18,False),fill='#ad83ff',anchor='rm')
+    dr.text((192,375),f'Priority profile; ±{PRIORITY_PROFILE_AXIS_DB:g} dB display limit',font=font(14,False),fill='#c4cede',anchor='lm')
     bg.save(out/'onepage-surface.png')
+    # Exact opaque copies restore only the gutters around the plot. They are
+    # painted after curve strips and before the editing handle and controls.
+    curve_masks=[('Priority plot top guard','onepage-curve-guard-top.png',(184,128,936,16)),('Priority plot bottom guard','onepage-curve-guard-bottom.png',(184,324,936,40))]
+    for _,filename,(x,y,w,h) in curve_masks:bg.crop((x,y,x+w,y+h)).save(out/filename)
     children=[native('Bypass',bypass,'906 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'498 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'678 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
-    children += [ui.entry('DSP threshold axis',dsp_axis,ui.obj(('version',1),('handleName','Data')),'142 132 42 204','No','Show','Always'),
-                 label('DSP threshold caption','DSP thresholds','192 122 180 18',14,purple),
-                 label('Priority gain axis caption','Priority gain','954 122 158 18',14,white,align='right'),
-                 label('DSP target range caption','Static targets; ±48 dB display limit','192 366 340 18',14,muted)]
-    for db in [18,12,6,0,-6,-12,-18]:
-        y=graphY+(18-db)/36*graphH
-        children.append(label('Priority gain level '+str(db),f'{db:+d}' if db else '0',f'1116 {y-11:g} 28 22',14,white))
     for kind,start,y in [('input',200,234),('processed',292,144)]:
         for i in range(92):children.append(ui.entry(kind.title()+' spectrum '+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-spectrum-{kind}.png'),('numFrames',73),('handleName',f'Parameter {start+i}')),f'{192+i*10} {y} 10 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199']))
     for active in (False,True):
         gate='IndexedEnabling/1/2/Parameter 10' if active else 'IndexedEnabling/0/2/Parameter 10'
         prefix='Priority curve ' if active else 'Inactive priority curve '
-        image='onepage-curve.png' if active else 'onepage-curve-inactive.png'
-        for i in range(184):children.append(ui.entry(prefix+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',image),('numFrames',241),('handleName',f'Parameter {15+i}')),f'{192+i*5} 144 5 180','No','Hide','Always',invalidating=[gate]))
+        image='onepage-curve-243-edgeguard.png' if active else 'onepage-curve-inactive-243-edgeguard.png'
+        for i in range(184):children.append(ui.entry(prefix+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',image),('numFrames',243),('handleName',f'Parameter {15+i}')),f'{192+i*5} 144 5 180','No','Hide','Always',invalidating=[gate,f'RangedEnabling/1/241/243/Parameter {15+i}']))
+    for name,image,bounds in curve_masks:children.append(static_image(name,image,' '.join(map(str,bounds))))
     for active in (False,True):
         gate='IndexedEnabling/1/2/Parameter 10' if active else 'IndexedEnabling/0/2/Parameter 10'
         name='Priority frequency / gain' if active else 'Inactive priority frequency / gain'
