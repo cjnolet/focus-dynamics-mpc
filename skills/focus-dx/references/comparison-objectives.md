@@ -5,7 +5,7 @@ processor. Verify the installed component name/version and latency. In the
 recorded host it is `IDX LIVE Intelligent Dynamics Stereo`; standard IDX is a
 different target with historical capture-latency and model assumptions.
 
-Inspect legacy script defaults before reuse. `tools/compare.py`,
+Inspect legacy script defaults before reuse. `compare.py`,
 `capture_priority_grid.py` and older reference tools retain historical Standard
 component, preroll or fitting-objective choices. Their default invocation is not
 the current Live acceptance protocol.

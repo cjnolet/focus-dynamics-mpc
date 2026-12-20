@@ -27,6 +27,25 @@ Unreleased 1.1.0 interface preview, rendered offline.
 
 The [user guide](docs/USER_GUIDE.md) explains the controls, graph, touch gestures and Q-Link assignments.
 
+## Signal chain
+
+```mermaid
+flowchart LR
+    In["Stereo input"] --> Trim["Input gain<br/>(MPC)"]
+    Trim --> Dynamics["Stereo-linked spectral dynamics<br/>+ wet-level gain + Mix"]
+    Dynamics --> Bypass["Bypass routing"]
+    Bypass --> Protect["Peak protection"]
+    Protect --> Out["Stereo output"]
+    Shape["Threshold · Speed · Knee<br/>Priority · Tilt"] -.-> Dynamics
+    Level["Auto Gain · Output<br/>Match updates Output"] -.-> Dynamics
+```
+
+Solid arrows carry audio; dashed arrows show controls. Auto Gain and Output set
+the processed level, while Mix blends the processed band gains toward their
+unprocessed settings. Match compares the post-Input signal with the pre-protection output and
+makes a one-time Output adjustment. On MPC, Bypass skips Input gain; final peak
+protection stays active at Mix 0% and during Bypass.
+
 ## Measured match to Waves IDX Live
 
 ![Focus DX 1.1.0 comparison: all 648 fresh reference cases pass; 529 music outputs are byte-exact and 119 differ only by subnormal values; all 1,592 cross-format complete output hashes agree.](docs/images/idx-live-match.svg)

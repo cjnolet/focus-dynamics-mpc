@@ -1,6 +1,19 @@
 # Development and builds
 
 Read `docs/BUILD.md` and `docs/DEVELOPMENT.md` in the current checkout.
+Those guides remain authoritative. Run from the repository root and resolve
+the automation directory from the files present:
+
+```sh
+if [ -f tools/build_mpc.py ]; then
+  focus_automation=tools
+elif [ -f scripts/build_mpc.py ]; then
+  focus_automation=scripts
+else
+  printf '%s\n' 'Cannot find build_mpc.py; consult docs/BUILD.md.' >&2
+  exit 1
+fi
+```
 
 ## Environment and shared infrastructure
 
@@ -11,8 +24,9 @@ python -m pip install -r requirements-dsp-lab.txt
 python -m dsp_lab --version
 ```
 
-Use that Python for CMake and tests. Add `tools/requirements.txt` for the
-Pedalboard/reference host tools. The requirements file pins DSP Lab by full Git
+Use that Python for CMake and tests. Add the Pedalboard/reference host tools with
+`python -m pip install -r "$focus_automation/requirements.txt"`.
+The requirements file pins DSP Lab by full Git
 commit; record its actual source and the numerical-library versions in new evidence.
 
 All custom reusable infrastructure belongs in DSP Lab: host/I/O/signal/metric/
@@ -26,8 +40,8 @@ DSP Lab's generic comparison score does not replace Focus's acceptance criteria.
 Use an external MPC Plugin Builder SDK checkout as described in the build guide:
 
 ```sh
-python tools/build_mpc.py --sdk /path/to/mpc-plugin-builder-sdk
-python tools/validate_mpc_host.py --sdk /path/to/mpc-plugin-builder-sdk \
+python "$focus_automation/build_mpc.py" --sdk /path/to/mpc-plugin-builder-sdk
+python "$focus_automation/validate_mpc_host.py" --sdk /path/to/mpc-plugin-builder-sdk \
   --plugin 'mpc/plugins/Focus DX/build/native/focus-dx.dylib'
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
   -DPython3_EXECUTABLE="$(command -v python)" \
@@ -37,7 +51,7 @@ ctest --test-dir build --output-on-failure
 ```
 
 The native library suffix is `.so` on Linux. The SDK packaging tool creates the
-folder-copy ZIP. Use `tools/build_mpc.py` to preserve the reviewed floating-point
+folder-copy ZIP. Use the selected `build_mpc.py` to preserve the reviewed floating-point
 flags without editing the SDK. Native changes need both ARM builds; Mac-hosted
 CPU measurements do not establish MPC deadlines.
 
@@ -56,7 +70,8 @@ cmake --build build-desktop --target FocusDynamics_VST3 --parallel
 The default-OFF legacy feedback path is not the corrected matching path. The
 experimental controller bridge retains mutex/host callbacks. Preserve wrapper
 source/generator/output hash checks and generate only inside the build tree,
-not the JUCE checkout. Helpers under `tools/vst3/i100/` are active build inputs.
+not the JUCE checkout. Helpers under the selected automation directory's
+`vst3/i100/` subdirectory are active build inputs.
 
 ## Compatibility and validation boundaries
 

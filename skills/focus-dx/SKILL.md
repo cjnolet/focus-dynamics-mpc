@@ -23,6 +23,9 @@ When no checkout is available, start at
 [the documentation index](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/README.md).
 The human guides are authoritative for current commands; the references here
 capture the decisions and constraints that are easy to miss.
+Resolve automation paths from the current checkout before using command
+examples. Installed skill references can outlive a repository layout change;
+the current build guide and tracked files determine the actual paths.
 
 ## Required infrastructure boundary
 
