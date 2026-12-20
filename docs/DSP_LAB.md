@@ -44,9 +44,9 @@ ctest --test-dir build --output-on-failure
 Install `python -m pip install -r tools/requirements.txt` before hosting a
 licensed reference or desktop VST3. Existing `tools/compare.py` commands retain
 IDX settings, enum spaces, pre-roll, calibration rules, holdout selection, and
-latency treatment. DSP Lab supplies the original probe samples, WAV policy,
-band metrics, native float32 transport, host loading, hashes, and temporary
-audio handling. Its generic compare command is a different metric; it does not
+latency treatment. DSP Lab supplies parameterized signal/metric primitives, WAV policy,
+native float32 transport, host loading, hashes, and temporary audio handling.
+Focus keeps its probe recipes, objective settings, and all plugin-specific tests here. Its generic compare command is a different metric; it does not
 replace the existing Focus fitting objective or prove reference equivalence.
 
 See [build instructions](BUILD.md) for renderer and MPC SDK setup. The simulator
@@ -59,7 +59,7 @@ binary hashes, source commits, rate/block, reset, and latency behavior. Existing
 archived experiments remain associated with their original source revisions.
 Do not replace old evidence when upgrading the tooling.
 
-Common host, I/O, metrics, scheduling, provenance, or inspection improvements
+Reusable host, I/O, signal/metric primitives, scheduling, provenance, or inspection improvements
 belong in DSP Lab. Plugin DSP, parameter semantics, and acceptance criteria
 belong here. Validate a shared change, publish its commit, then update
 `requirements-dsp-lab.txt` and run the affected tests. The DSP Lab developer

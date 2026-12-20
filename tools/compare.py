@@ -1,10 +1,9 @@
 """Compare licensed IDX and the compiled core using identical user settings."""
 
 from dsp_lab.audio import read_float32_stereo as read
-from dsp_lab.band_metrics import features, rms
 from dsp_lab.hosts import render_float32
 
-from dsp_lab.focus_fixtures import SR, PROBE_NAMES, probe, generate
+import itertools
 import argparse
 import hashlib
 import json
@@ -12,6 +11,8 @@ from pathlib import Path
 
 from dsp_lab.provenance import toolchain
 import numpy as np
+from dsp_lab.metrics import band_energy_db, rms as measure_rms
+from dsp_lab.signals import time_axis, tone, stereo, normal_noise, level_window
 from scipy.io import wavfile
 from scipy.optimize import least_squares
 
@@ -26,6 +27,51 @@ DEFAULTS = {
 }
 CALIBRATION_DEFAULTS = [0.9900247598, 2.9057196802, 1., 8.277108132234114]
 
+
+# This repository owns fixture names/settings; DSP Lab supplies the reusable math.
+SR = 48000
+
+PROBE_NAMES = tuple(f'tone_{f}_{db}' for f, db in
+                    itertools.product([60, 250, 1000, 4000, 10000], [-30, -12, -3])) + (
+                        'step_80', 'step_500', 'step_3000', 'multitone', 'noise', 'burst', 'stereo')
+
+def probe(name):
+    """Generate one original three-second float32 stereo fixture, without files."""
+    if name not in PROBE_NAMES:
+        raise ValueError('Unknown procedural probe: ' + name)
+    t = time_axis(SR, 3 * SR)
+    def step(f):
+        return tone(t, f) * level_window(t, start=.5, end=1.5, inside=.7, outside=.03)
+    if name == 'stereo':
+        return stereo(step(80), step(3000))
+    if name.startswith('tone_'):
+        _, f, db = name.split('_')
+        x = tone(t, int(f), 10 ** (int(db) / 20))
+    elif name.startswith('step_'):
+        x = step(int(name.split('_')[1]))
+    elif name == 'multitone':
+        x = sum(tone(t, f, .12) for f in [60, 240, 1000, 4000, 10000])
+    else:
+        discard = ((.08, len(t)),) if name == 'burst' else ()
+        x = normal_noise(.15 if name == 'burst' else .08, len(t), seed=42, discard=discard)
+        if name == 'burst':
+            x *= np.mod(t, .5) < .08
+    return stereo(x)
+
+def generate(root, names=PROBE_NAMES):
+    """Explicit export for manual rendering; validators use probe() directly."""
+    root.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        wavfile.write(root / (name + '.wav'), SR, probe(name))
+
+def features(x, sample_rate=SR):
+    # Focus owns its objective bands, FFT settings and numeric floor.
+    edges = [0, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, sample_rate / 2 + 1]
+    return band_energy_db(x, sample_rate, edges, nperseg=2048,
+                          noverlap=1536, power_floor=1e-10)
+
+def rms(x):
+    return measure_rms(x, dtype=np.float64)
 
 def calibration_values(path):
     if not path:
