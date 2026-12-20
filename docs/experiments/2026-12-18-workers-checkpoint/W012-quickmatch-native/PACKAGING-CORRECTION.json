@@ -1,8 +1,0 @@
-{
-  "complete": true,
-  "kind": "additive packaging correction; scientific outputs unchanged",
-  "original_failure": "After execution, optional candidate.patch/INTEGRATION-IDENTITY creation used Path(\".\").parent instead of resolve().parent, so its first read failed with FileNotFoundError: W008-quickmatch-signbit/candidate.patch. No source or output files changed in that failed operation. Analysis and original FINAL-PINS completed successfully afterward.",
-  "correction": "Copy exact W008 patch and add integration identity using resolved absolute lane path; original FINAL-PINS retained unchanged and fully reverified. FINAL-PINS-v2 covers these additive artifacts.",
-  "no_model_gate_or_output_changes": true,
-  "original_final_pins_sha256": "9aa4cde803efb363653bd8917438a53f07f5f7cc1e19c11368a3b8dc52eab4d0"
-}

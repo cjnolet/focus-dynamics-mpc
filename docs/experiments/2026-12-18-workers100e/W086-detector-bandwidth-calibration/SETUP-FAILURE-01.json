@@ -1,8 +1,0 @@
-{
-  "complete": true,
-  "phase": "PREFREEZE_COMPILATION",
-  "scientific_outputs": 0,
-  "error": "clang++ fatal error algorithm file not found",
-  "cause": "SDK C++ headers require explicit -isystem on this host",
-  "correction": "Add known existing SDK/usr/include/c++/v1 include path; keep model/grid/gates unchanged; preserve original draft and original compiler logs."
-}

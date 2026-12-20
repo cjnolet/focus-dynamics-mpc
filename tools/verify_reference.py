@@ -225,7 +225,7 @@ if __name__ == '__main__':
     parser.add_argument('--exe', default='build/focus_render')
     parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[1],
                         help='Source tree corresponding to --exe; required when analyzing an older renderer')
-    parser.add_argument('--report', type=Path, default=Path('docs/measurements/2026-12-15-waveform-verification.json'))
+    parser.add_argument('--report', type=Path, default=Path('measurements/waveform-verification.json'))
     args = parser.parse_args()
     if args.command == 'capture':
         capture(args.root, args.rates, args.cases)

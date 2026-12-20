@@ -1,9 +1,0 @@
-{
-  "complete": true,
-  "original_audit": "audit.py",
-  "failure": "AUDIT-FIRST-FAILURE.json",
-  "reason": "Silent-tail zero-reference RR is denominator-floored and about4e12. math.fsum vs BLAS differ by0.0009765625, only3.43e-16 relative. Universal1e-12 absolute scalar audit bound was inappropriate.",
-  "correction": "Use absdifference/max(1,abs(original))<1e-12 to compare the two reducers. Every original scientific metric, zero flag, decision and gate remains unchanged; no outputs/models/fits/reference calls are changed.",
-  "original_audit_sha256": "08a12fb68ae5f683b30bebbf541e072070e5dfa714aa9f596d4ae8c776ceeab8",
-  "new_audit_sha256": "9863288ba168428a1ef73f242f54886d26638e2b3fe733608966f31e89025990"
-}

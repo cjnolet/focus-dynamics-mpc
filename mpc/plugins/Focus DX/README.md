@@ -1,39 +1,29 @@
-# Focus DX 1.1.0
+# Focus DX
 
-**Unreleased source version.** The current public download is still **Focus Dynamics 1.0.0**, using its original name and installation folder.
+**Focus DX** by **FreqHeads** is a spectral dynamics processor for tracks and
+mixes, with Threshold, Speed and Knee, frequency Priority, Tilt, Auto Gain,
+Match, Mix and input/output gain.
 
-**Focus DX** by **FreqHeads** is a spectral dynamics processor designed to bring punch, clarity, and definition to tracks and mixes. It uses frequency-dependent compression to control excessive energy and reveal detail, with adjustable frequency weighting to guide where the processing works hardest. Use it for subtle tonal balancing, firmer dynamic control, or a more upfront, energetic sound.
+This folder is **unreleased 1.1.0 source**. The current download is
+[Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0),
+using its original package and folder names.
 
-## Quick start
+## Install and start
 
-Choose Full Reset and play a representative section. Turn the touchscreen Threshold dial clockwise for more compression, then adjust Speed and Knee. Guide the frequency balance with Priority and Tilt, press Match to adjust Output for a comparison, and use Mix to choose the amount of processing.
+Requires MPC OS **3.10.1 or later**, Enable Enhancements and External Plugin
+Support. Copy the complete downloaded plugin folder into `VST2 Plugins` at the
+root of the chosen drive. Save your project before restarting the MPC app.
+Follow the [installation guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/INSTALL.md)
+for exact folders, updates and rollback. Keep only one old/new folder installed.
 
-All controls fit on one touchscreen page. Drag the Threshold/Speed/Mix faces or their number/unit readouts vertically, move the graph bullseye, and drag the gain handles on the Input/Output meters. Tilt uses a horizontal thumbwheel.
+Choose **Full Reset**, play audio, lower Threshold for more compression, then
+adjust Priority or Tilt. Press **Match** after the sound settles and use Bypass
+to compare. The [user guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/USER_GUIDE.md)
+explains defaults, graph behavior, touch gestures and Q-Links.
 
-| Control | Range or choices | Default |
-|---|---|---|
-| Threshold | 0 to −48 dB on the touchscreen, clockwise for more compression | 0 dB |
-| Speed | 1 to 400 ms; clockwise is slower | 10 ms |
-| Knee / Auto Gain | Hard or Soft / Off or On | Soft / On |
-| Priority gain / frequency | ±18 dB / 20 Hz to 20 kHz | 0 dB / 1 kHz |
-| Priority shape / enable | Bell, Low-Shelf, High-Shelf / Off or On | Bell / On |
-| Tilt | ±12 dB | 0 dB |
-| Input / Output | −30 to +24 dB | 0 dB |
-| Mix / Bypass | 0–100% / Off or On | 100% / Off |
-| Spectrum | Off, Live, Freeze | Off |
+The exact 1.0.0 release was verified on MPC XL / OS 3.11.0.12. The 1.1.0 source
+has not yet been verified on MPC hardware.
 
-Auto Gain helps compensate for level changes as Threshold moves. Match makes a one-time Output adjustment using the audio playing. They are separate controls and can be used together.
-
-The purple line is the Priority/Tilt control profile, not an EQ response or a gain-reduction meter. It clips outside the ±18 dB view. Shelves and Tilt need not pass through the bullseye. The processing retains a 55 Hz minimum corner frequency, even when the requested frequency is lower.
-
-Positive Tilt asks for more low-frequency compression. Turning Priority Off disables its shaped band while leaving Tilt and Spectrum active. Q-Links retain their original assignments and Threshold direction; use the numeric dB value when comparing them with the touchscreen dial.
-
-## Installation and help
-
-The published 1.0.0 download requires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support enabled. Follow the [installation guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/INSTALL.md) for its complete folder-copy instructions and original Focus Dynamics folder name. Save your project before restarting the MPC app.
-
-Before testing a 1.1.0 source build, read that guide's source-build notes. Back up the old plugin folder outside `VST2 Plugins` and keep only one old/new folder installed. Saved-project discovery across the rename has not been verified on hardware.
-
-[User guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/USER_GUIDE.md) · [Build from source](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/BUILD.md) · [Current 1.0.0 download](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0)
-
-Focus Dynamics 1.0.0 was verified on MPC XL, OS 3.11.0.12. Focus DX 1.1.0 has not yet been verified on hardware. Source is MIT licensed, and license notices accompany the plugin.
+[Build from source](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/BUILD.md) ·
+[Release notes](https://github.com/freqheads/focus-dx-mpc/blob/main/CHANGELOG.md) ·
+[MIT license](https://github.com/freqheads/focus-dx-mpc/blob/main/LICENSE)

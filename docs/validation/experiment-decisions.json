@@ -1,0 +1,179 @@
+{
+  "schema": "focus-experiment-decisions-v1",
+  "archive_commit": "22ea31684326a17910a62c37c7a0381eb8400e55",
+  "interpretation": "Sixteen historical milestones. Acceptance is scoped; original study failures and later dispositions are separate. This is a decision index, not reference media or a universal-equivalence claim.",
+  "milestones": [
+    {
+      "id": "standard-0.2-to-0.4",
+      "decision": "historical-superseded",
+      "finding": "Standard target model development",
+      "evidence_summary": "0.2.4 active mean RR .0477628 versus .0510755 in 0.2.3; 206/248 strict checks still fail. Standard latency/captures are not current Live evidence.",
+      "limits": "Retain one historical timeline paragraph and original archive links; do not carry Standard delay constants into Live.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/COMPARISON.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/SPECTRAL-ENGINE.md"
+      ]
+    },
+    {
+      "id": "live-0.5.0",
+      "decision": "accepted-scoped",
+      "finding": "Causal Live engine / zero added latency",
+      "evidence_summary": "Fresh active mean RR .105746 -> .060921; all eight active identity cases still fail. Reported and impulse onset zero; carrier phase/group delay measured separately.",
+      "limits": "Original finite evidence; no hardware CPU, universal identity or roundtrip claim.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/LOW-LATENCY-0.5.0.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/LIVE-INDEPENDENT-VALIDATION-0.5.0.md"
+      ]
+    },
+    {
+      "id": "ui-knee-0.5.5",
+      "decision": "accepted-scoped",
+      "finding": "Bounded Knee-only correction",
+      "evidence_summary": "199 streams/2958 records, 0 strict losses, 0 material regressions; mean RR .179238814554 -> .178955167237. Full endpoint/V2 transplants excluded.",
+      "limits": "206 positive deltas retained; cached development, not fresh reference acceptance.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/SONIC-UI-0.5.5.md"
+      ]
+    },
+    {
+      "id": "desktop-precision",
+      "decision": "accepted-scoped-with-diagnostics",
+      "finding": "Desktop decimal and continuous Speed transport",
+      "evidence_summary": "199 streams/2759 named pass waveform bounds; 39901 Speed positions +6 off-grid positions. Raw aggregate false:16 Threshold flags,1 exact normalized bit flag,about5.6e-10 mean-RR increase.",
+      "limits": "Preserve false raw aggregate alongside accepted transport scope.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/DESKTOP-PARAMETER-PRECISION.md"
+      ]
+    },
+    {
+      "id": "parallel10-20-20b",
+      "decision": "rejected-models",
+      "finding": "State realizations / prewarp / covariance Quick Match",
+      "evidence_summary": "No qualified production model. Many q2 gains about98% fail cold startup/clipping. 20b produced80 new mechanism streams, not fresh candidate acceptance.",
+      "limits": "Case26 Quick Match third-click error+10.9542dB remains; Mix0 counterexample moves Output-6->+24. Aggregate gains do not override witnesses.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel10/RESULTS.json",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel20/RESULTS.json",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel20b/RESULTS.json"
+      ]
+    },
+    {
+      "id": "parallel20c-guard",
+      "decision": "accepted-scoped",
+      "finding": "Requested Mix0 / Bypass Quick Match authority guard",
+      "evidence_summary": "121 functional cases;97 positive-authority unchanged;24 Mix0 preserve Output;224 unused streams bit-exact.",
+      "limits": "Covariance/clip-objective prototypes and deferred-notification patch remain excluded.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel20c/RESULTS.md"
+      ]
+    },
+    {
+      "id": "E056",
+      "decision": "accepted-scoped",
+      "finding": "Stationary-burst stability repair",
+      "evidence_summary": "Future/recent power ratio25.9826 ->1.00510; peak.07365; removes101302 q2 unexpectedly clipped channel samples. 224 cached+12 fresh preserve guards.",
+      "limits": "Five D01 near-silent SIDE flags remain at peak1.1641532182693481e-10; broad diagnostic acceptance false.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/LIVE-STABILITY-100-EXPERIMENTS.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel100/README.md"
+      ]
+    },
+    {
+      "id": "E086",
+      "decision": "rejected-fresh-holdout",
+      "finding": "Analytic fractional Speed x unity bootstrap",
+      "evidence_summary": "Development passes; fresh96k rapid automation yields9 correlated material records;192k development adds4 clips versus E056.",
+      "limits": "Keep root final rejection distinct from original development eligibility.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/LIVE-STABILITY-100-EXPERIMENTS.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-17-parallel100/EXPERIMENTS.json"
+      ]
+    },
+    {
+      "id": "quickmatch-notifications",
+      "decision": "accepted-scoped",
+      "finding": "Native host notifications",
+      "evidence_summary": "Existing worker drains coalesced Output/button notifications using current SDK state; preserves later host writes and momentary reset.",
+      "limits": "No callback-per-click or arbitrary concurrent actors guarantee; no audio queue/delay.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/QUICK-MATCH-NOTIFICATIONS.md"
+      ]
+    },
+    {
+      "id": "W063-recent-match",
+      "decision": "accepted-scoped",
+      "finding": "Recent-level Quick Match / neutral no-op",
+      "evidence_summary": "Within.1dB:38/72 ->72/72; maximum5.12428 ->.0100815dB.248 unused waveforms exact;11 integrated tests pass.",
+      "limits": "22 future-window misses retained; W046 DC validator and W052 include issue and W063 unconditional aggregate false remain historical failures.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/QUICK-MATCH-RECENT-VALIDATION.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-18-workers100e/ROOT-W063-FINAL-ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "W099",
+      "decision": "rejected-fresh-reference",
+      "finding": "Output rounding proposal",
+      "evidence_summary": "Cached/integration success is overridden by failed fresh fixed-law references.",
+      "limits": "Never promote cached qualifier after fresh rejection.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-18-workers100e/README.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-18-workers100e/WORKERS.json"
+      ]
+    },
+    {
+      "id": "G-final-button",
+      "decision": "isolated-candidate-not-promoted-in-archive",
+      "finding": "Real Quick Match button timing/Output conversion",
+      "evidence_summary": "258688 cached frames exact;3 fresh workflows total763264 frames/63 records exact.199 unused hashes+5577 strict records+37 means preserved.",
+      "limits": "Fine normalized Tilt original path retains51 strict failures,15 strict losses,18 material records; stale reference public Output cache remains false.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-18-identification100g/README.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/experiments/2026-12-18-identification100g/INDEX.json"
+      ]
+    },
+    {
+      "id": "H100",
+      "decision": "checkpoint-with-known-failures",
+      "finding": "History/unit parsing/Output authority",
+      "evidence_summary": "12 combined holdouts:11 exact versus4 baseline; strict failures84 ->27. Bell risk RR.0785886787,peak.638784558,7 unexpected-clipping records.",
+      "limits": "H100 actual VST3 six-profile Bell failure is bounded near.45715 RR, not its tiny format residual. Early input-copy failures are superseded snapshots, not current no-music status.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/EXPERIMENTAL-IDX-LIVE-H100.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/H100-REAL-MUSIC.md"
+      ]
+    },
+    {
+      "id": "I100",
+      "decision": "accepted-experimental-desktop-scope",
+      "finding": "Public feedback delivery / real music",
+      "evidence_summary": "12 complete30s profiles/684 records exact;6 fresh direct and6 cached;90s unique input,360 comparison-seconds.",
+      "limits": "Fresh-instance integer-Hz opt-in path only; I099 lifecycle guard6/14 hashes rejected. Host/controller synchronization is not covered by native real-time guarantee.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/IDX-LIVE-I100-REAL-MUSIC.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/I100-BUILDABLE-INTEGRATION.md"
+      ]
+    },
+    {
+      "id": "release-1.0.0",
+      "decision": "released-owner-hardware-verified",
+      "finding": "MPC release and Priority visualization",
+      "evidence_summary": "56 installed runtime files byte-compared; owner confirmed exact1.0.0 hardware test on MPC XL Gen2 firmware3.11.0.12.",
+      "limits": "UI curve is pre-normalization Priority weighting, not output EQ/gain reduction. Current1.1 changes require separate new hardware qualification.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/RELEASE-1.0.0.md",
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/measurements/2026-12-20-release-1.0.0.json"
+      ]
+    },
+    {
+      "id": "shared-control-1.1.0",
+      "decision": "accepted-source-unreleased",
+      "finding": "Shared VST3/native control history and delivery",
+      "evidence_summary": "640 fresh new-WAV+8 fresh original failures+944 accepted replays;1592 complete native/VST3 streams byte-exact. Fresh music119 nonexact cases peak<1.18e-38. All full/tail gates pass.",
+      "limits": "Reference complete exact956, not1592.12 new sources/36.29s from incomplete discovered WAV pool;0FLAC; opt-in Desktop only; no new MPC CPU/hardware/ABX qualification.",
+      "historical_sources": [
+        "https://github.com/freqheads/focus-dx-mpc/blob/22ea31684326a17910a62c37c7a0381eb8400e55/docs/SHARED-CONTROL-DELIVERY.md"
+      ]
+    }
+  ]
+}
