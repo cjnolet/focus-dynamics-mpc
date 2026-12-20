@@ -1,1 +1,0 @@
-Initial clang++ could not find algorithm header; failed BUILD-initial-sdk-error.json and prepare-initial-sdk-error.py retained. Explicit installed SDK and libc++ includes added before freeze or any output. No model/test equations changed. Absent-src archive setup error separately retained.

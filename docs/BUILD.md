@@ -1,9 +1,5 @@
 # Build Focus DX from source
 
-For Python-based checks and measurements, first install the pinned
-[DSP Lab experiment tools](DSP_LAB.md). Use that environment for the commands
-below; DSP Lab does not replace the plugin compiler or MPC SDK.
-
 These steps build the current **1.1.0 source**, which is not yet released. To install the existing 1.0.0 download, use the [installation guide](INSTALL.md). That release is named **Focus Dynamics**.
 
 ## What you need
@@ -23,6 +19,23 @@ git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git ../mpc-
 ```
 
 If you already have the SDK, use its location instead of `../mpc-plugin-builder-sdk` below.
+
+## Set up the development environment
+
+Development checks and measurements use pinned [FreqHeads DSP Lab](https://github.com/freqheads/dsp-lab).
+Set up one environment from the repository root:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dsp-lab.txt
+python -m dsp_lab --version
+```
+
+On Windows, activate with `.venv\Scripts\Activate.ps1`. DSP Lab supplies shared
+experiment infrastructure; the MPC SDK still supplies the plugin compiler and cross-build tools.
+If CMake is not already on your PATH, install it in this environment with
+`python -m pip install cmake`.
 
 ## Build the MPC plugin
 
@@ -57,6 +70,7 @@ The ZIP appears at `mpc/plugins/Focus DX/dist/focus-dx-1.1.0-mpc.zip`. Follow th
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DPython3_EXECUTABLE="$(command -v python)" \
   -DFOCUS_MPC_SDK_DIR=../mpc-plugin-builder-sdk
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
@@ -72,6 +86,7 @@ The desktop version is an experimental source build and is not included in the M
 
 ```sh
 cmake -S . -B build-desktop -DCMAKE_BUILD_TYPE=Release \
+  -DPython3_EXECUTABLE="$(command -v python)" \
   -DFOCUS_BUILD_PLUGIN=ON -DFOCUS_EXPERIMENTAL_I100_FEEDBACK=ON \
   -DFOCUS_JUCE_SOURCE_DIR=/path/to/JUCE
 cmake --build build-desktop --target FocusDynamics_VST3 --parallel
@@ -83,6 +98,5 @@ The command above selects the experimental matching path, which shares the MPC i
 
 When a project or preset loads, both matching formats restore the visible controls and existing Priority/Tilt/Mix state, then initialize the new frequency-delivery history from those recalled controls. This is functional recall, not uninterrupted continuation of private feedback history or a claim of identical state behavior in other products.
 
-See [shared control delivery](SHARED-CONTROL-DELIVERY.md) for the WAV comparison results, regression coverage and qualification limits.
-
-For advanced compiler troubleshooting and the previous build setup, see the [historical build reference](reference/BUILD-DETAILS-1.0.md).
+See [Development](DEVELOPMENT.md) for compiler/hash constraints and contribution
+boundaries, and [Validation](VALIDATION.md) for comparison results and limits.

@@ -1,3 +1,0 @@
-Final signed Focus 0.4.0 passes actual VST3/core parity across 52 captured cases and three buffer comparisons. All 31 active/edge/precision cases are bit identical; the 21 gain-stage replays have maximum sample error 2.98e−7. Buffer sizes 37/512 are bit identical at 44.1/48/96 kHz. All readbacks, lengths, and latencies pass.
-
-All nine quiet Hard reference gates pass; these check gain-stage automation below compression onset. The active reference residuals remain diagnostic and sonic identity is unproven. No reference audio or captured taps are included. The precise public raw setter preserves requested CAPI settings and uses the actual JUCE Output centre of zero.

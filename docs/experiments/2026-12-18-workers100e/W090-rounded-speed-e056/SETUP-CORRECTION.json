@@ -1,9 +1,0 @@
-{
-  "stage": "Before scientific freeze or outputs",
-  "failure": "Compiler could not locate libc++ algorithm header with SDK alone",
-  "correction": "Add explicit SDK usr/include/c++/v1 include path, as historical build command; no equation/gate/source change",
-  "retained_logs": [
-    "setup01-baseline-compile.stdout",
-    "setup01-baseline-compile.stderr"
-  ]
-}
