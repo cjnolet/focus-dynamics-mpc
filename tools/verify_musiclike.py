@@ -77,7 +77,7 @@ def configurations(coupled_frequency=1000):
 
 
 def capture(root, rate=48000, seed=935721, bpm=123, transpose=0, coupled_frequency=1000):
-    from pedalboard import load_plugin
+    from dsp_lab.hosts import load_plugin
     root.mkdir(parents=True, exist_ok=False)
     (root / 'input').mkdir()
     manifest = {'complete': False, 'sample_rate': rate, 'plugin': SHELL, 'component': COMPONENT,

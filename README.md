@@ -34,3 +34,10 @@ Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External
 ## License
 
 Focus DX source is [MIT licensed](LICENSE). License notices accompany the plugin.
+
+## DSP experiments
+
+Development measurements use [FreqHeads DSP Lab](https://github.com/freqheads/dsp-lab).
+See [experiment setup and usage](docs/DSP_LAB.md) for the pinned installation,
+existing commands, and contribution guidance. Released plugins install normally
+without DSP Lab.

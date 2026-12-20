@@ -5,12 +5,14 @@ stable buffer size. No reference plugin is loaded and no raw audio is written.
 The nine quiet Hard cases test gain-stage automation below compression onset;
 they do not establish active compressor identity. Other IDX nulls are diagnostic.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import numpy as np
-from pedalboard import load_plugin
+from dsp_lab.hosts import load_plugin
 
 if __package__:
     from .core_host import Core, DEFAULTS
@@ -18,10 +20,6 @@ if __package__:
 else:
     from core_host import Core, DEFAULTS
     from vst3_controls import set_controls_precisely
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def bundle_hashes(plugin):

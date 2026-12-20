@@ -1,17 +1,21 @@
 """Compare licensed IDX and the compiled core using identical user settings."""
+
+from dsp_lab.audio import read_float32_stereo as read
+from dsp_lab.hosts import render_float32
+
+import itertools
 import argparse
 import hashlib
-import itertools
 import json
-import subprocess
 from pathlib import Path
 
+from dsp_lab.provenance import toolchain
 import numpy as np
+from dsp_lab.metrics import band_energy_db, rms as measure_rms
+from dsp_lab.signals import time_axis, tone, stereo, normal_noise, level_window
 from scipy.io import wavfile
 from scipy.optimize import least_squares
-from scipy.signal import stft
 
-SR = 48000
 AUDIO_KEYS = {
     'bypass', 'threshold', 'auto_gain', 'output', 'speed', 'knee', 'priority',
     'tilt', 'mix', 'priority_freq', 'priority_type', 'priority_on_off',
@@ -24,43 +28,35 @@ DEFAULTS = {
 CALIBRATION_DEFAULTS = [0.9900247598, 2.9057196802, 1., 8.277108132234114]
 
 
-def calibration_values(path):
-    if not path:
-        return list(CALIBRATION_DEFAULTS)
-    values = json.loads(path.read_text())
-    return [values['ratio'], values['threshold_offset'], values['release_multiplier'], values.get('knee_width', 6.)]
-
+# This repository owns fixture names/settings; DSP Lab supplies the reusable math.
+SR = 48000
 
 PROBE_NAMES = tuple(f'tone_{f}_{db}' for f, db in
                     itertools.product([60, 250, 1000, 4000, 10000], [-30, -12, -3])) + (
                         'step_80', 'step_500', 'step_3000', 'multitone', 'noise', 'burst', 'stereo')
 
-
 def probe(name):
     """Generate one original three-second float32 stereo fixture, without files."""
     if name not in PROBE_NAMES:
         raise ValueError('Unknown procedural probe: ' + name)
-    t = np.arange(3 * SR) / SR
+    t = time_axis(SR, 3 * SR)
     def step(f):
-        return np.sin(2 * np.pi * f * t) * np.where((t > .5) & (t < 1.5), .7, .03)
+        return tone(t, f) * level_window(t, start=.5, end=1.5, inside=.7, outside=.03)
     if name == 'stereo':
-        return np.stack([step(80), step(3000)], axis=1).astype('float32')
+        return stereo(step(80), step(3000))
     if name.startswith('tone_'):
         _, f, db = name.split('_')
-        x = 10 ** (int(db) / 20) * np.sin(2 * np.pi * int(f) * t)
+        x = tone(t, int(f), 10 ** (int(db) / 20))
     elif name.startswith('step_'):
         x = step(int(name.split('_')[1]))
     elif name == 'multitone':
-        x = sum(.12 * np.sin(2 * np.pi * f * t) for f in [60, 240, 1000, 4000, 10000])
+        x = sum(tone(t, f, .12) for f in [60, 240, 1000, 4000, 10000])
     else:
-        rng = np.random.default_rng(42)
-        if name == 'burst':
-            rng.normal(0, .08, len(t))  # Preserve the original RNG sequence.
-        x = rng.normal(0, .15 if name == 'burst' else .08, len(t))
+        discard = ((.08, len(t)),) if name == 'burst' else ()
+        x = normal_noise(.15 if name == 'burst' else .08, len(t), seed=42, discard=discard)
         if name == 'burst':
             x *= np.mod(t, .5) < .08
-    return np.stack([x, x], axis=1).astype('float32')
-
+    return stereo(x)
 
 def generate(root, names=PROBE_NAMES):
     """Explicit export for manual rendering; validators use probe() directly."""
@@ -68,20 +64,20 @@ def generate(root, names=PROBE_NAMES):
     for name in names:
         wavfile.write(root / (name + '.wav'), SR, probe(name))
 
-
-def read(path):
-    sr, x = wavfile.read(path)
-    if sr != SR or x.dtype != np.float32 or x.ndim != 2 or x.shape[1] != 2 or not np.isfinite(x).all():
-        raise ValueError(f'Expected finite stereo float32 {SR} Hz: {path}')
-    return x
-
-
 def features(x, sample_rate=SR):
-    f, _, z = stft(x.T, fs=sample_rate, nperseg=2048, noverlap=1536, axis=-1)
-    power = np.abs(z) ** 2
+    # Focus owns its objective bands, FFT settings and numeric floor.
     edges = [0, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, sample_rate / 2 + 1]
-    return np.stack([10 * np.log10(np.maximum(power[:, (f >= a) & (f < b)].sum(axis=1), 1e-10))
-                     for a, b in zip(edges, edges[1:])])
+    return band_energy_db(x, sample_rate, edges, nperseg=2048,
+                          noverlap=1536, power_floor=1e-10)
+
+def rms(x):
+    return measure_rms(x, dtype=np.float64)
+
+def calibration_values(path):
+    if not path:
+        return list(CALIBRATION_DEFAULTS)
+    values = json.loads(path.read_text())
+    return [values['ratio'], values['threshold_offset'], values['release_multiplier'], values.get('knee_width', 6.)]
 
 
 def settings(path):
@@ -103,15 +99,8 @@ def candidate(exe, x, controls, calibration=None, sample_rate=SR, pre_roll_sampl
     if calibration is not None:
         for key, value in zip(['ratio', 'threshold-offset', 'release-multiplier', 'knee-width'], calibration):
             args.extend(['--calibration-' + key, str(value)])
-    raw = subprocess.run(args, input=source.astype('<f4').tobytes(), stdout=subprocess.PIPE, check=True).stdout
-    y = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
-    if y.shape != source.shape or not np.isfinite(y).all():
-        raise ValueError('Invalid candidate output')
+    y = render_float32(args, source)
     return y[prefix:]
-
-
-def rms(x):
-    return float(np.sqrt(np.mean(np.asarray(x, dtype=np.float64) ** 2)))
 
 
 def main():
@@ -136,7 +125,7 @@ def main():
     if a.command != 'list' and not paths:
         raise ValueError(f'No probes found in {a.inputs}')
     if a.command in ['list', 'render']:
-        from pedalboard import load_plugin
+        from dsp_lab.hosts import load_plugin
         if not a.reference:
             p.error('--reference is required')
         def load():
@@ -167,7 +156,7 @@ def main():
                 raise ValueError(f'Invalid reference output: {path}')
             wavfile.write(a.out / path.name, SR, y.astype('float32'))
             hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-        manifest = {'plugin': str(a.reference), 'plugin_name': a.plugin_name, 'settings': controls,
+        manifest = {'plugin': str(a.reference), 'dsp_lab': toolchain(), 'plugin_name': a.plugin_name, 'settings': controls,
                     'sample_rate': SR, 'reported_latency_samples': fx.reported_latency_samples,
                     'host_latency_compensation': True, 'input_sha256': hashes}
         (a.out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

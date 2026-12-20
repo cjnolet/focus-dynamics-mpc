@@ -5,6 +5,8 @@ report; all saved input/reference/prediction arrays remain in their local root.
 One-shot cases retain host latency compensation, while streaming cases retain
 the exact reset=False event/partial-buffer protocol. There is no timing/gain fit.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import sys
 sys.dont_write_bytecode = True
 
@@ -18,11 +20,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from pedalboard import load_plugin
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from dsp_lab.hosts import load_plugin
 
 
 def read_json(path):

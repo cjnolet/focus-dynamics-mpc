@@ -46,7 +46,7 @@ def main():
     args=parser.parse_args()
     controls=load_controls(args.source_root)
     physical_state=existing_state_reader(args.source_root,controls.PARAMETER_KEYS)
-    from pedalboard import load_plugin
+    from dsp_lab.hosts import load_plugin
     plugin=load_plugin(str(args.plugin.resolve()))
     if set(plugin.parameters)!=controls.PARAMETER_KEYS:
         raise ValueError('Expected the twelve public Focus desktop audio controls')

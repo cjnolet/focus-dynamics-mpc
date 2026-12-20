@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
-from pedalboard import load_plugin
+from dsp_lab.hosts import load_plugin
 from compare import DEFAULTS
 
 parser = argparse.ArgumentParser(description=__doc__)

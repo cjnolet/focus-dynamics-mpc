@@ -4,6 +4,8 @@ No reference plugin or audio device is opened. Uses original physical controls,
 event frames, partial blocks and reset=False protocol with zero alignment/gain
 fit. Writes scalar JSON only; saved audio arrays stay local and unchanged.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import sys
 sys.dont_write_bytecode = True
 import argparse
@@ -12,10 +14,6 @@ import importlib.util
 import json
 from pathlib import Path
 import numpy as np
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def require(value, message):

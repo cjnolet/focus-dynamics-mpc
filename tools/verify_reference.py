@@ -3,6 +3,8 @@
 Reference WAVs remain local. A failed null test disproves sample identity; finite
 passing tests alone cannot establish universal or perceptual identity.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import argparse
 import hashlib
 import json
@@ -15,10 +17,6 @@ from compare import DEFAULTS, candidate, features, rms
 
 SHELL = '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3'
 COMPONENT = 'IDX Intelligent Dynamics Stereo'
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def db(value):
@@ -67,7 +65,7 @@ def configurations():
 
 
 def capture(root, rates, selected_names=None):
-    from pedalboard import load_plugin
+    from dsp_lab.hosts import load_plugin
     def render(controls, x, rate):
         # A fresh instance avoids state retained by some Waves bypass paths.
         # Silent pre-roll settles parameter ramps before measuring steady settings.

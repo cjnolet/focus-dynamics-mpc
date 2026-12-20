@@ -4,6 +4,8 @@ Reference audio remains local and ignored. Fresh plugin instances, readback chec
 silent pre-roll, input/reference hashes, and exact DSP/renderer hashes are recorded.
 A failed strict null gate disproves sample identity; finite passes do not prove it.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import argparse
 import json
 import hashlib
@@ -12,10 +14,6 @@ import numpy as np
 from scipy.io import wavfile
 from compare import DEFAULTS, candidate, rms
 from verify_reference import SHELL, COMPONENT, signals, measure
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def configurations(suite):
@@ -53,7 +51,7 @@ def probes_for(suite, rate):
 
 
 def capture(root, suite):
-    from pedalboard import load_plugin
+    from dsp_lab.hosts import load_plugin
     root.mkdir(parents=True, exist_ok=False)
     rate = 48000
     probes = probes_for(suite, rate)

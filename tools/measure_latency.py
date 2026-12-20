@@ -4,6 +4,8 @@ No output shift, fitted alignment, gain fit or compensation is used. Neutral
 impulse timing measures fixed I/O delay; an active side impulse also reports
 filter phase/peak movement separately. Actual device round-trip is out of scope.
 """
+
+from dsp_lab.provenance import sha256 as digest
 import argparse
 import hashlib
 import json
@@ -12,10 +14,6 @@ from pathlib import Path
 import numpy as np
 
 from core_host import Core, DEFAULTS
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def probe(rate, name):
@@ -72,7 +70,7 @@ def run(args):
                         previous = y.copy()
                     rows.append(result)
     if args.plugin is not None:
-        from pedalboard import load_plugin
+        from dsp_lab.hosts import load_plugin
         from vst3_controls import set_controls_precisely
         for rate in args.rates:
             for name in ['neutral', 'bypass', 'active_side']:
