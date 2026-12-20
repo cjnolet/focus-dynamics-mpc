@@ -147,8 +147,10 @@ public:
             // Four slots guarantee Accepted under the stated 1-writer/2-reader
             // nonwrapping contract. Exhaustion is explicit rejection of history
             // publication; no general host feedback/error protocol is claimed.
-            if(applied!=h031::Applied::Accepted)historyPublicationFailures.fetch_add(1);
+            if(applied==h031::Applied::Accepted)publishCurveTargets();
+            else historyPublicationFailures.fetch_add(1);
         }
+        if(index>=PriorityFreq && index<=PriorityOn && !historyMirror)publishCurveTargets();
         if(index==Output) {
             // Serialized direct SDK program/state/string setters have just
             // stored this exact raw n. QM NEVER writes this SDK mirror.
@@ -228,7 +230,8 @@ private:
                         p->historyMirror=false;
                         if(ok) {
                             const auto applied=p->historyPublication.apply(index-Priority,request,p->mpc::Plugin::getNormalised(index));
-                            if(applied!=h031::Applied::Accepted)p->historyPublicationFailures.fetch_add(1);
+                            if(applied==h031::Applied::Accepted)p->publishCurveTargets();
+                            else p->historyPublicationFailures.fetch_add(1);
                             p->completeSaveOperation(index-Priority,request);
                         }
                         return ok;
@@ -281,6 +284,7 @@ private:
         historyPublication.resetQuiescent(snapshot);audioHistory=snapshot;
         h050::Snapshot desired;desired.history=snapshot.history;
         captureSaveControls(desired);desiredSave.resetQuiescent(desired);
+        publishCurveTargets();
     }
     static constexpr std::array<int,15> userIndices{{0,1,2,3,4,5,6,7,8,9,10,11,12,SpectrumMode,InputGain}};
     static bool userControl(int i) noexcept {
@@ -482,6 +486,10 @@ private:
     std::atomic<std::uint32_t> historyPublicationFailures{0};
     std::vector<std::uint8_t> coherentStateBuffer; // one serialized save channel
     focus::TrimPublication trimPublication;
+    // Independent ONE control writer -> ONE meter-worker reader. Its processed
+    // payload is a requested DSP TARGET image, never live gain reduction. This
+    // instance is never reset while live; lifecycle changes publish normally.
+    focus::TrimPublication curveTargetsPublication;
     focus::TrimPublication::Snapshot controlCache{}; // control writer only
     std::uint32_t audioBlockEpoch=0,consumedResetEpoch=0,audioResetCount=0; // audio only
     focus::NativeSpeedControlCodec speedControl;
@@ -498,13 +506,34 @@ private:
             host_(effect_,audioMasterAutomate,QuickMatch,0,nullptr,0.f);
         return changes;
     }
+    void publishCurveTargets() noexcept {
+        // Called only by the existing serialized control writer, including
+        // quiescent program/state initialization. Never borrow an audio-reader
+        // channel or read audioHistory/dsp from the meter thread.
+        const auto history=historyPublication.writerSnapshot();
+        focus::TrimPublication::Snapshot view;
+        view.processed.priority=float(history.history[0].held);
+        view.processed.tilt=float(history.history[1].held);
+        view.processed.priority_freq=focus::nativePriorityFrequency(getNormalised(PriorityFreq));
+        view.processed.priority_type=static_cast<focus::PriorityType>(getInt(PriorityType));
+        view.processed.priority_on_off=getInt(PriorityOn)==1;
+        view.valid=1;curveTargetsPublication.publish(view);
+        curveRefresh.store(true,std::memory_order_release);
+    }
     bool publishCurve() {
-        // Requested control weighting, anchored to the raw XY editing point.
-        // This static editing curve is not normalized threshold or live reduction.
-        const std::array<float,5> controls{{getNormalised(PriorityFreq),getNormalised(Priority),get(Tilt),float(getInt(PriorityType)),float(getInt(PriorityOn))}};
+        // The worker is the sole reader of this independent publication. Release
+        // its pin before curve maths/host callbacks; a conflicting read skips
+        // one UI tick. Static normalized threshold targets are not measured GR.
+        focus::Parameters target;
+        {
+            focus::TrimPublication::Pin pin;
+            if(!curveTargetsPublication.tryPin(pin) || !pin.value().valid)return false;
+            target=pin.value().processed;
+        }
+        const std::array<float,5> controls{{target.priority_freq,target.priority,target.tilt,float(target.priority_type),target.priority_on_off?1.f:0.f}};
         if(!curveRefresh.exchange(false,std::memory_order_acq_rel) && curveKnown && controls==lastCurveControls)return false;
         curveKnown=true;lastCurveControls=controls;
-        const auto curve=focus::ui::priorityControlCurve<CurvePoints>(controls[0],controls[1],controls[2],int(controls[3]),controls[4]>.5f);
+        const auto curve=focus::ui::priorityDspThresholdCurve<CurvePoints>(controls[0],controls[1],controls[2],int(controls[3]),controls[4]>.5f);
         bool changed=false;
         for(int i=0;i<CurvePoints;++i) {
             const float db=curve[std::size_t(i)];
