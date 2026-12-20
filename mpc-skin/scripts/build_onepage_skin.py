@@ -215,7 +215,7 @@ def build(sdk,root):
     bg=Image.new('RGBA',(1280,628),'#111620');dr=ImageDraw.Draw(bg)
     dr.rectangle((0,0,1279,72),fill='#181f2c');dr.line((24,72,1256,72),fill='#2b3546')
     dr.text((32,17),'Focus DX',font=font(30),fill='#f0f1f7')
-    logo=Image.open(root/'assets/freqheads-logo.png').convert('RGBA')
+    logo=Image.open(root/'mpc-skin/assets/freqheads-logo.png').convert('RGBA')
     visible=logo.getchannel('A').point(lambda a:255 if a>=32 else 0).getbbox()
     # Ignore faint transparent-edge noise when sizing and centering the visible brand.
     logo=logo.crop((max(0,visible[0]-2),max(0,visible[1]-2),min(logo.width,visible[2]+2),min(logo.height,visible[3]+2)))
@@ -318,4 +318,4 @@ def build(sdk,root):
         if asset.name not in references:asset.unlink()
     print('Generated one-page Focus DX UI, four colored stereo meters, Input/Output gain faders.')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--sdk',type=Path,required=True);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();build(a.sdk,a.root)
+ p=argparse.ArgumentParser();p.add_argument('--sdk',type=Path,required=True);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);a=p.parse_args();build(a.sdk,a.root)

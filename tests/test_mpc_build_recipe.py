@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-p = Path(__file__).resolve().parents[1] / "tools/build_mpc.py"
+p = Path(__file__).resolve().parents[1] / "scripts/build_mpc.py"
 spec = importlib.util.spec_from_file_location("focus_mpc_recipe_test", p)
 recipe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recipe)

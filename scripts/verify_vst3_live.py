@@ -42,12 +42,12 @@ def main():
     p.add_argument('--expected-binary-sha256')
     p.add_argument('--expected-core-sha256')
     args = p.parse_args()
-    args.controls_helper = args.source_root / 'tools/vst3_controls.py'
-    args.core_helper = args.source_root / 'tools/core_host.py'
+    args.controls_helper = args.source_root / 'scripts/vst3_controls.py'
+    args.core_helper = args.source_root / 'scripts/core_host.py'
     args.expected_controls_helper_sha256 = None
     args.expected_core_helper_sha256 = None
     args.prediction_key = 'candidate-v1'
-    verifier_path = args.source_root / 'tools/verify_vst3_routing.py'
+    verifier_path = args.source_root / 'scripts/verify_vst3_routing.py'
     verify = load_module(verifier_path, '_live_replay_utils')
     controls = load_module(args.controls_helper, '_live_replay_controls')
     host = load_module(args.core_helper, '_live_replay_core')

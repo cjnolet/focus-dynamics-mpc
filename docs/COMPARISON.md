@@ -12,10 +12,10 @@ Use a licensed Waves IDX installation. Waves binaries, source and reference audi
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r tools/requirements.txt
+pip install -r scripts/requirements.txt
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
-python tools/compare.py generate
+python scripts/compare.py generate
 ```
 
 The tested reference on this Mac is:
@@ -28,10 +28,10 @@ The Waves support and licensing services required running the reference host out
 
 ## Identical settings
 ```sh
-python tools/compare.py list --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo'
-python tools/compare.py render --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo' --settings tools/settings/idx-soft-threshold24.json --out measurements/soft24
-python tools/compare.py compare --out measurements/soft24
-python tools/compare.py tune --out measurements/soft24
+python scripts/compare.py list --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo'
+python scripts/compare.py render --reference '/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 15.5.vst3' --plugin-name 'IDX Intelligent Dynamics Stereo' --settings scripts/settings/idx-soft-threshold24.json --out measurements/soft24
+python scripts/compare.py compare --out measurements/soft24
+python scripts/compare.py tune --out measurements/soft24
 ```
 
 Comparison reads the controls from the capture manifest. If `--settings` is provided, it must resolve to those same settings. Render manifests include the exact component name, host latency behavior, settings and SHA-256 hashes of input WAVs. Earlier development captures may lack hashes. Each reference file is rendered with a fresh plugin instance and reset state. Output directories must be new to avoid mixing captures. Enum strings retain IDX's trailing spaces.
@@ -68,7 +68,7 @@ The [0.2.3 engine report](SPECTRAL-ENGINE-0.2.3.md) covers coherent-mid detectio
 
 ## Resonant Priority shelves 0.2.4
 
-The [current engine report](SPECTRAL-ENGINE.md) documents resonant shelf magnitudes and sixteen-band amplitude normalization, retaining every Bell output. With matched initialization, active mean relative error is 0.0477628 versus 0.0510755 in 0.2.3 and 0.131764 in 0.2.2. Original strict checks still fail 206/248. New unfitted shelf-setting comparisons improve 22.4% on average with six individual regressions. The grids can be recaptured with tools/capture_priority_grid.py and checked against the compiled renderer with tools/analyze_priority_grid.py; reference WAVs stay local.
+The [current engine report](SPECTRAL-ENGINE.md) documents resonant shelf magnitudes and sixteen-band amplitude normalization, retaining every Bell output. With matched initialization, active mean relative error is 0.0477628 versus 0.0510755 in 0.2.3 and 0.131764 in 0.2.2. Original strict checks still fail 206/248. New unfitted shelf-setting comparisons improve 22.4% on average with six individual regressions. The grids can be recaptured with scripts/capture_priority_grid.py and checked against the compiled renderer with scripts/analyze_priority_grid.py; reference WAVs stay local.
 
 ## Gain controls 0.3.0
 

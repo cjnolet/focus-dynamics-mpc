@@ -15,15 +15,15 @@ if(NOT FOCUS_DSP_LAB_IMPORT EQUAL 0)
 endif()
 function(focus_add_test name target)
   add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/tools/audio_test.py" -- $<TARGET_FILE:${target}>)
+    "${CMAKE_CURRENT_SOURCE_DIR}/scripts/audio_test.py" -- $<TARGET_FILE:${target}>)
 endfunction()
 add_test(NAME focus_audio_hygiene COMMAND "${Python3_EXECUTABLE}"
-  "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_no_audio.py")
+  "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check_no_audio.py")
 add_test(NAME focus_audio_lifecycle COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_audio_lifecycle.py)
 add_test(NAME focus_vst3_packaging COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_vst3_packaging.py)
-add_executable(focus_render tools/render.cpp)
+add_executable(focus_render scripts/render.cpp)
 target_link_libraries(focus_render PRIVATE focus)
 # Live contracts and sparse observed control anchors are the default suite.
 add_executable(focus_test tests/live_dynamics.cpp)
@@ -61,7 +61,7 @@ if(FOCUS_MPC_SDK_DIR)
   target_link_libraries(focus_mpc_test PRIVATE focus ${CMAKE_DL_LIBS})
   focus_add_test(focus_mpc_test focus_mpc_test)
   if(UNIX)
-    add_executable(focus_native_automation tools/verify_native_automation.cpp)
+    add_executable(focus_native_automation scripts/verify_native_automation.cpp)
     target_include_directories(focus_native_automation PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
     target_link_libraries(focus_native_automation PRIVATE focus ${CMAKE_DL_LIBS})
   endif()
@@ -69,7 +69,7 @@ endif()
 
 option(FOCUS_BUILD_AUTOMATION_TOOLS "Build the core library for offline wrapper automation verification" OFF)
 if(FOCUS_BUILD_AUTOMATION_TOOLS)
-  add_library(focus_automation_core SHARED tools/core_stream.cpp)
+  add_library(focus_automation_core SHARED scripts/core_stream.cpp)
   target_link_libraries(focus_automation_core PRIVATE focus)
 endif()
 
@@ -98,7 +98,7 @@ if(FOCUS_BUILD_PLUGIN)
     endif()
     add_custom_command(TARGET FocusDynamics_VST3 POST_BUILD
       COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/finalize_macos_vst3.py"
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/finalize_macos_vst3.py"
         --bundle "$<TARGET_BUNDLE_DIR:FocusDynamics_VST3>"
         --build-output "${CMAKE_CURRENT_BINARY_DIR}/FocusDynamics_artefacts"
         --version "${PROJECT_VERSION}"
@@ -145,7 +145,7 @@ endif()
 option(FOCUS_BUILD_SKIN_PREVIEW "Build the native skin renderer" OFF)
 if(FOCUS_BUILD_PLUGIN AND FOCUS_BUILD_SKIN_PREVIEW)
   juce_add_console_app(FocusSkinPreview PRODUCT_NAME "FocusSkinPreview")
-  target_sources(FocusSkinPreview PRIVATE tools/preview_mpc_skin.cpp)
+  target_sources(FocusSkinPreview PRIVATE mpc-skin/scripts/preview_mpc_skin.cpp)
   target_compile_definitions(FocusSkinPreview PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
   target_link_libraries(FocusSkinPreview PRIVATE juce::juce_gui_basics)
 endif()
@@ -200,13 +200,13 @@ add_executable(focus_priority_control_display_test tests/priority_control_displa
 target_link_libraries(focus_priority_control_display_test PRIVATE focus)
 focus_add_test(focus_priority_control_display_test focus_priority_control_display_test)
 add_test(NAME focus_priority_control_geometry COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_priority_control_geometry.py)
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_priority_control_geometry.py)
 
 add_test(NAME focus_mpc_build_recipe COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_mpc_build_recipe.py)
 
 # Filmstrip height, pixel fidelity and touch routing need no Pillow or SDK.
 add_test(NAME focus_skin_tiles COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_skin_tiles.py)
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_skin_tiles.py)
 add_test(NAME focus_onepage_skin COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-  -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_onepage_skin.py)
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_onepage_skin.py)

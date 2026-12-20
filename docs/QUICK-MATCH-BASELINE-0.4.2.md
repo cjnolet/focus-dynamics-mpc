@@ -27,13 +27,13 @@ Each fresh instance received 3 seconds of stable procedural tone/bus input. A cl
 
 The native artifact SHA-256 is `748b4502ac14db0fa0ce70cc0cccaaf17d077442a275c723e51ab14a44467142`; native and DSP source hashes matched before/after. No automate/display callbacks were observed by this test host; MPC UI behavior was not tested.
 
-The [sanitized result](measurements/2026-12-16-native-quickmatch-0.4.2.json) retains every case and source/artifact hash. Full scalar windows and parameter states remain in the local ignored `measurements/native-quickmatch-audit-20261216/` directory. Reproduce with the [ABI host](../tools/verify_native_quickmatch.cpp) and the existing 0.4.2 plugin, from the repository root:
+The [sanitized result](measurements/2026-12-16-native-quickmatch-0.4.2.json) retains every case and source/artifact hash. Full scalar windows and parameter states remain in the local ignored `measurements/native-quickmatch-audit-20261216/` directory. Reproduce with the [ABI host](../scripts/verify_native_quickmatch.cpp) and the existing 0.4.2 plugin, from the repository root:
 
 ```sh
 clang++ -std=c++17 -O2 \
   -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 \
   -I"/path/to/mpc-plugin-builder-sdk/framework" \
-  tools/verify_native_quickmatch.cpp -o /tmp/native_quickmatch_audit
+  scripts/verify_native_quickmatch.cpp -o /tmp/native_quickmatch_audit
 /tmp/native_quickmatch_audit \
   "/path/to/focus-dynamics-mpc/mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib" \
   402 > /tmp/native-quickmatch-audit.json 2> /tmp/native-quickmatch-audit.log

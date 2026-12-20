@@ -22,10 +22,10 @@ Supply an external MPC Plugin SDK checkout:
 
 ```sh
 export MPC_SDK_DIR=/path/to/mpc-plugin-builder-sdk
-python3 tools/build_mpc.py --sdk "$MPC_SDK_DIR" --verbose
-python3 tools/validate_mpc_host.py --sdk "$MPC_SDK_DIR" \
+python3 scripts/build_mpc.py --sdk "$MPC_SDK_DIR" --verbose
+python3 scripts/validate_mpc_host.py --sdk "$MPC_SDK_DIR" \
   --plugin 'mpc/plugins/FOCUS Dynamics/build/native/focus-dynamics.dylib'
-python3 "$MPC_SDK_DIR/tools/package.py" 'mpc/plugins/FOCUS Dynamics'
+python3 "$MPC_SDK_DIR/scripts/package.py" 'mpc/plugins/FOCUS Dynamics'
 ```
 
 The commands above build native, ARM32 and ARM64, validate skins/identity, and package `FreqHeads - VST - FOCUS Dynamics`. The owned build entry point adds contraction-off, no-fast-math and IEEE-denormal flags to the loaded SDK builder in memory, matching the reviewed native recipe without editing the SDK checkout. The validated toolchain is Clang/Zig; other toolchains require separate qualification. UID, parameter IDs/order and Knob FX mappings must remain stable. The host adapter checks all fifteen persistent controls while excluding named, nonautomatable meter/curve/spectrum outputs from saved-value equality. The unmodified SDK simulator treats four live meter updates as state failures; retain that diagnostic separately. Quick Match is a momentary action whose readback and saved value return to zero, as checked by the native automation audit. Local simulator timing is desktop CPU, not a device deadline. Hardware save/reload and CPU testing remain separate from the chosen local matching workflow.
@@ -55,16 +55,16 @@ The macOS post-build finalizer runs after JUCE manifest generation, validates st
 Enable `-DFOCUS_BUILD_AUTOMATION_TOOLS=ON` to build `focus_automation_core`. Measure raw onset/peak and reported latency without compensation or fitted offsets:
 
 ```sh
-python tools/measure_latency.py --core build/libfocus_automation_core.dylib \
+python scripts/measure_latency.py --core build/libfocus_automation_core.dylib \
   --plugin 'build/FocusDynamics_artefacts/Release/VST3/FOCUS Dynamics.vst3' \
   --report build/latency.json
 ```
 
 This generates its own impulses and conditioned side probes at several rates/buffer sizes. Active peak movement is reported separately from fixed I/O latency. It does not measure MPC/audio-interface roundtrip.
 
-Run `python tools/validate_vst3.py --plugin ... --exe build/focus_render` directly. It generates one deterministic probe at a time in memory; no pre-generated WAV corpus is needed. `--inputs` optionally reads existing local fixtures without changing them. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Current 387-parameter Quick Match checks use the configured `focus_quickmatch_notifications_test` and `focus_live_quickmatch_test` targets, together with the current native automation and meter-aware host checks above. `tools/verify_native_quickmatch.cpp` is historical 13-parameter tooling for older versions; do not use it to qualify the 1.0.0 native adapter.
+Run `python scripts/validate_vst3.py --plugin ... --exe build/focus_render` directly. It generates one deterministic probe at a time in memory; no pre-generated WAV corpus is needed. `--inputs` optionally reads existing local fixtures without changing them. It checks state, physical float mappings and parity, retaining original-request quantization residuals. The native ABI audit runs as `build/focus_native_automation <native-library>`. Current 387-parameter Quick Match checks use the configured `focus_quickmatch_notifications_test` and `focus_live_quickmatch_test` targets, together with the current native automation and meter-aware host checks above. `scripts/verify_native_quickmatch.cpp` is historical 13-parameter tooling for older versions; do not use it to qualify the 1.0.0 native adapter.
 
-`tools/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
+`scripts/verify_vst3_live.py --help` replays all twelve local frozen Live captures through signed VST3/CAPI with their exact events and original physical requests. Supply the retained capture root, source root, plugin and core library. Captures are not distributed. The older `verify_reference`, gain-clock and Standard routing datasets remain historical and must not be represented as current Live identity gates.
 
 The renderer accepts the twelve named physical controls and emits interleaved stereo float32. It reports zero processing latency in the new engine; there is no latency-removal buffer in its Live path. See [the independent validation](../LIVE-INDEPENDENT-VALIDATION-0.5.0.md) for the prospective reference protocol and retained failures.
 

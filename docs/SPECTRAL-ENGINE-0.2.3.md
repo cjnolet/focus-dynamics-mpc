@@ -54,9 +54,9 @@ Manufacturer FreqHeads, UID FQsg, parameter IDs/order/defaults/ranges, Q-Link ma
 Reference WAVs remain local in ignored `measurements/`; no Waves files or audio are committed. Main and extra waveform reports include source, renderer and capture hashes. Portable tools accept the same physical control settings for both processors:
 
 ```sh
-python tools/verify_reference.py analyze --root measurements/verification-v2 --report measurements/main-report.json
-python tools/verify_priority_controls.py analyze --root measurements/priority-controls-20261215/independent108 --report measurements/priority-report.json
-python tools/verify_musiclike.py analyze --root measurements/musiclike-holdout-v2 --baseline build/focus_render-0.2.2-baseline --report measurements/music-report.json
+python scripts/verify_reference.py analyze --root measurements/verification-v2 --report measurements/main-report.json
+python scripts/verify_priority_controls.py analyze --root measurements/priority-controls-20261215/independent108 --report measurements/priority-report.json
+python scripts/verify_musiclike.py analyze --root measurements/musiclike-holdout-v2 --baseline build/focus_render-0.2.2-baseline --report measurements/music-report.json
 ```
 
 Capture commands and options are listed by each tool's `--help`; use a new output directory and a licensed installed IDX. The waveform and Priority tools return a failing exit status when their strict gate fails, even when report generation succeeds.

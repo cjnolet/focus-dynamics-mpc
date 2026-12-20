@@ -69,8 +69,8 @@ def snapshot(args):
     bundle = {str(p.relative_to(args.plugin)): digest(p) for p in sorted(args.plugin.rglob('*')) if p.is_file()}
     source_paths = sorted((args.source_root / 'include/focus').glob('*.hpp'))
     require(source_paths, 'No DSP headers found under --source-root')
-    for relative in ['CMakeLists.txt', 'plugin/processor.cpp', 'tools/core_stream.cpp',
-                     'tools/core_host.py', 'tools/vst3_controls.py']:
+    for relative in ['CMakeLists.txt', 'plugin/processor.cpp', 'scripts/core_stream.cpp',
+                     'scripts/core_host.py', 'scripts/vst3_controls.py']:
         path = args.source_root / relative
         if path.is_file():
             source_paths.append(path)
@@ -190,9 +190,9 @@ def main():
     parser.add_argument('--source-root', type=Path, required=True,
                         help='Focus checkout; DSP/wrapper/helper hashes are checked before and after')
     parser.add_argument('--controls-helper', type=Path,
-                        help='Public precise setter module; defaults to SOURCE_ROOT/tools/vst3_controls.py')
+                        help='Public precise setter module; defaults to SOURCE_ROOT/scripts/vst3_controls.py')
     parser.add_argument('--core-helper', type=Path,
-                        help='CAPI host module; defaults to SOURCE_ROOT/tools/core_host.py')
+                        help='CAPI host module; defaults to SOURCE_ROOT/scripts/core_host.py')
     parser.add_argument('--prediction-key', default='routing-blockend-fast', help='Candidate prediction/source key in the frozen manifest')
     parser.add_argument('--expected-binary-sha256', help='Optional exact VST3 executable hash pin')
     parser.add_argument('--expected-core-sha256', help='Optional exact CAPI library hash pin')
@@ -203,8 +203,8 @@ def main():
     parser.add_argument('--report', type=Path, required=True, help='Scalar JSON report output; no audio arrays are written')
     args = parser.parse_args()
     args.source_root = args.source_root.resolve()
-    args.controls_helper = args.controls_helper or args.source_root / 'tools/vst3_controls.py'
-    args.core_helper = args.core_helper or args.source_root / 'tools/core_host.py'
+    args.controls_helper = args.controls_helper or args.source_root / 'scripts/vst3_controls.py'
+    args.core_helper = args.core_helper or args.source_root / 'scripts/core_host.py'
     require(args.report.parent.is_dir(), '--report parent directory must already exist')
     frozen_hash = digest(args.capture_root / 'frozen-predictions.json')
     reference_hash = digest(args.capture_root / 'reference-manifest.json')

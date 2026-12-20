@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-SKIN = Path(__file__).resolve().parents[1] / 'mpc/plugins/Focus DX/skins'
+SKIN = Path(__file__).resolve().parents[2] / 'mpc/plugins/Focus DX/skins'
 
 def filmstrip(node, tree):
     """Return a tile's image metadata with the outer model binding resolved."""

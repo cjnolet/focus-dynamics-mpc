@@ -38,10 +38,10 @@ Preparing the engine allocates its plans and buffers. Audio processing and reset
 ## Calibration and evidence
 
 ```sh
-python tools/measure_frequency_response.py --out measurements/frequency-grid-new
-python tools/fit_spectral_bank.py
-python tools/verify_reference.py capture --root measurements/waveform-new
-python tools/verify_reference.py analyze --root measurements/waveform-new
+python scripts/measure_frequency_response.py --out measurements/frequency-grid-new
+python scripts/fit_spectral_bank.py
+python scripts/verify_reference.py capture --root measurements/waveform-new
+python scripts/verify_reference.py analyze --root measurements/waveform-new
 ```
 
 The frequency capture is a continuous stepped signal with silent gaps and settling intervals, not a fresh instance for every frequency. The fitting split is diagnostic; model selection used available measurements and is not blind statistical validation. Reference WAVs remain local. Only numerical targets/results and hashes are committed.

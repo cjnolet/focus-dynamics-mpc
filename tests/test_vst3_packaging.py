@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 
 spec = importlib.util.spec_from_file_location(
-    'focus_finalize', Path(__file__).resolve().parents[1] / 'tools/finalize_macos_vst3.py')
+    'focus_finalize', Path(__file__).resolve().parents[1] / 'scripts/finalize_macos_vst3.py')
 pack = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pack)
 

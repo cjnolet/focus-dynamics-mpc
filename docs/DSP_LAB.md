@@ -28,9 +28,9 @@ require DSP Lab.
 ## Existing commands
 
 ```sh
-python tools/compare.py generate --inputs measurements/input --probe noise
+python scripts/compare.py generate --inputs measurements/input --probe noise
 python -m unittest discover -s tests -p 'test_*.py' -v
-python tools/check_no_audio.py
+python scripts/check_no_audio.py
 ```
 
 For CMake tests, select the environment containing DSP Lab:
@@ -41,8 +41,8 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-Install `python -m pip install -r tools/requirements.txt` before hosting a
-licensed reference or desktop VST3. Existing `tools/compare.py` commands retain
+Install `python -m pip install -r scripts/requirements.txt` before hosting a
+licensed reference or desktop VST3. Existing `scripts/compare.py` commands retain
 IDX settings, enum spaces, pre-roll, calibration rules, holdout selection, and
 latency treatment. DSP Lab supplies parameterized signal/metric primitives, WAV policy,
 native float32 transport, host loading, hashes, and temporary audio handling.
@@ -64,3 +64,18 @@ belong in DSP Lab. Plugin DSP, parameter semantics, and acceptance criteria
 belong here. Validate a shared change, publish its commit, then update
 `requirements-dsp-lab.txt` and run the affected tests. The DSP Lab developer
 guide describes this process.
+
+## Repository script paths
+
+Developer commands and helper sources live in `scripts/` (formerly `tools/`).
+Use the updated paths in the current build, tests and guides. Historical
+experiment reports and frozen source snapshots retain their acquisition-time
+paths; reproduce those snapshots at their recorded revision. External SDK
+checkouts keep their own directory layout.
+
+Skin generators, preview support, editable artwork and bundled fonts are grouped
+under [`mpc-skin/`](../mpc-skin/README.md). SDK-required project inputs and
+generated package skin folders retain their native layout.
+
+Run the skin-specific Python checks with
+`python -m unittest discover -s mpc-skin/tests -v` alongside the main test suite.

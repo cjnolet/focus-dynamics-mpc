@@ -15,7 +15,7 @@ import struct
 import xml.etree.ElementTree as ET
 
 def load_controls(root):
-    path=root/'tools/vst3_controls.py'
+    path=root/'scripts/vst3_controls.py'
     spec=importlib.util.spec_from_file_location('_focus_public_controls',path)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -24,7 +24,7 @@ def load_controls(root):
 def existing_state_reader(root,keys):
     # validate_vst3.py has module-scope rendering. Reuse only its pure existing
     # decoder functions, so importing its main validation is unnecessary.
-    path=root/'tools/validate_vst3.py'
+    path=root/'scripts/validate_vst3.py'
     names={'require','juce_xml','component_bytes','physical_state'}
     definitions=[n for n in ast.parse(path.read_text()).body
                  if isinstance(n,ast.FunctionDef)and n.name in names]
@@ -68,8 +68,8 @@ def main():
     report={'pass':not failures and distinct,'grid_requests':len(grid),'offgrid_requests':len(offgrid),
             'offgrid_states_all_distinct':distinct,'failures':failures,
             'all_original_parameter_keys_preserved':True,'audio_or_reference_or_device_used':False,
-            'helper_sha256':hashlib.sha256((args.source_root/'tools/vst3_controls.py').read_bytes()).hexdigest(),
-            'existing_state_decoder_sha256':hashlib.sha256((args.source_root/'tools/validate_vst3.py').read_bytes()).hexdigest(),
+            'helper_sha256':hashlib.sha256((args.source_root/'scripts/vst3_controls.py').read_bytes()).hexdigest(),
+            'existing_state_decoder_sha256':hashlib.sha256((args.source_root/'scripts/validate_vst3.py').read_bytes()).hexdigest(),
             'rows':rows}
     if args.report:args.report.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items()if k not in ['rows','failures']},indent=2))

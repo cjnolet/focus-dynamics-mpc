@@ -18,11 +18,11 @@ The full-family experiment also replaced Bell with a peaking magnitude profile. 
 
 Every setting/rate group average improves or remains unchanged in the first four suites. In the new shelf mixtures, six of eight group averages improve; two reciprocal Hard groups increase from 0.0458271 to 0.0466038, about 1.7%. The numbers are arithmetic means of waveform residual RMS divided by reference RMS, not perceptual similarity percentages. The first four suites influenced component selection, though no coefficient was refitted against them. The new shelf mixtures were captured after freeze and did not inform coefficients or component selection. All 99 control invariants pass, including fixed Tilt and reciprocal shelves with simultaneous Tilt. Core allocation/control/reset/block checks and multi-rate ASan/UBSan checks pass.
 
-Reference WAVs stay local under ignored `measurements/priority-structural-20261215/grid`. Portable reproduction after placing the companion scripts in `tools/`:
+Reference WAVs stay local under ignored `measurements/priority-structural-20261215/grid`. Portable reproduction after placing the companion scripts in `scripts/`:
 
 ```sh
-python tools/capture_priority_grid.py --root measurements/priority-grid-new
-python tools/analyze_priority_grid.py --root measurements/priority-structural-20261215/grid --exe build/focus_render --report measurements/priority-grid-report.json
+python scripts/capture_priority_grid.py --root measurements/priority-grid-new
+python scripts/analyze_priority_grid.py --root measurements/priority-structural-20261215/grid --exe build/focus_render --report measurements/priority-grid-report.json
 ```
 
 The numerical summaries preserve exact source, renderer, manifest and capture-script hashes. The full Bell experiment remains research. The proposed change preserves control IDs, defaults, ranges, manufacturer, UID and latency.

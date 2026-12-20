@@ -6,7 +6,7 @@ The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The curren
 
 [Download Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
 
-![Focus DX 1.1.0 MPC interface preview](docs/images/focus-dx.png)
+![Focus DX 1.1.0 MPC interface preview](mpc-skin/previews/focus-dx.png)
 
 Unreleased 1.1.0 interface preview, rendered offline.
 
@@ -17,6 +17,25 @@ Unreleased 1.1.0 interface preview, rendered offline.
 - Use Auto Gain while adjusting compression, then press Match for a level comparison.
 - Blend with Mix and set Input/Output gain using the meter handles.
 - Work from one touchscreen page, four Q-Link groups and four starting presets.
+
+## Signal chain
+
+```mermaid
+flowchart LR
+    I[Stereo input] --> T[Input trim on MPC]
+    T --> E[Dynamic EQ synthesis]
+    T -.-> A[Band analysis]
+    A --> D[Weighted dynamics detectors]
+    D -. gain controls .-> E
+    E --> B[Bypass routing and output guard]
+    T -. dry input .-> B
+    B --> O[Stereo output]
+```
+
+Priority and Tilt weight the detectors; Threshold, Speed and Knee control their
+response. Auto Gain, Output and Mix are incorporated into the smoothed band
+gains used by the EQ synthesis. The diagram describes the current Live engine;
+archived Standard-engine experiments use a different model.
 
 ## Get started
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 import ast,json,math,struct,unittest,zlib
 from skin_tiles import filmstrip, reconstructed_rows
-S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
+S=Path(__file__).resolve().parents[2]/'mpc/plugins/Focus DX/skins'
 def png_rows(path):
     if not path.exists():return reconstructed_rows(path)
     b=path.read_bytes();assert b[:8]==bytes([137,80,78,71,13,10,26,10]);at=8;compressed=b''
@@ -41,7 +41,7 @@ class PriorityGeometry(unittest.TestCase):
         self.assertFalse({'DSP threshold caption','Priority gain axis caption','DSP target range caption'} & names)
         # Execute the actual pure scale function and actual background tick block;
         # this remains standard-library-only, just like the filmstrip tests.
-        source=(S.parents[3]/'tools/build_onepage_skin.py').read_text();generator=ast.parse(source)
+        source=(S.parents[3]/'mpc-skin/scripts/build_onepage_skin.py').read_text();generator=ast.parse(source)
         build=next(n for n in generator.body if isinstance(n,ast.FunctionDef) and n.name=='build')
         scale=[n for n in generator.body if (isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ['PRIORITY_PROFILE_AXIS_DB'] for t in n.targets)) or (isinstance(n,ast.FunctionDef) and n.name=='priority_axis_ticks')]
         tick_block=next(n for n in build.body if isinstance(n,ast.For) and isinstance(n.iter,ast.Call) and isinstance(n.iter.func,ast.Name) and n.iter.func.id=='priority_axis_ticks')
@@ -81,7 +81,7 @@ class PriorityGeometry(unittest.TestCase):
         class ImageDraw:
             @staticmethod
             def Draw(image):return image
-        source=(S.parents[3]/'tools/build_onepage_skin.py').read_text();tree=ast.parse(source)
+        source=(S.parents[3]/'mpc-skin/scripts/build_onepage_skin.py').read_text();tree=ast.parse(source)
         blocks=[n for n in ast.walk(tree) if isinstance(n,ast.For) and isinstance(n.target,ast.Tuple) and any(isinstance(v,ast.Constant) and v.value=='onepage-curve-243-edgeguard.png' for v in ast.walk(n.iter))]
         self.assertEqual(len(blocks),1)
         exec(compile(ast.Module(body=blocks,type_ignores=[]),'<curve generator>','exec'),dict(Image=Image,ImageDraw=ImageDraw,out=S))
@@ -103,7 +103,7 @@ class PriorityGeometry(unittest.TestCase):
                 monitor_db=target_db*240/242;normalized=(monitor_db+18)/36
                 frame=math.floor(normalized*242+.5);target_y=(18-target_db)/36*180
                 self.assertLessEqual(min(abs(y-target_y) for y in opaque[frame]),1.000001)
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SKIN = ROOT / 'mpc/plugins/Focus DX/skins'
 GUARDS = [
     ('Priority plot top guard', 'onepage-curve-guard-top.png', (184, 128, 936, 16)),

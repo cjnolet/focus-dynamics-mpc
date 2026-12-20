@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,struct,unittest
 from skin_tiles import filmstrip, reconstructed_rows
-S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
+S=Path(__file__).resolve().parents[2]/'mpc/plugins/Focus DX/skins'
 def walk(v):
     if isinstance(v,dict):
         yield v

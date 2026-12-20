@@ -26,8 +26,8 @@ These corrections do not establish sonic identity. The main matrix still contain
 
 After building `focus_render` and installing the comparison requirements:
 ```sh
-python tools/verify_reference.py capture --root measurements/waveform-full
-python tools/verify_reference.py analyze --root measurements/waveform-full
+python scripts/verify_reference.py capture --root measurements/waveform-full
+python scripts/verify_reference.py analyze --root measurements/waveform-full
 python -m unittest discover -s tests -p test_reference_metrics.py
 ```
 

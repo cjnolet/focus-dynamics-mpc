@@ -58,7 +58,7 @@ def file_hashes(root):
 
 def source_hashes(root):
     paths = list((root / 'include/focus').glob('*.hpp'))
-    paths += [root / name for name in ['plugin/processor.cpp', 'tools/core_stream.cpp']
+    paths += [root / name for name in ['plugin/processor.cpp', 'scripts/core_stream.cpp']
               if (root / name).is_file()]
     if not paths:
         raise ValueError('Expected DSP headers under source-root/include/focus')

@@ -27,7 +27,7 @@ If you already have the SDK, use its location instead of `../mpc-plugin-builder-
 ## Build the MPC plugin
 
 ```sh
-python3 tools/build_mpc.py --sdk ../mpc-plugin-builder-sdk
+python3 scripts/build_mpc.py --sdk ../mpc-plugin-builder-sdk
 ```
 
 This builds the plugin for both MPC processor families and creates:
@@ -39,7 +39,7 @@ mpc/plugins/Focus DX/build/FreqHeads - VST - Focus DX/
 Check the local build before installing it:
 
 ```sh
-python3 tools/validate_mpc_host.py --sdk ../mpc-plugin-builder-sdk \
+python3 scripts/validate_mpc_host.py --sdk ../mpc-plugin-builder-sdk \
   --plugin 'mpc/plugins/Focus DX/build/native/focus-dx.dylib'
 ```
 
