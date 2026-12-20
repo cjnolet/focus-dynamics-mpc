@@ -1,7 +1,9 @@
 from pathlib import Path
 import ast,json,math,struct,unittest,zlib
+from skin_tiles import filmstrip, reconstructed_rows
 S=Path(__file__).resolve().parents[1]/'mpc/plugins/Focus DX/skins'
 def png_rows(path):
+    if not path.exists():return reconstructed_rows(path)
     b=path.read_bytes();assert b[:8]==bytes([137,80,78,71,13,10,26,10]);at=8;compressed=b''
     while at<len(b):
         n=struct.unpack_from('>I',b,at)[0];kind=b[at+4:at+8];data=b[at+8:at+8+n];at+=12+n
@@ -26,7 +28,7 @@ class PriorityGeometry(unittest.TestCase):
         for prefix in ['Priority curve ','Inactive priority curve ']:
             nodes=[n for n in top if n['componentData']['name'].startswith(prefix)];self.assertEqual(len(nodes),184)
             for i,n in enumerate(nodes):
-                self.assertEqual(n['bounds']['bounds'],f'{192+i*5} 144 5 180');d=n['componentData']['data'];self.assertEqual(d['numFrames'],243);self.assertEqual(d['handleName'],f'Parameter {15+i}')
+                self.assertEqual(n['bounds']['bounds'],f'{192+i*5} 144 5 180');d=filmstrip(n,tree);self.assertEqual(d['numFrames'],243);self.assertEqual(d['handleName'],f'Parameter {15+i}')
         for name in ['Priority frequency / gain','Inactive priority frequency / gain']:
             n=next(n for n in top if n['componentData']['name']==name);self.assertEqual(n['bounds']['bounds'],'192 144 920 180');d=n['componentData']['data'];self.assertEqual((d['xPositionHandle'],d['yPositionHandle']),('Parameter 8','Parameter 5'))
         label=next(n for n in top if n['componentData']['name']=='Priority caption');self.assertEqual(label['componentData']['data']['text'],'Priority gain')
@@ -135,10 +137,10 @@ class PriorityCurveClipping(unittest.TestCase):
 
     def test_both_colour_layers_hide_each_sentinel(self):
         for active, prefix in [(False, 'Inactive priority curve '), (True, 'Priority curve ')]:
-            nodes = [n for n in self.top if n['componentData']['name'].startswith(prefix) and n['componentData']['type'] == 'Image']
+            nodes = [n for n in self.top if n['componentData']['name'].startswith(prefix) and n['componentData']['type'].startswith('Tiled')]
             self.assertEqual(len(nodes), 184)
             for index, node in enumerate(nodes):
-                bounds, data = node['bounds'], node['componentData']['data']
+                bounds, data = node['bounds'], filmstrip(node, self.tree)
                 self.assertEqual(bounds['version'], 2)
                 self.assertEqual(bounds['showWhenDataModelInvalid'], 'Hide')
                 self.assertEqual(bounds['acceptsHWFocus'], 'No')
@@ -146,7 +148,7 @@ class PriorityCurveClipping(unittest.TestCase):
                 self.assertEqual(gates, [f'IndexedEnabling/{int(active)}/2/Parameter 10', f'RangedEnabling/1/241/243/Parameter {15+index}'])
                 self.assertEqual(data['handleName'], f'Parameter {15+index}')
                 self.assertEqual(data['numFrames'], 243)
-                self.assertIn(data['image'], CURVE_IMAGES)
+                self.assertTrue(any(data['image'].startswith(Path(image).stem+'-tile-') for image in CURVE_IMAGES))
                 for priority in (0., 1.):
                     for frame in range(243):
                         values = {'Parameter 10': priority, f'Parameter {15+index}': frame / 242.}
@@ -170,7 +172,7 @@ class PriorityCurveClipping(unittest.TestCase):
                 self.assertEqual(bytes(fault), background[y+row][x*4:(x+w)*4])
 
     def test_guard_layering_focus_and_real_boolean_binding(self):
-        curve_indices = [i for i, n in enumerate(self.top) if n['componentData']['type'] == 'Image' and n['componentData']['data'].get('image') in CURVE_IMAGES]
+        curve_indices = [i for i, n in enumerate(self.top) if n['componentData']['type'].startswith('Tiledonepage_curve')]
         xy_indices = [i for i, n in enumerate(self.top) if n['componentData']['type'] == 'XYPad']
         self.assertEqual(len(curve_indices), 368)
         self.assertEqual(len(xy_indices), 2)

@@ -254,6 +254,46 @@ def build(sdk,root):
     children.append(ui.entry('Priority disabled touch shield',priorityTouchShield,ui.obj(('version',1),('handleName','Data')),'192 144 920 180','No','Show','Always',invalidating=['IndexedEnabling/0/2/Parameter 10']))
     children += [native('Input',inputStrip,'8 80 128 544',384),native('Output',outputStrip,'1144 80 128 544',0),native('Threshold',threshold,'544 368 192 168',1),native('Speed',speed,'202 388 160 160',3),native('Knee',knee,'188 574 188 44',4),native('Tilt',tilt,'496 538 288 78',6),native('Auto Gain',auto,'880 574 236 44',2),native('Quick Match',quick,'202 14 112 44',12),native('Mix',mix,'918 388 160 160',7)]
     tab=get(page,'tabs')[0];put(tab,'tabName','Focus DX');put(tab,'componentDefinition',ui.component_definition([],children,'ff10141e',bg_image='onepage-surface.png'));put(tab,'qlinkBoundsData',['186 366 600 254','878 386 240 234','200 12 540 48','6 78 1268 548']);put(page,'tabs',[tab])
+    # Tile oversized filmstrips spatially, preserving every source pixel/frame.
+    # The host loads each PNG separately; keep both dimensions below 16384.
+    # Local components retain the original bounds, model and visibility gates.
+    def tile_filmstrips(value):
+        if isinstance(value,ui.Obj):
+            component=next((v for k,v in value if k=='componentData'),None)
+            if component is not None:
+                kind=get(component,'type');data=get(component,'data')
+                field='filmStrip' if kind=='Knob' else 'image'
+                filename=next((v for k,v in data if k==field),None)
+                frames=next((v for k,v in data if k=='numFrames'),0)
+                if kind in ('Image','Knob') and filename and frames:
+                    with Image.open(out/filename) as source:
+                        width,height=source.size
+                        if height>=16384:
+                            assert height%frames==0
+                            frame_height=height//frames
+                            parts=math.ceil(height/16383)
+                            tile_height=math.ceil(frame_height/parts)
+                            tiles=[]
+                            for y in range(0,frame_height,tile_height):
+                                h=min(tile_height,frame_height-y)
+                                name=f'{Path(filename).stem}-tile-{y}.png'
+                                tile=Image.new('RGBA',(width,h*frames))
+                                for frame in range(frames):
+                                    tile.paste(source.crop((0,frame*frame_height+y,width,frame*frame_height+y+h)),(0,frame*h))
+                                tile.save(out/name)
+                                tiles.append(ui.entry(f'Tile {y}','Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',name),('numFrames',frames),('handleName','Data')),f'0 {y} {width} {h}','No','Show','Always'))
+                            if kind=='Knob':tiles.append(face_drag(f'0 0 {width} {frame_height}'))
+                            model=get(data,'handleName')
+                            wrapper=definition('Tiled'+Path(filename).stem.replace('-','_'),tiles,[],ignore_mouse=kind=='Image')
+                            put(component,'type',wrapper)
+                            put(component,'data',ui.obj(('version',1),('handleName','Data')))
+                            put(value,'handle remapping',ui.obj(('version',1),('map',[ui.obj(('key','Data'),('value',model))])))
+                            return
+            for _,child in list(value):tile_filmstrips(child)
+        elif isinstance(value,list):
+            for child in list(value):tile_filmstrips(child)
+    tile_filmstrips(get(tab,'componentDefinition'))
+    for item in list(defs):tile_filmstrips(get(item,'value'))
     lookup={get(d,'key'):d for d in defs};needed=set()
     def refs(v):
         if isinstance(v,ui.Obj):
