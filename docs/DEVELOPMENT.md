@@ -103,3 +103,7 @@ python scripts/render_validation_chart.py
 
 This script only presents existing results. It performs no capture, scoring or
 acceptance decision. Reusable experiment components belong in DSP Lab as above.
+
+## Reusable runtime DSP
+
+See [runtime integration](RUNTIME_DSP.md) for shared blocks, per-plugin settings, build dependencies and the exact-output regression command. Prefer parameterized shared mechanisms before adding local copies. Sound-specific design and acceptance remain in this plugin.

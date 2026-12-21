@@ -1,33 +1,15 @@
 #!/usr/bin/env python3
 """Build Focus with its reviewed floating-point recipe and an external MPC SDK."""
 import argparse
-import importlib.util
 from pathlib import Path
 import sys
 
 FP_FLAGS = ("-fno-fast-math", "-ffp-contract=off", "-fdenormal-fp-math=ieee")
 
 def build(sdk, project, sdk_args):
-    source = Path(sdk).resolve() / "tools/build.py"
-    spec = importlib.util.spec_from_file_location("focus_external_mpc_builder", source)
-    if spec is None or spec.loader is None:
-        raise ValueError("external MPC SDK build.py is unavailable")
-    module = importlib.util.module_from_spec(spec)
-    previous_bytecode_policy = sys.dont_write_bytecode
-    sys.dont_write_bytecode = True
-    try:
-        spec.loader.exec_module(module)
-    finally:
-        sys.dont_write_bytecode = previous_bytecode_policy
-    flags = getattr(module, "COMMON_FLAGS", None)
-    if not isinstance(flags, list) or not all(isinstance(f, str) for f in flags) or not callable(getattr(module, "main", None)):
-        raise ValueError("MPC SDK build interface changed; review the Focus build recipe")
-    if "-ffast-math" in flags or "-Ofast" in flags:
-        raise ValueError("SDK flags conflict with the reviewed Focus floating-point recipe")
-    # Only this loaded module changes. The SDK checkout and environment stay intact.
-    module.COMMON_FLAGS = flags + list(FP_FLAGS)
+    from dsp_lab.cpp import run_mpc_build
     print("Focus native/ARM flags: " + " ".join(FP_FLAGS), flush=True)
-    return module.main([str(Path(project).resolve()), *sdk_args])
+    return run_mpc_build(sdk,[str(Path(project).resolve()),*sdk_args],extra_flags=FP_FLAGS)
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)

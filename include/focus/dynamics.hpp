@@ -1,4 +1,5 @@
 #pragma once
+#include <dsp_lab/runtime_dynamics.hpp>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -261,20 +262,12 @@ private:
     }
     float log10Approx(float value) const noexcept {return fastLog2(value)*.3010299956639811952f;}
     static float smooth(float target,float old,float pole) noexcept {
-        const float delta=old-target;const float product=delta*pole;
-        return target+product;
+        return dsp_lab::runtime::smooth<float,dsp_lab::runtime::SmoothingForm::decay>(old,target,pole);
     }
     static float control(float x,float& envelope,float weight,float attack,float release,
                          float threshold,float knee,float floor) noexcept {
-        const float delta=x-envelope;
-        const float rate=delta>0.f?attack:release;
-        const float change=delta*rate;envelope=envelope+change;
-        const float bias=threshold*knee;
-        const float driven=envelope*weight;
-        const float sum=driven+bias;
-        const float den=threshold>sum?threshold:sum;
-        const float ratio=threshold/den;
-        return ratio>floor?ratio:floor;
+        // Per-band coefficients, weighting, knee and floor remain Focus-owned.
+        return dsp_lab::runtime::reciprocalControl(x,envelope,weight,attack,release,threshold,knee,floor);
     }
     void setDesiredSpeed(float value) noexcept {
         if(value==desiredSpeed)return;desiredSpeed=value;

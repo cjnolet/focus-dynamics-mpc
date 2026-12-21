@@ -64,3 +64,5 @@ Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External
 Focus DX source is [MIT licensed](LICENSE). License notices accompany the plugin.
 
 For source builds and contributions, see the [developer guides](docs/README.md#building-and-contributing).
+
+Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).

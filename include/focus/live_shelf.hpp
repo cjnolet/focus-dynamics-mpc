@@ -1,4 +1,5 @@
 #pragma once
+#include <dsp_lab/runtime_filters.hpp>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -33,10 +34,9 @@ public:
         b2=b2*norm;b1=b1*norm;b0=b0*norm;
     }
     double process(double x,std::size_t c) noexcept {
-        const double feed=b1*x1[c]+b2*x2[c];
-        const double back=a2*y2[c]+a1*y1[c];
-        const double residual=feed-back;
-        const double y=residual+b0*x;
+        // Grouped double arithmetic retains the Live shelf's rounding order.
+        const double y=dsp_lab::runtime::biquadValue<dsp_lab::runtime::BiquadArithmetic::grouped>(
+            x,b0,b1,b2,a1,a2,x1[c],x2[c],y1[c],y2[c]);
         x2[c]=x1[c];y2[c]=y1[c];x1[c]=x;y1[c]=y;return y;
     }
     std::array<double,5> coefficients() const noexcept {return {b2,b0,b1,a2,a1};}
