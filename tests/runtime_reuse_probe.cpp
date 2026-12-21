@@ -24,6 +24,11 @@ int main() {
             emit(dsp.latencySamples());
             focus::SpectrumAnalyzer analyzer;
             analyzer.setSampleRate(rate);
+            // Compare a common initialized-active monitor state. Spectrum now
+            // starts Off and allocates only on the worker's first update;
+            // startup capture before that update is deliberately unsupported.
+            // The frozen pre-extraction analyzer receives this same update.
+            analyzer.update();
             std::array<float, 512> l{}, r{};
             focus::Parameters p;
             p.threshold = -24;

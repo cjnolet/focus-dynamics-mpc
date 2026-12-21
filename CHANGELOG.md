@@ -11,7 +11,39 @@ original names. Before testing a source build, follow the
 - Protects a newer Frequency request from feedback based on an older control context.
 - Preserves partial-state Frequency recall and treats invalid program selections as no-ops.
 - Keeps the one-page interface, moves header controls left, and removes the old
-  Priority-profile caption. Large filmstrips are tiled to fit MPC image limits.
+  Priority-profile caption.
+- Replaces dynamic graph, knob, Tilt and meter/gain filmstrips with native MPC
+  controls. Knob faces follow the host theme; parameter, touch-direction and
+  Q-Link mappings are retained.
+- Draws the spectrum as thin vertical bars with gaps, using native grid lines
+  and text markings. Both traces average neighboring frequency bands for a smoother
+  contour. Tilt and both gain faders have conventional visible caps.
+- Adds native meter notches and yellow/orange/red warning zones near full scale,
+  with L/R labels below the tracks. Centers the header controls while keeping
+  the three Priority shape buttons together.
+- Replaces the failed scalar-Plotter prototype with image-free native Meter caps
+  and ColourBar fills. Makes gain/monitor bindings explicit and restores valid
+  bindings for the native frequency/dB labels.
+- Places native purple focus outlines behind editors so selected controls remain
+  touchable. Enlarges Tilt’s track and touch area; removes misplaced knob halos.
+- Uses range-based silence gates and native 1.5 dB meter segments, replacing the
+  ineffective NonZero visibility gates and layered meter fills.
+- Keeps gridlines visible in the unused output-spectrum area while leaving
+  filled input/output bars solid above the grid.
+- Removes glow from both spectra. Replaces the downward output masks with
+  adjoining native rectangles bound directly to the post-DSP levels.
+- Reduces spectrum averaging from five bands to three for clearer frequency
+  detail. Raw FFT data and audio processing are unchanged.
+- Clears both Live spectra completely at silence by publishing the exact
+  display floor even when the last decay step is smaller than 0.5 dB.
+- Frees spectrum analysis buffers when Spectrum is Off, saving about 1.19 MiB
+  per instance. Live creates fresh buffers on the UI worker; Freeze retains
+  the held display. Audio capture allocates and frees no memory.
+- Removes 25 dynamic PNGs, replaces baked spectral markings with native drawing,
+  and adds one tiny shared fader cap. One decoded RGBA8 copy of the artwork
+  falls from 44.46 to 3.58 MiB, a 91.96% reduction. This is
+  an artwork estimate; actual MPC RAM and the new interface still need hardware
+  verification. Offline previews approximate the host's native appearance.
 - Uses **Focus DX** casing, including the MPC title, and the canonical
   `freqheads/focus-dx-mpc` repository links.
 - Consolidates user/developer documentation and shares reusable experiment

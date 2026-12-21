@@ -162,15 +162,27 @@ if(FOCUS_BUILD_PLUGIN AND FOCUS_BUILD_SKIN_PREVIEW)
   juce_add_console_app(FocusSkinPreview PRODUCT_NAME "FocusSkinPreview")
   target_sources(FocusSkinPreview PRIVATE mpc-skin/scripts/preview_mpc_skin.cpp)
   target_compile_definitions(FocusSkinPreview PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
-  target_link_libraries(FocusSkinPreview PRIVATE juce::juce_gui_basics)
+  target_link_libraries(FocusSkinPreview PRIVATE focus juce::juce_gui_basics)
 endif()
 
 if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_spectrum_publication_test tests/spectrum_publication.cpp)
+  target_include_directories(focus_spectrum_publication_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_spectrum_publication_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  focus_add_test(focus_spectrum_publication_test focus_spectrum_publication_test)
   add_executable(focus_onepage_test tests/onepage_adapter.cpp)
   target_include_directories(focus_onepage_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
   target_link_libraries(focus_onepage_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
   focus_add_test(focus_onepage_test focus_onepage_test)
 endif()
+
+add_executable(focus_spectrum_display_test tests/spectrum_display.cpp)
+target_link_libraries(focus_spectrum_display_test PRIVATE focus)
+focus_add_test(focus_spectrum_display_test focus_spectrum_display_test)
+
+add_executable(focus_spectrum_memory_test tests/spectrum_memory.cpp)
+target_link_libraries(focus_spectrum_memory_test PRIVATE focus Threads::Threads)
+focus_add_test(focus_spectrum_memory_test focus_spectrum_memory_test)
 
 add_executable(focus_live_knee_transition_test tests/live_knee_transition_observed.cpp)
 target_link_libraries(focus_live_knee_transition_test PRIVATE focus)
@@ -220,8 +232,10 @@ add_test(NAME focus_priority_control_geometry COMMAND "${Python3_EXECUTABLE}" -m
 add_test(NAME focus_mpc_build_recipe COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_mpc_build_recipe.py)
 
-# Filmstrip height, pixel fidelity and touch routing need no Pillow or SDK.
-add_test(NAME focus_skin_tiles COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_skin_tiles.py)
+# Native widget bindings, calibrated scales and touch routing need no SDK.
+add_test(NAME focus_native_controls COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_native_controls.py)
 add_test(NAME focus_onepage_skin COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_onepage_skin.py)
+add_test(NAME focus_native_focus COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+  -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_native_focus.py)

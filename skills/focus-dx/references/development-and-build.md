@@ -94,9 +94,25 @@ audio. Do not extend a native acquisition guarantee to the VST3 bridge or
 arbitrary concurrent writers.
 
 Use the skin generator for UI changes. TUI JSON deliberately contains duplicate
-keys; generic reserialization can corrupt it. Keep image dimensions below 16,384,
-spatial tiling, parameter bindings and touch surfaces. Legacy 13-parameter
-research probes do not qualify the current 387-parameter adapter.
+keys; generic reserialization can corrupt it. The current skin uses native
+image-free `Meter` caps, input `ColourBar` fills, directly gated output
+rectangles, `GenericNoLabel` knobs and
+`TrackAndThumb` gain/Tilt faders sharing
+one small fixed cap image. Grid lines and frequency/dB labels are native; do not reintroduce
+dynamic filmstrips or per-setting images. Native Plotter needs a vector
+provider; scalar Parameter N is unsupported. Preserve
+clipping, visibility, Q-Link direction and continuous touch surfaces. Curve
+monitor IDs 15–198 retain their codec: normalized 1/242..241/242 maps to the
+visible ±18 dB range, with 0/1 hidden as out-of-view sentinels. Keep remaining
+static images below 16,384 pixels per side. Use direct gain/monitor bindings,
+valid static-label bindings and native Focus behind editing surfaces. Spectrum
+glow and inverse output masks are removed. Live spectrum publication must send
+the exact floor even if its last decay step falls inside the update deadband.
+A prior scalar-Plotter
+prototype passed local emulation but failed on hardware;
+offline previews and decoded-artwork arithmetic do not establish actual MPC
+appearance, RAM or hardware acceptance. Legacy 13-parameter research probes
+do not qualify the current 387-parameter adapter.
 
 Run affected checks, including sanitizers/forced interleaving for ownership
 changes. For audio tests, use DSP Lab's in-memory/casewise workspace and cleanup;

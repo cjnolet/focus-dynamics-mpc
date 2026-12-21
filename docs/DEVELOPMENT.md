@@ -45,9 +45,144 @@ Use the reviewed SDK build entry point, which adds `-fno-fast-math`, `-ffp-contr
 
 ## Change the interface without changing its contract
 
-Generate MPC artwork with `mpc-skin/scripts/build_onepage_skin.py --sdk /path/to/mpc-plugin-builder-sdk`. `build_mpc_skin.py` delegates to it. TUI JSON intentionally contains duplicate keys: do not round-trip it through a generic JSON serializer. Preserve parameter bindings, Q-Link direction and touch behavior.
+Generate the MPC skin with `python mpc-skin/scripts/build_onepage_skin.py --sdk /path/to/mpc-plugin-builder-sdk`. `build_mpc_skin.py` delegates to it. TUI JSON intentionally contains duplicate keys: do not round-trip it through a generic JSON serializer. Preserve all 387 ordered IDs, parameter bindings, Q-Link direction and touch bounds. Treat the purple profile and live displays as visualization; changing their drawing does not validate a DSP change.
 
-Every shipped PNG dimension must be strictly below **16,384 pixels**. Spatial tiles reconstruct the original filmstrip frames without scaling; gain faders retain one continuous drag surface across tiles. Run the skin, tile and Priority geometry checks after generator or layout changes. Treat the purple profile and live displays as visualization; changing a drawing does not validate a DSP change.
+### Native interface and artwork budget
+
+The graph uses native scalar widgets: image-free version-3 `Meter` caps draw
+the Priority line and instantaneous meter markers. `Slider` / `ColourBar`
+draws the input spectrum; directly gated native rectangles draw output bars
+and meter segments. Native `Plotter` requires a vector
+provider; ordinary VST parameters cannot supply it. A prior prototype assumed
+scalar Plotter behavior and failed on hardware despite its offline preview
+passing. Do not restore that architecture. Threshold, Speed and Mix use
+version-5 `Knob` / `GenericNoLabel`. Tilt and input/output gain use
+native `Slider` / `TrackAndThumb` controls sharing one fixed 24×20 fader-cap
+image. The native knob faces follow the MPC theme. The spectrum uses thin
+4-pixel vertical bars on a 10-pixel pitch, preserving all 92 monitor bins per
+display and leaving 6-pixel gaps. The grid uses one-pixel native background
+rectangles; frequency/dB labels use native text. Static buttons, the page background, branding and the XY-pad
+bullseye retain fixed artwork. A native alpha ramp gives spectrum bars a subtle
+base-to-tip gradient and slightly shades the backdrop; the Priority profile
+stays above it. No dynamic filmstrip or per-setting PNG is used.
+
+Both spectrum traces use the same light three-band `[1, 2, 1]` visual average
+in linear power across logarithmic frequency bins. The recipe in
+`include/focus/spectrum_display.hpp` calls DSP Lab’s weighted-neighbor helper
+on the UI worker. Raw FFT readings, audio and release decay remain unchanged;
+above-Nyquist bins stay at the floor. Freeze holds the last published traces,
+and Off clears them. No image is generated as levels change.
+
+Meter tracks use native 1.5 dB lit segments with one-pixel gaps and an
+instantaneous white level cap. Each segment binds directly to its level
+threshold; warning colors no longer depend on oversized clipped ColourBars. The original blue/purple color covers levels below −6 dB;
+yellow covers −6 to −3 dB, orange −3 to 0 dB, and red 0 to +6 dB. Both
+stereo pairs use the same calibration. Segments precede the cap in paint order
+and add no image assets.
+
+ColourBar has a native two-pixel inset and minimum fill. The input fill is
+padded inside clipped bounds. Each output bar instead uses 45 adjoining
+4×2 native rectangles with directly bound range gates, for two-pixel vertical
+steps and all 92 frequency bins. It has no full-height purple background,
+inverse mask or glow. Both traces remain free of images and Path widgets.
+`NonZero` changes a numeric value but does not invalidate zero; visibility
+requires explicit `RangedEnabling` limits. Publication must bypass its 0.5 dB
+update deadband when a bin reaches −72 dB, so live decay actually clears it.
+The native graph background and grid paint first, then spectrum cores and
+the Priority line. No masking or grid-restoration layers remain.
+Keep monitors behind the XY pad/disabled shield and gain touch surface so
+editable scalar sliders cannot write monitor parameters.
+
+Each gain Slider, drag surface and readout binds directly to Parameter 384 or
+0. Monitor controls bind to their own explicit IDs. Avoid identity `Data` maps
+and nested monitor maps under gain controls. Static markings inherit a valid
+parameter without value-dependent visibility gates.
+
+Native `Focus` widgets indicate the parameter selected for the data wheel.
+Draw Focus before editors: it receives pointer events, so a focus overlay placed
+last blocks touch after selection. `acceptsHWFocus: No` does not make it
+click-through. The misplaced circular Halo overlay is omitted from this build. The graph's
+wheel target is Frequency; touching the separate Frequency or Priority gain
+readout selects that scalar target. XY dragging still changes both axes.
+
+Curve monitors remain IDs **15–198** with their existing display codec:
+normalized **1/242 through 241/242** maps to physical −18 through +18 dB;
+0/1 are hidden out-of-view sentinels. Meter-cap bounds compensate for that
+reserved interval, with native pixel quantization. Do not change monitoring
+ranges, saved-state formats or DSP to simplify drawing.
+
+The conversion removes 25 dynamic PNGs, keeps 34 static PNGs byte-identical,
+removes baked graph markings from the page background, and adds one tiny
+shared fader cap. The following inventory counts one decoded RGBA8 copy per unique image:
+
+| Artwork measure | Previous filmstrips | Native controls |
+| --- | ---: | ---: |
+| PNG files | 60 | 36 |
+| Compressed PNG bytes | 1,507,957 | 46,113 |
+| Decoded RGBA8 bytes | 46,615,296 | 3,749,632 |
+| Decoded RGBA8 MiB | 44.46 | 3.58 |
+
+This is a **91.96% reduction in the one-copy decoded-artwork estimate**, not a
+measurement of MPC resident or GPU memory. Host sharing, component storage,
+lazy loading and graphics copies affect actual RAM. Every retained PNG must
+still stay below **16,384 pixels per side**; the native-control tests also
+guard the small artwork budget.
+
+The output rectangles add 4,140 native cell instances. Their geometry and
+silence/level gates are checked locally, but their actual MPC RAM and redraw
+cost still need hardware testing. The artwork estimate above does not include
+these host-owned UI objects. Offline layout timings are not device timings.
+
+### Spectrum buffer lifetime
+
+Spectrum starts Off with no per-instance analysis allocation. Live creates
+one fully initialized buffer generation on the UI worker: queue, history,
+FFT workspaces, window, twiddles, bin tables and displayed levels. On the
+local 64-bit build this is **1,246,704 heap bytes (1.19 MiB)**; the analyzer
+object is **128 bytes**, plus one shared immutable 368-byte floor array.
+Freeze retains that generation and its last traces. Off withdraws it, clears
+the published monitor levels and frees it on the worker after any in-flight
+capture finishes. The worker polls at approximately 33 ms. Turning Live on
+again creates a fresh generation and waits for a new FFT window.
+
+The bounded lease mechanism is DSP Lab's `rt_resource.hpp`; capture performs
+no allocation, deletion, waiting or acquisition retry. Both worker and audio
+must be quiescent before analyzer destruction. Allocation failure leaves the
+display blank and retries on a later Live tick without affecting audio.
+`focus_spectrum_memory_test` covers retirement, allocation failure, repeated
+Off/On and an instrumented concurrent callback; the SDK-enabled publication
+test covers the actual wrapper, Freeze and fresh Live analysis. Initialized
+active analysis remains bit-exact; accepting capture before the first worker
+activation is deliberately no longer supported.
+
+Freeing the buffers returns them to the allocator; it does not guarantee an
+immediate process-RSS drop. Host-owned UI components, static artwork and the
+fixed ABI monitor parameters remain separate allocations. The shared helper
+is supplied by the immutable DSP Lab revision in `requirements-dsp-lab.txt`.
+Install that pin before configuring or building Focus; the packaged C++ headers
+are compile-time dependencies and require no runtime DSP Lab installation on MPC.
+
+Run the skin, native-focus and Priority geometry checks after generator or
+layout changes. The preview uses DSP Lab's `ui_scalar_widgets.hpp` for cap and
+fill geometry. It rejects scalar Plotter simulation. This remains an offline
+layout approximation, not an MPC capture: focus dispatch, clipping, theme,
+Freeze, save/reload and actual RAM/CPU require hardware acceptance. The earlier
+failed native prototype does not qualify this replacement. Existing release
+hardware verification applies only to 1.0.0.
+
+With the optional JUCE preview target enabled, render the layout with:
+
+```sh
+cmake --build build-desktop --target FocusSkinPreview
+build-desktop/FocusSkinPreview_artefacts/Release/FocusSkinPreview \
+  'mpc/plugins/Focus DX/skins' 'mpc/plugins/Focus DX/build/params.json' \
+  build-desktop/skin-preview --demo-meters --demo-spectrum
+```
+
+Configure that build with `FOCUS_BUILD_SKIN_PREVIEW=ON` as well as the desktop
+options in the build guide. Omit both demo flags to use the default parameter
+metadata. Demo levels are illustrative values in the renderer, not recorded
+audio or a measurement of Focus processing.
 
 ## Test the layer you changed
 

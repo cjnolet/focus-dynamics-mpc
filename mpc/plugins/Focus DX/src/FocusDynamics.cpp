@@ -24,6 +24,7 @@ extern void focus_native_control_cut_hook(void*);
 extern void focus_h031_pin_hook(int);
 #endif
 #include "../../../../include/focus/spectrum_analyzer.hpp"
+#include "../../../../include/focus/spectrum_display.hpp"
 #include "../../../../include/focus/priority_control_display.hpp"
 #include "../../../../include/focus/quick_match_authority.hpp"
 #include "../../../../include/focus/quick_match_state.hpp"
@@ -785,15 +786,30 @@ private:
     bool publishSpectra() {
         const int mode=getInt(SpectrumMode);
         const bool modeChanged=mode!=lastSpectrumMode;
-        if(modeChanged) {spectrum.restart(mode==0);lastSpectrumMode=mode;}
+        // Retired display storage is reclaimed on this worker, after any
+        // in-flight audio capture releases its bounded lease. Off keeps
+        // polling without allocation; Live's update creates fresh storage.
+        spectrum.collect();
+        if(modeChanged) {
+            if(mode==0)spectrum.release();
+            else spectrum.restart(false);
+            lastSpectrumMode=mode;
+        }
         if(mode==0 && !modeChanged)return false;
         if(mode==1)spectrum.update();
         if(mode==2)return false; // Freeze holds the exact last published traces.
+        const auto active=spectrum.activeDisplayPoints();
+        const auto inputTrace=focus::ui::spectrumDisplayLevels(spectrum.inputLevels(),active);
+        const auto outputTrace=focus::ui::spectrumDisplayLevels(spectrum.outputLevels(),active);
         bool changed=false;
         for(int i=0;i<SpectrumPoints;++i) for(int channel=0;channel<2;++channel) {
             const int index=(channel?OutputSpectrumStart:InputSpectrumStart)+i;
-            const float db=channel?spectrum.outputLevels()[i]:spectrum.inputLevels()[i];
-            if(std::abs(get(index)-db)>.5f || (modeChanged && mode==0)) {
+            const float db=channel?outputTrace[i]:inputTrace[i];
+            const float previous=get(index);
+            // The final decay step must bypass the traffic-reduction deadband:
+            // any nonzero normalized monitor keeps a native bar visible.
+            const bool reachedFloor=db==focus::SpectrumAnalyzer::floorDb && previous!=db;
+            if(std::abs(previous-db)>.5f || reachedFloor || (modeChanged && mode==0)) {
                 set(index,db);notifyHostParameterChanged(index);changed=true;
             }
         }

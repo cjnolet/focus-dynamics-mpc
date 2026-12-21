@@ -76,7 +76,21 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-The skin tests check that every PNG stays below 16,384 pixels per side. The curve and gain/meter filmstrips are split into spatial tiles that retain every animation frame and the original pixels; gain faders use one continuous drag surface across the tiles. These checks run without Pillow.
+The skin uses native image-free `Meter` caps, input `ColourBar` fills and
+output rectangles, `GenericNoLabel` knobs,
+and `TrackAndThumb` faders for Tilt and input/output gain. All three faders share
+one tiny, fixed cap image. Spectrum bars are separated by gaps; grid lines and
+frequency/dB markings use native components. Static buttons, branding and the
+page background retain their PNG artwork. The skin checks cover parameter bindings, graph clipping,
+meter/gain calibration, touch direction and the remaining image dimensions;
+dynamic filmstrips are no longer part of the skin.
+
+Native Plotter requires a vector data provider and cannot draw these scalar
+VST monitors. Check actual rendering, focus/touch behavior,
+save/reload and resource use on an MPC before qualifying the new interface.
+The offline preview approximates host drawing and theme; it is not an MPC
+screenshot. See [Development](DEVELOPMENT.md#native-interface-and-artwork-budget)
+for the decoded-artwork estimate and validation boundaries.
 
 Keep the test report if you need help with a failed build. Installation and project save/reload on your own MPC are separate checks.
 
