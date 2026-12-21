@@ -2,6 +2,11 @@
 
 This guide describes the controls shared by the current **Focus Dynamics 1.0.0** release and the main branch's **Focus DX 1.1.0** development version. Focus DX 1.1.0 is unreleased. See [Install](INSTALL.md) for the current download.
 
+The 1.1.0 interface uses native MPC graphs, knobs, faders and meters to reduce
+artwork memory. Knob faces follow your MPC's theme; the control ranges, labels
+and readouts remain as described below. The README preview is an offline
+approximation. The 1.0.0 download retains its original artwork.
+
 ## Start with a track
 
 Choose **Full Reset**, play a representative section and lower Threshold until the amount of control feels useful. Start with Soft Knee and the default 10 ms Speed. Adjust Priority or Tilt to guide the frequency balance, then use Match and Bypass to compare levels and tone.
@@ -52,7 +57,7 @@ The purple line is a **Priority/Tilt control profile**. It shows your settings; 
 
 The bullseye is an editing handle. A shelf's corner and an independent Tilt setting can keep the curve from passing through it. The processing has a **55 Hz minimum corner frequency**: requested settings below 55 Hz retain that effective corner, while the handle still shows the requested frequency.
 
-Turning **Priority Off** disables the shaped Priority band and grays its controls while retaining their settings. **Tilt remains active**, so the gray profile can still slope. **Spectrum remains independent** and continues to follow its own Off/Live/Freeze setting.
+Turning **Priority Off** disables the shaped Priority band and grays its controls while retaining their settings. **Tilt remains active**, so the gray profile can still slope. **Spectrum remains independent** and continues to follow its own Off/Live/Freeze setting. The lower blue input and upper purple processed-output displays use spaced vertical bars with light three-band averaging to keep frequency detail visible. Freeze holds both traces; Off clears them. This visual averaging does not change the audio.
 
 ## Auto Gain and Quick Match
 
@@ -66,11 +71,12 @@ Auto Gain and Match can be used together. After changing Threshold, Mix or the m
 
 - Drag the **Threshold, Speed or Mix** knob face, number or unit vertically.
 - Drag the graph **bullseye** left/right for frequency and up/down for Priority gain.
-- Drag the **Input and Output meter handles** vertically to set gain; their readouts show the gain settings.
-- Drag the **Tilt thumbwheel** horizontally.
+- Drag vertically in the **Input and Output gain/meter areas** to set gain; their readouts show the gain settings.
+- Drag the **Tilt control** horizontally. In 1.1.0 it is a horizontal fader with a visible thumb; 0 dB is the center position.
 - Tap the shape icons, Priority, Knee, Auto Gain, Bypass or Spectrum controls to change their settings.
+- A purple outline shows the control selected for the data wheel. The graph selects Frequency; tap its Frequency or Priority gain readout to choose that wheel target. The outline stays behind the control so it does not block dragging.
 
-Input is blue and Output is purple. **Live** updates the spectrum traces, **Freeze** holds the last traces while audio processing continues, and **Off** hides the traces. Spectrum starts Off.
+Input is blue and Output is purple. Meter segments mark 1.5 dB steps. Near the top, the meters turn yellow from −6 dB, orange from −3 dB and red at 0 dB and above. The white cap follows the current level. **Live** updates the spectrum traces. **Freeze** holds the last traces and their analysis buffers while audio processing continues. **Off** clears the traces and frees the analysis buffers, saving about 1.19 MiB per plugin instance. Turning Live on again creates fresh buffers and collects a new analysis window before drawing. Spectrum starts Off; these settings do not change the sound.
 
 ## Q-Link assignments
 
@@ -109,4 +115,4 @@ Use the MPC's preset/program selector to choose a starting point, then adjust it
 
 ## Hardware scope
 
-Released Focus Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0 has not yet been verified on hardware.
+Released Focus Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0, including the new native interface, has not yet been verified on hardware.

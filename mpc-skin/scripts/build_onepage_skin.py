@@ -1,4 +1,4 @@
-"""Generate the one-page MPC UI. Original artwork; IDX-inspired workflow."""
+"""Generate the one-page MPC UI with native controls and fixed static artwork."""
 from pathlib import Path
 import argparse,json,math,sys
 
@@ -9,7 +9,7 @@ def priority_axis_ticks(graph_y,graph_height):
 
 def build(sdk,root):
     sys.path.insert(0,str(sdk/'tools'))
-    import gen_ui as ui,make_ui_kit as kit
+    import gen_ui as ui
     from PIL import Image,ImageDraw,ImageFont,ImageOps
     out=root/'mpc/plugins/Focus DX/skins';out.mkdir(parents=True,exist_ok=True)
     get=lambda o,k:next(v for key,v in o if key==k)
@@ -19,7 +19,6 @@ def build(sdk,root):
         o.append((k,v))
     tree=json.loads((out/'TUI.json').read_text(),object_pairs_hook=ui.Obj);page=get(tree,'pageData');defs=get(get(page,'componentDefinitions'),'localComponentDefinitions')
     white='fff0f1f7';muted='ffc4cede';blue='ff40a4ff';purple='ffad83ff'
-    theme=kit.make_theme('violet',purple)
     font=lambda n,bold=True:ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf' if bold else '/System/Library/Fonts/Supplemental/Arial.ttf',n)
     def label(name,text,bounds,size=18,colour=muted,kind='Text',handle=None,align='left'):
         if 'verticallyCentred' not in align:align+=' verticallyCentred'
@@ -32,33 +31,42 @@ def build(sdk,root):
         if old is None:defs.append(ui.obj(('key',name),('value',value)))
         else:put(old,'value',value)
         return name
-    def static_image(name,image,bounds):
-        # Bind static artwork to a real boolean model, valid in either state.
-        # The decoration has neither touch actions nor a hardware focus stop.
+    def native(name,kind,bounds,index,invalidating=None):
+        # Match the factory slot pattern: one parameter-bound focus target,
+        # editing children that defer focus, and a native focus-only outline.
+        value=get(next(item for item in defs if get(item,'key')==kind),'value')
+        controls=get(value,'componentsData')
+        for child in controls:
+            put(get(child,'bounds'),'acceptsHWFocus','No')
         width,height=bounds.split()[2:]
-        artwork=ui.entry('Artwork','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',image)),f'0 0 {width} {height}','No','Show','Always')
-        kind=definition('OnePage'+name.replace(' ',''),[artwork],[],ignore_mouse=True)
-        return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'No','Show','Always',remap=[('Data','Parameter 10')],invalidating=['RangedEnabling/0/1/2/Parameter 10'])
-    def native(name,kind,bounds,index):
-        return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data',f'Parameter {index}')])
+        focus=ui.entry('Data wheel focus','Focus',ui.obj(('version',1),('backgroundColour','00000000'),('outlineColour',purple),('backgroundInset',4.),('outlineThickness',1.)),f'0 0 {width} {height}','No','Show','WhenFocussed')
+        # No hardware focus does not imply touch pass-through. The factory
+        # pattern paints this focus-only child beneath the actual editors.
+        controls.insert(0,focus)
+        return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data',f'Parameter {index}')],invalidating=invalidating)
     def face_drag(bounds,handle='Data'):
         # ValueSlider supplies a rectangular, relative vertical drag surface.
-        # Its transparent text keeps the separate artwork/readouts visible.
+        # Its transparent text keeps the native indicator/readouts visible.
         style=get(ui.label_data('Value','00000000',26,'horizontallyCentred verticallyCentred'),'textStyle')
         data=ui.obj(('version',4),('knobType','ValueSlider'),('textStyle',style),('dragOrientation','Vertical'),('handleName',handle))
         return ui.entry('Full-face drag','Knob',data,bounds,'No','Show','Always')
-    # Readouts occupy the faces; position indicators stay on the outer rings.
-    def readout_knob_art(filename,size):
-        static,geo=kit.knob_static(size,theme);rows=[]
-        cx,cy,ring_in,ring_out,_,_=geo
-        for frame in range(127):
-            art=static.copy();angle=-kit.SWEEP/2+kit.SWEEP*frame/126
-            if frame:kit.arc(art,cx,cy,ring_in,ring_out,-kit.SWEEP/2,angle,theme['accent'])
-            kit.capsule(art,cx+math.sin(angle)*(ring_in+2),cy-math.cos(angle)*(ring_in+2),cx+math.sin(angle)*(ring_out-2),cy-math.cos(angle)*(ring_out-2),2.5,theme['pointer'])
-            rows.extend(art.rows())
-        kit.write_png(out/filename,size,rows)
-    readout_knob_art('onepage-readout-knob.png',112)
-    readout_knob_art('onepage-threshold-knob.png',128)
+    def colour_bar(name,handle,bounds,colour):
+        data=ui.obj(('version',2),('sliderType','ColourBar'),('direction','Vertical'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour',colour),('isBipolar',False),('handleName',handle))
+        return ui.entry(name,'Slider',data,bounds,'No','Show','Always')
+    def peak_cap(handle,size,colour,direction='Up'):
+        # Genuine Meter v3 draws its peak-hold rectangle without bitmap layers.
+        return ui.obj(('version',3),('direction',direction),('invert',False),('inactiveImage',''),('peakImage',''),('rmsImage',''),('peakHandle','Invalid'),('rmsHandle','Invalid'),('peakHoldHandle',handle),('peakHoldSize',size),('peakHoldColour',colour))
+    # One tiny static conventional fader cap is shared by all three sliders.
+    # Values move this native thumb; they never select frames or generate PNGs.
+    fader_cap='onepage-fader-cap.png'
+    cap_art=Image.new('RGBA',(24,20));cap_draw=ImageDraw.Draw(cap_art)
+    cap_draw.rounded_rectangle((0,1,23,18),3,fill='#a5b1c2',outline='#101b28',width=1)
+    cap_draw.line((3,2,20,2),fill='#e5eaf1');cap_draw.line((3,17,20,17),fill='#5a687c')
+    cap_draw.line((2,4,2,15),fill='#c8d1dd');cap_draw.line((21,4,21,15),fill='#74839a')
+    for grip in (8,11,14):
+        cap_draw.line((grip,6,grip,13),fill='#5c687a')
+        cap_draw.line((grip+1,6,grip+1,13),fill='#c6ceda')
+    cap_art.save(out/fader_cap)
     def button_art(active,width,height):
         art=Image.new('RGBA',(width,height));d=ImageDraw.Draw(art)
         d.rounded_rectangle((1,1,width-2,height-2),8,fill='#815dce' if active else '#232c3a',outline='#ad8ded' if active else '#3e495b',width=1)
@@ -115,57 +123,10 @@ def build(sdk,root):
     on,off=buttons('onepage-quick-match','Match',112,44)
     quick=definition('OnePageQuickMatch',[ui.entry('Quick Match','Button',ui.button_data(on,off,1,1),'0 0 112 44','Yes','Show','Always')],[])
     def knob(name):
-        return definition('OnePage'+name,[label('name',name,'16 4 128 32',26,white,align='horizontallyCentred'),ui.entry('rotary','Knob',ui.knob_filmstrip_data('onepage-readout-knob.png',127),'24 36 112 112','No','Show','Always'),label('value',None,'40 74 80 32',26,white,'Value',align='horizontallyCentred'),label('unit','ms' if name=='Speed' else '%','56 102 48 24',18,muted,align='horizontallyCentred'),face_drag('24 36 112 112')])
-    # A grooved, horizontal thumbwheel. The center detent remains visible;
-    # the cyan index and moving knurl indicate signed Tilt position.
-    wheel=Image.new('RGBA',(192,36*127))
-    face_mask=Image.new('L',(192,36));ImageDraw.Draw(face_mask).rounded_rectangle((10,4,181,31),13,fill=255)
-    for frame in range(127):
-        art=Image.new('RGBA',(192,36));d=ImageDraw.Draw(art)
-        d.rounded_rectangle((0,0,191,35),9,fill='#080b12',outline='#526079',width=1)
-        d.rounded_rectangle((3,3,188,32),7,fill='#020509')
-        d.ellipse((5,7,18,29),fill='#273244',outline='#718098')
-        d.ellipse((173,7,186,29),fill='#202a39',outline='#52627b')
-        face=Image.new('RGBA',(192,36));pixels=face.load()
-        for y in range(4,32):
-            ny=(y-17.5)/14;vertical=max(0.,1-ny*ny)**.5
-            gloss=22*math.exp(-((y-10)/3.4)**2)
-            for x in range(10,182):
-                nx=(x-95.5)/86;front=max(0.,1-nx*nx)**.5
-                shade=round(15+70*(.25+.75*vertical)*front+gloss*front)
-                pixels[x,y]=(shade,min(255,shade+6),min(255,shade+17),255)
-        fd=ImageDraw.Draw(face)
-        pitch=math.pi/16;phase=(frame%12)/12*pitch
-        for ridge in range(-10,11):
-            angle=ridge*pitch+phase
-            if abs(angle)>=math.pi/2:continue
-            x=round(95.5+85.5*math.sin(angle));front=math.cos(angle);width=1+round(front)
-            fd.line((x,5,x,30),fill='#0c111a',width=width)
-            light=round(42+78*front);fd.line((x+width,6,x+width,28),fill=(light,min(255,light+8),min(255,light+20)),width=1)
-        marker=12+round(frame/126*168)
-        fd.line((marker-2,6,marker-2,29),fill='#594779',width=1)
-        fd.rectangle((marker-1,6,marker+1,29),fill='#ad83ff')
-        face.putalpha(face_mask);art.alpha_composite(face)
-        d=ImageDraw.Draw(art);d.line((96,33,96,35),fill='#f0f1f7',width=2)
-        wheel.alpha_composite(art,(0,frame*36))
-    wheel.save(out/'onepage-tilt-wheel.png')
+        return definition('OnePage'+name,[label('name',name,'16 4 128 32',26,white,align='horizontallyCentred'),ui.entry('rotary','Knob',ui.obj(('version',5),('knobType','GenericNoLabel'),('polarity','UniPolar'),('dragOrientation','Vertical'),('handleName','Data')),'24 36 112 112','No','Show','Always'),label('value',None,'40 74 80 32',26,white,'Value',align='horizontallyCentred'),label('unit','ms' if name=='Speed' else '%','56 102 48 24',18,muted,align='horizontallyCentred'),face_drag('24 36 112 112')])
     speed=knob('Speed')
     # A single clear graph and two integrated meter/fader strips.
     graphX,graphY,graphW,graphH=192,144,920,180
-    for kind,colour,up in [('input',(64,164,255),True),('processed',(173,131,255),False)]:
-        im=Image.new('RGBA',(10,90*73));d=ImageDraw.Draw(im)
-        for frame in range(1,73):
-            h=round(frame/72*90);base=frame*90
-            for j in range(h):
-                y=89-j if up else j;d.line((0,base+y,9,base+y),fill=(*colour,round(38+96*(j+1)/max(1,h))))
-            edge=90-h if up else h-1;d.line((0,base+edge,9,base+edge),fill=(*colour,225))
-        im.save(out/f'onepage-spectrum-{kind}.png')
-    # New filenames avoid reusing assets from earlier 241/243-frame skins.
-    for filename,colour in [('onepage-curve-243-edgeguard.png','#b69aff'),('onepage-curve-inactive-243-edgeguard.png','#858b96')]:
-        im=Image.new('RGBA',(5,180*243));d=ImageDraw.Draw(im)
-        for frame in range(1,242):
-            y=frame*180+min(179,max(0,round((1-(frame-1)/240)*180)));d.rectangle((0,max(frame*180,y-1),4,min(frame*180+179,y+1)),fill=colour)
-        im.save(out/filename)
     puck=Image.open(out/'priority-puck.png').convert('RGBA')
     grey=ImageOps.grayscale(puck).point(lambda v:round(v*.7))
     Image.merge('RGBA',(grey,grey,grey,puck.getchannel('A'))).save(out/'priority-puck-inactive.png')
@@ -173,43 +134,63 @@ def build(sdk,root):
         im=Image.new('RGBA',(36,28));d=ImageDraw.Draw(im)
         pts=[(2,7),(11,7),(25,22),(34,22)] if kind=='lowpass' else [(2,22),(11,22),(25,7),(34,7)]
         d.line(pts,fill='#d1d9e8',width=2);im.save(out/f'onepage-tilt-{kind}.png')
-    tilt=definition('OnePageTiltWheel',[label('name','Tilt','48 0 64 28',26,white,align='right'),label('value',None,'128 0 112 28',26,white,'Value','WithSuffix[ dB]/Parameter 6'),ui.entry('Low-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-lowpass.png')),'0 40 36 28','No','Show','Always'),ui.entry('Tilt wheel','Knob',ui.knob_filmstrip_data('onepage-tilt-wheel.png',127,'Horizontal'),'48 36 192 36','No','Show','Always'),ui.entry('High-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-highpass.png')),'252 40 36 28','No','Show','Always')])
+    tilt=definition('OnePageTiltWheel',[label('name','Tilt','72 0 64 28',26,white,align='right'),label('value',None,'152 0 112 28',26,white,'Value','WithSuffix[ dB]/Parameter 6'),ui.entry('Low-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-lowpass.png')),'0 40 36 28','No','Show','Always'),ui.entry('Tilt fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Horizontal'),('thumbImage',fader_cap),('thumbTrackVisible',True),('revealedImage',''),('handleName','Parameter 6')),'48 30 240 48','No','Show','Always'),ui.entry('High-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-highpass.png')),'300 40 36 28','No','Show','Always')])
     # Reverse only Threshold's visual/touch handle; retain its physical dB readout.
-    thresholdKnob=ui.knob_filmstrip_data('onepage-threshold-knob.png',127)
-    put(thresholdKnob,'handleName','Invert/Parameter 1')
+    thresholdKnob=ui.obj(('version',5),('knobType','GenericNoLabel'),('polarity','UniPolar'),('dragOrientation','Vertical'),('handleName','Invert/Parameter 1'))
     threshold=definition('OnePageThresholdLarge',[label('name','Threshold','32 4 128 32',26,white,align='horizontallyCentred verticallyCentred'),ui.entry('Threshold knob','Knob',thresholdKnob,'32 36 128 128','No','Show','Always'),label('value',None,'48 78 96 40',32,white,'Value',align='horizontallyCentred'),label('unit','dB','72 110 48 26',20,muted,align='horizontallyCentred'),face_drag('32 36 128 128','Invert/Parameter 1')])
     mix=knob('Mix')
+    meter_segments={
+        'Input':definition('OnePageInputMeterSegment',[],[],'ff55b4ff',ignore_mouse=True),
+        'Output':definition('OnePageOutputMeterSegment',[],[],'ffc2a5ff',ignore_mouse=True),
+        'yellow':definition('OnePageYellowMeterSegment',[],[],'ffffd95a',ignore_mouse=True),
+        'orange':definition('OnePageOrangeMeterSegment',[],[],'ffffa75a',ignore_mouse=True),
+        'red':definition('OnePageRedMeterSegment',[],[],'ffff7580',ignore_mouse=True),
+    }
+    meterTouchShield=definition('OnePageMeterTouchShield',[],[])
     def channel_strip(name,start,colour):
         # One spatial dB law covers both meter levels and gain positions.
         # Meter readings remain -60..+6 dBFS; gain remains -30..+24 dB.
-        frames=109;meter_frames=133
         level_y=lambda db:11+round((24-db)/84*338)
         ticks=[24,12,0,-12,-24,-36,-48,-60]
-        meter=Image.new('RGBA',(12,360*meter_frames));d=ImageDraw.Draw(meter)
-        for frame in range(meter_frames):
-            top=frame*360;db=-60+66*frame/(meter_frames-1);d.rectangle((0,top,11,top+359),fill='#101622')
-            if frame:d.rectangle((0,top+level_y(db),11,top+level_y(-60)),fill=colour)
-            for y in range(4,360,6):d.line((0,top+y,11,top+y),fill='#182333')
-            if frame:d.line((0,top+level_y(db),11,top+level_y(db)),fill=colour,width=1)
-        meter.save(out/f'onepage-{name.lower()}-meter.png')
-        cap=Image.new('RGBA',(56,360*frames));d=ImageDraw.Draw(cap)
-        for frame in range(frames):
-            gain=-30+54*frame/(frames-1);y=frame*360+level_y(gain)
-            d.rounded_rectangle((1,y-10,54,y+10),4,fill='#aab7ca',outline='#202c40',width=1)
-            d.line((4,y-7,51,y-7),fill='#f1f4fa',width=1);d.line((4,y+7,51,y+7),fill=colour,width=2)
-            d.text((28,y),'0' if gain==0 else f'{gain:+g}',font=font(18),anchor='mm',fill='#131a26')
-        cap.save(out/f'onepage-{name.lower()}-cap.png')
         scale=Image.new('RGBA',(64,360));d=ImageDraw.Draw(scale)
         for db in ticks:d.line((0,level_y(db),63 if db==0 else 4,level_y(db)),fill=colour if db==0 else '#c4cede',width=2 if db==0 else 1)
         scale.save(out/f'onepage-{name.lower()}-shared-scale.png')
         accent=blue if name=='Input' else purple
         children=[label('name',name,'0 12 128 32',26,accent,align='horizontallyCentred verticallyCentred'),label('scale unit','dB','0 52 128 22',18,muted,align='horizontallyCentred verticallyCentred')]
-        for channel,x in [(0,48),(1,64)]:children.append(ui.entry(f'{name} meter {start+channel}','Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-{name.lower()}-meter.png'),('numFrames',meter_frames),('handleName',f'Parameter {start+channel}')),f'{x} 88 12 360','No','Show','Always'))
+        # Draw scale ticks behind the native tracks so they cannot obscure
+        # the instantaneous white cap at exactly0 dB.
         children.append(ui.entry(name+' shared scale','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',f'onepage-{name.lower()}-shared-scale.png')),'38 88 64 360','No','Show','Always'))
+        # Native meter tracks stay visible at silence. Forty-four static1.5dB
+        # LED segments avoid rescaling/clipping an editable slider as a meter.
+        meter_y=lambda db:88+11+(24-db)/84*338
+        for channel,x in [(0,49),(1,65)]:
+            monitor=start+channel
+            monitor_handle=f'Parameter {monitor}'
+            layers=[]
+            canonical_top=meter_y(6);canonical_height=meter_y(-60)-canonical_top
+            for segment in range(44):
+                low=-60+segment*1.5;high=low+1.5
+                top=round(meter_y(high));bottom=round(meter_y(low))
+                palette=name if segment<36 else 'yellow' if segment<38 else 'orange' if segment<40 else 'red'
+                gate=f'RangedEnabling/{max(1,segment*50)}/2200/2201/{monitor_handle}'
+                layers.append(ui.entry(f'{name} meter {monitor} segment {segment}',meter_segments[palette],ui.obj(('version',1),('handleName',monitor_handle)),f'0 {top-171} 10 {bottom-top-1}','No','Show','Always',invalidating=[gate]))
+            layers.append(ui.entry(f'{name} meter {monitor} instant peak','Meter',peak_cap(monitor_handle,1,'fff4f7ff'),f'0 {canonical_top-171} 10 {canonical_height}','No','Show','Always',invalidating=['RangedEnabling/1/4095/4096/'+monitor_handle]))
+            track=definition(f'OnePage{name}Meter{monitor}Track',layers,[],'ff0c1421',ignore_mouse=True)
+            children.append(ui.entry(f'{name} meter {monitor} track',track,ui.obj(('version',1),('handleName',monitor_handle)),f'{x} 171 10 266','No','Show','Always'))
+            children.append(label(name+(' L' if channel==0 else ' R'),'L' if channel==0 else 'R',f'{x-5} 441 20 16',12,muted,align='horizontallyCentred'))
         for db in ticks:
             y=88+level_y(db);height=26 if db==0 else 22
             children.append(label('level '+str(db),f'{db:+d}' if db>0 else str(db),f'0 {y-height/2:g} 34 {height}',22 if db==0 else 18,white if db==0 else muted,align='right'))
-        children += [ui.entry(name+' gain cap','Knob',ui.knob_filmstrip_data(f'onepage-{name.lower()}-cap.png',frames,'Vertical'),'36 88 56 360','No','Show','Always'),label('gain',None,'0 464 128 40',32,white,'Value',align='horizontallyCentred verticallyCentred'),label('gain caption','Gain (dB)','0 512 128 26',20,muted,align='horizontallyCentred verticallyCentred')]
+        # Preserve the full-height drag surface and calibrate the native
+        # thumb CENTER to the shared dB scale. The20px cap requires10px extra
+        # travel inset at each end of the native Slider's bounds.
+        gain_handle='Parameter 384' if name=='Input' else 'Parameter 0'
+        native_gain=ui.entry('Gain fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Vertical'),('thumbImage',fader_cap),('thumbTrackVisible',True),('revealedImage',''),('handleName',gain_handle)),f'14 1 24 {338.*54./84.+20.}','No','Show','Always')
+        gain_control=definition('OnePage'+name+'GainFader',[native_gain,face_drag('0 0 56 360',gain_handle)],[])
+        gain_readout=label('gain',None,'0 464 128 40',32,white,'Value',align='horizontallyCentred verticallyCentred')
+        put(get(get(gain_readout,'componentData'),'data'),'handleName',gain_handle)
+        # Keep the monitoring surface inert beneath the intended gain controls.
+        children += [ui.entry(name+' meter touch shield',meterTouchShield,ui.obj(('version',1),('handleName',gain_handle)),'38 88 64 360','No','Show','Always'),ui.entry(name+' gain cap',gain_control,ui.obj(('version',1),('handleName',gain_handle)),'36 88 56 360','No','Show','Always'),gain_readout,label('gain caption','Gain (dB)','0 512 128 26',20,muted,align='horizontallyCentred verticallyCentred')]
         return definition('OnePage'+name+'Strip',children)
     inputStrip=channel_strip('Input',385,'#40a4ff');outputStrip=channel_strip('Output',13,'#ad83ff')
     bg=Image.new('RGBA',(1280,628),'#111620');dr=ImageDraw.Draw(bg)
@@ -225,75 +206,92 @@ def build(sdk,root):
     bg.alpha_composite(logo,(logo_x,logo_y))
     for x in [8,1144]:dr.rounded_rectangle((x,80,x+128,624),8,fill='#18202d')
     dr.rounded_rectangle((184,136,1120,332),6,fill='#090f19')
-    for hz in [20,50,100,200,500,1000,2000,5000,10000,20000]:
-        x=graphX+graphW*math.log(hz/20)/math.log(1000);dr.line((x,graphY,x,graphY+graphH),fill='#222d40');dr.text((x,348),str(hz) if hz<1000 else f'{hz/1000:g}k',font=font(18,False),fill='#c4cede',anchor='mm')
-    # Permanent pixels do not depend on a custom component's Data model.
-    # The visible Priority profile and editing handle both use dB on the same scale.
-    for target_db,y in priority_axis_ticks(graphY,graphH):
-        dr.line((graphX,y,graphX+graphW,y),fill='#39465b' if target_db==0 else '#222d40')
-        dr.text((180,y),f'{target_db:+g}' if target_db else '0',font=font(18,False),fill='#ad83ff',anchor='rm')
+    # The graph grid and axes are native components, not background pixels.
     bg.save(out/'onepage-surface.png')
-    # Exact opaque copies restore only the gutters around the plot. They are
-    # painted after curve strips and before the editing handle and controls.
-    curve_masks=[('Priority plot top guard','onepage-curve-guard-top.png',(184,128,936,16)),('Priority plot bottom guard','onepage-curve-guard-bottom.png',(184,324,936,40))]
-    for _,filename,(x,y,w,h) in curve_masks:bg.crop((x,y,x+w,y+h)).save(out/filename)
-    children=[native('Bypass',bypass,'762 14 112 44',11),ui.entry('Priority Shape',shape,ui.obj(('version',1),('handleName','Data')),'354 18 156 36','Yes','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'354 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'534 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),label('Frequency',None,'296 88 74 32',26,white,'Value','Parameter 8',align='right'),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),label('Priority gain',None,'640 88 58 32',26,white,'Value','Parameter 5',align='right'),label('Priority unit','dB','706 90 40 28',20,muted)]
-    for kind,start,y in [('input',200,234),('processed',292,144)]:
-        for i in range(92):children.append(ui.entry(kind.title()+' spectrum '+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'onepage-spectrum-{kind}.png'),('numFrames',73),('handleName',f'Parameter {start+i}')),f'{192+i*10} {y} 10 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199']))
+    grid_line = definition('OnePageSpectralGridLine', [], [], 'ff222d40', ignore_mouse=True)
+    zero_line = definition('OnePageSpectralZeroLine', [], [], 'ff39465b', ignore_mouse=True)
+    marking_x, marking_y = 142, 133
+    markings = []
+    for hz in [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]:
+        x = graphX + graphW * math.log(hz / 20) / math.log(1000)
+        clipped_x = min(x, graphX + graphW - 1)
+        markings.append(ui.entry(f'Frequency grid {hz}', grid_line, ui.obj(('version',1),('handleName','Data')), f'{clipped_x-marking_x:g} {graphY-marking_y} 1 {graphH}', 'No', 'Show', 'Always'))
+        text = str(hz) if hz < 1000 else f'{hz/1000:g}k'
+        tick = label(f'Frequency tick {hz}', text, f'{x-marking_x-26:g} {348-marking_y-12} 52 24', 18, muted, align='horizontallyCentred')
+        markings.append(tick)
+    for target_db, y in priority_axis_ticks(graphY, graphH):
+        clipped_y = min(y, graphY + graphH - 1)
+        kind = zero_line if target_db == 0 else grid_line
+        markings.append(ui.entry(f'Priority grid {target_db:g}', kind, ui.obj(('version',1),('handleName','Data')), f'{graphX-marking_x} {clipped_y-marking_y:g} {graphW} 1', 'No', 'Show', 'Always'))
+        tick = label(f'Priority dB tick {target_db:g}', f'{target_db:+g}' if target_db else '0', f'0 {y-marking_y-11:g} 38 22', 18, purple, align='right')
+        markings.append(tick)
+    marking_group = definition('OnePageSpectralMarkings', markings, [], ignore_mouse=True)
+    frequency_readout=definition('OnePagePriorityFrequencyReadout',[label('value',None,'0 0 74 32',26,white,'Value',align='right')],[])
+    priority_readout=definition('OnePagePriorityGainReadout',[label('value',None,'0 0 58 32',26,white,'Value',align='right')],[])
+    children=[native('Bypass',bypass,'868 14 112 44',11),native('Priority Shape',shape,'444 18 156 36',9,invalidating=['IndexedEnabling/1/2/Parameter 10']),ui.entry('Priority Shape disabled',shapeDisabled,ui.obj(('version',1),('handleName','Data')),'444 18 156 36','No','Hide','Always',remap=[('Data','Parameter 9')],invalidating=['IndexedEnabling/0/2/Parameter 10']),native('Priority On/Off',enabled,'632 14 204 44',10),native('Spectrum View',spectra,'884 88 228 32',199),label('Frequency caption','Frequency','192 88 104 32',22,muted),native('Frequency',frequency_readout,'296 88 74 32',8),label('Frequency unit','Hz','378 90 40 28',20,muted),label('Priority caption','Priority gain','500 88 140 32',22,muted),native('Priority gain',priority_readout,'640 88 58 32',5),label('Priority unit','dB','706 90 40 28',20,muted)]
+    # Scalar ColourBars use the ordinary VST parameter contract. Each parent
+    # clips the native2px inset away, preserving4px columns and6px clear gaps.
+    output_cell=definition('OnePageOutputSpectrumCell',[],[],'ffad83ff',ignore_mouse=True)
+    for kind,start,y,direction,colour in [('input',200,234,'Up','40a4ff'),('processed',292,144,'Down','ad83ff')]:
+        for i in range(92):
+            handle=f'Parameter {start+i}'
+            if direction=='Up':
+                content=[colour_bar('Native spectrum fill',handle,'-2 -2 8 94','ff'+colour)]
+            else:
+                # Adjoining native rectangles grow downward directly from the
+                # output level. There is no full-height purple background,
+                # inverse mask, per-level image or generated path string.
+                content=[ui.entry(f'Output cell {row}',output_cell,
+                    ui.obj(('version',1),('handleName',handle)),f'0 {row*2} 4 2',
+                    'No','Hide','Always',invalidating=[f'RangedEnabling/{1+row*91}/4095/4096/{handle}'])
+                    for row in range(45)]
+            column=definition('OnePage'+kind.title()+'Spectrum'+str(i),content,[],ignore_mouse=True)
+            children.append(ui.entry(kind.title()+' spectrum '+str(i),column,ui.obj(('version',1),('handleName',handle)),f'{195+i*10} {y} 4 90','No','Hide','Always',invalidating=['RangedEnabling/1/2/3/Parameter 199',f'RangedEnabling/1/4095/4096/{handle}']))
+    # A shared native alpha ramp shades both the bars and their dark backdrop.
+    # It uses fixed vector rows, not generated images or per-setting artwork.
+    shades={}
+    for alpha in range(33):
+        shades[alpha]=definition(f'OnePageSpectrumShade{alpha}',[],[],f'{alpha:02x}000000',ignore_mouse=True)
+    for kind,y,up in [('Input',234,True),('Processed',144,False)]:
+        rows=[]
+        for row in range(90):
+            distance=(89-row if up else row)/89.
+            alpha=round(32*distance)
+            rows.append(ui.entry(f'Spectrum gradient row {row}',shades[alpha],ui.obj(('version',1),('handleName','Data')),f'0 {row} 920 1','No','Show','Always'))
+        ramp=definition('OnePage'+kind+'SpectrumShading',rows,[],ignore_mouse=True)
+        children.append(ui.entry(kind+' spectral shading',ramp,ui.obj(('version',1),('handleName','Data')),f'192 {y} 920 90','No','Show','Always',remap=[('Data','Parameter 199')],invalidating=['RangedEnabling/1/2/3/Parameter 199']))
+    # The background grid must not cut opaque notches across spectrum bars.
+    children.insert(0,ui.entry('Spectral markings', marking_group, ui.obj(('version',1),('handleName','Data')), '142 133 1002 230', 'No', 'Show', 'Always', remap=[('Data','Parameter 10')]))
+    graph_background=definition('OnePageSpectralBackground',[],[],'ff090f19',ignore_mouse=True)
+    children.insert(0,ui.entry('Spectral background',graph_background,ui.obj(('version',1),('handleName','Parameter 199')),'192 144 920 180','No','Show','Always'))
     for active in (False,True):
         gate='IndexedEnabling/1/2/Parameter 10' if active else 'IndexedEnabling/0/2/Parameter 10'
         prefix='Priority curve ' if active else 'Inactive priority curve '
-        image='onepage-curve-243-edgeguard.png' if active else 'onepage-curve-inactive-243-edgeguard.png'
-        for i in range(184):children.append(ui.entry(prefix+str(i),'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',image),('numFrames',243),('handleName',f'Parameter {15+i}')),f'{192+i*5} 144 5 180','No','Hide','Always',invalidating=[gate,f'RangedEnabling/1/241/243/Parameter {15+i}']))
-    for name,image,bounds in curve_masks:children.append(static_image(name,image,' '.join(map(str,bounds))))
+        colour='ffb69aff' if active else 'ff858b96'
+        caps=[]
+        for i in range(184):
+            handle=f'Parameter {15+i}'
+            # Compensate only the published monitor codec's reserved0/1
+            # sentinels. Native truncation leaves at most1px vertical error.
+            caps.append(ui.entry(prefix+str(i),'Meter',peak_cap(handle,3,colour),f'{i*5} -.5 5 181.5','No','Show','Always',invalidating=[gate,f'RangedEnabling/1/241/243/{handle}']))
+        layer=definition('OnePage'+('Active' if active else 'Inactive')+'PriorityCurve',caps,[],ignore_mouse=True)
+        children.append(ui.entry(prefix+'layer',layer,ui.obj(('version',1),('handleName','Parameter 10')),'192 144 920 180','No','Show','Always',invalidating=[gate]))
     for active in (False,True):
         gate='IndexedEnabling/1/2/Parameter 10' if active else 'IndexedEnabling/0/2/Parameter 10'
         name='Priority frequency / gain' if active else 'Inactive priority frequency / gain'
         image='priority-puck.png' if active else 'priority-puck-inactive.png'
-        children.append(ui.entry(name,'XYPad',ui.obj(('version',1),('xPositionHandle','Parameter 8'),('yPositionHandle','Parameter 5'),('image',image)),'192 144 920 180','Yes' if active else 'No','Hide','Always',invalidating=[gate]))
+        pad_data=ui.obj(('version',1),('xPositionHandle','Parameter 8'),('yPositionHandle','Parameter 5'),('image',image))
+        if active:
+            # XY dragging still edits both axes. Its parent explicitly selects
+            # frequency for the data wheel; gain has its own readout focus stop.
+            pad=ui.entry('Priority XY drag','XYPad',pad_data,'0 0 920 180','No','Show','Always')
+            pad_kind=definition('OnePagePriorityXY',[pad],[])
+            children.append(native(name,pad_kind,'192 144 920 180',8,invalidating=[gate]))
+        else:
+            children.append(ui.entry(name,'XYPad',pad_data,'192 144 920 180','No','Hide','Always',invalidating=[gate]))
     children.append(ui.entry('Priority disabled touch shield',priorityTouchShield,ui.obj(('version',1),('handleName','Data')),'192 144 920 180','No','Show','Always',invalidating=['IndexedEnabling/0/2/Parameter 10']))
-    children += [native('Input',inputStrip,'8 80 128 544',384),native('Output',outputStrip,'1144 80 128 544',0),native('Threshold',threshold,'544 368 192 168',1),native('Speed',speed,'202 388 160 160',3),native('Knee',knee,'188 574 188 44',4),native('Tilt',tilt,'496 538 288 78',6),native('Auto Gain',auto,'880 574 236 44',2),native('Quick Match',quick,'202 14 112 44',12),native('Mix',mix,'918 388 160 160',7)]
-    tab=get(page,'tabs')[0];put(tab,'tabName','Focus DX');put(tab,'componentDefinition',ui.component_definition([],children,'ff10141e',bg_image='onepage-surface.png'));put(tab,'qlinkBoundsData',['186 366 600 254','878 386 240 234','200 12 540 48','6 78 1268 548']);put(page,'tabs',[tab])
-    # Tile oversized filmstrips spatially, preserving every source pixel/frame.
-    # The host loads each PNG separately; keep both dimensions below 16384.
-    # Local components retain the original bounds, model and visibility gates.
-    def tile_filmstrips(value):
-        if isinstance(value,ui.Obj):
-            component=next((v for k,v in value if k=='componentData'),None)
-            if component is not None:
-                kind=get(component,'type');data=get(component,'data')
-                field='filmStrip' if kind=='Knob' else 'image'
-                filename=next((v for k,v in data if k==field),None)
-                frames=next((v for k,v in data if k=='numFrames'),0)
-                if kind in ('Image','Knob') and filename and frames:
-                    with Image.open(out/filename) as source:
-                        width,height=source.size
-                        if height>=16384:
-                            assert height%frames==0
-                            frame_height=height//frames
-                            parts=math.ceil(height/16383)
-                            tile_height=math.ceil(frame_height/parts)
-                            tiles=[]
-                            for y in range(0,frame_height,tile_height):
-                                h=min(tile_height,frame_height-y)
-                                name=f'{Path(filename).stem}-tile-{y}.png'
-                                tile=Image.new('RGBA',(width,h*frames))
-                                for frame in range(frames):
-                                    tile.paste(source.crop((0,frame*frame_height+y,width,frame*frame_height+y+h)),(0,frame*h))
-                                tile.save(out/name)
-                                tiles.append(ui.entry(f'Tile {y}','Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',name),('numFrames',frames),('handleName','Data')),f'0 {y} {width} {h}','No','Show','Always'))
-                            if kind=='Knob':tiles.append(face_drag(f'0 0 {width} {frame_height}'))
-                            model=get(data,'handleName')
-                            wrapper=definition('Tiled'+Path(filename).stem.replace('-','_'),tiles,[],ignore_mouse=kind=='Image')
-                            put(component,'type',wrapper)
-                            put(component,'data',ui.obj(('version',1),('handleName','Data')))
-                            put(value,'handle remapping',ui.obj(('version',1),('map',[ui.obj(('key','Data'),('value',model))])))
-                            return
-            for _,child in list(value):tile_filmstrips(child)
-        elif isinstance(value,list):
-            for child in list(value):tile_filmstrips(child)
-    tile_filmstrips(get(tab,'componentDefinition'))
-    for item in list(defs):tile_filmstrips(get(item,'value'))
+    children += [native('Input',inputStrip,'8 80 128 544',384),native('Output',outputStrip,'1144 80 128 544',0),native('Threshold',threshold,'544 368 192 168',1),native('Speed',speed,'202 388 160 160',3),native('Knee',knee,'188 574 188 44',4),native('Tilt',tilt,'472 538 336 78',6),native('Auto Gain',auto,'880 574 236 44',2),native('Quick Match',quick,'300 14 112 44',12),native('Mix',mix,'918 388 160 160',7)]
+    tab=get(page,'tabs')[0];put(tab,'tabName','Focus DX');put(tab,'componentDefinition',ui.component_definition([],children,'ff10141e',bg_image='onepage-surface.png'));put(tab,'qlinkBoundsData',['186 366 600 254','878 386 240 234','298 12 684 48','6 78 1268 548']);put(page,'tabs',[tab])
     lookup={get(d,'key'):d for d in defs};needed=set()
     def refs(v):
         if isinstance(v,ui.Obj):
@@ -316,6 +314,6 @@ def build(sdk,root):
     image_refs(tree)
     for asset in out.glob('*.png'):
         if asset.name not in references:asset.unlink()
-    print('Generated one-page Focus DX UI, four colored stereo meters, Input/Output gain faders.')
+    print('Generated one-page Focus DX UI with native graph, knobs, faders and stereo meters.')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--sdk',type=Path,required=True);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);a=p.parse_args();build(a.sdk,a.root)

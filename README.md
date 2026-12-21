@@ -6,9 +6,9 @@ The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The curren
 
 [Download Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
 
-![Focus DX 1.1.0 MPC interface preview](mpc-skin/previews/focus-dx.png)
+![Focus DX 1.1.0 MPC interface preview](docs/images/focus-dx.png)
 
-Unreleased 1.1.0 interface preview, rendered offline.
+Unreleased 1.1.0 interface preview with native MPC controls and illustrative spectrum/meter levels. The offline rendering approximates their appearance; the actual MPC theme may differ.
 
 ## Shape the sound
 
