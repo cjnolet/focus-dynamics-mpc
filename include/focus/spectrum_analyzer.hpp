@@ -1,4 +1,5 @@
 #pragma once
+#include <dsp_lab/runtime_fft.hpp>
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -139,15 +140,8 @@ private:
         historyCount=historyPosition=0;
     }
     void transform(std::array<std::complex<float>,maxFFT>& values) noexcept {
-        for(int length=2;length<=fftSize;length*=2) {
-            const int half=length/2,stride=fftSize/length;
-            for(int offset=0;offset<fftSize;offset+=length)
-                for(int i=0;i<half;++i) {
-                    const auto a=values[offset+i];
-                    const auto b=values[offset+i+half]*twiddles[i*stride];
-                    values[offset+i]=a+b;values[offset+i+half]=a-b;
-                }
-        }
+        // Inputs are already bit-reversed; display normalization is local.
+        dsp_lab::runtime::fftButterflies(values,std::size_t(fftSize),twiddles);
         transforms.fetch_add(1,std::memory_order_relaxed);
     }
     std::array<Frame,queueSize> queue{};

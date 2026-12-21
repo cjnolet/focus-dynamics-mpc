@@ -1,6 +1,21 @@
 cmake_minimum_required(VERSION 3.16)
 project(focus_dynamics VERSION 1.1.0 LANGUAGES CXX)
+
+# Runtime headers are a build dependency only; compiled plugins embed the code.
+# An explicit DSPLab_DIR/CMAKE_PREFIX_PATH supports a Python-free C++ install.
+find_package(DSPLab CONFIG QUIET)
+if(NOT DSPLab_FOUND)
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -c "from dsp_lab.cpp import cmake_dir; print(cmake_dir())"
+    OUTPUT_VARIABLE _dsp_lab_cmake OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE _dsp_lab_result)
+  if(NOT _dsp_lab_result EQUAL 0)
+    message(FATAL_ERROR "Install the pinned requirements-dsp-lab.txt or set DSPLab_DIR")
+  endif()
+  find_package(DSPLab CONFIG REQUIRED PATHS "${_dsp_lab_cmake}" NO_DEFAULT_PATH)
+endif()
+
 add_library(focus INTERFACE)
+target_link_libraries(focus INTERFACE DSPLab::runtime)
 target_include_directories(focus INTERFACE include)
 target_compile_features(focus INTERFACE cxx_std_17)
 # Match the measured DSP operation order in every C++ consumer.
