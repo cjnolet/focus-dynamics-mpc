@@ -19,6 +19,8 @@ struct FocusQuickMatchTestAccess {
     static std::size_t bytes(FocusDynamics& p) {return p.spectrum.allocatedBytes();}
     static std::uint64_t allocations(FocusDynamics& p) {return p.spectrum.allocationCount();}
     static std::uint64_t releases(FocusDynamics& p) {return p.spectrum.releaseCount();}
+    static std::uint64_t fftCount(FocusDynamics& p) {return p.spectrum.fftCount();}
+    static std::uint64_t capturedFrames(FocusDynamics& p) {return p.spectrum.capturedFrames();}
     static auto expectedInput(FocusDynamics& p) {
         return focus::ui::spectrumDisplayLevels(p.spectrum.inputLevels(),p.spectrum.activeDisplayPoints());
     }
@@ -112,9 +114,15 @@ int main() {try {
                  <<" dB, volume-only "<<flatSpread<<" dB\n";
         std::array<float,184> held{};
         for(int i=0;i<184;++i)held[i]=live->get(FocusDynamics::InputSpectrumStart+i);
+        const auto fftBeforeFreeze=FocusQuickMatchTestAccess::fftCount(*live);
+        const auto capturedBeforeFreeze=FocusQuickMatchTestAccess::capturedFrames(*live);
+        require(fftBeforeFreeze>0,"Live fixture never executed an FFT");
         live->set(FocusDynamics::SpectrumMode,2);FocusQuickMatchTestAccess::publish(*live);
         for(int block=0;block<8;++block){render(pattern[block%4]);FocusQuickMatchTestAccess::publish(*live);}
         for(int i=0;i<184;++i)require(live->get(FocusDynamics::InputSpectrumStart+i)==held[i],"Freeze altered a published trace");
+        require(FocusQuickMatchTestAccess::fftCount(*live)==fftBeforeFreeze &&
+                FocusQuickMatchTestAccess::capturedFrames(*live)==capturedBeforeFreeze,
+                "Freeze executed FFT work or copied new audio");
         require(FocusQuickMatchTestAccess::bytes(*live)==focus::SpectrumAnalyzer::bufferBytes() &&
                 FocusQuickMatchTestAccess::allocations(*live)==firstGeneration &&
                 FocusQuickMatchTestAccess::releases(*live)==0,"native Freeze did not retain its buffers");
@@ -125,6 +133,9 @@ int main() {try {
         for(int block=0;block<4;++block){render(pattern[block%4]);FocusQuickMatchTestAccess::publish(*live);}
         require(FocusQuickMatchTestAccess::bytes(*live)==0 &&
                 FocusQuickMatchTestAccess::allocations(*live)==firstGeneration,"native Off reallocated spectrum buffers");
+        require(FocusQuickMatchTestAccess::fftCount(*live)==fftBeforeFreeze &&
+                FocusQuickMatchTestAccess::capturedFrames(*live)==capturedBeforeFreeze,
+                "Off executed FFT work or copied new audio");
         live->set(FocusDynamics::SpectrumMode,1);FocusQuickMatchTestAccess::publish(*live);
         require(FocusQuickMatchTestAccess::bytes(*live)==focus::SpectrumAnalyzer::bufferBytes() &&
                 FocusQuickMatchTestAccess::allocations(*live)==firstGeneration+1,"native Off/Live did not create fresh buffers");
@@ -134,6 +145,9 @@ int main() {try {
         bool fresh=false;
         for(int i=0;i<184;++i)fresh=fresh||live->get(FocusDynamics::InputSpectrumStart+i)>-60.f;
         require(fresh,"native Off/Live did not resume spectral analysis");
+        require(FocusQuickMatchTestAccess::fftCount(*live)>fftBeforeFreeze &&
+                FocusQuickMatchTestAccess::capturedFrames(*live)>capturedBeforeFreeze,
+                "Live did not resume actual FFT and capture work");
         int silentFrames=0;
         for(int block=0;silentFrames<int(5*rate);++block) {
             const int frames=pattern[block%4];render(frames,true);silentFrames+=frames;
@@ -147,6 +161,9 @@ int main() {try {
                 FocusQuickMatchTestAccess::releases(*live)==firstGeneration+1,"native second Off did not reclaim fresh buffers");
         require(FocusQuickMatchTestAccess::bytes(*off)==0 &&
                 FocusQuickMatchTestAccess::allocations(*off)==0,"native never-enabled spectrum allocated during audio");
+        require(FocusQuickMatchTestAccess::fftCount(*off)==0 &&
+                FocusQuickMatchTestAccess::capturedFrames(*off)==0,
+                "Never-enabled Off analyzer executed FFT or capture work");
         require(live->numParams()==387 && live->info().latencySamples==0,"display change altered identity or latency");
     }
     std::cout<<"Native spectrum: both smoothed traces, Freeze/Off and "<<compared<<" bit-exact audio samples passed\n";

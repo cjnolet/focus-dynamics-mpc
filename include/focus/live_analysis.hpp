@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <dsp_lab/runtime_idle.hpp>
 #include <cmath>
 #include <cstddef>
 
@@ -29,6 +30,9 @@ public:
         reset();
     }
     void reset() noexcept {states={};}
+#if defined(__clang__) || defined(__GNUC__)
+    __attribute__((always_inline))
+#endif
     std::array<double,2> process(double input) noexcept {
 #if defined(__clang__)
 #pragma clang fp contract(off)
@@ -62,8 +66,19 @@ public:
             hz*=1.4903335588875872;
         }
     }
-    void reset() noexcept {for(auto& edge:edges)edge.reset();}
+    void reset() noexcept {for(auto& edge:edges)edge.reset();zeroInput.invalidate();}
+    // Called occasionally at block boundaries. Retain every state bit: only a
+    // proven fixed point permits suspending subsequent positive-zero steps.
+    void certifyZeroInput() noexcept {
+        if(zeroInput.valid())return;
+        auto trial=*this;
+        trial.zeroInput.invalidate();
+        const auto bands=trial.process(0.);
+        zeroInput.observe(0.,edges,trial.edges,bands);
+    }
     std::array<float,16> process(double mid) noexcept {
+        if(zeroInput.canReuse(mid))return zeroInput.output();
+        zeroInput.invalidate();
         std::array<float,16>bands{};
         for(std::size_t edge=0;edge<15;++edge) {
             const auto pair=edges[edge].process(mid);
@@ -73,5 +88,6 @@ public:
     }
 private:
     std::array<AnalysisCrossover,15>edges{};
+    dsp_lab::runtime::ExactZeroInputCache<double,std::array<float,16>> zeroInput;
 };
 }

@@ -1,0 +1,175 @@
+{
+  "baseline_focus_commit": "d865fd360bd5e79377f762b05ccb7e9e8a86914b",
+  "shared_dependency_commit": "15891037aa30bafc0d6045838b030f9af9a2501f",
+  "measurement_scope": "macOS ARM64, AppleClang -O3; serial process wall time including startup, one warmup and five alternating pairs; bare core, 44.1 kHz, 128-frame calls; no concurrent workloads",
+  "timings": {
+    "active": {
+      "reference_wall_seconds": [
+        1.103638917003991,
+        1.0929177920043003,
+        1.0960219590051565,
+        1.0987493749998976,
+        1.1075687920092605
+      ],
+      "candidate_wall_seconds": [
+        0.9757395420019748,
+        0.9681647079996765,
+        1.002017209000769,
+        0.9730629589903401,
+        0.9584064160007983
+      ],
+      "reference_median_seconds": 1.0987493749998976,
+      "candidate_median_seconds": 0.9730629589903401,
+      "speedup": 1.129165759366661,
+      "wall_time_reduction_percent": 11.43904323127093,
+      "deterministic_stdout_equal": true
+    },
+    "neutral": {
+      "reference_wall_seconds": [
+        0.4760567089979304,
+        0.5036755000037374,
+        0.47505049999745097,
+        0.47492454199527856,
+        0.4737454999994952
+      ],
+      "candidate_wall_seconds": [
+        0.4634707079967484,
+        0.46152933400298934,
+        0.4639936250023311,
+        0.5687217090016929,
+        0.46810099999129307
+      ],
+      "reference_median_seconds": 0.47505049999745097,
+      "candidate_median_seconds": 0.4639936250023311,
+      "speedup": 1.0238297993750762,
+      "wall_time_reduction_percent": 2.327515705210126,
+      "deterministic_stdout_equal": true
+    },
+    "silence": {
+      "reference_wall_seconds": [
+        0.47268512500158977,
+        0.4726677500002552,
+        0.4884619580116123,
+        0.47522479100734927,
+        0.4724192079884233
+      ],
+      "candidate_wall_seconds": [
+        0.16758820800168905,
+        0.1653242920001503,
+        0.16976474999682978,
+        0.1673059160093544,
+        0.16627083299681544
+      ],
+      "reference_median_seconds": 0.47268512500158977,
+      "candidate_median_seconds": 0.1673059160093544,
+      "speedup": 2.8252744211098966,
+      "wall_time_reduction_percent": 64.60520816922434,
+      "deterministic_stdout_equal": true
+    }
+  },
+  "audio_and_observer_comparisons": {
+    "off": {
+      "cases": 12,
+      "all_output_streams_equal": true,
+      "bytes_per_variant": 27941136
+    },
+    "on": {
+      "cases": 12,
+      "all_output_streams_equal": true,
+      "bytes_per_variant": 27941136
+    }
+  },
+  "existing_runtime_cohort": {
+    "contraction_off_equal": true,
+    "contraction_on_equal": true,
+    "stream_bytes_per_variant": 13539452
+  },
+  "focus_ctests": {
+    "passed": 29,
+    "total": 29
+  },
+  "native_sdk": "native, ARM32 and ARM64 builds pass; 19 host checks pass",
+  "native_abi": {
+    "comparisons": 96,
+    "failures": 0,
+    "maximum_absolute_error": 0,
+    "maximum_relative_rms_error": 0,
+    "io_changed_callbacks": 99,
+    "all_pass": true
+  },
+  "vst3": {
+    "build_and_strict_signature": "pass",
+    "procedural_streams": 9,
+    "output_hashes_equal_to_previous_local_bundle": true,
+    "baseline_provenance_limit": "previous local build; exact source freeze not asserted",
+    "host": "Pedalboard 0.9.26; separate process per compared bundle"
+  },
+  "shared_validation": {
+    "python_tests": 93,
+    "cpp_ctests": 7,
+    "vector_and_scalar_policies": "pass",
+    "wheel_sdist_and_api_docs": "pass"
+  },
+  "sanitizers": "ASan+UBSan pair/certificate, native meter and native spectrum publication pass",
+  "fft_and_capture": {
+    "off": "no transforms or capture; buffers reclaimed",
+    "freeze": "no transforms or capture; held traces/buffers retained",
+    "live": "capture and transforms resume after a fresh analysis window",
+    "transition": "an already in-flight operation may finish"
+  },
+  "baseline_stress_failure": {
+    "rate": 8000,
+    "block": 1,
+    "phase": 1,
+    "result": "immutable baseline trips the finite-value guard during the longer active-signal recipe before candidate execution; retained as failed diagnostic",
+    "qualified_as_passing": false
+  },
+  "limitations": [
+    "Process timing is not MPC CPU utilization or worst-case callback evidence.",
+    "No new target-device installation, hardware or listening acceptance.",
+    "Evolving tails and audible bypass processing retain their histories; there is no blanket sleep mode.",
+    "No reliable native skin visibility callback; editor visibility is not inferred.",
+    "No fresh commercial-reference comparison."
+  ],
+  "source_sha256": {
+    "include/focus/dynamics.hpp": "24920dfdadb579251641cbe05fa0645e157c23fa3d8bafa1f1db6abbd2982877",
+    "include/focus/live_analysis.hpp": "7721b9f3747a73a459e62a234df46d8d45a356b344ad3bbf91d82b62d9ef5e0a",
+    "include/focus/live_shelf.hpp": "9795ee31d8930aba3d21a3a23e9779e4cfba58614b53ecab6538da6b43155dca",
+    "mpc/plugins/Focus DX/src/FocusDynamics.cpp": "e8ed5721cfa78d6aac9a689d984e132156f1c7871b0e70763e03d01f82c4941d"
+  },
+  "arm64_codegen": {
+    "target": "SDK cortex_a55",
+    "baseline_fp64x2": {
+      "fadd": 56,
+      "fsub": 19,
+      "fmul": 95,
+      "fdiv": 31
+    },
+    "candidate_fp64x2": {
+      "fadd": 63,
+      "fsub": 21,
+      "fmul": 111,
+      "fdiv": 36
+    },
+    "baseline_fp32x4": {
+      "fadd": 17,
+      "fsub": 11,
+      "fmul": 73,
+      "fdiv": 4
+    },
+    "candidate_fp32x4": {
+      "fadd": 17,
+      "fsub": 11,
+      "fmul": 73,
+      "fdiv": 4
+    },
+    "scope": "static counts in owned ARM64 binaries; these are not runtime coverage percentages or device CPU savings"
+  },
+  "published_dependency_install": {
+    "commit": "15891037aa30bafc0d6045838b030f9af9a2501f",
+    "headers_verified_byte_identical": 14,
+    "runtime_reuse_contraction_off": "pass",
+    "runtime_reuse_contraction_on": "pass",
+    "native_meter_spectrum_memory_tests": "pass"
+  }
+}

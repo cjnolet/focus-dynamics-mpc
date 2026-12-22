@@ -40,3 +40,14 @@ possible; explicitly fused decay and separately rounded gain/filter kernels
 retain their distinct policies.
 
 Recorded local results and scope: [runtime-reuse.json](validation/runtime-reuse.json).
+
+## CPU optimization integration
+
+The additional `DoublePair` helper evaluates two independent shelf coefficient
+lanes while retaining the local design equations and grouping. Existing scalar
+audio kernels remain unchanged. `ExactZeroInputCache` certifies an analysis-bank
+positive-zero fixed point from a byte comparison of all edge state; Focus owns
+the periodic check and invalidates the certificate on nonzero input/reset.
+Neither helper allocates, waits or adds latency. This is not amplitude-based
+silence gating or unconditional bypass suspension. See [Performance](PERFORMANCE.md)
+for scope, meter policy, rejected trials and the extra same-position audio tests.

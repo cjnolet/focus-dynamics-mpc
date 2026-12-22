@@ -78,7 +78,7 @@ public:
         processedOutput=std::numeric_limits<float>::quiet_NaN();
         quickMatchObserver.reset();quickMatchOverrideValid=false;
         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
-        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;idleCheckClock=0;
     }
     // Existing wrapper previews must not consume the meter or arm an override.
     void quickMatch(Parameters& p) const noexcept {quickMatchImpl(p,false);}
@@ -112,6 +112,7 @@ public:
     void process(float* left,float* right,std::size_t count,Parameters p,
                  DeliveredOutputTarget deliveredOutput) noexcept {
         if(!count)return;
+        if((idleCheckClock++&63u)==0)analysis.certifyZeroInput();
         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
         p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
         processedOutput=p.output;
@@ -305,7 +306,7 @@ private:
     bool initialized=false,curveValid=false,curveEnabled=false;
     PriorityType curveType=PriorityType::Bell;
     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
-    std::uint64_t clock=0;
+    std::uint64_t clock=0,idleCheckClock=0;
     float gain=1.f,blend=1.f,parameterPole=0.f;
     double inputPower=0.,outputPower=0.;
     double wetPower=0.,dryWetPower=0.;

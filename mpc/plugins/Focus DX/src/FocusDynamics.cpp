@@ -111,10 +111,11 @@ public:
                 if(frequencyChanged)notifyHostParameterChanged(PriorityFreq);
                 bool changed=publishCurve() || frequencyChanged;
                 changed=publishSpectra() || changed;
-                if(metersDirty.exchange(false,std::memory_order_acq_rel)) {
-                    notifyHostParameterChanged(OutL);notifyHostParameterChanged(OutR);
-                    notifyHostParameterChanged(InL);notifyHostParameterChanged(InR);
-                    changed=true;
+                // Meter-only refresh is capped near 15 Hz. Controls, curve,
+                // Quick Match and Live spectra retain their 33 ms cadence.
+                if(++meterPublicationTick==2) {
+                    meterPublicationTick=0;
+                    changed=publishMeters() || changed;
                 }
                 const auto matchChanges=publishMatchNotifications();
                 if(changed || matchChanges)requestDisplayUpdate();
@@ -783,6 +784,23 @@ private:
         }
         return changed;
     }
+    bool publishMeters() {
+        if(!metersDirty.exchange(false,std::memory_order_acq_rel))return false;
+        constexpr std::array<int,4> ids{{OutL,OutR,InL,InR}};
+        bool changed=false;
+        for(std::size_t lane=0;lane<ids.size();++lane) {
+            const float next=get(ids[lane]),previous=lastNotifiedMeters[lane];
+            bool crossed=false;
+            for(float edge:{-60.f,-6.f,-3.f,0.f,6.f})
+                crossed=crossed || ((next>=edge)!=(previous>=edge));
+            const bool floorReached=next==-60.f && previous!=next;
+            if(!std::isfinite(previous) || std::abs(next-previous)>=.25f || crossed || floorReached) {
+                lastNotifiedMeters[lane]=next;
+                notifyHostParameterChanged(ids[lane]);changed=true;
+            }
+        }
+        return changed;
+    }
     bool publishSpectra() {
         const int mode=getInt(SpectrumMode);
         const bool modeChanged=mode!=lastSpectrumMode;
@@ -845,6 +863,8 @@ private:
     float meterLevels[2]={-60.f,-60.f},inputMeterLevels[2]={-60.f,-60.f};
     static_assert(std::atomic<std::uint32_t>::is_always_lock_free,"Quick Match pending flags must be lock-free");
     std::atomic<std::uint32_t> matchNotifications{0};
+    unsigned meterPublicationTick=0; // worker only
+    std::array<float,4> lastNotifiedMeters{{NAN,NAN,NAN,NAN}}; // worker only
     std::atomic<bool> metersDirty{false},stopMeters{false};
     std::thread meterThread;
 };

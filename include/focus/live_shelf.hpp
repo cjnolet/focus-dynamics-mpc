@@ -1,5 +1,6 @@
 #pragma once
 #include <dsp_lab/runtime_filters.hpp>
+#include <dsp_lab/runtime_pair.hpp>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -32,6 +33,30 @@ public:
         a2=a2*(ra*ra);a1=ra*a1;
         const double norm=(a2+(a1+1.))/(b2+(b0+b1));
         b2=b2*norm;b1=b1*norm;b0=b0*norm;
+    }
+    static void setRootPair(ShelfSection& first,ShelfSection& second,float radius,float angle0,float angle1) noexcept {
+        using Pair=dsp_lab::runtime::DoublePair;
+        const float aa=radius*radius;
+        const float bb0=radius*first.phaseNegCos(angle0);
+        const float bb1=radius*second.phaseNegCos(angle1);
+        const Pair one(1.);
+        const Pair u=Pair(first.scaleSquared,second.scaleSquared)*Pair(double(aa));
+        const Pair v=Pair(first.scale,second.scale)*Pair(double(bb0),double(bb1));
+        const Pair sum=u+one,difference=one-u;
+        const Pair inv=one/(v+sum);
+        Pair b0=Pair(first.mappedNumerator[0],second.mappedNumerator[0])*inv;
+        Pair b1=Pair(first.mappedNumerator[1],second.mappedNumerator[1])*inv;
+        Pair b2=Pair(first.mappedNumerator[2],second.mappedNumerator[2])*inv;
+        Pair a1=(difference+difference)*inv;
+        Pair a2=(sum-v)*inv;
+        const Pair rb=one/maximum(b2/b0,one),ra=one/maximum(a2,one);
+        b2=b2*(rb*rb);b1=rb*b1;
+        a2=a2*(ra*ra);a1=ra*a1;
+        const Pair norm=(a2+(a1+one))/(b2+(b0+b1));
+        b2=b2*norm;b1=b1*norm;b0=b0*norm;
+        first.b0=b0[0];second.b0=b0[1];first.b1=b1[0];second.b1=b1[1];
+        first.b2=b2[0];second.b2=b2[1];first.a1=a1[0];second.a1=a1[1];
+        first.a2=a2[0];second.a2=a2[1];
     }
     double process(double x,std::size_t c) noexcept {
         // Grouped double arithmetic retains the Live shelf's rounding order.
@@ -104,7 +129,9 @@ public:
         const float radius=std::pow(real2+imag2,float(.5/3.));
         float angle=std::atan2(imag,real)*float(1./3.);
         const float step=float((2.*pi)/3.);
-        for(auto& section:sections){section.setRoot(radius,angle);angle=angle+step;}
+        const float secondAngle=angle+step;
+        ShelfSection::setRootPair(sections[0],sections[1],radius,angle,secondAngle);
+        sections[2].setRoot(radius,secondAngle+step);
         cachedGainBits=bits;
         gainCacheValid=bits>=0x00800000u && bits<0x7f800000u;
     }
