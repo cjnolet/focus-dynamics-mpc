@@ -246,3 +246,7 @@ acceptance decision. Reusable experiment components belong in DSP Lab as above.
 ## Reusable runtime DSP
 
 See [runtime integration](RUNTIME_DSP.md) for shared blocks, per-plugin settings, build dependencies and the exact-output regression command. Prefer parameterized shared mechanisms before adding local copies. Sound-specific design and acceptance remain in this plugin.
+
+## CPU and idle processing
+
+[Performance](PERFORMANCE.md) describes paired coefficient arithmetic, exact zero-input suspension, meter delivery, FFT mode guarantees and reproducible before/after checks. Preserve the full audio/observer oracle and measure actual MPC deadlines separately.

@@ -78,7 +78,7 @@ public:
         processedOutput=std::numeric_limits<float>::quiet_NaN();
         quickMatchObserver.reset();quickMatchOverrideValid=false;
         thresholdDrive=thresholdAmplitude=1.;kneeValue=1.;
-        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;
+        initialized=false;desiredSpeed=-1.f;curveValid=false;clock=0;idleCheckClock=0;
     }
     // Existing wrapper previews must not consume the meter or arm an override.
     void quickMatch(Parameters& p) const noexcept {quickMatchImpl(p,false);}
@@ -112,6 +112,7 @@ public:
     void process(float* left,float* right,std::size_t count,Parameters p,
                  DeliveredOutputTarget deliveredOutput) noexcept {
         if(!count)return;
+        if((idleCheckClock++&63u)==0)analysis.certifyZeroInput();
         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
         p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
         processedOutput=p.output;
@@ -144,6 +145,14 @@ public:
         // Keep the F016 threshold-amplitude conversion boundary fixed.
         const auto weightTarget=priority::reciprocals(priorityCurve,thresholdAmplitude64);
         constexpr float minimumThreshold=15.8489322662353515625f; // f32(pow(10,24/20))
+        // Fixed-point callbacks and overlapping channels use the original scalar
+        // loop. Batch scratch/iteration is useful only for live analysis work.
+        const auto lAddress=reinterpret_cast<std::uintptr_t>(left);
+        const auto rAddress=reinterpret_cast<std::uintptr_t>(right);
+        const auto distance=lAddress>rAddress?lAddress-rAddress:rAddress-lAddress;
+        const bool scalarAnalysis=analysis.hasExactZeroInputCertificate() ||
+            (distance && distance/sizeof(float)<count);
+        if(scalarAnalysis) {
         for(std::size_t i=0;i<count;++i) {
             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
             const double mid=(input[0]+input[1])*.5;
@@ -192,6 +201,70 @@ public:
             inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
             outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);
             if((clock++&63u)==63u)for(std::size_t b=0;b<bands;++b)reduction[b]=-20.f*log10Approx(bandGain[b]);
+        }
+        } else {
+        constexpr std::size_t analysisTile=32;
+        constexpr std::size_t tileLimit=analysisTile;
+        std::array<std::array<double,2>,analysisTile> tileInput;
+        std::array<double,analysisTile> tileMid;
+        std::array<std::array<float,bands>,analysisTile> tileBands;
+        for(std::size_t begin=0;begin<count;begin+=tileLimit) {
+            const auto tileCount=std::min(tileLimit,count-begin);
+            for(std::size_t j=0;j<tileCount;++j) {
+                tileInput[j]={finite(left[begin+j],0.f),finite(right[begin+j],0.f)};
+                tileMid[j]=(tileInput[j][0]+tileInput[j][1])*.5;
+            }
+            analysis.processBlock<analysisTile>(tileMid.data(),tileBands.data(),tileCount);
+            for(std::size_t j=0;j<tileCount;++j) {
+            const std::size_t i=begin+j;
+            const auto& input=tileInput[j];
+            thresholdAmplitude=smooth(amplitudeTarget,thresholdAmplitude,parameterPole);
+            gain=smooth(gainTarget,gain,parameterPole);
+            blend=smooth(blendTarget,blend,parameterPole);
+            kneeValue=smooth(kneeTarget,kneeValue,parameterPole);
+            for(std::size_t b=0;b<bands;++b)
+                reciprocalWeight[b]=smooth(weightTarget[b],reciprocalWeight[b],parameterPole);
+            const float sq=thresholdAmplitude*thresholdAmplitude;
+            const float four=sq*sq,minimumGain=four*four;
+            const auto& instantaneous=tileBands[j];
+            for(std::size_t b=0;b<bands;++b) {
+                const float detector=priority::detectorMagnitude(instantaneous[b],audioEqGains[b],postEq);
+                bandGain[b]=control(detector,binaryEnvelope[b],
+                    reciprocalWeight[b],attackCoeff[b],releaseCoeff[b],
+                    minimumThreshold,kneeValue,minimumGain);
+                energy[b]=double(binaryEnvelope[b]); // preserve observer API type
+                const float master=bandGain[b]*gain;
+                const float mixed=master*blend;
+                const float dry=1.f-blend;
+                effectiveGain[b]=mixed+dry;
+            }
+            double wet[2]={input[0],input[1]};
+            for(std::size_t edge=0;edge+1<bands;++edge) {
+                const float ratio=effectiveGain[edge]/effectiveGain[edge+1];
+                shelves[edge].setGainRatio(ratio);
+                wet[0]=shelves[edge].process(wet[0],0);
+                wet[1]=shelves[edge].process(wet[1],1);
+            }
+            finalSections[0].setDirectGain(double(effectiveGain[0]));
+            finalSections[1].setDirectGain(1.);finalSections[2].setDirectGain(1.);
+            for(auto& section:finalSections){wet[0]=section.process(wet[0],0);wet[1]=section.process(wet[1],1);}
+            const float dryFactor=float((1.-double(blend))*(p.bypass?1.:0.));
+            double output[2],unclippedOutput[2];
+            for(std::size_t c=0;c<2;++c) {
+                const double delta=input[c]-wet[c];
+                const double routed=wet[c]+delta*double(dryFactor);
+                unclippedOutput[c]=routed;
+                output[c]=double(std::clamp(float(routed),-.99f,.99f));
+            }
+            left[i]=float(output[0]);right[i]=float(output[1]);
+            // F021 taps after synthesis/bypass, before final float conversion/clamp.
+            quickMatchObserver.process({input[0],input[1],unclippedOutput[0],unclippedOutput[1]});
+            // Existing display power fields remain independent of trim semantics.
+            inputPower+=meterSmoothing*(.5*(input[0]*input[0]+input[1]*input[1])-inputPower);
+            outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);
+            if((clock++&63u)==63u)for(std::size_t b=0;b<bands;++b)reduction[b]=-20.f*log10Approx(bandGain[b]);
+        }
+        }
         }
         const std::array<float,4> globalTargets{amplitudeTarget,gainTarget,blendTarget,kneeTarget};
         float* lanes[4]={&thresholdAmplitude,&gain,&blend,&kneeValue};
@@ -305,7 +378,7 @@ private:
     bool initialized=false,curveValid=false,curveEnabled=false;
     PriorityType curveType=PriorityType::Bell;
     float curvePriority=0.f,curveTilt=0.f,curveFrequency=1000.f;
-    std::uint64_t clock=0;
+    std::uint64_t clock=0,idleCheckClock=0;
     float gain=1.f,blend=1.f,parameterPole=0.f;
     double inputPower=0.,outputPower=0.;
     double wetPower=0.,dryWetPower=0.;

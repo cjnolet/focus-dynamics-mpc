@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "objective": "Lower CPU cost without changing the installed O3 preview output or buffering latency",
+  "source_baselines": {
+    "focus": "f3a245b90fb8cdc9d8404067dffed02d28a3ab65",
+    "dsp_lab": "b7ea9983273baff7759c813088a6732733bc302a",
+    "installed_O3_preview": true,
+    "pinned_paths": 187,
+    "all_unchanged": true
+  },
+  "workers_completed": 20,
+  "selected_mechanism": "32-sample callback-local DoublePair IIR analysis tiles with the original scalar loop for certified idle or offset-overlapping inputs",
+  "audio_latency_samples": 0,
+  "host_results": {
+    "scope": "Local Apple ARM process wall time including startup and signal generation; not measured MPC CPU",
+    "profiles": [
+      {
+        "name": "active10",
+        "speedup": 1.0729975141083221,
+        "wall_reduction_percent": 6.803139163745797,
+        "reference_median_seconds": 1.0346798340033274,
+        "candidate_median_seconds": 0.964289124996867,
+        "checksum_equal": true
+      },
+      {
+        "name": "active1_lowshelf",
+        "speedup": 1.0808433662369024,
+        "wall_reduction_percent": 7.47965605029054,
+        "reference_median_seconds": 0.9682697910175193,
+        "candidate_median_seconds": 0.8958465410105418,
+        "checksum_equal": true
+      },
+      {
+        "name": "active400_highshelf",
+        "speedup": 1.0782592161589832,
+        "wall_reduction_percent": 7.2579223053396476,
+        "reference_median_seconds": 1.0375122500117868,
+        "candidate_median_seconds": 0.96221041699755,
+        "checksum_equal": true
+      },
+      {
+        "name": "neutral",
+        "speedup": 1.1353669610910428,
+        "wall_reduction_percent": 11.922749712653303,
+        "reference_median_seconds": 0.4797302920196671,
+        "candidate_median_seconds": 0.4225332500063814,
+        "checksum_equal": true
+      },
+      {
+        "name": "silence",
+        "speedup": 1.0020438649441172,
+        "wall_reduction_percent": 0.20396960808010123,
+        "reference_median_seconds": 0.14975662500364706,
+        "candidate_median_seconds": 0.14945116700255312,
+        "checksum_equal": true
+      },
+      {
+        "name": "silence_repeat",
+        "speedup": 1.0206504420268097,
+        "wall_reduction_percent": 2.0232629288634785,
+        "reference_median_seconds": 0.3028029580018483,
+        "candidate_median_seconds": 0.2966764580050949,
+        "checksum_equal": true
+      }
+    ],
+    "native_adapter": {
+      "speedup": 1.0683009603538054,
+      "wall_reduction_percent": 6.393419353586005,
+      "checksum_equal": true,
+      "scope": "Local compiled native adapter/public processReplacing with stopped backgroundworker and deterministic sample-clock33/66ms publication. Includes process startup and input generation, not actual loaded MPC DSO CPU."
+    }
+  },
+  "experiments": [
+    {
+      "id": "e01",
+      "name": "block_analysis",
+      "result_sha256": "6591e8de51b3e00ac4615f9110c00e3f83abc822e6de2906987a29915e40f92a",
+      "status": "qualifies_for_serial_timing",
+      "speedup": 0.9750481033455085,
+      "wall_reduction_percent": -2.5590426327561255
+    },
+    {
+      "id": "e02",
+      "name": "prepared_controls",
+      "result_sha256": "501510d6ff34268937476e4e716a5451691d1fe6e32efe10550bbafd8a23f399",
+      "status": "functional_exact_candidate_ready_for_serial_timing",
+      "speedup": 0.9910377325003713,
+      "wall_reduction_percent": -0.9043316117759659
+    },
+    {
+      "id": "e03",
+      "name": "float4_envelopes",
+      "result_sha256": "9e943456d47cda9d99099e9976d22f3deb12ede8d7e6e4c988e369e7802a1ad1",
+      "status": "functional_smoke_pass_ready_for_serial_timing",
+      "speedup": 1.001590000259247,
+      "wall_reduction_percent": 0.15874761717225017
+    },
+    {
+      "id": "e04",
+      "name": "phase_cache_layout",
+      "result_sha256": "cc975f5b092a9066e3ae19b2534d8c1c78893759b7e83112f9049660066f15bc",
+      "status": "functional_exact_ready_for_root_serial_timing",
+      "speedup": 0.9962259720790901,
+      "wall_reduction_percent": -0.3788325165859252
+    },
+    {
+      "id": "e05",
+      "name": "gain_root_tuple_cache",
+      "result_sha256": "1f845917f15b348cb2fe723ebb915b1da824fc4c7dce3d5c81296599782f3496",
+      "status": "candidate_ready_for_serial_timing",
+      "speedup": 0.9803781183663574,
+      "wall_reduction_percent": -2.001460586078707
+    },
+    {
+      "id": "e06",
+      "name": "shared_cos_cache",
+      "result_sha256": "76a2d0e2037fa898adebcfa0bb3f948587b38e7b7b2d570f5e29b151dfe96f7f",
+      "status": "functional_gates_pass_ready_for_root_timing",
+      "speedup": 1.000218020964703,
+      "wall_reduction_percent": 0.02179734419228696
+    },
+    {
+      "id": "e07",
+      "name": "analysis_state_layout",
+      "result_sha256": "957b04568bde7fbfad4ca28cc1f9a48dc0fd52315f59c1ef10a9088158e6c703",
+      "status": "functional_pass_ready_for_serial_timing",
+      "speedup": 0.9875200961303866,
+      "wall_reduction_percent": -1.2637620154279494
+    },
+    {
+      "id": "e08",
+      "name": "analysis_scheduling",
+      "result_sha256": "69f4aacf9716cfe6c2c6b78291960929e5bd7eefbce4b179230edef12f29a9c3",
+      "status": "quality_pass_ready_for_root_serial_timing",
+      "speedup": 0.9987616923298603,
+      "wall_reduction_percent": -0.12398429772080277
+    },
+    {
+      "id": "e09",
+      "name": "settled_control_certificate",
+      "result_sha256": "e63b82e4ac858dde9999620e89efef5ae1c394ebf67de506906a1a0dc8605269",
+      "status": "local_exact_gates_pass_ready_for_serial_timing",
+      "speedup": 0.9976535058036131,
+      "wall_reduction_percent": -0.2352013181667445
+    },
+    {
+      "id": "e10",
+      "name": "control_smoothing_simd",
+      "result_sha256": "77e3ac0289f0ea22c02e826269fc4e10e09d86882ac0180def92f8aaf99b6b83",
+      "status": "functionally_sealed_ready_for_root_serial_timing",
+      "speedup": 0.9775555512646661,
+      "wall_reduction_percent": -2.295976807281952
+    },
+    {
+      "id": "e11",
+      "name": "thin_lto",
+      "result_sha256": "76294ba48499a3758c292ffafcfdd46a471ae83db71fb8732c1818ea33678dd9",
+      "status": "functionally_sealed_ready_for_serial_timing",
+      "speedup": 1.0074269197521788,
+      "wall_reduction_percent": 0.7372167257557294
+    },
+    {
+      "id": "e12",
+      "name": "loop_unroll_policy",
+      "result_sha256": "7a9826adf579761ce7d7a41cf38a6ff2059a070029eb41015ca5c48ba2384d0f",
+      "status": "functionally_exact_ready_for_serial_timing",
+      "speedup": 1.0051297293951136,
+      "wall_reduction_percent": 0.5103549566880972
+    },
+    {
+      "id": "e13",
+      "name": "shelf_hot_cold_layout",
+      "result_sha256": "e5b4c460f6c30fa9a8160cdb8b2853fb998422199af8b2b9c97f7a0a4f54ea59",
+      "status": "functionally_sealed_ready_for_serial_timing",
+      "speedup": 1.0045290203614978,
+      "wall_reduction_percent": 0.4508600816597541
+    },
+    {
+      "id": "e14",
+      "name": "unity_filter_certificate",
+      "result_sha256": "06164d6980327fce1ccdfe378f0884940430e1384f8fe3cc5ac8b68bc142f807",
+      "status": "functionally_sealed_ready_for_serial_timing",
+      "speedup": 0.8973456946566979,
+      "wall_reduction_percent": -11.439772426007465
+    },
+    {
+      "id": "e15",
+      "name": "exact_synthesis_silence",
+      "result_sha256": "2601cbb623eff1bc1b2e0460269b7078483bc1affe0a93a936f1166302495f87",
+      "status": "functional_pass_ready_for_serial_timing",
+      "speedup": 0.6609395927464836,
+      "wall_reduction_percent": -51.29975734160166
+    },
+    {
+      "id": "e16",
+      "name": "native_observer_cost",
+      "result_sha256": "b9494432635801cb4b288477786024ecf44090bc59a6462bf760bef560075504",
+      "status": "functionally_sealed_ready_for_root_serial_native_timing",
+      "speedup": 0.9994016128689861,
+      "wall_reduction_percent": -0.05987454125635505
+    },
+    {
+      "id": "e17",
+      "name": "power_observer_simd",
+      "result_sha256": "f3bd1436a2df1b74f47fc799c83f33973b0b7d327d98000046c10fe3e6b26821",
+      "status": "functionally_exact_guarded_candidate_ready_for_serial_timing_cpu_gain_unproven",
+      "speedup": 1.0037225305148378,
+      "wall_reduction_percent": 0.3708724674067465
+    },
+    {
+      "id": "e18",
+      "name": "gain_cache_fastpath",
+      "result_sha256": "673fac5b4747dcd0e24cfae0ccfdff1a6fc2a0fce025eb7960b6af690c297d69",
+      "status": "functionally_sealed_ready_for_serial_timing",
+      "speedup": 0.9988966678402671,
+      "wall_reduction_percent": -0.11045508462035336
+    },
+    {
+      "id": "e19",
+      "name": "math_errno_policy",
+      "result_sha256": "80b2931f0c922e4fb4ca0f86b714f270ee21030c99c1bd32b7ed37743f82a8aa",
+      "status": "host_exact_noop_target_policy_unqualified",
+      "speedup": null,
+      "wall_reduction_percent": null
+    },
+    {
+      "id": "e20",
+      "name": "stereo_sanitization",
+      "result_sha256": "7f8f1d5bb1a6b6bf5ccae7a0b3516b3fc114e1670879992668bedc5d5dec12f0",
+      "status": "rejected_exception_status_semantics",
+      "speedup": null,
+      "wall_reduction_percent": null
+    }
+  ],
+  "validation": {
+    "core_smoke": 3,
+    "core_grid": 16,
+    "targeted_normal_and_sanitizer_comparisons": 4,
+    "all_exact": true,
+    "native_suites": 9,
+    "native_suite_assertions_pass": true,
+    "native_complete_streams": 4,
+    "native_streams_exact": true,
+    "native_metadata_exports_equal": true,
+    "native_ids": 387,
+    "uid": "FQsg",
+    "programs": 4,
+    "state_bytes": 8944,
+    "state_version": 2,
+    "latency_samples": 0,
+    "independent_source_review_pass": true,
+    "native_ARM32_ARM64_paired_links": 6,
+    "shared_python_tests": 98,
+    "shared_cpp_ctests": 8,
+    "packages_pass": true,
+    "asynchronous_priority_counters": "Two live diagnostic totals differ; original false equality and raw totals preserved. Fixed targets/values/assertions match. See native review."
+  },
+  "size_findings": {
+    "native": {
+      "reference_bytes": 183056,
+      "candidate_bytes": 199744,
+      "delta_bytes": 16688,
+      "delta_percent": 9.116335984616729,
+      "reference_text_bytes": 122712,
+      "candidate_text_bytes": 133404,
+      "text_delta_percent": 8.71308429493448,
+      "reference_segment_total_bytes": 196608,
+      "candidate_segment_total_bytes": 212992
+    },
+    "arm32": {
+      "reference_bytes": 311976,
+      "candidate_bytes": 315800,
+      "delta_bytes": 3824,
+      "delta_percent": 1.2257353129727928
+    },
+    "arm64": {
+      "reference_bytes": 387792,
+      "candidate_bytes": 393584,
+      "delta_bytes": 5792,
+      "delta_percent": 1.4935841894623922
+    }
+  },
+  "limits": [
+    "Actual MPC CPU, deadlines, ARM numerical behavior and stack use still need hardware qualification.",
+    "Local timings include startup/input generation; external host load is uncontrolled and paired A/A controls were retained.",
+    "Native-adapter timing stops its display worker and advances publication deterministically; it is not a live MPC/GUI measurement.",
+    "Actual VST3 comparisons cover nine procedural cases against the recorded prior local binary, not all DAWs, control schedules or listening equivalence.",
+    "Bounded stack scratch and static code grow; no heap or persistent DSP state is added."
+  ],
+  "landing_validation": {
+    "shared_pin": "b521020c69898587edcaad3a170c761c03cb8c38",
+    "shared_main_base": "cd300c92e0fb4fabbccdb6819c09e426c976479c",
+    "shared_tests_run": 121,
+    "optional_shared_tests_skipped": 6,
+    "shared_cpp_tests_passed": 12,
+    "focus_tests_passed": 30,
+    "core_o3_rate_block_cases_exact": 16,
+    "core_o2_rate_block_cases_exact": 4,
+    "matching_vst3_build_and_sign": "passed",
+    "actual_vst3_comparison": {
+      "scope": "Actual prior local binary versus current matching VST3 under fresh identical procedural signals; prior binary source freeze is not independently claimed",
+      "prior_binary_sha256": "ac049f70512ec4af0b1077d93b8190a15dfb2a6c33e136a3f5436ae24d9b5ec7",
+      "candidate_binary_sha256": "2896c43668a0fbfdaa2b61d35c4bda3d052f7c1b4a88d6f4313b1281c7b77611",
+      "cases": 9,
+      "all_output_hashes_match": true,
+      "all_readbacks_valid": true,
+      "audio_files_written": false
+    },
+    "runtime_reuse_fp_contract_on": "13,539,452 output bytes exact",
+    "all_focus_39_headers": "match frozen selected candidate byte-for-byte",
+    "current_main_work": "CMSIS, FIR, fixed-plan FFT, benchmark and optional Vital code preserved",
+    "scope": "Software/source publication only; no device installation or release"
+  }
+}
