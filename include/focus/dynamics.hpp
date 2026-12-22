@@ -145,6 +145,9 @@ public:
         // Keep the F016 threshold-amplitude conversion boundary fixed.
         const auto weightTarget=priority::reciprocals(priorityCurve,thresholdAmplitude64);
         constexpr float minimumThreshold=15.8489322662353515625f; // f32(pow(10,24/20))
+        // GCC contraction-on changes rounding under the tiled schedule. Keep
+        // its original loop until that complete-consumer policy is qualified.
+#if defined(__clang__)
         // Fixed-point callbacks and overlapping channels use the original scalar
         // loop. Batch scratch/iteration is useful only for live analysis work.
         const auto lAddress=reinterpret_cast<std::uintptr_t>(left);
@@ -153,6 +156,7 @@ public:
         const bool scalarAnalysis=analysis.hasExactZeroInputCertificate() ||
             (distance && distance/sizeof(float)<count);
         if(scalarAnalysis) {
+#endif
         for(std::size_t i=0;i<count;++i) {
             const double input[2]={finite(left[i],0.f),finite(right[i],0.f)};
             const double mid=(input[0]+input[1])*.5;
@@ -202,6 +206,7 @@ public:
             outputPower+=meterSmoothing*(.5*(output[0]*output[0]+output[1]*output[1])-outputPower);
             if((clock++&63u)==63u)for(std::size_t b=0;b<bands;++b)reduction[b]=-20.f*log10Approx(bandGain[b]);
         }
+#if defined(__clang__)
         } else {
         constexpr std::size_t analysisTile=32;
         constexpr std::size_t tileLimit=analysisTile;
@@ -266,6 +271,7 @@ public:
         }
         }
         }
+#endif
         const std::array<float,4> globalTargets{amplitudeTarget,gainTarget,blendTarget,kneeTarget};
         float* lanes[4]={&thresholdAmplitude,&gain,&blend,&kneeValue};
         for(std::size_t j=0;j<4;++j)if(*lanes[j]==globalEntry[j])*lanes[j]=globalTargets[j];

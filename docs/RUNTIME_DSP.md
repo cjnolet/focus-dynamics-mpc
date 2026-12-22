@@ -62,3 +62,5 @@ formats use this same core; host/control delivery remains adapter-specific.
 See [performance and preservation checks](PERFORMANCE.md#callback-local-analysis-batching).
 
 The current dependency is pinned to DSP Lab `b521020c69898587edcaad3a170c761c03cb8c38`. The [block API contract](https://github.com/freqheads/dsp-lab/blob/b521020c69898587edcaad3a170c761c03cb8c38/docs/CALLBACK_BLOCK_FILTERS.md) documents arithmetic and ownership.
+
+Callback tiling is qualified for Clang. Other compilers retain the original scalar loop; the GCC contraction-on parity gate caught a rounding difference and remains enabled.

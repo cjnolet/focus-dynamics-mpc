@@ -2,7 +2,9 @@
 #include <array>
 #include <dsp_lab/runtime_idle.hpp>
 #include <dsp_lab/runtime_filters.hpp>
+#if defined(__clang__)
 #include <dsp_lab/runtime_pair.hpp>
+#endif
 #include <cmath>
 #include <cstddef>
 
@@ -54,6 +56,7 @@ public:
         }
         return {(x[0]+x[1])*.5,(x[0]-x[1])*.5};
     }
+#if defined(__clang__)
     // Callback-local batch only: every recurrence step and state bit is kept.
     template<std::size_t Capacity>
     void processBlock(double* residual,float* low,std::size_t count) noexcept {
@@ -76,6 +79,7 @@ public:
             residual[i]=(x[i][0]-x[i][1])*.5;
         }
     }
+#endif
 private:
     using Pair=std::array<double,2>;
     std::array<std::array<Pair,5>,4>coefficients{};
@@ -100,7 +104,9 @@ public:
         const auto bands=trial.process(0.);
         zeroInput.observe(0.,edges,trial.edges,bands);
     }
+#if defined(__clang__)
     bool hasExactZeroInputCertificate() const noexcept {return zeroInput.valid();}
+#endif
     std::array<float,16> process(double mid) noexcept {
         if(zeroInput.canReuse(mid))return zeroInput.output();
         zeroInput.invalidate();
@@ -111,6 +117,7 @@ public:
         }
         bands[15]=float(mid);return bands;
     }
+#if defined(__clang__)
     template<std::size_t Capacity>
     void processBlock(const double* input,std::array<float,16>* output,std::size_t count) noexcept {
         std::size_t prefix=0;
@@ -131,6 +138,7 @@ public:
         }
         for(std::size_t i=0;i<remaining;++i)output[prefix+i][15]=float(residual[i]);
     }
+#endif
 private:
     std::array<AnalysisCrossover,15>edges{};
     dsp_lab::runtime::ExactZeroInputCache<double,std::array<float,16>> zeroInput;

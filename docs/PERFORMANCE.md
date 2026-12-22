@@ -161,3 +161,10 @@ automation, Priority shapes/frequency/gain, Tilt, both knees, bypass, Mix,
 Quick Match, exact Output targets, reset/tails and invalid input containment.
 `--optimization O2` checks the SDK's unchanged default optimization policy.
 Generated streams and compiler products are cleaned case by case through DSP Lab.
+
+The tiled schedule is enabled for Clang, including the MPC SDK's Zig/Clang
+builds and the tested Apple compiler. GCC keeps the original scalar sample
+loop: Linux CI found that its contraction-on policy changed output under the
+tiled schedule. The original failing run is retained; both existing parity
+gates remain unchanged. This compiler qualification preserves the prior
+GCC behavior rather than claiming a portable speedup.

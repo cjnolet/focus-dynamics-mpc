@@ -307,8 +307,14 @@
       "audio_files_written": false
     },
     "runtime_reuse_fp_contract_on": "13,539,452 output bytes exact",
-    "all_focus_39_headers": "match frozen selected candidate byte-for-byte",
+    "all_focus_39_headers": "37 match the frozen selected candidate; dynamics/live_analysis add compile-time Clang qualification only, retaining the original token path for other compilers.",
     "current_main_work": "CMSIS, FIR, fixed-plan FFT, benchmark and optional Vital code preserved",
-    "scope": "Software/source publication only; no device installation or release"
+    "scope": "Software/source publication only; no device installation or release",
+    "compiler_qualification": {
+      "tiled_schedule": "Clang only, including the MPC Zig/Clang toolchain",
+      "other_compilers": "Original scalar sample loop",
+      "retained_failure": "https://github.com/freqheads/focus-dx-mpc/actions/runs/51133174379",
+      "reason": "GCC contraction-on output differed under callback tiling; production-off gate passed. Neither parity gate was weakened."
+    }
   }
 }
