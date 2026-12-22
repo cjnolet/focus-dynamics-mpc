@@ -1,0 +1,875 @@
+{
+  "scope": "Opt-in FOCUS_APPROXIMATE_CPU profile; default OFF. Numerical bounded-error evidence is separate from strict exactness, listening and MPC acceptance.",
+  "baseline_focus": "a674b20a5b2df3d3f46fb9495b65ce03e6e2e9f9",
+  "baseline_dsp_lab": "b521020c69898587edcaad3a170c761c03cb8c38",
+  "shared_pin": "03203c60cb7696298a334a9690db41f1ab7d548a",
+  "agents": {
+    "requested": 100,
+    "completed_results": 100,
+    "optimization_or_diagnostic_assignments": 98,
+    "independent_review_assignments": 2,
+    "concurrent_workers_limit": 3
+  },
+  "quality": {
+    "core_cases": 44,
+    "core_windows": 132,
+    "core_approximate_failures": 0,
+    "core_strict_failures": 15,
+    "direct_reference_recheck_cases": 32,
+    "reference_unique_music_seconds": 18,
+    "reference_rate_hz": 44100,
+    "reference_block_frames": 128,
+    "reference_projection_windows": 288,
+    "reference_approximate_failures": 0,
+    "reference_strict_failures": 33,
+    "reference_strict_failure_window_types": [
+      "tail"
+    ],
+    "reference_max_music_relative_rms": 6.047763258108149e-06,
+    "reference_max_absolute_sample_error_fs": 4.374980926513672e-05,
+    "actual_native_vst3_exact_cases": 32,
+    "sdk_native_matches_qualified_output_cases": 32,
+    "reported_latency_samples": [
+      0
+    ],
+    "alignment_offset_samples": 0,
+    "gain_fitting": false,
+    "cohort_note": "Final direct public-plugin recheck reuses previously frozen Q7 holdout; not32new independent holdouts. Initial Q8 candidate failed a tail and remains rejected."
+  },
+  "performance": {
+    "platform": "macOS ARM64, Apple clang21, O3, no-fast-math, contraction off",
+    "actual_native_music_reduction_percent": [
+      {
+        "music": "S02.wav",
+        "priority_hz": 50,
+        "percent": 18.561776573321843
+      },
+      {
+        "music": "S02.wav",
+        "priority_hz": 8000,
+        "percent": 19.373330416537893
+      },
+      {
+        "music": "S06.wav",
+        "priority_hz": 50,
+        "percent": 14.06916305577347
+      },
+      {
+        "music": "S06.wav",
+        "priority_hz": 8000,
+        "percent": 12.281405393757861
+      }
+    ],
+    "actual_native_postmusic_reduction_percent": 58.51487197421443,
+    "actual_native_procedural_reduction_percent": [
+      {
+        "threshold_db": -48,
+        "percent": 12.257673115247336
+      },
+      {
+        "threshold_db": 0,
+        "percent": 35.95949860571419
+      }
+    ],
+    "method": "Serial alternating pairs, startup/teardown included; deterministic manual meter-worker ticks with regular worker stopped; SpectrumOff; not MPC scheduling or end-to-end host/UI CPU",
+    "raw_music_timing_variants": [
+      {
+        "music": "S02.wav",
+        "priority_hz": 50,
+        "variants": [
+          {
+            "variant": "reference",
+            "wall_seconds": [
+              0.9757352079905104,
+              0.9916285420185886,
+              0.9799969590094406,
+              0.9774107090197504,
+              0.9969822500133887,
+              0.9736343749973457,
+              0.9680089160101488
+            ],
+            "stdout_sha256": "5879dac768918af0f8fdb2c41f689ca2e7d529fec053d1f8c0ba340aaf0189cd",
+            "median_wall_seconds": 0.9774107090197504
+          },
+          {
+            "variant": "candidate",
+            "wall_seconds": [
+              0.8028380830073729,
+              0.8059302079782356,
+              0.7959859170077834,
+              0.7964588339964394,
+              0.7920522500062361,
+              0.7922775000042748,
+              0.7891902499832213
+            ],
+            "stdout_sha256": "5c7688b592345f99539ee6658330c829f50beb43917656ce5d0f0dda3bb031d7",
+            "median_wall_seconds": 0.7959859170077834
+          }
+        ]
+      },
+      {
+        "music": "S02.wav",
+        "priority_hz": 8000,
+        "variants": [
+          {
+            "variant": "reference",
+            "wall_seconds": [
+              1.0203932920121588,
+              0.9934353340067901,
+              0.9963728750008158,
+              1.0028123329975642,
+              1.0747702090011444,
+              1.000391125009628,
+              1.0022095829772297
+            ],
+            "stdout_sha256": "56cd64848c7baad249eccae3ae8062cbb2c8df2a79459dcca02a406a7ff12ed8",
+            "median_wall_seconds": 1.0022095829772297
+          },
+          {
+            "variant": "candidate",
+            "wall_seconds": [
+              0.8189426659955643,
+              0.8080482090008445,
+              0.7989934580109548,
+              0.8071287500206381,
+              0.8273661249841098,
+              0.8035873339977115,
+              0.8087143749871757
+            ],
+            "stdout_sha256": "b957d6b02404d47ac9f27a5e3e871b6b1192b661709f505db76077e6a7c46d31",
+            "median_wall_seconds": 0.8080482090008445
+          }
+        ]
+      },
+      {
+        "music": "S06.wav",
+        "priority_hz": 50,
+        "variants": [
+          {
+            "variant": "reference",
+            "wall_seconds": [
+              1.0663580000109505,
+              1.0301112080051098,
+              1.0516614580119494,
+              1.0457002089824528,
+              1.08039537500008,
+              1.0410390829783864,
+              1.051051333983196
+            ],
+            "stdout_sha256": "c7ab7c20ca76286c8e2478b9bbfc17ef1d5a5326869b28eb163043764e9bdfb3",
+            "median_wall_seconds": 1.051051333983196
+          },
+          {
+            "variant": "candidate",
+            "wall_seconds": [
+              0.8850444169947878,
+              0.9167477500159293,
+              0.9031772080052178,
+              0.9064293340197764,
+              0.9139499999873806,
+              0.8833013330004178,
+              0.8871050000016112
+            ],
+            "stdout_sha256": "2cafcea86e6570bb2b105b3c6adf070ea271467db396d5f31c0feb4008c94167",
+            "median_wall_seconds": 0.9031772080052178
+          }
+        ]
+      },
+      {
+        "music": "S06.wav",
+        "priority_hz": 8000,
+        "variants": [
+          {
+            "variant": "reference",
+            "wall_seconds": [
+              1.028868166002212,
+              1.0682212079991587,
+              1.0311395000026096,
+              1.0328625830006786,
+              1.0304846669896506,
+              1.0961924589937553,
+              1.0359587080019992
+            ],
+            "stdout_sha256": "2420046c0c5493b960a9eccff9067d244941f73a02aa1fe31861ff3740e70a29",
+            "median_wall_seconds": 1.0328625830006786
+          },
+          {
+            "variant": "candidate",
+            "wall_seconds": [
+              0.9060125420219265,
+              0.905416374997003,
+              0.9084639590000734,
+              0.925406791997375,
+              0.9051904999942053,
+              0.9543498340062797,
+              0.9027975420176517
+            ],
+            "stdout_sha256": "43e3e2d95d7ba00e2870b088f2ddcf61e4601b4617a2fc55a75049e017479386",
+            "median_wall_seconds": 0.9060125420219265
+          }
+        ]
+      }
+    ]
+  },
+  "selection": {
+    "source_experiments": [
+      32,
+      40,
+      67,
+      74
+    ],
+    "refinement": "Drop7 nearest positive-normal gain quantization only on crossovers >=1000Hz; AArch64 fused/pruned analysis, original analysis elsewhere",
+    "q8_rejected": "The earlier Drop8 combined candidate failed one fresh tail; its initial screen pass was insufficient. Q7 then passed32 separate holdouts; final fused recheck reuses that cohort."
+  },
+  "memory": {
+    "scope": "Mac ARM64 sizeof core, not whole-plugin RSS",
+    "normal_core_bytes": 75696,
+    "approximate_core_bytes": 75696
+  },
+  "integration": {
+    "approximate_ctest_passed": 32,
+    "actual_native_vst3_qualified_outputs_exact": 32,
+    "native_and_arm32_arm64_builds": true,
+    "default_runtime_reuse_both_contraction_profiles_exact": true,
+    "default_cpu_batch_O3_O2_exact": true,
+    "user_interface_and_parameter_inventory_changed": false,
+    "device_installed": false,
+    "release_created": false
+  },
+  "latency": {
+    "rates_hz": [
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "blocks": [
+      37,
+      128,
+      511
+    ],
+    "profiles": [
+      "neutral",
+      "bypass",
+      "active_side",
+      "active_bell_low",
+      "active_low_shelf",
+      "active_high_shelf",
+      "active_mix"
+    ],
+    "actual_native_cases": 84,
+    "core_cases": 84,
+    "actual_vst3_cases": 84,
+    "reported_latency_samples": 0,
+    "maximum_measured_causal_onset_delay_samples": 0,
+    "neutral_and_bypass_peak_delay_samples": 0,
+    "peak_measurement_is_not_group_delay": true,
+    "hardware_round_trip_measured": false,
+    "waveform_positions_unmodified": true,
+    "all_core_and_vst3_partition_streams_bit_exact": false,
+    "conditioning": "Active profiles include one second of mono carrier followed by a side impulse. The whole stream is processed at original positions; no alignment or PDC trimming is fitted."
+  },
+  "individual_outcomes_note": "Initial per-worker screens/diagnostics only; screen_pass does not mean CPU improvement or production acceptance.100 assignments include2 independent reviews and one diagnosed duplicate.",
+  "experiments": [
+    {
+      "id": 1,
+      "family": "runtime optimization",
+      "hypothesis": "Final direct-gain grouped arithmetic fast path",
+      "outcome": "reported"
+    },
+    {
+      "id": 2,
+      "family": "runtime optimization",
+      "hypothesis": "Guarded high-accuracy prepared power",
+      "outcome": "NUMERICALLY_SUCCESSFUL_CANDIDATE_FOR_SERIAL_TIMING"
+    },
+    {
+      "id": 3,
+      "family": "runtime optimization",
+      "hypothesis": "Three-section SIMD coefficient packing",
+      "outcome": "valid_for_serial_benchmark"
+    },
+    {
+      "id": 4,
+      "family": "fixed analysis TDF2",
+      "hypothesis": "Fixed analysis crossover can use two-state transposed DF2 with vectorized DoublePair lanes at bounded numerical error and reduced recurrence state/operations; changing synthesis remains DF1.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 5,
+      "family": "fixed analysis TDF2",
+      "hypothesis": "Fixed analysis allpass sections can use specialized transposed DF2 with DoublePair lanes, reducing recurrence arithmetic and state traffic without changing the float-level complete-core output in the fixed screen.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 6,
+      "family": "fixed analysis TDF2",
+      "hypothesis": "Fixed analysis-only TDF2 paired biquads reduce recurrence state traffic; specialize last mixed biquad/first-order pair and never substitute changing synthesis.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 7,
+      "family": "fixed analysis TDF2",
+      "hypothesis": "Fixed analysis paired DoublePair TDF2 with explicit two-sample block unrolling preserves screening output while exposing less loop overhead; changing synthesis remains DF1.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 8,
+      "family": "fixed analysis TDF2",
+      "hypothesis": "Four explicit sequential TDF2 steps per fixed-analysis paired block loop may reduce loop overhead while preserving recurrence arithmetic and complete state; timing is deferred to root.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 9,
+      "family": "analysis allpass specialization",
+      "hypothesis": "Specialize the final analysis allpass lane as first-order rather than padded second-order in scalar and block paths, eliminating absent-order products and history updates.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 10,
+      "family": "analysis allpass specialization",
+      "hypothesis": "Factor fixed normalized allpass recurrences, specializing the first-order tail lane, to reduce analysis multiply count and unused histories without adding signal delay.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 11,
+      "family": "analysis allpass specialization",
+      "hypothesis": "A two-history reflection-coefficient lattice replaces each fixed second-order analysis allpass, with a dedicated one-history first-order terminal section; both scalar and block paths share the recurrence.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 12,
+      "family": "analysis allpass specialization",
+      "hypothesis": "Specialize fixed analysis allpass sections as fused two-state Schur lattice recurrences, and the final first-order lane as a one-state transposed allpass, reducing generic products and histories without adding audio delay.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 13,
+      "family": "analysis allpass specialization",
+      "hypothesis": "Implement the normalized fixed allpass as input minus a complementary rejection filter in TDF2, reducing generic DF1 multiplications and history state while retaining complete reset and exact-idle certification.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 14,
+      "family": "synthesis layout",
+      "hypothesis": "Interleave left/right processing at each of the three changing-shelf stages to improve coefficient/history locality and expose independent channel arithmetic without changing per-channel histories or coefficient cadence.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 15,
+      "family": "synthesis layout",
+      "hypothesis": "Explicit paired binary64 stereo synthesis can improve active changing-shelf processing while certified-idle callbacks retain the original scalar synthesis.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 16,
+      "family": "synthesis layout",
+      "hypothesis": "Coefficient-major SoA plus channel-major contiguous DF1 history arrays avoid traversing coefficient-design/cache metadata during stereo shelf cascade processing, without changing arithmetic, DF1 state basis or gain update cadence.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 17,
+      "family": "synthesis layout",
+      "hypothesis": "Explicit unroll of all three changing synthesis shelf sections exposes constant history offsets while retaining per-channel execution order and grouped-double arithmetic.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 18,
+      "family": "synthesis layout",
+      "hypothesis": "Per-channel contiguous [x1,x2,y2,y1] history exposes four independent multiply lanes and simplifies history access while retaining dynamic grouped DF1 arithmetic.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 19,
+      "family": "phase cache",
+      "hypothesis": "An exact eight-entry FIFO phase-cosine cache retains repeated normal binary32 angles across longer recurring sequences than the baseline four-entry cache, potentially avoiding more cosf calls.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 20,
+      "family": "phase cache",
+      "hypothesis": "A sixteen-entry exact phase cosine cache may reduce repeated transcendental evaluations versus the four-entry baseline while preserving audio exactly.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 21,
+      "family": "phase cache",
+      "hypothesis": "Direct four-way exact-key comparisons can remove dynamic small-loop control overhead in ShelfSection phase cosine lookup without changing cached values or audio arithmetic.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 22,
+      "family": "phase cache",
+      "hypothesis": "A true last-successful-key fast path before the existing four-entry exact phase ring avoids repeated ring scans while preserving std::cos arithmetic and ring eviction.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 23,
+      "family": "phase cache",
+      "hypothesis": "One exact bit-keyed phase-angle triplet memo can reduce three separate ShelfSection phase-cache scans without changing float angles or coefficient arithmetic.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 24,
+      "family": "root arithmetic",
+      "hypothesis": "Use a guarded linear atan reduction near the second-quadrant diagonal, retaining original float real/imag/radius and float one-third angle multiplication.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 25,
+      "family": "root arithmetic",
+      "hypothesis": "Float near-diagonal atan2 reduction plus cubic small-angle correction replaces the Float atan2 call only for abs(r)<=0.001; original magnitude/radius is unchanged.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 26,
+      "family": "root arithmetic",
+      "hypothesis": "Replace near-QII-diagonal float atan2 with double cubic reduction, preserving float radius and subsequent float multiplication by one third.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 27,
+      "family": "root arithmetic",
+      "hypothesis": "A float exp2(log2(original magnitude)*float(1/6)) implementation may lower sixth-root cost while keeping the original magnitude and phase construction, with bounded coefficient-rounding error.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 28,
+      "family": "root arithmetic",
+      "hypothesis": "Evaluate the original rounded float shelf magnitude to the original float exponent using double log2/multiply/exp2 and one final float conversion; retain original phase and downstream math.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 29,
+      "family": "bounded gain caching",
+      "hypothesis": "Drop one least-significant mantissa bit toward zero for positive-normal shelf gain before existing bitwise coefficient-cache lookup; eligibility crossover >=0 Hz.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 30,
+      "family": "bounded gain caching",
+      "hypothesis": "Dropping the lowest two positive-normal gain mantissa bits by truncation increases bounded exact cache hits without excessive audio residual. All nonnegative crossover frequencies eligible.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 31,
+      "family": "bounded gain caching",
+      "hypothesis": "Drop four low binary32 mantissa bits with nearest/ties-up gain quantization before exact gain-key caching; apply to every shelf with crossover>=0 Hz. Small input perturbations may increase coefficient-cache reuse.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 32,
+      "family": "bounded gain caching",
+      "hypothesis": "Nearest half-up quantization of positive normal binary32 shelf gains dropping 8 low mantissa bits may improve existing exact coefficient-cache reuse, limited globally to shelves whose prepared crossover is >=1000 Hz.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 33,
+      "family": "bounded gain caching",
+      "hypothesis": "Nearest-positive-normal-float gain quantization dropping 12 mantissa bits only for shelves with crossover >=4000 Hz can improve coefficient cache reuse while protecting low-frequency shelves.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 34,
+      "family": "prepared math",
+      "hypothesis": "A 64-cell cubic Hermite prepared fractional power and direct midpoint guard may reduce arithmetic relative to e002 degree-five power, while keeping a fixed .01ULP platform-library allowance.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 35,
+      "family": "prepared math",
+      "hypothesis": "Cubic mantissa64 with one Float rounding and midpoint-distance fallback is cheaper than e002 degree5 + interval endpoint rounds",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 36,
+      "family": "prepared math",
+      "hypothesis": "A prepared quadratic Taylor power over 1024 mantissa bins can replace the Live shelf radius powf while preserving its float rounding with declared interval/libm fallback.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 37,
+      "family": "prepared math",
+      "hypothesis": "A prepared cubic x^(float(1/6)) approximation only for synthesis crossover>=2000Hz may reduce power cost without lower-frequency tail sensitivity.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 38,
+      "family": "prepared math",
+      "hypothesis": "A degree-four mantissa polynomial and precomputed integer midpoint guard reduce arithmetic/FCVT work compared with e002 while preserving float radius outputs.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 39,
+      "family": "normalization arithmetic",
+      "hypothesis": "Reflect positive raw biquad endpoints before leading/DC normalization, eliminating post-normalization reciprocal reflection divisions without changing coefficient scheduling.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 40,
+      "family": "normalization arithmetic",
+      "hypothesis": "Cancel mapped numerator/denominator DC sums after reflection; form dynamic denominator endpoints branch-free as sum + abs(v), sum - abs(v), avoiding repeated reflection ratios and normalized coefficient sums.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 41,
+      "family": "normalization arithmetic",
+      "hypothesis": "Share one product reciprocal between numerator and denominator stabilization factors while retaining root derivation, per-sample scheduling, and exceptional fallback divisions.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 42,
+      "family": "normalization arithmetic",
+      "hypothesis": "Explicit AArch64 binary64 reciprocal estimate plus two Newton refinements can replace shelf normalization divisions within frozen error gates; exact ordinary-division fallback for exceptional/range-restricted operands and non-AArch64.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 43,
+      "family": "normalization arithmetic",
+      "hypothesis": "Replace shelf binary64 coefficient-normalization divisions with explicit AArch64 reciprocal estimates and three Newton refinements, preserving per-sample updates.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 44,
+      "family": "Quick Match observer",
+      "hypothesis": "Process the four readonly Quick Match observer DF1 lanes as two DoublePairs while preserving scalar operation grouping, ratio/update/readback, offset, trim/full reset and button semantics. Root may then time the candidate.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 45,
+      "family": "Quick Match observer",
+      "hypothesis": "Compiler four-lane double grouped DF1 arithmetic can reduce readonly Quick Match observer work without changing its offset, reset or button behavior.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 46,
+      "family": "Quick Match observer",
+      "hypothesis": "Four fixed double TDF2 lanes reduce readonly observer history traffic while retaining coefficient design and estimator/click semantics to bounded error. No CPU reduction is established here.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 47,
+      "family": "Quick Match observer",
+      "hypothesis": "Factor the symmetric {k,2k,k} Quick Match observer numerator to reduce numerator multiplies from three to one without changing audio processing topology.",
+      "outcome": "needs_work"
+    },
+    {
+      "id": 48,
+      "family": "Quick Match observer",
+      "hypothesis": "Use symmetric [b,2b,b] numerator grouping and aligned structure-of-arrays history in the read-only four-lane Quick Match observer to reduce coefficient multiplications without modifying the sound path.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 49,
+      "family": "monitor cost",
+      "hypothesis": "Batch eight existing reduction-log publications into one: 16 logs per512samples instead of per64samples. Reduction is a readonly observer; audio processing remains untouched.",
+      "outcome": "needs_work"
+    },
+    {
+      "id": 50,
+      "family": "monitor cost",
+      "hypothesis": "Halve reduction log conversions by refreshing gain-reduction observer every 128 samples instead of 64, independently of audio synthesis.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 51,
+      "family": "monitor cost",
+      "hypothesis": "Reduction-monitor log conversion at256 rather than64 sample cadence reduces observer-only log work without changing audio; quantify changed display lag and reset independently.",
+      "outcome": "needs_work"
+    },
+    {
+      "id": 52,
+      "family": "monitor cost",
+      "hypothesis": "Pair two independent binary64 stereo mean-square meter updates in DoublePair lanes, preserving scalar grouping and sample cadence.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 53,
+      "family": "monitor cost",
+      "hypothesis": "Memoize reduction log for each band when its binary32 gain bits match the previous scheduled meter update.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 54,
+      "family": "idle certificates",
+      "hypothesis": "Trial exact-zero-input certification every 128 rather than 64 nonempty process callbacks, reducing attempted trial-copy/recurrence overhead while retaining the entire exact state comparison.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 55,
+      "family": "idle certificates",
+      "hypothesis": "Explicitly disable production-unused Dynamics diagnostic observers while preserving sound-producing controls, actual native/VST3 wrapper readbacks, and Quick Match.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 56,
+      "family": "idle certificates",
+      "hypothesis": "Trial exact-zero-input certification every 1024 rather than 64 nonempty process callbacks, reducing trial overhead without changing certificate proof or recurrence state.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 57,
+      "family": "idle certificates",
+      "hypothesis": "Avoid expensive exact zero-input certificate trials when the first actual sanitized analysis midpoint is not positive zero.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 58,
+      "family": "idle certificates",
+      "hypothesis": "A bounded positive-zero stereo-sum prefix probe can skip futile 64-callback exact-idle certification trials during active input without weakening the certificate.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 59,
+      "family": "analysis batching",
+      "hypothesis": "An 8-sample callback-local analysis tile composed with reflected leading-coefficient normalization may reduce CPU without changing recurrence sample positions; this worker does not measure CPU.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 60,
+      "family": "analysis batching",
+      "hypothesis": "A 16-sample callback-local analysis tile plus reflected coefficient normalization reduces scratch/batching costs while preserving sample positions, overlap fallback and certified-idle recurrence semantics. Timing is unmeasured.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 61,
+      "family": "analysis batching",
+      "hypothesis": "A callback-local 64-sample analysis tile can amortize traversal relative to tile32 while reflected coefficient normalization avoids repeated normalize/reflect/rescale operations. Composition must preserve sample clocks, alias and idle paths; timing is unmeasured.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 62,
+      "family": "analysis batching",
+      "hypothesis": "Combining 128-sample analysis batching with reflected leading-coefficient normalization reduces repeated scheduling and coefficient division work while preserving sample positions and scalar alias/idle fallbacks. CPU benefit is unmeasured.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 63,
+      "family": "analysis batching",
+      "hypothesis": "Analysis tile256 plus reflected C=1 coefficient normalization can reduce loop and normalization work while preserving scalar alias/idle fallbacks and original sample positions.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 64,
+      "family": "tail/denormal arithmetic",
+      "hypothesis": "Approximate fixed-analysis recurrence pruning below 1e-100 at existing every-64-block certificate checkpoints can avoid denormal work after silence without meaningful output change.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 65,
+      "family": "tail/denormal arithmetic",
+      "hypothesis": "At existing 64-callback analysis certificate checkpoints only, prune finite nonzero recurrence histories with magnitude strictly below 1e-60 to avoid prolonged denormal tails, then certify the complete mutated state with the original exact zero-step proof.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 66,
+      "family": "tail/denormal arithmetic",
+      "hypothesis": "At existing once-per-64-callback analysis certificate checkpoints, prune finite nonzero fixed-analysis recurrence states with absolute magnitude strictly below 1e-30 to positive zero; this may reduce long-tail denormal work without adding delay.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 67,
+      "family": "tail/denormal arithmetic",
+      "hypothesis": "Checkpoint-only strict <1e-16 finite recurrence-history pruning may remove long-silence denormal work while bounding output perturbation.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 68,
+      "family": "tail/denormal arithmetic",
+      "hypothesis": "Scoped ARM64 FPCR.FZ can remove denormal work while keeping active audio and restoring complete host FPCR/FPSR state.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 69,
+      "family": "parameter smoothing SIMD",
+      "hypothesis": "Pack the four independent global binary32 decay smoothing operations into SIMD while retaining per-sample subtract/multiply/add order, scalar state layout, reset, and callback-end settling.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 70,
+      "family": "parameter smoothing SIMD",
+      "hypothesis": "Four-lane SIMD of sixteen independent binary32 reciprocal-weight decay smoothers can preserve original subtract/multiply/add order and sample cadence.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 71,
+      "family": "parameter smoothing SIMD",
+      "hypothesis": "Group the four independent global parameter decay smoothers plus sixteen reciprocal-weight smoothers in binary32 Float4 operations, retaining per-sample cadence and subtraction/multiplication/addition order.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 72,
+      "family": "parameter smoothing SIMD",
+      "hypothesis": "Eight independent reciprocal-weight smoothing lanes can be expressed as a compiler vector pack while preserving per-lane Float decay grouping and one update per sample.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 73,
+      "family": "parameter smoothing SIMD",
+      "hypothesis": "A bitwise fixed-point certificate permits suspending all 20 unchanged Float smoothing lanes for a callback without changing their recurrence or settling policy.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 74,
+      "family": "targeted fused arithmetic",
+      "hypothesis": "Explicit binary64 fused TDF2 fixed-analysis allpass sections may reduce arithmetic/state cost while preserving complete-core numerical gates.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 75,
+      "family": "targeted fused arithmetic",
+      "hypothesis": "Explicit binary64 FMA in the shelf DC normalization sums may lower arithmetic cost while bounding complete-core output differences; root generation, mapping and audio recurrence remain original.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 76,
+      "family": "targeted fused arithmetic",
+      "hypothesis": "Explicit fused Quick Match observer filter/ratio arithmetic may reduce instructions while bounding observer/control changes.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 77,
+      "family": "targeted fused arithmetic",
+      "hypothesis": "Explicit float FMA for parameter decay smoothing may reduce arithmetic cost without exceeding fixed waveform gates.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 78,
+      "family": "targeted fused arithmetic",
+      "hypothesis": "Explicit FMA only for per-band reciprocal gain-control envelope delta update can reduce arithmetic work with bounded output deviation.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 79,
+      "family": "neutral synthesis paths",
+      "hypothesis": "Specialize only certified exact direct-unity sections while updating every input/output history and retaining original exceptional arithmetic. Do not treat gain-ratio-one shelf design as exact unity.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 80,
+      "family": "neutral synthesis paths",
+      "hypothesis": "Specialize a permanent direct-gain plus two grouped identity DF1 sections as one chain, packing finite history signs and avoiding per-section finite checks and full-double history stores.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 81,
+      "family": "neutral synthesis paths",
+      "hypothesis": "Exact reset-silence suspension of all synthesis DF1 recurrence with current coefficient assignment deferred, retaining every controller/observer clock and exact same-sample resume.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 82,
+      "family": "neutral synthesis paths",
+      "hypothesis": "Cache positive-zero coefficient projections at history commit for permanently direct grouped DF1 final sections, replacing four repeated history multiplications with two and avoiding e001/e080 branches, finiteness checks and packed-sign reconstruction.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 83,
+      "family": "neutral synthesis paths",
+      "hypothesis": "Bulk stereo exact-unit synthesis dispatch can skip redundant grouped DF1 arithmetic while retaining all histories across coefficient transitions.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 84,
+      "family": "display FFT backend",
+      "hypothesis": "Use portable Signalsmith SimpleFFT directly in the spectrum worker to remove Pow2FFT unused tmp scratch without changing prior trial display output.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 85,
+      "family": "display FFT backend",
+      "hypothesis": "Pack windowed spectrum history straight into the existing Signalsmith natural-order input staging buffer, eliminating the bit-reversal/unpermutation round trip without adding staging memory.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 86,
+      "family": "display FFT backend",
+      "hypothesis": "Reuse display FFT window/twiddle/Signalsmith configuration rather than rebuild it during normal spectrum-worker updates.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 87,
+      "family": "display FFT backend",
+      "hypothesis": "Drain all captured frames, but run the existing optional Signalsmith display FFT and publish every second eligible worker tick; retain frame-accounted average decay.",
+      "outcome": "needs_work"
+    },
+    {
+      "id": 88,
+      "family": "display FFT backend",
+      "hypothesis": "Batch the two existing packed stereo input/output display FFTs into one shared butterfly traversal, reusing twiddle loads and stage/index walks without changing per-transform arithmetic.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 89,
+      "family": "control computations",
+      "hypothesis": "Batch independent binary32 shelf-root arithmetic in four lanes before unchanged sequential DF1 synthesis; retain exact scalar transcendental calls and fallback for exceptional gains.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 90,
+      "family": "control computations",
+      "hypothesis": "Amortize prepared fractional-power table gathers/arithmetic across four independent original float shelf magnitudes using two DoublePair Horner chains, then preserve sequential synthesis.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 91,
+      "family": "control computations",
+      "hypothesis": "Symbolic reflected denominator dHigh=(u+1)+abs(v), dLow=(u+1)-abs(v), d1=2*(1-u), single reciprocal with prepared reflected numerator.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 92,
+      "family": "control computations",
+      "hypothesis": "One instance-owned prepared cubic power table shared by value-reference across all 15 shelves removes duplicated preparation/storage and midpoint guards without process allocation or dangling copy pointers.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 93,
+      "family": "control computations",
+      "hypothesis": "For gains within 2^-12 of unity, analytically approximate the gain-dependent root radius while retaining baseline unity roots, baseline full designer fallback and changing-coefficient histories.",
+      "outcome": "needs_work"
+    },
+    {
+      "id": 94,
+      "family": "mixed precision fixed analysis",
+      "hypothesis": "Store all fixed-analysis crossover histories in float while retaining double coefficients, arithmetic and synthesis.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 95,
+      "family": "mixed precision fixed analysis",
+      "hypothesis": "Narrow stored recurrence states only for fixed analysis crossover indices 10..14 while retaining double coefficients/arithmetic and all-double synthesis.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 96,
+      "family": "mixed precision fixed analysis",
+      "hypothesis": "Float history storage only in highest three fixed analysis crossovers can preserve bounded numerical agreement while reducing detector history footprint; synthesis stays double.",
+      "outcome": "screen_pass"
+    },
+    {
+      "id": 97,
+      "family": "mixed precision fixed analysis",
+      "hypothesis": "Storing fixed-analysis allpass coefficients as float while retaining double recurrence arithmetic and states may reduce coefficient footprint with bounded waveform change. Synthesis is unchanged.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 98,
+      "family": "mixed precision fixed analysis",
+      "hypothesis": "Two-lane binary32 fixed-analysis recurrence and output accumulations may lower detector cost while retaining double synthesis within frozen error gates.",
+      "outcome": "rejected"
+    },
+    {
+      "id": 99,
+      "family": "independent review",
+      "hypothesis": "Independent correctness/reset/history/latency/allocation review of final root-fused-q7-prune composition and actual-format source provenance.",
+      "outcome": "audit_pass"
+    },
+    {
+      "id": 100,
+      "family": "independent review",
+      "hypothesis": "Selected root-fused-q7-prune evidence supports a bounded approximation and reproducible host performance claim against the frozen original, without inheriting unsupported Q7 or device claims.",
+      "outcome": "audit_pass"
+    }
+  ]
+}

@@ -168,3 +168,78 @@ loop: Linux CI found that its contraction-on policy changed output under the
 tiled schedule. The original failing run is retained; both existing parity
 gates remain unchanged. This compiler qualification preserves the prior
 GCC behavior rather than claiming a portable speedup.
+
+
+## Opt-in approximate CPU profile
+
+The 100-agent study produced an optional profile, enabled with
+`FOCUS_APPROXIMATE_CPU=ON` in CMake or `--approximate-cpu` in the MPC build
+entry point. It defaults **OFF**. This is a compile-time choice shared by native
+and VST3 DSP, with no new user parameters or preset/state fields.
+
+The profile uses prepared reflected coefficient normalization, the existing
+exact-angle cache, nearest gain quantization dropping seven binary32 mantissa
+bits only at or above the 1 kHz crossover boundary, and AArch64 fused two-state
+analysis sections. At the existing checkpoint it prunes finite nonzero analysis
+histories smaller than 1e-16, invalidates the idle certificate on a change,
+and proves a fixed point before suspending further positive-zero processing.
+Other architectures retain their original analysis recurrence. Shared arithmetic
+is maintained in DSP Lab; Focus owns crossover eligibility and topology.
+
+On Mac ARM64, the qualified candidate took **12.28–19.37% less elapsed time**
+in four repeated real-music native-wrapper workloads, **58.51% less** in the
+specified music-to-silence workload, and **12.26% / 35.96% less** in the active /
+neutral procedural native workload. These are serial host process timings with
+startup/teardown included, Spectrum Off and deterministic worker opportunities;
+they are not MPC CPU percentages or worst-case deadline measurements. The core
+object remains 75,696 bytes on that host; this is not whole-plugin RSS.
+
+All 44 frozen core cases/132 windows and the final 32-case direct IDX Live
+recheck/288 stereo-MID-SIDE windows pass the separately declared approximation
+limits. The reference recheck uses four excerpts totaling 18 unique seconds at
+44.1 kHz; it is a reused holdout cohort. **15 core windows and 33 reference tail
+projection windows still fail the original strict exactness gate.** No failure
+is waived, and there is no blind-listening or MPC CPU acceptance claim.
+The earlier coarser gain quantization failed a tail and was rejected.
+
+The exact integration native/VST3 builds reproduce all 32 qualified candidate
+outputs. Both ARM variants compile, and all 32 SDK-enabled local tests pass.
+Default builds retain their exact-output regression coverage. See the compact
+[study records and all 100 outcomes](validation/cpu100.json).
+
+Faust's tested earlier analysis adapter was slower and is not selected.
+Signalsmith remains a separate promising display-worker option; its earlier
+20–23% local FFT-worker savings do not reduce Spectrum Off audio work.
+Neither dependency is required by this profile.
+
+## Measured signal latency
+
+The integration was checked through the actual native plugin, actual VST3 and
+core C API: **84 tests per format, 252 total** at 44.1/48/96/192 kHz and
+37/128/511-frame callbacks. Neutral, Bypass, conditioned compression, low Bell,
+Low Shelf, High Shelf and hot mixed-output profiles all reported **zero samples**
+of plugin latency and showed **zero samples of causal onset delay**. Neutral
+and bypass impulse peaks remain at the input event. Active tests explicitly
+include one second of carrier before a side impulse; no part is hidden or
+aligned away. Changing callback partitions is not universally bit-exact in
+this approximate profile; that remains separate from onset latency.
+
+These results exclude added plugin buffering/lookahead. Frequency-dependent
+IIR phase response is not treated as a delay to remove or copy. The MPC's total
+analog/digital input-to-output latency, including host/audio-device buffers,
+has **not** been measured by this software test.
+
+Reproduce the core/VST3 timing probes on a local source build:
+
+```sh
+python scripts/measure_latency.py \
+  --core build-approx/libfocus_automation_core.dylib \
+  --plugin 'build-approx/FocusDynamics_artefacts/Release/VST3/Focus DX.vst3' \
+  --blocks 37 128 511 \
+  --profiles neutral bypass active_side active_bell_low active_low_shelf active_high_shelf active_mix \
+  --report build-approx/latency.json
+```
+
+Build the C API with `FOCUS_BUILD_AUTOMATION_TOOLS=ON`; use `.so` instead of
+`.dylib` on Linux. The native ABI measurement uses the existing Focus-specific
+public host adapter; it is separate from a physical MPC round-trip test.

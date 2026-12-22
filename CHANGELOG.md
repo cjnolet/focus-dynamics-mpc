@@ -2,6 +2,9 @@
 
 ## 1.1.0 — unreleased
 
+- Add an opt-in approximate CPU profile shared by MPC/native and VST3 builds. Local native music workloads use 12–19% less elapsed time; MPC CPU/listening checks remain pending. Record bounded sound errors and retained strict failures.
+- Verify zero added signal-onset delay in 252 native/VST3/core tests across four sample rates and Priority/Tilt/shape combinations. Device round-trip latency remains a separate measurement.
+
 - Batch the fixed IIR analysis within each callback, retaining exact scalar idle/overlap handling and zero added latency. Local CPU findings and remaining hardware checks are in `docs/PERFORMANCE.md`.
 
 - Reduce dynamic shelf coefficient cost with independent two-lane arithmetic and inline the analysis crossover path, preserving the tested audio arithmetic.
