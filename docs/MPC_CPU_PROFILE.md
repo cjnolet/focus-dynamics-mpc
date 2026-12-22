@@ -122,3 +122,21 @@ python /path/to/mpc-plugin-builder-sdk/tools/package.py 'mpc/plugins/Focus DX'
 Without `--cpu-profile`, every instrumentation hook is compiled out. For local
 host tests, set `MPC_PLUGIN_FOLDER` to an owned scratch directory containing
 `Content` so reports cannot be written into source or an installed plugin.
+
+## Compare release optimization on the device
+
+The SDK normally uses `-O2`. An optional `--optimization O3` applies `-O3` after
+SDK flag assembly, retaining the reviewed floating-point flags. Without this
+option the existing default remains. SDK `--debug` still selects its normal
+unoptimized debug build. The package records the request and SDK build-script
+hash; use `--verbose` for exact compiler commands.
+
+```sh
+python scripts/build_mpc.py --sdk /path/to/mpc-plugin-builder-sdk \
+  --cpu-profile --cpu-profile-tag optimized-o3 --optimization O3 --verbose
+```
+
+This is a compiler-policy experiment with the same DSP and UI. Local timings
+are not MPC savings. Compare the same music loop/settings after warmup, retain
+both O2/O3 reports and export only after playback stops. O3 must not be called a
+fix for the reported high load until the target comparison supports it.

@@ -101,3 +101,31 @@ The optional [standalone CPU profiler](MPC_CPU_PROFILE.md) records callback/core
 thread CPU and wall time, worker/analyzer work, deadline overruns and FFT/capture
 counts. It includes a matching baseline build recipe, bounded per-session reports
 and explicit clock overhead. Hardware results remain pending until measured.
+
+## MPC profiling at deep Threshold
+
+The first instrumented MPC XL session shows the DSP core rising from about
+2.9% to 11.4% of one audio core's frame budget in selected neutral/deep-compression
+windows with Spectrum frozen. Those passages were not controlled identical A/B
+replays, and these percentages are not the MPC global meter. No deadline
+overruns were recorded in those windows. Closing the editor did not materially
+change the user's reported meter reading. The installed ARM64 module already
+contains two-lane double and four-lane float NEON arithmetic.
+
+Repeated shelf coefficient generation is a target for further measurement;
+the profile did not count individual coefficient redesigns. Several local
+inlining, SIMD-reordering and numerical-angle trials showed no convincing
+improvement and are not enabled. See [the investigation summary](validation/cpu-hotspots.json).
+
+An optional [O3 profiling build](MPC_CPU_PROFILE.md#compare-release-optimization-on-the-device)
+keeps the exact DSP source and strict floating-point flags. Twelve local full
+audio/observer streams are byte-identical between O2 and O3. Reported-control
+synthetic workloads showed about 3–5% less local process wall time; this is not
+a prediction or acceptance result for the MPC. The SDK default remains O2.
+
+For the reported-control synthetic timing recipe, compile
+`tests/performance_reported_controls.cpp` through DSP Lab's
+`cpp.benchmark_programs`: mode 1, 10,000 blocks and Speed argument 10 or 1 ms.
+Use identical includes and strict math flags, with reference `-O2` and explicit
+`candidate_flags` selecting `-O3`. Keep its serial alternating pairs and warmup.
+This is generated audio in memory and does not replay the MPC music passage.

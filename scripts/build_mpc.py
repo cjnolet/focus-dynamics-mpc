@@ -10,7 +10,7 @@ import sys
 
 FP_FLAGS = ("-fno-fast-math", "-ffp-contract=off", "-fdenormal-fp-math=ieee")
 
-def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom"):
+def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom", optimization=None):
     from dsp_lab.cpp import run_mpc_build, get_include
     from dsp_lab import __version__ as shared_version
     from dsp_lab.provenance import sha256, write_json, bundle_hashes
@@ -27,7 +27,7 @@ def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom"):
             native_root=project/"build/cpu-profile-native-root"
             (native_root/"Content").mkdir(parents=True,exist_ok=True)
             os.environ["MPC_PLUGIN_FOLDER"]=str(native_root)
-        result=run_mpc_build(sdk,[str(project),*sdk_args],extra_flags=extra)
+        result=run_mpc_build(sdk,[str(project),*sdk_args],extra_flags=extra,**({"optimization":optimization} if optimization is not None else {}))
     finally:
         if cpu_profile:
             if old is None:os.environ.pop("MPC_PLUGIN_FOLDER",None)
@@ -46,6 +46,8 @@ def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom"):
             "profiling_header_sha256":sha256(get_include()/"dsp_lab/runtime_profile.hpp"),
             "shared_package_version":shared_version,"shared_runtime_headers_sha256":bundle_hashes(get_include()),
             "build_recipe_sha256":sha256(Path(__file__)),"compiler_extra_flags":extra,"shared_requirement":(root/"requirements-dsp-lab.txt").read_text().strip(),
+            "optimization_request":optimization,"debug_requested":"--debug" in sdk_args,
+            "sdk_build_script_sha256":sha256(Path(sdk)/"tools/build.py"),
             "audio_clock_reads_per_full_callback":8,"report_interval_seconds":5,
             "retained_windows":64,"report_directory":"Content/CPU Profiles",
             "no_audio_recorded":True,"normal_ui_and_parameter_contract_preserved":True,
@@ -61,8 +63,9 @@ def main(argv=None):
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1] / "mpc/plugins/Focus DX")
     parser.add_argument("--cpu-profile",action="store_true",help="Diagnostic-only callback/worker timing and bounded reports")
     parser.add_argument("--cpu-profile-tag",default="custom",help="Label reports from this diagnostic build")
+    parser.add_argument("--optimization",choices=["O2","O3"],help="Explicit release optimization; normal SDK default and debug behavior preserved when omitted")
     args, remaining = parser.parse_known_args(argv)
-    return build(args.sdk, args.project, remaining,cpu_profile=args.cpu_profile,profile_tag=args.cpu_profile_tag)
+    return build(args.sdk, args.project, remaining,cpu_profile=args.cpu_profile,profile_tag=args.cpu_profile_tag,optimization=args.optimization)
 
 if __name__ == "__main__":
     raise SystemExit(main())

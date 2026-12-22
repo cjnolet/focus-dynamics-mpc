@@ -57,4 +57,13 @@ class BuildRecipe(unittest.TestCase):
             with self.assertRaises(ValueError):
                 recipe.build(root,project,[],cpu_profile=True,profile_tag='../unsafe')
 
+
+    def test_cli_passes_explicit_release_optimization(self):
+        from unittest.mock import patch
+        with patch.object(recipe,'build',return_value=0) as build:
+            self.assertEqual(recipe.main(['--sdk','/owned/sdk','--cpu-profile','--optimization','O3','--target','arm64']),0)
+            self.assertEqual(build.call_args.kwargs['optimization'],'O3')
+            self.assertTrue(build.call_args.kwargs['cpu_profile'])
+            self.assertEqual(build.call_args.args[2],['--target','arm64'])
+
 if __name__ == '__main__': unittest.main()
