@@ -5,6 +5,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
+        approximate: ['OFF', 'ON']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -12,10 +13,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements-dsp-lab.txt
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFOCUS_APPROXIMATE_CPU=${{ matrix.approximate }}
       - run: cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
       - name: Exact installed-preview DSP preservation
+        if: matrix.approximate == 'OFF'
         run: |
           git fetch --no-tags --depth=1 origin f3a245b90fb8cdc9d8404067dffed02d28a3ab65
           python tests/cpu_batch_preservation.py --output build/cpu-batch-preservation.json

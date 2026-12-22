@@ -1,6 +1,10 @@
 #pragma once
 #include <dsp_lab/runtime_filters.hpp>
 #include <dsp_lab/runtime_pair.hpp>
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+#include <dsp_lab/runtime_float_quantize.hpp>
+#include <dsp_lab/runtime_reflected_mapped.hpp>
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -14,7 +18,12 @@ class ShelfSection {
 public:
     void prepare(double mapping,const std::array<double,3>& fixed) noexcept {
         scale=mapping;numerator=fixed;scaleSquared=scale*scale;
-        mappedNumerator=map(numerator[0],numerator[1],numerator[2]);reset();
+        mappedNumerator=map(numerator[0],numerator[1],numerator[2]);
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+        fastStatic=std::isfinite(scale)&&scale>1.e-75&&scale<1.e75&&
+                   reflected.prepare(mappedNumerator,numerator[2]);
+#endif
+        reset();
     }
     void reset() noexcept {phaseCount=phaseNext=0;x1={};x2={};y1={};y2={};}
     void setDirectGain(double g) noexcept {b0=g;b1=b2=a1=a2=0.;}
@@ -22,6 +31,12 @@ public:
         const float aa=radius*radius;
         const float negcos=phaseNegCos(angle);
         const float bb=radius*negcos;
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+        dsp_lab::runtime::ReflectedMappedDC::Coefficients fast;
+        if(fastStatic&&reflected.design(scaleSquared*double(aa),scale*double(bb),fast)) {
+            b0=fast.b0;b1=fast.b1;b2=fast.b2;a1=fast.a1;a2=fast.a2;return;
+        }
+#endif
         const auto& n=mappedNumerator;
         const auto d=map(double(aa),double(bb),1.);
         const double inv=1./d[0];
@@ -42,6 +57,15 @@ public:
         const Pair one(1.);
         const Pair u=Pair(first.scaleSquared,second.scaleSquared)*Pair(double(aa));
         const Pair v=Pair(first.scale,second.scale)*Pair(double(bb0),double(bb1));
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+        dsp_lab::runtime::ReflectedMappedDC::PairCoefficients fast;
+        if(first.fastStatic&&second.fastStatic&&
+           dsp_lab::runtime::ReflectedMappedDC::designPair(first.reflected,second.reflected,u,v,fast)) {
+            first.b0=fast.b0[0];second.b0=fast.b0[1];first.b1=fast.b1[0];second.b1=fast.b1[1];
+            first.b2=fast.b2[0];second.b2=fast.b2[1];first.a1=fast.a1[0];second.a1=fast.a1[1];
+            first.a2=fast.a2[0];second.a2=fast.a2[1];return;
+        }
+#endif
         const Pair sum=u+one,difference=one-u;
         const Pair inv=one/(v+sum);
         Pair b0=Pair(first.mappedNumerator[0],second.mappedNumerator[0])*inv;
@@ -94,6 +118,10 @@ private:
     }
     double scale=1.,b0=1.,b1=0.,b2=0.,a1=0.,a2=0.;
     double scaleSquared=1.;
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+    dsp_lab::runtime::ReflectedMappedDC reflected;
+    bool fastStatic=false;
+#endif
     std::array<double,3> numerator{},mappedNumerator{};
     std::array<double,2> x1{},x2{},y1{},y2{};
 };
@@ -103,6 +131,9 @@ public:
     static constexpr double pi=3.1415926535897932384626433832795;
     void prepare(double crossoverHz,double sampleRate) noexcept {
         gainCacheValid=false;
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+        allowQuantize=crossoverHz>=1000.;
+#endif
         const double mapping=sampleRate/(pi*double(float(crossoverHz)));
         double angle=pi/4.;const double step=(2.*pi)/3.;
         for(auto& section:sections) {
@@ -113,6 +144,9 @@ public:
     }
     void reset() noexcept {for(auto& section:sections)section.reset();}
     void setGainRatio(float G) noexcept {
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+        if(allowQuantize)G=dsp_lab::runtime::quantizePositiveFloat<7,true>(G);
+#endif
         std::uint32_t bits;std::memcpy(&bits,&G,sizeof(bits));
         if(gainCacheValid && bits==cachedGainBits)return;
         constexpr float Q=0.707106769084930419921875f;
@@ -143,5 +177,8 @@ private:
     std::array<ShelfSection,3> sections{};
     std::uint32_t cachedGainBits=0;
     bool gainCacheValid=false;
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU
+    bool allowQuantize=false;
+#endif
 };
 }

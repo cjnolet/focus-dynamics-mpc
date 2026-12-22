@@ -10,7 +10,7 @@ import sys
 
 FP_FLAGS = ("-fno-fast-math", "-ffp-contract=off", "-fdenormal-fp-math=ieee")
 
-def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom", optimization=None):
+def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom", optimization=None, approximate_cpu=False):
     from dsp_lab.cpp import run_mpc_build, get_include
     from dsp_lab import __version__ as shared_version
     from dsp_lab.provenance import sha256, write_json, bundle_hashes
@@ -18,6 +18,7 @@ def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom", op
         raise ValueError("CPU profile tag must be 1..64 letters, digits, dot, underscore or dash")
     project=Path(project).resolve()
     extra=FP_FLAGS+(("-DFOCUS_CPU_PROFILE=1", "-DFOCUS_CPU_PROFILE_TAG="+json.dumps(profile_tag)) if cpu_profile else ())
+    if approximate_cpu:extra += ("-DFOCUS_APPROXIMATE_CPU=1",)
     print("Focus native/ARM flags: " + " ".join(extra), flush=True)
     old=os.environ.get("MPC_PLUGIN_FOLDER")
     try:
@@ -46,7 +47,7 @@ def build(sdk, project, sdk_args, *, cpu_profile=False, profile_tag="custom", op
             "profiling_header_sha256":sha256(get_include()/"dsp_lab/runtime_profile.hpp"),
             "shared_package_version":shared_version,"shared_runtime_headers_sha256":bundle_hashes(get_include()),
             "build_recipe_sha256":sha256(Path(__file__)),"compiler_extra_flags":extra,"shared_requirement":(root/"requirements-dsp-lab.txt").read_text().strip(),
-            "optimization_request":optimization,"debug_requested":"--debug" in sdk_args,
+            "approximate_cpu":approximate_cpu,"optimization_request":optimization,"debug_requested":"--debug" in sdk_args,
             "sdk_build_script_sha256":sha256(Path(sdk)/"tools/build.py"),
             "audio_clock_reads_per_full_callback":8,"report_interval_seconds":5,
             "retained_windows":64,"report_directory":"Content/CPU Profiles",
@@ -64,8 +65,9 @@ def main(argv=None):
     parser.add_argument("--cpu-profile",action="store_true",help="Diagnostic-only callback/worker timing and bounded reports")
     parser.add_argument("--cpu-profile-tag",default="custom",help="Label reports from this diagnostic build")
     parser.add_argument("--optimization",choices=["O2","O3"],help="Explicit release optimization; normal SDK default and debug behavior preserved when omitted")
+    parser.add_argument("--approximate-cpu",action="store_true",help="Opt in to the bounded-approximation CPU profile")
     args, remaining = parser.parse_known_args(argv)
-    return build(args.sdk, args.project, remaining,cpu_profile=args.cpu_profile,profile_tag=args.cpu_profile_tag,optimization=args.optimization)
+    return build(args.sdk, args.project, remaining,cpu_profile=args.cpu_profile,profile_tag=args.cpu_profile_tag,optimization=args.optimization,approximate_cpu=args.approximate_cpu)
 
 if __name__ == "__main__":
     raise SystemExit(main())

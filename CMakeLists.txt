@@ -21,7 +21,16 @@ target_compile_features(focus INTERFACE cxx_std_17)
 # Match the measured DSP operation order in every C++ consumer.
 target_compile_options(focus INTERFACE
   "$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-ffp-contract=off>")
+option(FOCUS_APPROXIMATE_CPU "Opt in to bounded-approximation CPU profile (MPC CPU/listening qualification pending)" OFF)
+if(FOCUS_APPROXIMATE_CPU)
+  target_compile_definitions(focus INTERFACE FOCUS_APPROXIMATE_CPU=1)
+endif()
 enable_testing()
+add_executable(focus_cpu_approximation_contract tests/cpu_approximation_contract.cpp)
+target_link_libraries(focus_cpu_approximation_contract PRIVATE focus)
+target_compile_definitions(focus_cpu_approximation_contract PRIVATE FOCUS_APPROXIMATE_CPU=1)
+
+
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 execute_process(COMMAND "${Python3_EXECUTABLE}" -c "import dsp_lab"
   RESULT_VARIABLE FOCUS_DSP_LAB_IMPORT OUTPUT_QUIET ERROR_QUIET)
@@ -32,6 +41,10 @@ function(focus_add_test name target)
   add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/scripts/audio_test.py" -- $<TARGET_FILE:${target}>)
 endfunction()
+focus_add_test(focus_cpu_approximation_contract focus_cpu_approximation_contract)
+add_test(NAME focus_cpu_approximation_bounds COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_SOURCE_DIR}/tests/cpu_approximation.py"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/cpu-approximation.json")
 add_test(NAME focus_audio_hygiene COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check_no_audio.py")
 add_test(NAME focus_audio_lifecycle COMMAND "${Python3_EXECUTABLE}" -m unittest discover

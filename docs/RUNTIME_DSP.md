@@ -64,3 +64,21 @@ See [performance and preservation checks](PERFORMANCE.md#callback-local-analysis
 The current dependency is pinned to DSP Lab `b521020c69898587edcaad3a170c761c03cb8c38`. The [block API contract](https://github.com/freqheads/dsp-lab/blob/b521020c69898587edcaad3a170c761c03cb8c38/docs/CALLBACK_BLOCK_FILTERS.md) documents arithmetic and ownership.
 
 Callback tiling is qualified for Clang. Other compilers retain the original scalar loop; the GCC contraction-on parity gate caught a rounding difference and remains enabled.
+
+
+## Optional CPU arithmetic policies
+
+The immutable DSP Lab pin in `requirements-dsp-lab.txt` now includes
+`quantizePositiveFloat`, `ReflectedMappedDC`, `biquadFusedTdf2` and
+`pruneTinyState`, documented in its runtime API. Focus selects them only under
+`FOCUS_APPROXIMATE_CPU=1`. Gain quantization uses Drop7/nearest at or above the 1 kHz
+crossover boundary; AArch64 analysis uses explicit binary64 FMA and a 1e-16
+history-pruning threshold at the existing checkpoint. Histories and idle
+certificates remain exclusively audio-owned. There are no new process
+allocations, locks, queues or latency stages in these kernels.
+
+The normal profile continues to use the exact extraction/batching regressions.
+The optional profile intentionally uses separate approximation tests and
+reported strict failures; do not substitute its bounded-error pass for exact
+runtime reuse. Both formats must compile with the same profile. See
+[performance and latency](PERFORMANCE.md#opt-in-approximate-cpu-profile).

@@ -58,6 +58,16 @@ class BuildRecipe(unittest.TestCase):
                 recipe.build(root,project,[],cpu_profile=True,profile_tag='../unsafe')
 
 
+    def test_approximate_profile_is_explicit_and_shared(self):
+        from unittest.mock import patch
+        with patch.object(recipe,'build',return_value=0) as build:
+            self.assertEqual(recipe.main(['--sdk','/owned/sdk','--approximate-cpu','--target','arm64']),0)
+            self.assertTrue(build.call_args.kwargs['approximate_cpu'])
+            self.assertEqual(build.call_args.args[2],['--target','arm64'])
+        with patch('dsp_lab.cpp.run_mpc_build',return_value=1) as run:
+            self.assertEqual(recipe.build(Path('/owned/sdk'),Path('/owned/project'),[],approximate_cpu=True),1)
+            self.assertIn('-DFOCUS_APPROXIMATE_CPU=1',run.call_args.kwargs['extra_flags'])
+
     def test_cli_passes_explicit_release_optimization(self):
         from unittest.mock import patch
         with patch.object(recipe,'build',return_value=0) as build:

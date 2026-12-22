@@ -120,3 +120,21 @@ boundaries, and [Validation](VALIDATION.md) for comparison results and limits.
 Use the optional [CPU measurement build](MPC_CPU_PROFILE.md) to record callback,
 core and worker timings on standalone hardware. Timing overhead is retained;
 this opt-in build adds no controls and does not change audio or the normal build.
+
+
+## Optional approximate CPU build
+
+The [performance guide](PERFORMANCE.md#opt-in-approximate-cpu-profile) records
+sound bounds, measured host savings and remaining MPC/listening limits. Enable
+this explicit compile-time profile for evaluation:
+
+```sh
+python scripts/build_mpc.py --sdk ../mpc-plugin-builder-sdk --optimization O3 --approximate-cpu
+```
+
+For a matching desktop build, add `-DFOCUS_APPROXIMATE_CPU=ON` to the VST3 CMake
+command above. Keep `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` for the matching
+parameter-delivery path. The CPU profile defaults OFF in both entry points;
+it adds no preset controls. Native and desktop comparisons require the same
+profile selection. Rebuild fully when changing it. No new release or hardware
+qualification is implied by this source option.

@@ -1,4 +1,7 @@
 #pragma once
+#if defined(FOCUS_APPROXIMATE_CPU) && FOCUS_APPROXIMATE_CPU && defined(__aarch64__)
+#include "live_analysis_arm64.hpp"
+#else
 #include <array>
 #include <dsp_lab/runtime_idle.hpp>
 #include <dsp_lab/runtime_filters.hpp>
@@ -144,3 +147,5 @@ private:
     dsp_lab::runtime::ExactZeroInputCache<double,std::array<float,16>> zeroInput;
 };
 }
+
+#endif
