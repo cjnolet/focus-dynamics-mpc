@@ -3,7 +3,7 @@
   "purpose": "diagnostic standalone callback/core/worker CPU measurement; no new sonic claim",
   "baseline_source": "d865fd360bd5e79377f762b05ccb7e9e8a86914b",
   "optimized_source_before_profile": "03dc96a69b66289b592cebfd80843db357f253e4",
-  "shared_pin": "82e5014f318f5d7133f8fa98ec41a1b1663175d6",
+  "shared_pin": "749d872a0c6606654e5de85d9932e8718a42283f",
   "profile_build_opt_in": "--cpu-profile",
   "validation": {
     "optimized_ctests": 30,
@@ -41,7 +41,8 @@
     "Normal builds compile out instrumentation.",
     "Whole-process CPU includes unrelated host/plugin/UI work.",
     "Nested roles must not be summed; dropped records/clock/report errors invalidate representative aggregates.",
-    "Per-session 64-window retention does not delete previous sessions."
+    "Per-session 64-window retention does not delete previous sessions.",
+    "Initial Linux strict-GCC misleading-indentation failure in profiler drain was corrected with braces; warnings remain enforced."
   ],
   "hardware_status": "not installed or measured by this work; target clock overhead/storage/deadlines unqualified",
   "publication": "source/tests/guides only; local music/reference media and binaries excluded"
