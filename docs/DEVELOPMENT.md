@@ -19,6 +19,10 @@ python -m dsp_lab --version
 
 Windows activation is `.venv\Scripts\Activate.ps1`. Install `scripts/requirements.txt` in the same environment when using the desktop/reference host tools. Give CMake that Python through `Python3_EXECUTABLE`; configuration checks that DSP Lab imports. DSP Lab needs no C++ build and does not replace the MPC SDK or plugin compiler. Its [usage](https://github.com/freqheads/dsp-lab/blob/main/docs/USAGE.md) and [contributor guide](https://github.com/freqheads/dsp-lab/blob/main/docs/DEVELOPING.md) document shared capabilities.
 
+See [ARM backend applicability](ARM_OPTIMIZATION.md) before selecting optional
+CMSIS-DSP kernels. Their availability does not change Focus's filter recurrence,
+arithmetic policy or active runtime backend.
+
 ## One engine, explicit adapter responsibilities
 
 `include/focus/dynamics.hpp` supplies `focus::Dynamics` to both formats. Shared codecs and `control_delivery.hpp` preserve the order and history of requested controls. The MPC SDK adapter is `mpc/plugins/Focus DX/src/FocusDynamics.cpp`; the JUCE desktop adapter is `plugin/processor.cpp`. Input trim, native UI publication and host notifications remain adapter responsibilities.
