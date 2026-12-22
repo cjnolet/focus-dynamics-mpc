@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "purpose": "diagnostic standalone callback/core/worker CPU measurement; no new sonic claim",
+  "baseline_source": "d865fd360bd5e79377f762b05ccb7e9e8a86914b",
+  "optimized_source_before_profile": "03dc96a69b66289b592cebfd80843db357f253e4",
+  "shared_pin": "82e5014f318f5d7133f8fa98ec41a1b1663175d6",
+  "profile_build_opt_in": "--cpu-profile",
+  "validation": {
+    "optimized_ctests": 30,
+    "baseline_ctests": 29,
+    "actual_native_comparisons_per_variant": 96,
+    "channel_samples_per_variant": 24076800,
+    "maximum_absolute_audio_error_each": 0,
+    "sdk_host_checks_each": 19,
+    "reported_and_measured_native_latency_samples": 0,
+    "ordered_parameters": 387,
+    "programs": 4,
+    "state_version": 2,
+    "ordinary_state_bytes": 8944,
+    "uid": "FQsg",
+    "actual_profile_wrapper_callbacks_each": 384,
+    "profile_wrapper_drops_each": 0,
+    "profile_wrapper_report_errors_each": 0,
+    "steady_off_freeze_fft_and_capture_stopped": true,
+    "collector_actual_native_export_each": "passed",
+    "shared_python_tests": 95,
+    "shared_ctests": 8,
+    "shared_asan_ubsan": "passed",
+    "shared_tsan": "passed",
+    "actual_wrapper_asan_ubsan": "passed",
+    "native_arm32_arm64_builds_each": "passed"
+  },
+  "memory": {
+    "local_mac_fixed_session_bytes": 240704,
+    "excludes": "temporary worker JSON/file allocations, host UI/cache, SDK and DSP storage",
+    "target_size": "session_bytes and queue_bytes in target reports"
+  },
+  "known_diagnostics": [
+    "SDK preserves two existing Tilt Q-Link layout warnings and existing unused matchTicket compiler warning.",
+    "Clock calls add overhead and may enter OS; no fitted subtraction.",
+    "Normal builds compile out instrumentation.",
+    "Whole-process CPU includes unrelated host/plugin/UI work.",
+    "Nested roles must not be summed; dropped records/clock/report errors invalidate representative aggregates.",
+    "Per-session 64-window retention does not delete previous sessions."
+  ],
+  "hardware_status": "not installed or measured by this work; target clock overhead/storage/deadlines unqualified",
+  "publication": "source/tests/guides only; local music/reference media and binaries excluded"
+}

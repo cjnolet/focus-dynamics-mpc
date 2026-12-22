@@ -114,3 +114,9 @@ When a project or preset loads, both matching formats restore the visible contro
 
 See [Development](DEVELOPMENT.md) for compiler/hash constraints and contribution
 boundaries, and [Validation](VALIDATION.md) for comparison results and limits.
+
+## Diagnostic MPC CPU build
+
+Use the optional [CPU measurement build](MPC_CPU_PROFILE.md) to record callback,
+core and worker timings on standalone hardware. Timing overhead is retained;
+this opt-in build adds no controls and does not change audio or the normal build.

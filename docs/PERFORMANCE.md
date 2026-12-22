@@ -94,3 +94,10 @@ new long-run 8 kHz qualification.
 The [validation summary](validation/cpu-optimization.json) retains all measured timing pairs, software checks, source hashes and the failed low-rate baseline diagnostic.
 
 Inspection of the Cortex-A55 ARM64 output confirms paired-double and four-float NEON arithmetic. The baseline already contains SIMD; added vector instructions do not quantify how much DSP time is parallel or predict whole-plugin speedup.
+
+## Measure on the MPC
+
+The optional [standalone CPU profiler](MPC_CPU_PROFILE.md) records callback/core
+thread CPU and wall time, worker/analyzer work, deadline overruns and FFT/capture
+counts. It includes a matching baseline build recipe, bounded per-session reports
+and explicit clock overhead. Hardware results remain pending until measured.
