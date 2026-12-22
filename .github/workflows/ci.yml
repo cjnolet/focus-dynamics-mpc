@@ -15,3 +15,8 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
+      - name: Exact installed-preview DSP preservation
+        run: |
+          git fetch --no-tags --depth=1 origin f3a245b90fb8cdc9d8404067dffed02d28a3ab65
+          python tests/cpu_batch_preservation.py --output build/cpu-batch-preservation.json
+          python tests/cpu_batch_preservation.py --optimization O2 --output build/cpu-batch-preservation-o2.json

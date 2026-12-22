@@ -31,6 +31,9 @@ extern void focus_h031_pin_hook(int);
 #include "../../../../include/focus/committed_output.hpp"
 #include "../../../../include/focus/state_ingress.hpp"
 #include "../../../../include/focus/trim_publication.hpp"
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+#include "../../../../include/focus/cpu_profile.hpp"
+#endif
 #include <atomic>
 #if defined(FOCUS_H020_TEST)
 extern void focus_h020_audio_boundary(int);
@@ -104,21 +107,34 @@ public:
         initializeHistoryQuiescent(nullptr);
         // Notify the host at UI rate, outside the real-time audio callback.
         meterThread=std::thread([this] {
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+            cpuProfile.startWorker(mpc::contentPath("CPU Profiles"));
+#endif
             while(!stopMeters.load(std::memory_order_acquire)) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(33));
                 if(stopMeters.load(std::memory_order_acquire)) break;
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+                auto profileWorker=cpuProfile.worker(unsigned(getInt(SpectrumMode)));
+#endif
                 const bool frequencyChanged=frequencyNotifications.exchange(false,std::memory_order_acq_rel);
                 if(frequencyChanged)notifyHostParameterChanged(PriorityFreq);
                 bool changed=publishCurve() || frequencyChanged;
                 changed=publishSpectra() || changed;
-                if(metersDirty.exchange(false,std::memory_order_acq_rel)) {
-                    notifyHostParameterChanged(OutL);notifyHostParameterChanged(OutR);
-                    notifyHostParameterChanged(InL);notifyHostParameterChanged(InR);
-                    changed=true;
+                // Meter-only refresh is capped near 15 Hz. Controls, curve,
+                // Quick Match and Live spectra retain their 33 ms cadence.
+                if(++meterPublicationTick==2) {
+                    meterPublicationTick=0;
+                    changed=publishMeters() || changed;
                 }
                 const auto matchChanges=publishMatchNotifications();
                 if(changed || matchChanges)requestDisplayUpdate();
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+                profileWorker.finish();cpuProfile.service(spectrum);
+#endif
             }
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+            cpuProfile.service(spectrum,true);
+#endif
         });
     }
     ~FocusDynamics() override {
@@ -454,6 +470,9 @@ public:
     }
     void process(mpc::ProcessContext& ctx) override {
         if(ctx.numOutputs<2 || !ctx.outputs[0] || !ctx.outputs[1]) return;
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+        auto profileAudio=cpuProfile.audio(std::uint32_t(std::max(ctx.numFrames,0)),std::uint32_t(rate));
+#endif
         auto* left=ctx.outputs[0]; auto* right=ctx.outputs[1];
         focus::CommittedOutput::Record observed;
         if(outputAuthority.tryRead(0,observed))audioOutput=observed;
@@ -570,11 +589,22 @@ public:
         focus::Parameters delivered=p;
         if(bypass){delivered=deliveredControls;delivered.bypass=true;}
         else {deliveredControls=p;deliveredOutput={outputAtEntry.effectiveDb};}
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+        const unsigned profileSpectrumMode=unsigned(getInt(SpectrumMode));
+        const bool capture=profileSpectrumMode==1 && spectrum.beginInput(left,right,static_cast<std::size_t>(ctx.numFrames));
+#else
         const bool capture=getInt(SpectrumMode)==1 && spectrum.beginInput(left,right,static_cast<std::size_t>(ctx.numFrames));
+#endif
 #if defined(FOCUS_H020_TEST)
         focus_h020_audio_boundary(1);
 #endif
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+        profileAudio.beginCore();
+#endif
         dsp.process(left,right,static_cast<std::size_t>(ctx.numFrames),delivered,deliveredOutput);
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+        profileAudio.endCore();
+#endif
 #if defined(FOCUS_H020_TEST)
         focus_h020_audio_boundary(0);
 #endif
@@ -603,6 +633,10 @@ public:
         const float previous=p.output;
         if(!p.bypass)dsp.quickMatch(p); // preview must not reset/arm observer
         matchCorrection.store(p.output-previous,std::memory_order_relaxed);
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+        cpuProfile.context(profileAudio,delivered,deliveredOutput.db,safeDb,profileSpectrumMode,
+                           inputPeaks[0]==0.f&&inputPeaks[1]==0.f);
+#endif
 
     }
 private:
@@ -783,6 +817,23 @@ private:
         }
         return changed;
     }
+    bool publishMeters() {
+        if(!metersDirty.exchange(false,std::memory_order_acq_rel))return false;
+        constexpr std::array<int,4> ids{{OutL,OutR,InL,InR}};
+        bool changed=false;
+        for(std::size_t lane=0;lane<ids.size();++lane) {
+            const float next=get(ids[lane]),previous=lastNotifiedMeters[lane];
+            bool crossed=false;
+            for(float edge:{-60.f,-6.f,-3.f,0.f,6.f})
+                crossed=crossed || ((next>=edge)!=(previous>=edge));
+            const bool floorReached=next==-60.f && previous!=next;
+            if(!std::isfinite(previous) || std::abs(next-previous)>=.25f || crossed || floorReached) {
+                lastNotifiedMeters[lane]=next;
+                notifyHostParameterChanged(ids[lane]);changed=true;
+            }
+        }
+        return changed;
+    }
     bool publishSpectra() {
         const int mode=getInt(SpectrumMode);
         const bool modeChanged=mode!=lastSpectrumMode;
@@ -796,7 +847,15 @@ private:
             lastSpectrumMode=mode;
         }
         if(mode==0 && !modeChanged)return false;
-        if(mode==1)spectrum.update();
+        if(mode==1){
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+            const auto profileFftBefore=spectrum.fftCount();auto profileAnalyzer=cpuProfile.analyzer(unsigned(mode));
+#endif
+            spectrum.update();
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+            profileAnalyzer.finish(spectrum.fftCount()-profileFftBefore);
+#endif
+        }
         if(mode==2)return false; // Freeze holds the exact last published traces.
         const auto active=spectrum.activeDisplayPoints();
         const auto inputTrace=focus::ui::spectrumDisplayLevels(spectrum.inputLevels(),active);
@@ -836,6 +895,9 @@ private:
     std::uint32_t appliedOutputGeneration=0;
     focus::Dynamics dsp;
     focus::SpectrumAnalyzer spectrum;
+#if defined(FOCUS_CPU_PROFILE) && FOCUS_CPU_PROFILE
+    focus::CpuProfile cpuProfile;
+#endif
     std::atomic<bool> curveRefresh{true};
     bool curveKnown=false;std::array<float,5> lastCurveControls{};
     int lastSpectrumMode=0;
@@ -845,6 +907,8 @@ private:
     float meterLevels[2]={-60.f,-60.f},inputMeterLevels[2]={-60.f,-60.f};
     static_assert(std::atomic<std::uint32_t>::is_always_lock_free,"Quick Match pending flags must be lock-free");
     std::atomic<std::uint32_t> matchNotifications{0};
+    unsigned meterPublicationTick=0; // worker only
+    std::array<float,4> lastNotifiedMeters{{NAN,NAN,NAN,NAN}}; // worker only
     std::atomic<bool> metersDirty{false},stopMeters{false};
     std::thread meterThread;
 };

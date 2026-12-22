@@ -166,6 +166,10 @@ if(FOCUS_BUILD_PLUGIN AND FOCUS_BUILD_SKIN_PREVIEW)
 endif()
 
 if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_meter_publication_test tests/meter_publication.cpp)
+  target_include_directories(focus_meter_publication_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_meter_publication_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  focus_add_test(focus_meter_publication_test focus_meter_publication_test)
   add_executable(focus_spectrum_publication_test tests/spectrum_publication.cpp)
   target_include_directories(focus_spectrum_publication_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
   target_link_libraries(focus_spectrum_publication_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
@@ -239,3 +243,13 @@ add_test(NAME focus_onepage_skin COMMAND "${Python3_EXECUTABLE}" -m unittest dis
   -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_onepage_skin.py)
 add_test(NAME focus_native_focus COMMAND "${Python3_EXECUTABLE}" -m unittest discover
   -s "${CMAKE_CURRENT_SOURCE_DIR}/mpc-skin/tests" -p test_native_focus.py)
+
+# Diagnostic target only: normal plugin builds retain no timing hooks.
+if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_cpu_profile_test tests/cpu_profile.cpp)
+  target_compile_definitions(focus_cpu_profile_test PRIVATE FOCUS_CPU_PROFILE=1 FOCUS_CPU_PROFILE_TAG="test-wrapper")
+  target_include_directories(focus_cpu_profile_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_cpu_profile_test PRIVATE focus Threads::Threads ${CMAKE_DL_LIBS})
+  add_test(NAME focus_cpu_profile COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_cpu_profile_test.py" $<TARGET_FILE:focus_cpu_profile_test>)
+endif()

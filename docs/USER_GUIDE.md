@@ -76,7 +76,7 @@ Auto Gain and Match can be used together. After changing Threshold, Mix or the m
 - Tap the shape icons, Priority, Knee, Auto Gain, Bypass or Spectrum controls to change their settings.
 - A purple outline shows the control selected for the data wheel. The graph selects Frequency; tap its Frequency or Priority gain readout to choose that wheel target. The outline stays behind the control so it does not block dragging.
 
-Input is blue and Output is purple. Meter segments mark 1.5 dB steps. Near the top, the meters turn yellow from −6 dB, orange from −3 dB and red at 0 dB and above. The white cap follows the current level. **Live** updates the spectrum traces. **Freeze** holds the last traces and their analysis buffers while audio processing continues. **Off** clears the traces and frees the analysis buffers, saving about 1.19 MiB per plugin instance. Turning Live on again creates fresh buffers and collects a new analysis window before drawing. Spectrum starts Off; these settings do not change the sound.
+Input is blue and Output is purple. Meter segments mark 1.5 dB steps. Near the top, the meters turn yellow from −6 dB, orange from −3 dB and red at 0 dB and above. The white cap follows the current level. **Live** updates the spectrum traces. **Freeze** holds the last traces and their analysis buffers while stopping FFT analysis. **Off** also stops FFT analysis, clears the traces and frees the analysis buffers, saving about 1.19 MiB per plugin instance. Turning Live on again creates fresh buffers and collects a new analysis window before drawing. Spectrum starts Off; these settings do not change the sound or switch off the dynamics engine.
 
 ## Q-Link assignments
 

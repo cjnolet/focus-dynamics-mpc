@@ -40,3 +40,27 @@ possible; explicitly fused decay and separately rounded gain/filter kernels
 retain their distinct policies.
 
 Recorded local results and scope: [runtime-reuse.json](validation/runtime-reuse.json).
+
+## CPU optimization integration
+
+The additional `DoublePair` helper evaluates two independent shelf coefficient
+lanes while retaining the local design equations and grouping. Existing scalar
+audio kernels remain unchanged. `ExactZeroInputCache` certifies an analysis-bank
+positive-zero fixed point from a byte comparison of all edge state; Focus owns
+the periodic check and invalidates the certificate on nonzero input/reset.
+Neither helper allocates, waits or adds latency. This is not amplitude-based
+silence gating or unconditional bypass suspension. See [Performance](PERFORMANCE.md)
+for scope, meter policy, rejected trials and the extra same-position audio tests.
+
+## Callback-local block analysis
+
+The fixed analysis crossover bank uses DSP Lab's `biquadDf1DelayedLastBlock<T>`
+with `DoublePair` and held section coefficients. Focus owns the 15 crossovers,
+four stages, 32-sample tile size, original scalar idle/overlap route and clock
+policy. The kernel adds no allocation or audio buffering latency. Both matching
+formats use this same core; host/control delivery remains adapter-specific.
+See [performance and preservation checks](PERFORMANCE.md#callback-local-analysis-batching).
+
+The current dependency is pinned to DSP Lab `b521020c69898587edcaad3a170c761c03cb8c38`. The [block API contract](https://github.com/freqheads/dsp-lab/blob/b521020c69898587edcaad3a170c761c03cb8c38/docs/CALLBACK_BLOCK_FILTERS.md) documents arithmetic and ownership.
+
+Callback tiling is qualified for Clang. Other compilers retain the original scalar loop; the GCC contraction-on parity gate caught a rounding difference and remains enabled.

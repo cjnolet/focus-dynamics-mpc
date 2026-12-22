@@ -2,6 +2,13 @@
 
 ## 1.1.0 — unreleased
 
+- Batch the fixed IIR analysis within each callback, retaining exact scalar idle/overlap handling and zero added latency. Local CPU findings and remaining hardware checks are in `docs/PERFORMANCE.md`.
+
+- Reduce dynamic shelf coefficient cost with independent two-lane arithmetic and inline the analysis crossover path, preserving the tested audio arithmetic.
+- Skip zero-input analysis only at an exact unchanged-state fixed point; retain evolving tails and bypass histories.
+- Coalesce native meter host notifications near 15 Hz, preserving warning-color crossings and the exact floor.
+- Add actual native FFT/capture counter checks for Spectrum Off/Freeze and fresh Live resumption.
+
 The source version is named **Focus DX**. The published 1.0.0 files keep their
 original names. Before testing a source build, follow the
 [upgrade and rollback instructions](docs/INSTALL.md#testing-an-unreleased-source-build).
