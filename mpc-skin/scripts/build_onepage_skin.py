@@ -130,11 +130,21 @@ def build(sdk,root):
     puck=Image.open(out/'priority-puck.png').convert('RGBA')
     grey=ImageOps.grayscale(puck).point(lambda v:round(v*.7))
     Image.merge('RGBA',(grey,grey,grey,puck.getchannel('A'))).save(out/'priority-puck-inactive.png')
-    for kind in ['lowpass','highpass']:
-        im=Image.new('RGBA',(36,28));d=ImageDraw.Draw(im)
-        pts=[(2,7),(11,7),(25,22),(34,22)] if kind=='lowpass' else [(2,22),(11,22),(25,7),(34,7)]
-        d.line(pts,fill='#d1d9e8',width=2);im.save(out/f'onepage-tilt-{kind}.png')
-    tilt=definition('OnePageTiltWheel',[label('name','Tilt','72 0 64 28',26,white,align='right'),label('value',None,'152 0 112 28',26,white,'Value','WithSuffix[ dB]/Parameter 6'),ui.entry('Low-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-lowpass.png')),'0 40 36 28','No','Show','Always'),ui.entry('Tilt fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Horizontal'),('thumbImage',fader_cap),('thumbTrackVisible',True),('revealedImage',''),('handleName','Parameter 6')),'48 30 240 48','No','Show','Always'),ui.entry('High-pass end','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','onepage-tilt-highpass.png')),'300 40 36 28','No','Show','Always')])
+    # Draw the two static shelf glyphs with the same solid native components
+    # as the meter segments. No Image widget, bitmap tint or opaque backplate.
+    stroke=definition('OnePageTiltShelfStroke',[],[],background='ffd1d9e8',ignore_mouse=True)
+    shelf_rects=[(2,6,10,3)]+[(11+2*i,6+2*i,2,5) for i in range(7)]+[(25,20,10,3)]
+    def shelf_glyph(name,mirrored):
+        children=[]
+        for i,(x,y,w,h) in enumerate(shelf_rects):
+            if mirrored:y=28-y-h
+            children.append(ui.entry('Shelf stroke '+str(i),stroke,ui.obj(('version',1),('handleName','Data')),f'{x} {y} {w} {h}','No','Hide','Always'))
+        return definition(name,children,[],ignore_mouse=True)
+    tilt_low=shelf_glyph('OnePageTiltLowShelfIcon',False)
+    tilt_high=shelf_glyph('OnePageTiltHighShelfIcon',True)
+    def tilt_icon(name,kind,bounds):
+        return ui.entry(name,kind,ui.obj(('version',1),('handleName','Data')),bounds,'No','Hide','Always',remap=[('Data','Parameter 6')])
+    tilt=definition('OnePageTiltWheel',[label('name','Tilt','72 0 64 28',26,white,align='right'),label('value',None,'152 0 112 28',26,white,'Value','WithSuffix[ dB]/Parameter 6'),tilt_icon('Low-pass end',tilt_low,'0 40 36 28'),ui.entry('Tilt fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Horizontal'),('thumbImage',fader_cap),('thumbTrackVisible',True),('revealedImage',''),('handleName','Parameter 6')),'48 30 240 48','No','Show','Always'),tilt_icon('High-pass end',tilt_high,'300 40 36 28')])
     # Reverse only Threshold's visual/touch handle; retain its physical dB readout.
     thresholdKnob=ui.obj(('version',5),('knobType','GenericNoLabel'),('polarity','UniPolar'),('dragOrientation','Vertical'),('handleName','Invert/Parameter 1'))
     threshold=definition('OnePageThresholdLarge',[label('name','Threshold','32 4 128 32',26,white,align='horizontallyCentred verticallyCentred'),ui.entry('Threshold knob','Knob',thresholdKnob,'32 36 128 128','No','Show','Always'),label('value',None,'48 78 96 40',32,white,'Value',align='horizontallyCentred'),label('unit','dB','72 110 48 26',20,muted,align='horizontallyCentred'),face_drag('32 36 128 128','Invert/Parameter 1')])
@@ -157,9 +167,6 @@ def build(sdk,root):
         scale.save(out/f'onepage-{name.lower()}-shared-scale.png')
         accent=blue if name=='Input' else purple
         children=[label('name',name,'0 12 128 32',26,accent,align='horizontallyCentred verticallyCentred'),label('scale unit','dB','0 52 128 22',18,muted,align='horizontallyCentred verticallyCentred')]
-        # Draw scale ticks behind the native tracks so they cannot obscure
-        # the instantaneous white cap at exactly0 dB.
-        children.append(ui.entry(name+' shared scale','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',f'onepage-{name.lower()}-shared-scale.png')),'38 88 64 360','No','Show','Always'))
         # Native meter tracks stay visible at silence. Forty-four static1.5dB
         # LED segments avoid rescaling/clipping an editable slider as a meter.
         meter_y=lambda db:88+11+(24-db)/84*338
@@ -178,6 +185,9 @@ def build(sdk,root):
             track=definition(f'OnePage{name}Meter{monitor}Track',layers,[],'ff0c1421',ignore_mouse=True)
             children.append(ui.entry(f'{name} meter {monitor} track',track,ui.obj(('version',1),('handleName',monitor_handle)),f'{x} 171 10 266','No','Show','Always'))
             children.append(label(name+(' L' if channel==0 else ' R'),'L' if channel==0 else 'R',f'{x-5} 441 20 16',12,muted,align='horizontallyCentred'))
+        # Keep the 0 dB reference continuous above both meter tracks. Fader
+        # handles and touch editors are added later and remain in front.
+        children.append(ui.entry(name+' shared scale','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',f'onepage-{name.lower()}-shared-scale.png')),'38 88 64 360','No','Show','Always'))
         for db in ticks:
             y=88+level_y(db);height=26 if db==0 else 22
             children.append(label('level '+str(db),f'{db:+d}' if db>0 else str(db),f'0 {y-height/2:g} 34 {height}',22 if db==0 else 18,white if db==0 else muted,align='right'))
@@ -185,7 +195,9 @@ def build(sdk,root):
         # thumb CENTER to the shared dB scale. The20px cap requires10px extra
         # travel inset at each end of the native Slider's bounds.
         gain_handle='Parameter 384' if name=='Input' else 'Parameter 0'
-        native_gain=ui.entry('Gain fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Vertical'),('thumbImage',fader_cap),('thumbTrackVisible',True),('revealedImage',''),('handleName',gain_handle)),f'14 1 24 {338.*54./84.+20.}','No','Show','Always')
+        # Hide the native fader's dark track so the channel-panel grey shows
+        # through. Keep its moving thumb and the independent stereo meters.
+        native_gain=ui.entry('Gain fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Vertical'),('thumbImage',fader_cap),('thumbTrackVisible',False),('revealedImage',''),('handleName',gain_handle)),f'14 1 24 {338.*54./84.+20.}','No','Show','Always')
         gain_control=definition('OnePage'+name+'GainFader',[native_gain,face_drag('0 0 56 360',gain_handle)],[])
         gain_readout=label('gain',None,'0 464 128 40',32,white,'Value',align='horizontallyCentred verticallyCentred')
         put(get(get(gain_readout,'componentData'),'data'),'handleName',gain_handle)

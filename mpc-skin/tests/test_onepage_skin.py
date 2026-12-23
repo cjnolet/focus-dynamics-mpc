@@ -56,7 +56,15 @@ class OnePageSkin(unittest.TestCase):
         definitions={n['key']:n['value'] for n in self.tree['pageData']['componentDefinitions']['localComponentDefinitions']}
         for name in ['Knee','AutoGain','Priority']:
             component=definitions['OnePage'+name+'Switch'];buttons=[n for n in walk(component) if n.get('componentData',{}).get('type')=='Button'];self.assertEqual(len(buttons),1);data=buttons[0]['componentData']['data'];self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(1,1))
-        wheel=definitions['OnePageTiltWheel'];nodes=list(walk(wheel));self.assertFalse(any(n.get('text') in ('DARKER','BRIGHTER') for n in nodes));images={n.get('image') for n in nodes if 'image' in n};self.assertTrue({'onepage-tilt-lowpass.png','onepage-tilt-highpass.png'}<=images);slider=next(n['componentData']['data'] for n in nodes if n.get('componentData',{}).get('type')=='Slider');self.assertEqual((slider['sliderType'],slider['direction'],slider['version']),('TrackAndThumb','Horizontal',3));self.assertTrue(slider['thumbTrackVisible']);self.assertEqual(slider['thumbImage'],'onepage-fader-cap.png');self.assertEqual(slider['revealedImage'],'')
+        wheel=definitions['OnePageTiltWheel'];nodes=list(walk(wheel))
+        for child in wheel['componentsData']:
+            kind=child['componentData']['type']
+            if kind in definitions:nodes.extend(walk(definitions[kind]))
+        self.assertFalse(any(n.get('text') in ('DARKER','BRIGHTER') for n in nodes))
+        for kind in ['OnePageTiltLowShelfIcon','OnePageTiltHighShelfIcon']:
+            self.assertTrue(definitions[kind]['componentsData'])
+            self.assertFalse(any(isinstance(n.get('image'),str) and n['image'].endswith('.png') for n in walk(definitions[kind])))
+        slider=next(n['componentData']['data'] for n in nodes if n.get('componentData',{}).get('type')=='Slider');self.assertEqual((slider['sliderType'],slider['direction'],slider['version']),('TrackAndThumb','Horizontal',3));self.assertTrue(slider['thumbTrackVisible']);self.assertEqual(slider['thumbImage'],'onepage-fader-cap.png');self.assertEqual(slider['revealedImage'],'')
     def test_gain_caps_keep_meter_bounds(self):
         definitions={n['key']:n['value'] for n in self.tree['pageData']['componentDefinitions']['localComponentDefinitions']}
         for name in ['Input','Output']:
