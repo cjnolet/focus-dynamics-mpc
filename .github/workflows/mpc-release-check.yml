@@ -15,6 +15,10 @@ permissions:
 jobs:
   packages:
     runs-on: ubuntu-latest
+    # GitHub requires push access to read an unpublished draft release. The
+    # workflow downloads/checks assets only; it never edits or publishes them.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
