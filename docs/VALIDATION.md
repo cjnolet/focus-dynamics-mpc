@@ -6,8 +6,12 @@ the music cases below. This is finite numerical evidence for specified builds
 and control sequences. It does not establish universal identity or a listening
 test result.
 
-Version 1.1.0 remains unreleased. Hardware verification covers the existing
-1.0.0 MPC release; these newer comparisons host the native MPC library on a Mac.
+Version 1.1.0 was a development milestone. Release 1.2.0 retains that engine
+with the subsequent CPU and UI corrections; its MPC downloads select the
+bounded-approximation profile in [Performance](PERFORMANCE.md). These music
+comparisons host the native MPC library on a Mac. The owner accepted the latest
+UI preview on MPC XL / OS 3.11.0.12, but an exact 1.2.0 release hardware test is
+not recorded. The 1.0.0 hardware record remains tied to that older release.
 
 ## Music results
 

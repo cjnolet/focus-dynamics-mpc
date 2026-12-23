@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(focus_dynamics VERSION 1.1.0 LANGUAGES CXX)
+project(focus_dynamics VERSION 1.2.0 LANGUAGES CXX)
 
 # Runtime headers are a build dependency only; compiled plugins embed the code.
 # An explicit DSPLab_DIR/CMAKE_PREFIX_PATH supports a Python-free C++ install.

@@ -1,6 +1,12 @@
 # Release notes
 
-## 1.1.0 — unreleased
+## 1.2.0
+
+First release under the **Focus DX** name. The MPC download uses the optimized
+CPU profile already used by the current preview. The standard source-build
+profile remains available; see [Build](docs/BUILD.md).
+
+Version 1.1.0 was a development milestone and was not published as a release.
 
 - Restore the Tilt shelf icons with native drawing and no icon bitmaps. Hide
   the Input/Output faders' dark tracks while retaining their handles and stereo
@@ -19,7 +25,7 @@
 
 The source version is named **Focus DX**. The published 1.0.0 files keep their
 original names. Before testing a source build, follow the
-[upgrade and rollback instructions](docs/INSTALL.md#testing-an-unreleased-source-build).
+[upgrade and rollback instructions](docs/INSTALL.md#updating-from-focus-dynamics-or-a-preview).
 
 - Fixes eight native combined-control automation mismatches by sharing the
   control-history model with the matching experimental desktop build.
@@ -68,9 +74,9 @@ UID, ordered native parameter IDs, programs and saved-control formats are
 preserved. Loading settings initializes the new Frequency history from the
 recalled controls; it does not continue every private processing history.
 
-The latest [validation](docs/VALIDATION.md) covers Mac-hosted native and
-experimental VST3 builds. **1.1.0 is unreleased.** The focused MPC UI checks
-above do not establish complete release, CPU or listening acceptance.
+The latest [validation](docs/VALIDATION.md) records the software cohorts and
+their limits. The focused MPC UI checks above do not establish an exact
+1.2.0 release hardware test, universal device CPU results or listening acceptance.
 
 ## 1.0.0 — published
 

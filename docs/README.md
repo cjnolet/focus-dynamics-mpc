@@ -1,7 +1,7 @@
 # Focus DX documentation
 
-The published download is **Focus Dynamics 1.0.0**. This repository is preparing
-**Focus DX 1.1.0**, which is unreleased.
+The current release is **Focus DX 1.2.0**. Older **Focus Dynamics 1.0.0** downloads
+retain their original names; use the upgrade instructions when moving to Focus DX.
 
 ## Using the plugin
 

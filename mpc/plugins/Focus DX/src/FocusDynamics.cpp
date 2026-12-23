@@ -56,7 +56,7 @@ public:
         mpc::PluginInfo info;
         info.name="Focus DX"; info.vendor="FreqHeads";
         info.uniqueId=MPC_FOURCC('F','Q','s','g');
-        info.version=10100; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
+        info.version=10200; info.isInstrument=false; info.numInputs=2; info.numOutputs=2;
         info.latencySamples=0;info.tailSamples=44100;
         return info;
     }

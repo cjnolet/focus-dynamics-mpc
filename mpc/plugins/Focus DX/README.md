@@ -1,12 +1,12 @@
 # Focus DX
 
-**Focus DX** by **FreqHeads** is a spectral dynamics processor for tracks and
-mixes, with Threshold, Speed and Knee, frequency Priority, Tilt, Auto Gain,
-Match, Mix and input/output gain.
+**Focus DX** by **FreqHeads** helps tracks and mixes sound clearer, tighter and
+more present. It reacts to changing frequency energy to tame boomy lows,
+smooth harsh peaks and bring out detail and punch.
 
-This folder is **unreleased 1.1.0 source**. The current download is
-[Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0),
-using its original package and folder names.
+The current release is
+[Focus DX 1.2.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.2.0).
+Its MPC downloads use the optimized CPU profile.
 
 ## Install and start
 
@@ -21,8 +21,9 @@ adjust Priority or Tilt. Press **Match** after the sound settles and use Bypass
 to compare. The [user guide](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/USER_GUIDE.md)
 explains defaults, graph behavior, touch gestures and Q-Links.
 
-The exact 1.0.0 release was verified on MPC XL / OS 3.11.0.12. The 1.1.0 source
-has not yet been verified on MPC hardware.
+The owner accepted the latest preview UI on MPC XL / OS 3.11.0.12; an exact
+1.2.0 release hardware test is not recorded. The earlier 1.0.0 test record
+continues to apply only to that release.
 
 [Build from source](https://github.com/freqheads/focus-dx-mpc/blob/main/docs/BUILD.md) ·
 [Release notes](https://github.com/freqheads/focus-dx-mpc/blob/main/CHANGELOG.md) ·

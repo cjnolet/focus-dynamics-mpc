@@ -1,0 +1,131 @@
+{
+  "version": "1.2.0",
+  "base_commit": "574141d514beba4fba672acc8bf516d282326d43",
+  "dsp_lab_commit": "03203c60cb7696298a334a9690db41f1ab7d548a",
+  "openmpc_tools_commit": "6f8007e613e5eeba1deabe9839a001fff5da3277",
+  "release_profile": "O3, approximate CPU ON; timing instrumentation OFF",
+  "source_default_profile": "standard; approximate CPU opt-in",
+  "dsp_headers_unchanged_from_base": true,
+  "skin_identical_to_owner_accepted_preview": true,
+  "tests": {
+    "ctest_passed": 32,
+    "skin_passed": 46,
+    "native_host_passed": 19,
+    "native_core_comparisons": {
+      "comparisons": 96,
+      "failures": 0,
+      "maximum_absolute_error": 0,
+      "maximum_relative_rms_error": 0,
+      "io_changed_callbacks": 99,
+      "all_pass": true
+    }
+  },
+  "native_metadata": [
+    {
+      "rate": 44100,
+      "uid": "FQsg",
+      "version": 10200,
+      "vendor": "FreqHeads",
+      "product": "Focus DX",
+      "parameters": 387,
+      "programs": 4,
+      "latency_reported": 0,
+      "latency_measured": 0,
+      "chunk_bytes": 8944,
+      "chunk_version": 2,
+      "persistent_state_identical": true,
+      "live_monitor_bytes_may_change": true,
+      "all387_ids_order_verified": true,
+      "defaults_max_plain_error": 1.9073486328125e-06,
+      "endpoint_curve_max_plain_error": 0,
+      "quick_match_nonautomatable": true
+    },
+    {
+      "rate": 48000,
+      "uid": "FQsg",
+      "version": 10200,
+      "vendor": "FreqHeads",
+      "product": "Focus DX",
+      "parameters": 387,
+      "programs": 4,
+      "latency_reported": 0,
+      "latency_measured": 0,
+      "chunk_bytes": 8944,
+      "chunk_version": 2,
+      "persistent_state_identical": true,
+      "live_monitor_bytes_may_change": true,
+      "all387_ids_order_verified": true,
+      "defaults_max_plain_error": 1.9073486328125e-06,
+      "endpoint_curve_max_plain_error": 0,
+      "quick_match_nonautomatable": true
+    },
+    {
+      "rate": 96000,
+      "uid": "FQsg",
+      "version": 10200,
+      "vendor": "FreqHeads",
+      "product": "Focus DX",
+      "parameters": 387,
+      "programs": 4,
+      "latency_reported": 0,
+      "latency_measured": 0,
+      "chunk_bytes": 8944,
+      "chunk_version": 2,
+      "persistent_state_identical": true,
+      "live_monitor_bytes_may_change": true,
+      "all387_ids_order_verified": true,
+      "defaults_max_plain_error": 1.9073486328125e-06,
+      "endpoint_curve_max_plain_error": 0,
+      "quick_match_nonautomatable": true
+    }
+  ],
+  "archives": {
+    "FOCUS-Dynamics-1.2.0-mpc-aarch64.zip": {
+      "bytes": 397344,
+      "sha256": "f16f2f8b73fc49196440d263a77a8091a09d1bc49ecbc84bcd0e44db3b75a034"
+    },
+    "FOCUS-Dynamics-1.2.0-mpc-armv7.zip": {
+      "bytes": 369785,
+      "sha256": "5009ce7faef9c5eea6fcdb4f69b929afe988fa4818219185f1ba19b58a4ec9bb"
+    },
+    "FOCUS-Dynamics-1.2.0-mpc-sdk.zip": {
+      "bytes": 520343,
+      "sha256": "19a2fcad0b921c190318f51e179c4540ddfb621b37b181a9bc410b725491cb5e"
+    }
+  },
+  "runtime_binaries": {
+    "focus-dynamics-arm64.so": {
+      "sha256": "f86bdf1fa878169974f8859a2905de6cd3fbc278e6935e99eca71dc2d3bf2fc6",
+      "machine": 183
+    },
+    "focus-dynamics-arm32.so": {
+      "sha256": "6ba76a73fae9a9672c8eb9e838851a21904b20655720855597fc5605991ea9ce",
+      "machine": 40
+    }
+  },
+  "catalog_checks": {
+    "armv7": {
+      "passed": true,
+      "warnings": "",
+      "max_glibc": "2.29"
+    },
+    "aarch64": {
+      "passed": true,
+      "warnings": "",
+      "max_glibc": "2.29"
+    }
+  },
+  "installer_smoke": {
+    "macos": "Fails at Linux /proc/mounts lookup; logs retained locally.",
+    "linux": "Not run at source-freeze time. Publishing requires a successful MPC release package checks workflow against the exact draft-release assets."
+  },
+  "hardware": {
+    "owner_accepted_preview": {
+      "device": "MPC XL (Gen2)",
+      "firmware": "3.11.0.12",
+      "scope": "Current optimized preview and native UI corrections"
+    },
+    "exact_1_2_0_release_verified": false,
+    "tested_json": "Historical 1.0.0 record retained without extending it to 1.2.0."
+  }
+}

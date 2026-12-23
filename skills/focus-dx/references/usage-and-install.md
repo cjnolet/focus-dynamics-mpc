@@ -6,13 +6,16 @@ https://github.com/freqheads/focus-dx-mpc/tree/main/docs .
 
 ## Version and installation
 
-At the documented validation checkpoint, **1.0.0 is the published Focus Dynamics
-release** and **1.1.0 is unreleased Focus DX source**. Verify current metadata
+At this release checkpoint, **Focus DX 1.2.0** supersedes the older
+**Focus Dynamics 1.0.0** download. Verify current metadata
 before acting; do not confuse a main-branch screenshot or local ZIP with a release.
 
-The released combined ZIP is `focus-dynamics-1.0.0-mpc.zip`. Its folder is exactly
-`FreqHeads - VST - FOCUS Dynamics`. The 1.1.0 source folder is
-`FreqHeads - VST - Focus DX`. Preserve published filenames. Install the complete
+The combined ZIP is `FOCUS-Dynamics-1.2.0-mpc-sdk.zip`; the legacy filename is
+retained for catalog compatibility. Its folder is `FreqHeads - VST - Focus DX`.
+The older 1.0.0 folder was `FreqHeads - VST - FOCUS Dynamics`.
+The 1.2.0 MPC download selects the optimized CPU profile; source builds keep
+their standard default unless `--approximate-cpu` is supplied.
+Preserve published filenames. Install the complete
 folder under `<drive>/VST2 Plugins/`, with MPC OS 3.10.1+ and both enhancement /
 external-plugin switches enabled. Keep only one of the old/new plugin folders
 inside `VST2 Plugins` while testing; keep backups outside that scan directory.
@@ -21,8 +24,10 @@ An app restart loads the changed plugin and skin. Before restarting, establish
 that the current project is saved and the restart is authorized; use applicable
 existing session approval. A build-only or documentation task is not an install.
 Use project copies to test discovery across the renamed folder, recall and rollback.
-The exact 1.0.0 build was verified on MPC XL / OS 3.11.0.12. The documented 1.1.0
-comparisons use a Mac-hosted native library, not a new MPC hardware/CPU test.
+The exact 1.0.0 build was verified on MPC XL / OS 3.11.0.12. The owner accepted
+the later optimized preview and native UI corrections on that device, but an
+exact 1.2.0 release hardware test is not recorded. Existing software comparisons
+use a Mac-hosted native library, not a measured MPC CPU test.
 MPC Sample and Gen1 require their own verification.
 
 ## Practical control behavior

@@ -1,7 +1,8 @@
 # CPU use and performance checks
 
-Focus DX 1.1.0 is an unreleased source build. Its dynamics engine continues to
-run when Spectrum is Off: the analyzer and the compressor are separate work.
+Focus DX 1.2.0 MPC downloads use the optimized CPU profile below. The standard
+profile remains the default for source builds. The dynamics engine continues
+to run when Spectrum is Off: the analyzer and the compressor are separate work.
 
 ## Spectrum modes
 
