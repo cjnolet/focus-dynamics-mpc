@@ -2,6 +2,11 @@
 
 ## 1.1.0 — unreleased
 
+- Restore the Tilt shelf icons with native drawing and no icon bitmaps. Hide
+  the Input/Output faders' dark tracks while retaining their handles and stereo
+  meters. Keep the 0 dB reference lines solid above the meter layers, with the
+  fader handles in front. The owner accepted these UI corrections on MPC XL
+  running MPC OS 3.11.0.12; audio processing is unchanged.
 - Add an opt-in approximate CPU profile shared by MPC/native and VST3 builds. Local native music workloads use 12–19% less elapsed time; MPC CPU/listening checks remain pending. Record bounded sound errors and retained strict failures.
 - Verify zero added signal-onset delay in 252 native/VST3/core tests across four sample rates and Priority/Tilt/shape combinations. Device round-trip latency remains a separate measurement.
 
@@ -64,7 +69,8 @@ preserved. Loading settings initializes the new Frequency history from the
 recalled controls; it does not continue every private processing history.
 
 The latest [validation](docs/VALIDATION.md) covers Mac-hosted native and
-experimental VST3 builds. **1.1.0 has not been verified on MPC hardware.**
+experimental VST3 builds. **1.1.0 is unreleased.** The focused MPC UI checks
+above do not establish complete release, CPU or listening acceptance.
 
 ## 1.0.0 — published
 

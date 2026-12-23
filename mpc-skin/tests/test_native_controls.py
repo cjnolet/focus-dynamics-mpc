@@ -70,7 +70,47 @@ class NativeControls(unittest.TestCase):
         rx,ry,rw,rh=map(float,right['bounds']['bounds'].split())
         self.assertEqual(x-(lx+lw),12.)
         self.assertEqual(rx-(x+w),12.)
-        self.assertTrue({'onepage-tilt-lowpass.png','onepage-tilt-highpass.png'}<={n.get('image') for n in nodes})
+        glyph_pixels=[]
+        for icon,kind in [(left,'OnePageTiltLowShelfIcon'),(right,'OnePageTiltHighShelfIcon')]:
+            with self.subTest(icon=kind):
+                self.assertEqual(icon['componentData']['type'],kind)
+                self.assertEqual(icon['componentData']['data']['handleName'],'Data')
+                self.assertEqual(icon['handle remapping']['map'],[{'key':'Data','value':'Parameter 6'}])
+                self.assertEqual(icon['bounds']['acceptsHWFocus'],'No')
+                self.assertEqual(icon['bounds']['whenVisible'],'Always')
+                definition=self.definitions[kind]
+                self.assertEqual(definition['actions'],[])
+                self.assertTrue(definition['ignoreMousePresses'])
+                for state in ['focussed','unfocussed']:
+                    self.assertEqual(definition['backgroundData'][state]['image'],'')
+                    self.assertEqual(definition['backgroundData'][state]['colour'],'00000000')
+                pixels=set()
+                for child in definition['componentsData']:
+                    self.assertEqual(child['bounds']['acceptsHWFocus'],'No')
+                    self.assertEqual(child['componentData']['data']['handleName'],'Data')
+                    shape=self.definitions[child['componentData']['type']]
+                    self.assertEqual(shape['componentsData'],[])
+                    self.assertEqual(shape['actions'],[])
+                    self.assertTrue(shape['ignoreMousePresses'])
+                    for state in ['focussed','unfocussed']:
+                        self.assertEqual(shape['backgroundData'][state]['image'],'')
+                        self.assertEqual(shape['backgroundData'][state]['colour'],'ffd1d9e8')
+                    sx,sy,sw,sh=map(int,child['bounds']['bounds'].split())
+                    self.assertTrue(0<=sx<sx+sw<=36 and 0<=sy<sy+sh<=28)
+                    pixels.update((px,py) for px in range(sx,sx+sw) for py in range(sy,sy+sh))
+                # The native steps form one continuous visible stroke, with
+                # horizontal shelf plateaus at distinct heights on each end.
+                self.assertGreater(len(pixels),100)
+                visited=set();pending=[next(iter(pixels))]
+                while pending:
+                    point=pending.pop()
+                    if point in visited:continue
+                    visited.add(point);px,py=point
+                    pending.extend(p for p in [(px-1,py),(px+1,py),(px,py-1),(px,py+1)] if p in pixels and p not in visited)
+                self.assertEqual(visited,pixels)
+                self.assertGreater(abs(sum(py for px,py in pixels if px==3)/3-sum(py for px,py in pixels if px==33)/3),10)
+                glyph_pixels.append(pixels)
+        self.assertEqual(glyph_pixels[1],{(px,27-py) for px,py in glyph_pixels[0]})
 
     def test_three_native_faders_share_one_tiny_static_conventional_cap(self):
         sliders=[n['componentData']['data'] for n in self.nodes if n.get('componentData',{}).get('type')=='Slider' and n['componentData']['data'].get('sliderType')=='TrackAndThumb']
@@ -105,7 +145,7 @@ class NativeControls(unittest.TestCase):
             self.assertEqual(slider['componentData']['type'],'Slider')
             d=slider['componentData']['data']
             self.assertEqual((d['version'],d['sliderType'],d['direction'],d['handleName']),(3,'TrackAndThumb','Vertical',gain_handle))
-            self.assertTrue(d['thumbTrackVisible']);self.assertEqual(d['revealedImage'],'')
+            self.assertFalse(d['thumbTrackVisible']);self.assertEqual(d['revealedImage'],'')
             self.assertEqual(d['thumbImage'],'onepage-fader-cap.png')
             tw,th=struct.unpack('>II',(SKIN/d['thumbImage']).read_bytes()[16:24])
             self.assertEqual((tw,th),(24,20))
@@ -140,9 +180,11 @@ class NativeControls(unittest.TestCase):
         for name,channels in [('Input',(385,386)),('Output',(13,14))]:
             nodes=self.definitions['OnePage'+name+'Strip']['componentsData']
             scale_index=next(i for i,n in enumerate(nodes) if n['componentData']['name']==name+' shared scale')
+            gain_index=next(i for i,n in enumerate(nodes) if n['componentData']['name']==name+' gain cap')
+            self.assertLess(scale_index,gain_index,'The fader handle must remain above the 0 dB reference')
             for channel,x,letter in zip(channels,(49,65),('L','R')):
                 track=next(n for n in nodes if n['componentData']['name']==f'{name} meter {channel} track')
-                self.assertLess(scale_index,nodes.index(track),'Static zero tick must not cover the white instantaneous cap')
+                self.assertLess(nodes.index(track),scale_index,'The meter tracks must not break the solid 0 dB reference')
                 self.assertEqual(track['bounds']['bounds'],f'{x} 171 10 266')
                 self.assertEqual(track['bounds']['acceptsHWFocus'],'No')
                 self.assertEqual(track['bounds']['showWhenDataModelInvalid'],'Show')
