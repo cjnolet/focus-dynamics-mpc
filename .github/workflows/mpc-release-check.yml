@@ -1,0 +1,53 @@
+name: MPC release package checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to validate, including draft releases
+        required: true
+        default: v1.2.0
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: open-mpc/mpc-vst-plugins
+          ref: 6f8007e613e5eeba1deabe9839a001fff5da3277
+          path: openmpc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download and verify the exact release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir packages
+          cd packages
+          sha256sum --check SHA256SUMS
+      - name: Validate both CPU packages and installer lifecycles
+        env:
+          MPC_TEST_OSV: 3.11.0.12
+        run: |
+          mkdir reports
+          for arch in armv7 aarch64; do
+            archive=(packages/*-mpc-"$arch".zip)
+            test "${#archive[@]}" -eq 1
+            python openmpc/tools/catalog_check.py "${archive[0]}" \
+              --catalog --require-portable --expect-id focus-dynamics \
+              --expect-repo freqheads/focus-dx-mpc --json | tee "reports/check-$arch.json"
+            python openmpc/tools/install_smoke.py "${archive[0]}" | tee "reports/install-$arch.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mpc-release-package-checks
+          path: reports/

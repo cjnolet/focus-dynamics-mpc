@@ -1,22 +1,23 @@
 # Focus DX
 
-**Focus DX** by **FreqHeads** is a spectral dynamics processor designed to bring punch, clarity, and definition to tracks and mixes. It uses frequency-dependent compression to control excessive energy and reveal detail, with adjustable frequency weighting to guide where the processing works hardest. Use it for subtle tonal balancing, firmer dynamic control, or a more upfront, energetic sound.
+**Focus DX** by **FreqHeads** helps tracks and mixes sound clearer, tighter and more present. Its spectral dynamics react to the music, controlling frequencies that become too prominent while bringing quieter details forward. Use it to tame a boomy bass, smooth harsh peaks, give drums more punch or bring a busy mix into balance.
 
-The main branch is preparing **Focus DX 1.1.0**, which is unreleased. The current download remains **Focus Dynamics 1.0.0**, under its released name.
+From subtle cleanup to a firmer, more upfront sound, Focus DX combines dynamic control and tonal shaping in one MPC effect. It adds no plugin buffering latency, so it fits recording and performance as well as mixing.
 
-[Download Focus Dynamics 1.0.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
+[Download Focus DX 1.2.0](https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.2.0) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Documentation](docs/README.md)
 
-![Focus DX 1.1.0 MPC interface preview](docs/images/focus-dx.png)
+![Focus DX MPC interface](docs/images/focus-dx.png)
 
-Unreleased 1.1.0 interface preview with native MPC controls and illustrative spectrum/meter levels. The offline rendering approximates their appearance; the actual MPC theme may differ.
+Interface illustration rendered from the MPC skin. Native controls follow the MPC theme; this is not a device screenshot.
 
-## Shape the sound
+## When to use it
 
-- Set Threshold, Speed and Knee for gentle control or a firmer response.
-- Guide frequency weighting with Bell, Low-Shelf or High-Shelf Priority and independent Tilt.
-- Use Auto Gain while adjusting compression, then press Match for a level comparison.
-- Blend with Mix and set Input/Output gain using the meter handles.
-- Work from one touchscreen page, four Q-Link groups and four starting presets.
+- **Drums and loops:** control uneven hits and bring out punch and texture.
+- **Bass:** keep notes more consistent and rein in low-end buildup.
+- **Vocals and instruments:** smooth prominent frequencies and reveal detail.
+- **Mixes and groups:** settle competing elements into a clearer, more cohesive balance.
+
+Start gently, compare at matched levels and increase the processing until it suits the track. One touchscreen page, four Q-Link groups and four starting presets keep the workflow direct.
 
 ## Get started
 
@@ -46,23 +47,14 @@ unprocessed settings. Match compares the post-Input signal with the pre-protecti
 makes a one-time Output adjustment. On MPC, Bypass skips Input gain; final peak
 protection stays active at Mix 0% and during Bypass.
 
-## Measured match to Waves IDX Live
-
-![Focus DX 1.1.0 comparison: all 648 fresh reference cases pass; 529 music outputs are byte-exact and 119 differ only by subnormal values; all 1,592 cross-format complete output hashes agree.](docs/images/idx-live-match.svg)
-
-These development-build results use 22 short, locally copied 44.1 kHz WAV
-excerpts. The native MPC library was hosted on a Mac alongside the matching
-experimental VST3. [Validation](docs/VALIDATION.md) explains the fresh-reference
-and replay counts, numerical limits, saved-state checks and remaining scope.
-
 ## MPC requirements
 
-Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Hardware verification currently covers the released **Focus Dynamics 1.0.0** on **MPC XL running OS 3.11.0.12**. Focus DX 1.1.0 has not yet been verified on hardware.
+Requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled. Both ARM32 and ARM64 builds are included. The current interface preview was checked on **MPC XL running OS 3.11.0.12**; that is distinct from an exact 1.2.0 release test. See [installation and hardware status](docs/INSTALL.md).
+
+The MPC downloads use the optimized CPU profile. Actual CPU use depends on the device, audio and settings; [performance notes](docs/PERFORMANCE.md) describe the measured limits.
 
 ## License
 
 Focus DX source is [MIT licensed](LICENSE). License notices accompany the plugin.
 
 For source builds and contributions, see the [developer guides](docs/README.md#building-and-contributing).
-
-Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).

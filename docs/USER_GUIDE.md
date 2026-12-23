@@ -1,8 +1,8 @@
 # Focus DX user guide
 
-This guide describes the controls shared by the current **Focus Dynamics 1.0.0** release and the main branch's **Focus DX 1.1.0** development version. Focus DX 1.1.0 is unreleased. See [Install](INSTALL.md) for the current download.
+This guide describes **Focus DX 1.2.0**. See [Install](INSTALL.md) for the download and upgrade instructions. Earlier **Focus Dynamics 1.0.0** downloads keep their original name and artwork.
 
-The 1.1.0 interface uses native MPC graphs, knobs, faders and meters to reduce
+The interface uses native MPC graphs, knobs, faders and meters to reduce
 artwork memory. Knob faces follow your MPC's theme; the control ranges, labels
 and readouts remain as described below. The README preview is an offline
 approximation. The 1.0.0 download retains its original artwork.
@@ -72,7 +72,7 @@ Auto Gain and Match can be used together. After changing Threshold, Mix or the m
 - Drag the **Threshold, Speed or Mix** knob face, number or unit vertically.
 - Drag the graph **bullseye** left/right for frequency and up/down for Priority gain.
 - Drag vertically in the **Input and Output gain/meter areas** to set gain; their readouts show the gain settings.
-- Drag the **Tilt control** horizontally. In 1.1.0 it is a horizontal fader with a visible thumb; 0 dB is the center position.
+- Drag the **Tilt fader** horizontally; 0 dB is the center position.
 - Tap the shape icons, Priority, Knee, Auto Gain, Bypass or Spectrum controls to change their settings.
 - A purple outline shows the control selected for the data wheel. The graph selects Frequency; tap its Frequency or Priority gain readout to choose that wheel target. The outline stays behind the control so it does not block dragging.
 
@@ -115,4 +115,4 @@ Use the MPC's preset/program selector to choose a starting point, then adjust it
 
 ## Hardware scope
 
-Released Focus Dynamics 1.0.0 was verified on MPC XL running OS 3.11.0.12, including audio, Priority Bell/shelf extremes and saved-project recall. Focus DX 1.1.0, including the new native interface, has not yet been verified on hardware.
+The owner accepted the latest optimized preview and native UI corrections on MPC XL running OS 3.11.0.12. The exact 1.2.0 release-package hardware test is not recorded. The older 1.0.0 hardware record covers audio, Priority Bell/shelf extremes and saved-project recall for that release only.

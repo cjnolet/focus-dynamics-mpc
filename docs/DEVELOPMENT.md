@@ -1,6 +1,6 @@
 # Developing Focus DX
 
-This guide covers the unreleased Focus DX 1.1.0 source. Use the [build guide](BUILD.md) for compiler, SDK, packaging and installation prerequisites. [Validation](VALIDATION.md) separates current evidence from remaining limits; [Experiment history](EXPERIMENTS.md) explains objectives and historical results. Plugin users do not need the experiment tools to install the released MPC package.
+This guide covers Focus DX 1.2.0 source. Use the [build guide](BUILD.md) for compiler, SDK, packaging and installation prerequisites. [Validation](VALIDATION.md) separates current evidence from remaining limits; [Experiment history](EXPERIMENTS.md) explains objectives and historical results. Plugin users do not need the experiment tools to install the released MPC package.
 
 ## Use the shared experiment tools
 

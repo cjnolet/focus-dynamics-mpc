@@ -1,6 +1,6 @@
 # Build Focus DX from source
 
-These steps build the current **1.1.0 source**, which is not yet released. To install the existing 1.0.0 download, use the [installation guide](INSTALL.md). That release is named **Focus Dynamics**.
+These steps build **Focus DX 1.2.0**. To install a download, use the [installation guide](INSTALL.md). Official MPC downloads use the optimized CPU profile described below.
 
 ## What you need
 
@@ -64,7 +64,7 @@ To make a ZIP for folder-copy installation:
 python3 ../mpc-plugin-builder-sdk/tools/package.py 'mpc/plugins/Focus DX'
 ```
 
-The ZIP appears at `mpc/plugins/Focus DX/dist/focus-dx-1.1.0-mpc.zip`. Follow the [installation guide](INSTALL.md) for the folder from your build, named `FreqHeads - VST - Focus DX`. This is a local source build, not a published 1.1.0 release.
+The ZIP appears at `mpc/plugins/Focus DX/dist/focus-dx-1.2.0-mpc.zip`. Follow the [installation guide](INSTALL.md) for the folder from your build, named `FreqHeads - VST - Focus DX`. The plain command above uses the standard CPU profile; enable the optimized profile below to reproduce the release selection.
 
 ## Run the local checks
 
@@ -122,11 +122,11 @@ core and worker timings on standalone hardware. Timing overhead is retained;
 this opt-in build adds no controls and does not change audio or the normal build.
 
 
-## Optional approximate CPU build
+## Optimized CPU build used by the MPC release
 
 The [performance guide](PERFORMANCE.md#opt-in-approximate-cpu-profile) records
-sound bounds, measured host savings and remaining MPC/listening limits. Enable
-this explicit compile-time profile for evaluation:
+sound bounds, measured host savings and remaining MPC/listening limits. Official
+MPC downloads select this compile-time profile:
 
 ```sh
 python scripts/build_mpc.py --sdk ../mpc-plugin-builder-sdk --optimization O3 --approximate-cpu
@@ -136,5 +136,40 @@ For a matching desktop build, add `-DFOCUS_APPROXIMATE_CPU=ON` to the VST3 CMake
 command above. Keep `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` for the matching
 parameter-delivery path. The CPU profile defaults OFF in both entry points;
 it adds no preset controls. Native and desktop comparisons require the same
-profile selection. Rebuild fully when changing it. No new release or hardware
-qualification is implied by this source option.
+profile selection. Rebuild fully when changing it. Selecting this source option
+alone does not establish hardware qualification.
+
+## Package an OpenMPC release
+
+Use the current OpenMPC catalog tools for the per-CPU archives and installer
+templates. The 1.2.0 package was prepared with
+`open-mpc/mpc-vst-plugins@6f8007e613e5eeba1deabe9839a001fff5da3277`.
+After the optimized MPC build above, run from the Focus repository:
+
+```sh
+python /path/to/mpc-vst-plugins/tools/sdk_release.py \
+  'mpc/plugins/Focus DX/build/FreqHeads - VST - Focus DX' \
+  --version 1.2.0 --id focus-dynamics --repo freqheads/focus-dx-mpc \
+  --license MIT --asset-name FOCUS-Dynamics \
+  --requires 'MPC OS 3.10.1 or later' --min-os 3.10.1 \
+  --retire 'FreqHeads - VST - FOCUS Dynamics' -o dist
+python /path/to/mpc-vst-plugins/tools/sdk_zip.py \
+  dist/FOCUS-Dynamics-1.2.0-mpc-sdk.zip \
+  dist/FOCUS-Dynamics-1.2.0-mpc-armv7.zip \
+  dist/FOCUS-Dynamics-1.2.0-mpc-aarch64.zip
+```
+
+Keep the stable catalog ID, UID and legacy asset stem across the product rename.
+Validate each CPU ZIP with the current catalog's `catalog_check.py --catalog
+--require-portable --expect-id focus-dynamics --expect-repo
+freqheads/focus-dx-mpc --json`, and run its `install_smoke.py` before publishing.
+Include the Focus, DSP Lab, MPC SDK and OpenMPC installer license notices.
+The source checkout's `tested.json` must record only actual version-specific
+hardware results; a successful local build is not a device test.
+
+After uploading the exact archives and a `SHA256SUMS` file to a draft release,
+run the **MPC release package checks** workflow with that tag. It downloads the
+archives and runs the catalog checks plus install/upgrade/uninstall smoke tests
+on Ubuntu. The local Mac smoke test reaches a Linux `/proc/mounts` lookup and
+does not complete; this is separate from the native macOS plugin host tests.
+Publish the release after the Linux package checks pass.
