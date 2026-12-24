@@ -5,8 +5,8 @@
 #include "physical_unit_text.hpp"
 
 namespace focus {
-// Physical numeric text ingress only. This does not interpret SDK normalized
-// automation or state, whose linear binary32 mapping remains unchanged.
+// Physical numeric text ingress only. Retain text quantization in the common
+// old/new interval; normalized host automation uses the current layout range.
 struct NativeDbTextCodec {
     static bool applies(int index) noexcept {
         return index==0 || index==1 || index==5 || index==6;
@@ -18,7 +18,13 @@ struct NativeDbTextCodec {
         if(!physicalText::parse(text,index==5||index==6?"dB":"",x))return false;
         double n=0.;
         if(index==0) {
-            if(x < -30. || x > 24.)return false;
+            if(x < -60. || x > 12.)return false;
+            if(x < -30.) {
+                const double whole=std::floor(x);
+                effective=whole+.1*std::floor((x-whole)*10.+.5);
+                if(publicNormalized)*publicNormalized=float((x+60.)/72.);
+                return true;
+            }
             n=.5+x/(x<=0.?60.:48.);
         } else if(index==1) {
             if(x < -48. || x > 0.)return false;

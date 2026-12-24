@@ -40,7 +40,9 @@ int main(int argc,char**argv) {
         p.priority_freq=frequencies[phase%5];p.priority=phase%2?18.f:-18.f;
         p.tilt=phase%2?-12.f:12.f;p.auto_gain=phase%3!=1;
         p.knee=phase%2?focus::Knee::Hard:focus::Knee::Soft;
-        p.output=phase%3==0?24.f:phase%3==1?-30.f:0.f;
+        // Compare audio arithmetic at physical gains supported by BOTH
+        // revisions. Current-only range/clamp contracts live in gain_range.cpp.
+        p.output=phase%3==0?12.f:phase%3==1?-30.f:0.f;
         p.mix=phase%4==0?0.f:phase%4==1?37.f:100.f;
         p.bypass=phase==8;p.priority_on_off=phase!=11;
         if(phase==0){p=focus::Parameters{};}
@@ -51,7 +53,7 @@ int main(int argc,char**argv) {
         if(phase==13){const float nan=fromBits(0x7fc02345u);p.threshold=p.output=p.priority=p.speed=p.mix=p.priority_freq=nan;p.tilt=std::numeric_limits<float>::infinity();}
         if(phase==14){p.bypass=false;p.output=0.f;p.mix=100.f;dsp.applyQuickMatch(p);emit(p.output);authority(dsp);}
         if(phase==15||phase==16){p.output=.1f;p.mix=100.f;p.auto_gain=false;p.threshold=-48.f;}
-        if(phase==21){p.threshold=-90.f;p.output=30.f;p.speed=900.f;p.priority=99.f;p.tilt=-99.f;p.mix=190.f;p.priority_freq=30000.f;}
+        if(phase==21){p.threshold=-90.f;p.output=12.f;p.speed=900.f;p.priority=99.f;p.tilt=-99.f;p.mix=190.f;p.priority_freq=30000.f;}
         const int frames=(phase==0||phase==19)?8192:4096;
         for(int at=0;at<frames;at+=block) {
             const int n=std::min(block,frames-at);

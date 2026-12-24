@@ -91,15 +91,27 @@ template<class Plugin> inline bool stage(const std::uint8_t* b,std::size_t n,con
  auto number=[&](float& v){std::uint32_t k;if(!u32(k))return false;v=f32(k);return std::isfinite(v);};
  Staged s;std::uint32_t records;if(!u32(s.version)||(s.version!=1&&s.version!=2)||!u32(records)||records>4096)return false;
  std::array<float,387> norm;for(int i=0;i<387;++i)norm[i]=p.getNormalised(i);
- for(std::uint32_t k=0;k<records;++k){if(!need(1))return false;const auto len=b[at++];if(!need(len))return false;const std::string_view id(reinterpret_cast<const char*>(b+at),len);at+=len;float plain,raw=-1.f;if(!number(plain)||(s.version==2&&!number(raw)))return false;
-  for(int i=0;i<387;++i)if(id==p.param(i).id){const auto& q=p.param(i);norm[i]=(raw>=0.f&&raw<=1.f&&std::fabs(q.toPlain(raw)-plain)<=1e-4f*(1.f+std::fabs(plain)))?raw:q.toNormalised(plain);break;}}
+ bool legacyOutput=false;float legacyRaw=0.f;std::size_t outputValueAt=0;
+ for(std::uint32_t k=0;k<records;++k){if(!need(1))return false;const auto len=b[at++];if(!need(len))return false;const std::string_view id(reinterpret_cast<const char*>(b+at),len);at+=len;const auto valueAt=at;float plain,raw=-1.f;if(!number(plain)||(s.version==2&&!number(raw)))return false;
+  for(int i=0;i<387;++i)if(id==p.param(i).id){const auto& q=p.param(i);const bool current=raw>=0.f&&raw<=1.f&&std::fabs(q.toPlain(raw)-plain)<=1e-4f*(1.f+std::fabs(plain));norm[i]=current?raw:q.toNormalised(plain);
+   if(i==0){auto old=q;old.min=-30.f;old.max=24.f;legacyOutput=!current&&s.version==2&&raw>=0.f&&raw<=1.f&&std::fabs(old.toPlain(raw)-plain)<=1e-4f*(1.f+std::fabs(plain));legacyRaw=raw;outputValueAt=valueAt;}
+   break;}}
  const std::size_t lengthAt=at;if(!u32(s.extra)||s.extra!=n-at||(s.version==1&&s.extra))return false;
  const auto* e=b+at;const bool qm=s.extra==32||s.extra==128||s.extra==168;s.hasHistory=s.extra==96||s.extra==128||s.extra==136||s.extra==168;
  if(s.extra!=0&&!qm&&!s.hasHistory)return false;
- if(qm){focus::QuickMatchState::Value v;if(!focus::QuickMatchState::decode(e,32,v)||!focus::QuickMatchState::sameNormalized(v.normalized,norm[0])||!focus::QuickMatchState::sameNormalized(p.param(0).toNormalised(float(v.exactDb)),v.normalized))return false;e+=32;}
+ Bytes migratedQuickMatch;
+ if(qm){focus::QuickMatchState::Value v;if(!focus::QuickMatchState::decode(e,32,v,legacyOutput))return false;
+  if(legacyOutput){auto old=p.param(0);old.min=-30.f;old.max=24.f;
+   if(!focus::QuickMatchState::sameNormalized(v.normalized,legacyRaw)||!focus::QuickMatchState::sameNormalized(old.toNormalised(float(v.exactDb)),legacyRaw))return false;
+   v.exactDb=std::clamp(v.exactDb,-60.,12.);v.normalized=p.param(0).toNormalised(float(v.exactDb));
+   norm[0]=v.normalized;
+   focus::QuickMatchState::encode(v,migratedQuickMatch);
+  } else if(!focus::QuickMatchState::sameNormalized(v.normalized,norm[0])||!focus::QuickMatchState::sameNormalized(p.param(0).toNormalised(float(v.exactDb)),v.normalized))return false;
+  e+=32;}
  if(s.hasHistory){if(!decode(e,s.extra-(qm?32:0),norm,p,s.history))return false;}
  else for(int a=0;a<3;++a)s.history[a]=reset(a,norm[a+5]);
- s.legacy.assign(b,b+lengthAt+4);replace32(s.legacy,lengthAt,qm?32:0);if(qm)s.legacy.insert(s.legacy.end(),b+at,b+at+32);
+ s.legacy.assign(b,b+lengthAt+4);replace32(s.legacy,lengthAt,qm?32:0);if(qm){if(migratedQuickMatch.empty())s.legacy.insert(s.legacy.end(),b+at,b+at+32);else s.legacy.insert(s.legacy.end(),migratedQuickMatch.begin(),migratedQuickMatch.end());}
+ if(!migratedQuickMatch.empty()){replace32(s.legacy,outputValueAt,bits(p.param(0).toPlain(norm[0])));replace32(s.legacy,outputValueAt+4,bits(norm[0]));}
  out=std::move(s);return true;
 }
 } // namespace h007

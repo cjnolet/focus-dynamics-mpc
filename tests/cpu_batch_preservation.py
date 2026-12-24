@@ -39,6 +39,7 @@ def main():
     exact = all(r['equal'] for r in results)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.output, {'reference': args.reference, 'all_exact': exact,
+                            'output_policy': 'Common physical gain range [-30,+12] dB; current-only endpoints/clamps tested separately',
                             'offset': 0, 'gain_delay_fit': False, 'comparisons': results})
     return 0 if exact else 1
 

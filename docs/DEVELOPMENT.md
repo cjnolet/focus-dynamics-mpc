@@ -41,6 +41,22 @@ State/program loads require quiescent lifecycle boundaries. They recall controls
 
 ## Respect thread and build boundaries
 
+The next build aligns gain controls and meter displays at -60..+12 dB. Native
+v1/v2 state retains its envelope and IDs; the SDK migrates ordinary gains using
+their stored physical value. The Output exact-gain extension is rebound only
+after validating its legacy normalized/physical association. Older values above
++12 dB clamp to the new maximum. Desktop XML saves `focus_gain_range="2"` and
+validates older Output extensions against the previous range before rebinding
+them. New states keep strict new-range validation. None of this migrates host
+automation lanes that contain only normalized positions; those need review.
+
+The callback-batching preservation probe now requests Output gains in the
+common -30..+12 dB interval in both revisions. It still requires exact output,
+with no fitted gain/delay or relaxed tolerance. New endpoints and legacy-state
+clamping have separate native/desktop tests. Historical experiment reports and
+their original source/metric hashes are unchanged; their old +24 dB cohort is
+not retroactively claimed to match the new gain-limit contract.
+
 The native control path supports one serialized, non-reentrant external writer. Unsupported overlapping actors are rejected. Audio acquisition uses bounded operations and retains a previous coherent image when acquisition conflicts; it does not wait for the writer. The added acquisition path introduces no host calls, SDK setters, locks or retry loops. Non-audio save snapshots may retry and can starve during continuous edits. UI notifications run through the existing worker, which joins before destruction.
 
 For the matching desktop path, enable `FOCUS_EXPERIMENTAL_I100_FEEDBACK=ON` alongside `FOCUS_BUILD_PLUGIN=ON`. The feedback option defaults **OFF**. Its legacy off path is not qualified for the repaired combined-control behavior. The experimental VST3 controller bridge has format-specific synchronization and callbacks; the native bounded-operation guarantee does not apply to it. Focused recall tests do not qualify arbitrary concurrent state/control writers, coalesced sub-ULP histories or all DAWs.

@@ -43,7 +43,7 @@ static State state(AEffect* e) {
  require(u32()==0,"Unexpected extra state");require(k==s.bytes.size(),"Unexpected trailing state");return s;
 }
 static bool samePersistent(const State& a,const State& b){return a.plain==b.plain&&a.norm==b.norm&&a.inputNorm==b.inputNorm&&a.spectrumNorm==b.spectrumNorm;}
-static float norm(int i,float value){switch(i){case 0:return (value+30.f)/54.f;case 1:return (value+48.f)/48.f;case 2:case 4:case 10:case 11:case 12:return value;case 3:return std::log(value)/std::log(400.f);case 5:return (value+18.f)/36.f;case 6:return (value+12.f)/24.f;case 7:return value/100.f;case 8:return std::log(value/20.f)/std::log(1000.f);case 9:return value/2.f;default:return 0;}}
+static float norm(int i,float value){switch(i){case 0:return (value+60.f)/72.f;case 1:return (value+48.f)/48.f;case 2:case 4:case 10:case 11:case 12:return value;case 3:return std::log(value)/std::log(400.f);case 5:return (value+18.f)/36.f;case 6:return (value+12.f)/24.f;case 7:return value/100.f;case 8:return std::log(value/20.f)/std::log(1000.f);case 9:return value/2.f;default:return 0;}}
 static void set(AEffect* e,int i,float plain){float v=std::clamp(norm(i,plain),0.f,1.f);e->setParameter(e,i,v);require(e->getParameter(e,i)==v,"set/get normalized mismatch");}
 static focus::Parameters parameters(const State& s){focus::Parameters p;p.output=s.plain[0];p.threshold=s.plain[1];p.auto_gain=s.plain[2]>=.5f;p.speed=s.plain[3];p.knee=s.plain[4]>=.5f?focus::Knee::Soft:focus::Knee::Hard;p.priority=s.plain[5];p.tilt=s.plain[6];p.mix=s.plain[7];p.priority_freq=s.plain[8];p.priority_type=static_cast<focus::PriorityType>(int(std::lround(s.plain[9])));p.priority_on_off=s.plain[10]>=.5f;p.bypass=s.plain[11]>=.5f;return p;}
 using Entry=AEffect*(*)(audioMasterCallback);
@@ -58,7 +58,7 @@ static std::vector<Event> events(int profile,int sr) {
  const int t=sr/4;
  std::vector<Event> r;
  auto add=[&](int n,std::initializer_list<Change> c){r.push_back({n,c,0});};
- if(profile==0){add(t+3,{{0,-9}});add(t+1031,{{0,6}});add(2*t+63,{{0,-24}});add(3*t+129,{{0,18}});add(4*t+187,{{0,0}});add(5*t+1,{{0,-3}});}
+ if(profile==0){add(t+3,{{0,-9}});add(t+1031,{{0,6}});add(2*t+63,{{0,-60}});add(3*t+129,{{0,12}});add(4*t+187,{{0,0}});add(5*t+1,{{0,-3}});}
  if(profile==1){add(t+1,{{7,0}});add(2*t+63,{{7,37}});add(3*t+64,{{7,100}});add(4*t+65,{{7,13}});add(5*t+127,{{7,75}});add(6*t+129,{{7,100}});}
  if(profile==2||profile==3){add(t+3,{{2,1}});add(2*t+11,{{1,-21}});add(3*t+63,{{1,-27}});add(4*t+129,{{2,0}});add(5*t+193,{{1,-39},{2,1}});add(6*t+17,{{2,0}});}
  if(profile==4||profile==5){add(t+1,{{0,9},{7,35},{2,1}});add(2*t+63,{{0,-6},{7,83},{1,-27}});add(3*t+129,{{4,0},{0,12},{7,50}});add(4*t+187,{{2,0},{7,0}});add(5*t+3,{{0,24},{7,100}});add(6*t+57,{{0,-12},{7,70},{4,1},{2,1}});}
@@ -89,7 +89,7 @@ static Row render(Entry entry,int sr,int profile,int pattern,bool inplace) {
 static void metadata(Entry entry,int sr,std::ostream& o) {
  Plugin p(entry,sr);auto* e=p.e;State defaults=state(e);const std::array<float,13> expected={0,0,1,10,1,0,0,100,1000,0,1,0,0};double maxDefaultError=0,maxEndpointError=0;
  for(int i=0;i<13;++i){maxDefaultError=std::max(maxDefaultError,double(std::abs(defaults.plain[i]-expected[i])));require(std::abs(defaults.plain[i]-expected[i])<=std::max(3e-6f,3e-6f*std::abs(expected[i])),"Default contract mismatch");require((dispatch(e,effCanBeAutomated,i)!=0)==(i<12),"Automatable contract mismatch");}
- const std::array<float,13> lo={-30,-48,0,1,0,-18,-12,0,20,0,0,0,0},hi={24,0,1,400,1,18,12,100,20000,2,1,1,1};
+ const std::array<float,13> lo={-60,-48,0,1,0,-18,-12,0,20,0,0,0,0},hi={12,0,1,400,1,18,12,100,20000,2,1,1,1};
  // Quick Match is a momentary action: its readback and saved value return to zero instead of latching.
  for(int i=0;i<13;++i)for(float n:{0.f,.5f,1.f}){e->setParameter(e,i,n);State s=state(e);float expect=lo[i]+n*(hi[i]-lo[i]);if(i==3||i==8)expect=lo[i]*std::pow(hi[i]/lo[i],n);if(i==2||i==4||i>=9)expect=std::round(expect);if(i==12)expect=0.f;double d=std::abs(double(s.plain[i])-expect);maxEndpointError=std::max(maxEndpointError,d);require(d<=std::max(3e-6,3e-6*std::abs(double(expect))),"Range/curve contract mismatch");}
  require(dispatch(e,effSetChunk,0,defaults.bytes.size(),defaults.bytes.data())==1,"Default state restore failed");require(samePersistent(state(e),defaults),"Default persistent state mismatch");p.resume();int delay=focus::Dynamics::latencyForSampleRate(float(sr));require(e->initialDelay==delay,"Reported latency mismatch");const int impulse=4096,length=impulse+delay+1024;std::vector<float> l(length),r(length);l[impulse]=r[impulse]=.25f;

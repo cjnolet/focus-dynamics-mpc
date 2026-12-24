@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased
+
+- Give Input and Output faders and meters the same -60 to +12 dB scale. Both
+  gain controls still default to 0 dB; their handles align with the meter ticks.
+- Apply the new gain limits to audio processing and Match. Recall older gain
+  settings in dB, clamping values above +12 dB. Existing host automation uses
+  normalized values, so review its gain movement after the range change.
+
 ## 1.2.0
 
 First release under the **Focus DX** name. The MPC download uses the optimized

@@ -151,22 +151,22 @@ class NativeControls(unittest.TestCase):
             self.assertEqual((tw,th),(24,20))
             x,y,w,h=map(float,slider['bounds']['bounds'].split())
             self.assertEqual((x,y,w),(14.,1.,24.))
-            self.assertAlmostEqual(h,338*54/84+20)
+            self.assertAlmostEqual(h,358)
             # Native inset travel accounts for the cap's height. Its CENTER,
             # not the slider rectangle edge, follows the existing dB scale.
             self.assertEqual(36+x+w*.5,62.)
             centers=[]
-            for step in range(109):
-                gain=-30.+step*.5;normalized=(gain+30)/54
+            for step in range(145):
+                gain=-60.+step*.5;normalized=(gain+60)/72
                 center_y=88+y+th*.5+(1-normalized)*(h-th)
                 centers.append(center_y)
-                shared_scale_y=88+11+round((24-gain)/84*338)
+                shared_scale_y=88+11+round((12-gain)/72*338)
                 self.assertLessEqual(abs(center_y-shared_scale_y),.500001)
-            self.assertAlmostEqual(centers[0],88+228.28571428571428)
+            self.assertAlmostEqual(centers[0],88+349.)
             self.assertAlmostEqual(centers[-1],88+11)
-            default=(0.+30)/54
+            default=(0.+60)/72
             zero_center=88+y+th*.5+(1-default)*(h-th)
-            self.assertAlmostEqual(zero_center,88+11+24/84*338)
+            self.assertAlmostEqual(zero_center,88+11+12/72*338)
             self.assertEqual(drag['bounds']['bounds'],'0 0 56 360')
             self.assertEqual(drag['componentData']['type'],'Knob')
             self.assertEqual(drag['componentData']['data']['knobType'],'ValueSlider')
@@ -185,7 +185,7 @@ class NativeControls(unittest.TestCase):
             for channel,x,letter in zip(channels,(49,65),('L','R')):
                 track=next(n for n in nodes if n['componentData']['name']==f'{name} meter {channel} track')
                 self.assertLess(nodes.index(track),scale_index,'The meter tracks must not break the solid 0 dB reference')
-                self.assertEqual(track['bounds']['bounds'],f'{x} 171 10 266')
+                self.assertEqual(track['bounds']['bounds'],f'{x} 99 10 338')
                 self.assertEqual(track['bounds']['acceptsHWFocus'],'No')
                 self.assertEqual(track['bounds']['showWhenDataModelInvalid'],'Show')
                 self.assertNotIn('additionalInvalidatingHandles',track['bounds'])
@@ -199,12 +199,12 @@ class NativeControls(unittest.TestCase):
                 self.assertEqual(label['componentData']['data']['text'],letter)
                 lx,ly,lw,lh=map(float,label['bounds']['bounds'].split())
                 self.assertEqual(lx+lw*.5,x+5)
-                self.assertEqual((ly,lh),(441.,16.))
-                self.assertGreaterEqual(ly,171+266)
+                self.assertEqual((ly,lh),(448.,16.))
+                self.assertGreaterEqual(ly,99+338)
                 self.assertLessEqual(ly+lh,464)
                 for layer in definition['componentsData']:
                     px,py,pw,ph=map(float,layer['bounds']['bounds'].split())
-                    self.assertEqual((px,pw),(0,10));self.assertGreaterEqual(py,0);self.assertLessEqual(py+ph,266.000001)
+                    self.assertEqual((px,pw),(0,10));self.assertGreaterEqual(py,0);self.assertLessEqual(py+ph,338.000001)
                     self.assertEqual(layer['bounds']['acceptsHWFocus'],'No')
                     d=layer['componentData']['data']
                     if layer['componentData']['type']=='Meter':
@@ -212,7 +212,7 @@ class NativeControls(unittest.TestCase):
                         self.assertEqual(d['peakHoldHandle'],monitor)
                     else:
                         segment=int(layer['componentData']['name'].split()[-1])
-                        self.assertEqual(layer['bounds']['additionalInvalidatingHandles'],[f'RangedEnabling/{max(1,segment*50)}/2200/2201/'+monitor])
+                        self.assertEqual(layer['bounds']['additionalInvalidatingHandles'],[f'RangedEnabling/{max(1,segment*50)}/2400/2401/'+monitor])
                         self.assertEqual(d['handleName'],monitor)
                         self.assertEqual(self.definitions[layer['componentData']['type']]['componentsData'],[])
 
@@ -221,13 +221,13 @@ class NativeControls(unittest.TestCase):
             for channel in channels:
                 monitor=f'Parameter {channel}'
                 layers=self.definitions[f'OnePage{name}Meter{channel}Track']['componentsData']
-                self.assertEqual(len(layers),45)
+                self.assertEqual(len(layers),49)
                 segments=layers[:-1]
-                expected_colours=[base]*36+['ffffd95a']*2+['ffffa75a']*2+['ffff7580']*4
+                expected_colours=[base]*36+['ffffd95a']*2+['ffffa75a']*2+['ffff7580']*8
                 for index,(node,colour) in enumerate(zip(segments,expected_colours)):
                     self.assertEqual(node['componentData']['name'],f'{name} meter {channel} segment {index}')
                     self.assertEqual(node['componentData']['data']['handleName'],monitor)
-                    gate=f'RangedEnabling/{max(1,index*50)}/2200/2201/{monitor}'
+                    gate=f'RangedEnabling/{max(1,index*50)}/2400/2401/{monitor}'
                     self.assertEqual(node['bounds']['additionalInvalidatingHandles'],[gate])
                     self.assertEqual(node['bounds']['acceptsHWFocus'],'No')
                     definition=self.definitions[node['componentData']['type']]
@@ -235,17 +235,17 @@ class NativeControls(unittest.TestCase):
                     self.assertEqual(definition['componentsData'],[])
                     self.assertEqual(definition['backgroundData']['unfocussed']['colour'],colour)
                     low=-60+index*1.5;high=low+1.5
-                    top=round(88+11+(24-high)/84*338)
-                    bottom=round(88+11+(24-low)/84*338)
-                    self.assertEqual(tuple(map(int,node['bounds']['bounds'].split())),(0,top-171,10,bottom-top-1))
-                for db,expected in [(-60,None),(-12,base),(-6.05,base),(-6,'ffffd95a'),(-3.05,'ffffd95a'),(-3,'ffffa75a'),(-.05,'ffffa75a'),(0,'ffff7580'),(6,'ffff7580')]:
-                    normalized=(db+60)/66
+                    top=round(88+11+(12-high)/72*338)
+                    bottom=round(88+11+(12-low)/72*338)
+                    self.assertEqual(tuple(map(int,node['bounds']['bounds'].split())),(0,top-99,10,bottom-top-1))
+                for db,expected in [(-60,None),(-12,base),(-6.05,base),(-6,'ffffd95a'),(-3.05,'ffffd95a'),(-3,'ffffa75a'),(-.05,'ffffa75a'),(0,'ffff7580'),(12,'ffff7580')]:
+                    normalized=(db+60)/72
                     lit=[n for n in segments if valid(n['bounds']['additionalInvalidatingHandles'][0],{monitor:normalized})]
                     if expected is None:self.assertEqual(lit,[])
                     else:
                         self.assertTrue(lit)
                         self.assertEqual(self.definitions[lit[-1]['componentData']['type']]['backgroundData']['unfocussed']['colour'],expected)
-                    if db==6:self.assertEqual(len(lit),44)
+                    if db==12:self.assertEqual(len(lit),48)
 
     def test_native_led_gaps_and_white_cap_keep_track_bounds_and_scale(self):
         self.assertNotIn('OnePageMeterNotch',self.definitions)
@@ -253,11 +253,11 @@ class NativeControls(unittest.TestCase):
             for channel in channels:
                 layers=self.definitions[f'OnePage{name}Meter{channel}Track']['componentsData']
                 segments,cap=layers[:-1],layers[-1]
-                self.assertEqual(len(segments),44)
+                self.assertEqual(len(segments),48)
                 rectangles=[tuple(map(int,n['bounds']['bounds'].split())) for n in segments]
                 for x,y,w,h in rectangles:
-                    self.assertEqual((x,w),(0,10));self.assertIn(h,(5,6))
-                    self.assertGreaterEqual(y,0);self.assertLessEqual(y+h,266)
+                    self.assertEqual((x,w),(0,10));self.assertIn(h,(6,7))
+                    self.assertGreaterEqual(y,0);self.assertLessEqual(y+h,338)
                 for lower,higher in zip(rectangles,rectangles[1:]):
                     self.assertEqual(lower[1]-(higher[1]+higher[3]),1)
                 self.assertEqual(cap['componentData']['type'],'Meter')
@@ -267,10 +267,10 @@ class NativeControls(unittest.TestCase):
                     'peakHoldHandle':f'Parameter {channel}','peakHoldSize':1,'peakHoldColour':'fff4f7ff'})
                 self.assertEqual(cap['bounds']['additionalInvalidatingHandles'],[f'RangedEnabling/1/4095/4096/Parameter {channel}'])
                 _,y,_,height=map(float,cap['bounds']['bounds'].split())
-                for db in (-60,-48,-24,-6,-3,0,3,6):
-                    normalized=(db+60)/66
-                    drawn=171+y+math.trunc((1-normalized)*height)+.5
-                    analytical=88+11+(24-db)/84*338
+                for db in (-60,-48,-24,-6,-3,0,3,6,12):
+                    normalized=(db+60)/72
+                    drawn=99+y+math.trunc((1-normalized)*height)+.5
+                    analytical=88+11+(12-db)/72*338
                     self.assertLessEqual(abs(drawn-analytical),1.)
 
     def test_meter_touch_shields_cover_all_leds_below_gain_controls(self):
@@ -299,7 +299,7 @@ class NativeControls(unittest.TestCase):
                 self.assertGreaterEqual(tx,sx);self.assertGreaterEqual(ty,sy)
                 self.assertLessEqual(tx+tw,sx+sw);self.assertLessEqual(ty+th,sy+sh)
                 layers=self.definitions[track['componentData']['type']]['componentsData']
-                segments=layers[:-1];self.assertEqual(len(segments),44)
+                segments=layers[:-1];self.assertEqual(len(segments),48)
                 for zone in segments:
                     zx,zy,zw,zh=map(float,zone['bounds']['bounds'].split())
                     self.assertEqual(self.definitions[zone['componentData']['type']]['componentsData'],[])
@@ -317,10 +317,10 @@ class NativeControls(unittest.TestCase):
         for name,colour in [('input',bytes.fromhex('40a4ffff')),('output',bytes.fromhex('ad83ffff'))]:
             width,height,rows=png_rows(SKIN/f'onepage-{name}-shared-scale.png')
             self.assertEqual((width,height),(64,360))
-            for db in [24,12,0,-12,-24,-36,-48,-60]:
-                y=11+round((24-db)/84*338)
+            for db in [12,0,-12,-24,-36,-48,-60]:
+                y=11+round((12-db)/72*338)
                 self.assertEqual(rows[y][:4],colour if db==0 else bytes.fromhex('c4cedeff'))
-            self.assertEqual(rows[11+round(24/84*338)][63*4:64*4],colour)
+            self.assertEqual(rows[11+round(12/72*338)][63*4:64*4],colour)
 
     def test_dynamic_controls_use_no_image_strips_and_fit_artwork_budget(self):
         for node in self.nodes:

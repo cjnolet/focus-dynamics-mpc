@@ -62,7 +62,7 @@ public:
     }
     FocusDynamics() : mpc::Plugin(makeInfo()) {
         using namespace mpc;
-        addParam(floatParam("output","Output",-30,24,0,"dB",1));
+        addParam(floatParam("output","Output",-60,12,0,"dB",1));
         addParam(floatParam("threshold","Threshold",-48,0,0,"dB",1));
         addParam(choiceParam("auto_gain","Auto Gain",{"Manual ","Auto "},1));
         addParam(logParam("speed","Speed",1,400,10,"ms",1));
@@ -77,8 +77,8 @@ public:
         auto match=boolParam("quick_match","Quick Match",false);
         match.automatable=false;
         addParam(match);
-        auto meterL=floatParam("out_l","Out L",-60,6,-60,"dBFS",1);
-        auto meterR=floatParam("out_r","Out R",-60,6,-60,"dBFS",1);
+        auto meterL=floatParam("out_l","Out L",-60,12,-60,"dBFS",1);
+        auto meterR=floatParam("out_r","Out R",-60,12,-60,"dBFS",1);
         meterL.automatable=meterR.automatable=false;
         addParam(meterL);addParam(meterR);
         for(int i=0;i<CurvePoints;++i) {
@@ -94,9 +94,9 @@ public:
             auto monitor=floatParam(id.c_str(),name.c_str(),-72,0,-72,"dBFS",1);
             monitor.automatable=false;addParam(monitor);
         }
-        addParam(floatParam("input_gain","Input",-30,24,0,"dB",1));
-        auto inL=floatParam("in_l","In L",-60,6,-60,"dBFS",1);
-        auto inR=floatParam("in_r","In R",-60,6,-60,"dBFS",1);
+        addParam(floatParam("input_gain","Input",-60,12,0,"dB",1));
+        auto inL=floatParam("in_l","In L",-60,12,-60,"dBFS",1);
+        auto inR=floatParam("in_r","In R",-60,12,-60,"dBFS",1);
         inL.automatable=inR.automatable=false;addParam(inL);addParam(inR);
         addProgram("Full Reset",{0,0,1,10,1,0,0,100,1000,0,1,0,0});
         addProgram("Gentle Control",{0,-12,1,20,1,0,0,100,1000,0,1,0,0});
@@ -532,7 +532,7 @@ public:
 
         const float inputDb=get(InputGain);
         // A zero-dB value must survive the SDK's normalized float roundtrip.
-        const float safeDb=std::isfinite(inputDb) && std::abs(inputDb)>54.f*std::numeric_limits<float>::epsilon()?std::clamp(inputDb,-30.f,24.f):0.f;
+        const float safeDb=std::isfinite(inputDb) && std::abs(inputDb)>72.f*std::numeric_limits<float>::epsilon()?std::clamp(inputDb,-60.f,12.f):0.f;
         const double target=safeDb==0.f?1.:std::pow(10.,double(safeDb)/20.);
         const bool bypass=physical(ControlParameter::bypass)>.5f;float inputPeaks[2]={0,0};
         for(int i=0;i<ctx.numFrames;++i) {
@@ -623,10 +623,10 @@ public:
         const float fall=24.f*float(ctx.numFrames)/std::max(rate,8000.f);
         for(int channel=0;channel<2;++channel) {
             const float db=20.f*std::log10(std::max(peaks[channel],1e-3f));
-            meterLevels[channel]=std::clamp(std::max(db,meterLevels[channel]-fall),-60.f,6.f);
+            meterLevels[channel]=std::clamp(std::max(db,meterLevels[channel]-fall),-60.f,12.f);
             set(channel==0?OutL:OutR,meterLevels[channel]);
             const float inDb=20.f*std::log10(std::max(inputPeaks[channel],1e-3f));
-            inputMeterLevels[channel]=std::clamp(std::max(inDb,inputMeterLevels[channel]-fall),-60.f,6.f);
+            inputMeterLevels[channel]=std::clamp(std::max(inDb,inputMeterLevels[channel]-fall),-60.f,12.f);
             set(channel==0?InL:InR,inputMeterLevels[channel]);
         }
         metersDirty.store(true,std::memory_order_release);
@@ -824,7 +824,7 @@ private:
         for(std::size_t lane=0;lane<ids.size();++lane) {
             const float next=get(ids[lane]),previous=lastNotifiedMeters[lane];
             bool crossed=false;
-            for(float edge:{-60.f,-6.f,-3.f,0.f,6.f})
+            for(float edge:{-60.f,-6.f,-3.f,0.f,12.f})
                 crossed=crossed || ((next>=edge)!=(previous>=edge));
             const bool floorReached=next==-60.f && previous!=next;
             if(!std::isfinite(previous) || std::abs(next-previous)>=.25f || crossed || floorReached) {
