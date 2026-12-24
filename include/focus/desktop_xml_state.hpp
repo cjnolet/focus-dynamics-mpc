@@ -67,6 +67,8 @@ struct Status { bool ok = false; juce::String reason; };
 inline Status stage(const juce::ValueTree& input, const State& parameters, Staged& destination) {
     Staged proposed;
     if (!input.isValid() || !input.hasType("FocusDynamics")) return {false, "root"};
+    const bool legacyGain=!input.hasProperty("focus_gain_range");
+    if(!legacyGain && input.getProperty("focus_gain_range").toString()!="2")return {false,"gain-range-version"};
     std::array<bool, parameterIds.size()> seen{};
     juce::ValueTree outputTree, extension;
     for (const auto child : input) {
@@ -93,7 +95,9 @@ inline Status stage(const juce::ValueTree& input, const State& parameters, Stage
         const auto* parameter = parameters.getParameter(id);
         if (!parameter) return {false, "missing-layout-id"};
         const auto& range = parameter->getNormalisableRange();
-        if (value < double(range.start) || value > double(range.end)) return {false, "parameter-range"};
+        if (value < double(range.start) || value > double(range.end)) {
+            if(!(legacyGain && id=="output" && value>=-30. && value<=24.))return {false,"parameter-range"};
+        }
         // Discrete bool/choice values are indices. Stepped float decimals use
         // JUCE's existing snap law; legacy valid floating decimal values remain valid.
         if (parameter->isDiscrete() && std::floor(value) != value) return {false, "parameter-discrete"};
@@ -106,6 +110,7 @@ inline Status stage(const juce::ValueTree& input, const State& parameters, Stage
     proposed.normalized = output->convertTo0to1(float(outputValue));
     proposed.effectiveDb = DesktopOutputParameter::canonicalDb(output->convertFrom0to1(proposed.normalized));
     proposed.hadExtension = extension.isValid();
+    bool migratedGain=false;
     if (extension.isValid()) {
         // Schema v1 is deliberately strict. Unknown extension fields reject
         // the whole state; unknown harmless ordinary metadata is retained.
@@ -119,23 +124,39 @@ inline Status stage(const juce::ValueTree& input, const State& parameters, Stage
         float raw; double exact;
         std::memcpy(&raw, &rawBits, 4); std::memcpy(&exact, &exactBits, 8);
         if (!std::isfinite(raw) || raw < 0.f || raw > 1.f || !std::isfinite(exact)
-            || exact < double(output->getNormalisableRange().start)
-            || exact > double(output->getNormalisableRange().end)) return {false, "extension-range"};
-        if (rawBits != bits<std::uint32_t>(proposed.normalized)) return {false, "normalized-prefix-binding"};
+            || exact < -60. || exact > (legacyGain?24.:12.)) return {false, "extension-range"};
+        if (rawBits != bits<std::uint32_t>(proposed.normalized) || (legacyGain && outputValue>12.)) {
+            if(!legacyGain || outputValue < -30. || outputValue >24.)return {false,"normalized-prefix-binding"};
+            // Use the layout's established decimal-canonicalization policy,
+            // rebuilt at the old bounds rather than its captured new lambdas.
+            juce::NormalisableRange<float> plainOld(-30.f,24.f,.1f);
+            const float snapped=float(std::round(double(plainOld.snapToLegalValue(float(outputValue)))*10.)/10.);
+            if(rawBits!=bits<std::uint32_t>(plainOld.convertTo0to1(snapped)))return {false,"legacy-normalized-prefix-binding"};
+            migratedGain=true;
+        }
+        if(migratedGain && (exact < -30. || exact > 24.))return {false,"legacy-extension-range"};
+        if(!migratedGain && (exact < -60. || exact > 12.))return {false,"current-extension-range"};
         const auto origin = extension.getProperty("origin").toString();
         if (origin == "manual") proposed.origin = Origin::Manual;
         else if (origin == "quick-match") proposed.origin = Origin::QuickMatch;
         else if (origin == "restored-quick-match") proposed.origin = Origin::RestoredQuickMatch;
         else return {false, "origin"};
         if (proposed.origin == Origin::Manual) {
-            if (exactBits != bits<std::uint64_t>(proposed.effectiveDb)) return {false, "manual-law-binding"};
-        } else if (rawBits != bits<std::uint32_t>(output->convertTo0to1(float(exact))))
-            return {false, "exact-normalized-binding"};
-        proposed.normalized = raw; proposed.effectiveDb = exact;
+            const double expected=migratedGain?DesktopOutputParameter::canonicalDb(float(outputValue)):proposed.effectiveDb;
+            if (exactBits != bits<std::uint64_t>(expected)) return {false, "manual-law-binding"};
+        } else if(migratedGain){
+            juce::NormalisableRange<float> oldRange(-30.f,24.f,.1f);
+            const float oldPlain=float(std::round(double(oldRange.snapToLegalValue(float(exact)))*10.)/10.);
+            if(rawBits!=bits<std::uint32_t>(oldRange.convertTo0to1(oldPlain)))return {false,"legacy-exact-normalized-binding"};
+        } else if (rawBits != bits<std::uint32_t>(output->convertTo0to1(float(exact))))return {false, "exact-normalized-binding"};
+        proposed.normalized = migratedGain?output->convertTo0to1(float(std::clamp(exact,-60.,12.))):raw;
+        proposed.effectiveDb = migratedGain?std::clamp(exact,-60.,12.):exact;
     }
     proposed.ordinary = input.createCopy();
     auto copyExtension = proposed.ordinary.getChildWithName(extensionTag);
     if (copyExtension.isValid()) proposed.ordinary.removeChild(copyExtension, nullptr);
+    proposed.ordinary.setProperty("focus_gain_range","2",nullptr);
+    proposed.ordinary.getChildWithProperty("id","output").setProperty("value",output->convertFrom0to1(proposed.normalized),nullptr);
     destination = std::move(proposed); // only write staged destination on success
     return {true, "ok"};
 }
@@ -143,6 +164,7 @@ inline Status save(State& state, const DesktopOutputParameter& output, juce::Val
     DesktopOutputParameter::Record record;
     if (!output.tryValueSnapshot(2,record)) return {false,"snapshot-conflict"};
     auto tree = state.copyState();
+    tree.setProperty("focus_gain_range","2",nullptr);
     for (int i = tree.getNumChildren(); --i >= 0;)
         if (tree.getChild(i).hasType(extensionTag)) tree.removeChild(i, nullptr);
     // APVTS's float cache can lag an audio commit. Save associated prefix from

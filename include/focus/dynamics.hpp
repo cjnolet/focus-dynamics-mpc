@@ -33,7 +33,7 @@ struct Parameters {
     bool bypass = false;
     float threshold = 0.f;       // dB, -48 .. 0
     bool auto_gain = true;       // Manual / Auto
-    float output = 0.f;          // dB, -30 .. 24
+    float output = 0.f;          // dB, -60 .. 12
     float speed = 10.f;          // ms, 1 .. 400
     Knee knee = Knee::Soft;
     float priority = 0.f;        // dB, -18 .. 18
@@ -102,7 +102,7 @@ public:
     // G019 delivered target image is independent of current Output authority.
     struct DeliveredOutputTarget { double db=0.; };
     DeliveredOutputTarget outputTarget(float raw) const noexcept {
-        raw=std::clamp(finite(raw,0.f),-30.f,24.f);
+        raw=std::clamp(finite(raw,0.f),-60.f,12.f);
         return {quickMatchOverrideValid && raw==quickMatchOverrideRaw?
             quickMatchOverrideDb:canonicalDb(raw)};
     }
@@ -114,7 +114,7 @@ public:
         if(!count)return;
         if((idleCheckClock++&63u)==0)analysis.certifyZeroInput();
         p.threshold=quantizeThresholdDb(finite(p.threshold,0.f));
-        p.output=std::clamp(finite(p.output,0.f),-30.f,24.f);
+        p.output=std::clamp(finite(p.output,0.f),-60.f,12.f);
         processedOutput=p.output;
         p.speed=std::clamp(finite(p.speed,10.f),1.f,400.f);
         p.mix=std::clamp(finite(p.mix,100.f),0.f,100.f);
@@ -296,7 +296,7 @@ public:
         if(gain==target && std::abs(double(quickMatchObserver.value())-1.)<=neutralBound) {
             next=current;return true;
         }
-        next=std::clamp(current+quickMatchObserver.offsetDb(),-30.,24.);
+        next=std::clamp(current+quickMatchObserver.offsetDb(),-60.,12.);
         if(!std::isfinite(next))return false;
         return true;
     }
@@ -316,7 +316,7 @@ private:
             if(consume)quickMatchObserver.resetTrim();
             return;
         }
-        const double next=std::clamp(current+quickMatchObserver.offsetDb(),-30.,24.);
+        const double next=std::clamp(current+quickMatchObserver.offsetDb(),-60.,12.);
         if(!std::isfinite(next))return;
         p.output=float(next);
         if(consume) {

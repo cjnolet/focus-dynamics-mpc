@@ -1,6 +1,10 @@
 # Focus DX user guide
 
-This guide describes **Focus DX 1.2.0**. See [Install](INSTALL.md) for the download and upgrade instructions. Earlier **Focus Dynamics 1.0.0** downloads keep their original name and artwork.
+This guide describes the current Focus DX source. See [Install](INSTALL.md) for the published download and upgrade instructions. Earlier **Focus Dynamics 1.0.0** downloads keep their original name and artwork.
+
+The next build aligns Input/Output gain and meters at **-60 to +12 dB**, with
+gain defaulting to **0 dB**. Published 1.2.0 has the previous -30 to +24 dB gain
+range and -60 to +6 dB meter range.
 
 The interface uses native MPC graphs, knobs, faders and meters to reduce
 artwork memory. Knob faces follow your MPC's theme; the control ranges, labels
@@ -17,7 +21,7 @@ These are the **Full Reset** settings.
 
 | Control | Range or choices | Default |
 |---|---|---|
-| Input | −30 to +24 dB | 0 dB |
+| Input | −60 to +12 dB | 0 dB |
 | Threshold | −48 to 0 dB | 0 dB |
 | Speed | 1 to 400 ms | 10 ms |
 | Knee | Hard, Soft | Soft |
@@ -27,7 +31,7 @@ These are the **Full Reset** settings.
 | Priority | Off, On | On |
 | Tilt | −12 to +12 dB | 0 dB |
 | Auto Gain | Off, On | On |
-| Output | −30 to +24 dB | 0 dB |
+| Output | −60 to +12 dB | 0 dB |
 | Mix | 0 to 100% | 100% |
 | Bypass | Off, On | Off |
 | Spectrum | Off, Live, Freeze | Off |
@@ -68,6 +72,11 @@ Turning **Priority Off** disables the shaped Priority band and grays its control
 Auto Gain and Match can be used together. After changing Threshold, Mix or the material, let the new sound settle before matching again. Match needs a useful active signal; it may make no adjustment during silence, with Bypass on, or at the dry Mix setting. Check the comparison by ear rather than treating either function as a guarantee of identical loudness.
 
 ## Touch gestures and meters
+
+Both meters and gain faders use the same -60 to +12 dB scale. The colored
+horizontal line marks 0 dB; the meter readings themselves are in dBFS.
+Older saved gains above +12 dB load at +12 dB. Check gain automation after
+upgrading: host automation stores normalized positions, whose dB mapping changes.
 
 - Drag the **Threshold, Speed or Mix** knob face, number or unit vertically.
 - Drag the graph **bullseye** left/right for frequency and up/down for Priority gain.

@@ -42,8 +42,8 @@ struct Batch {
 };
 struct FreshIntegerProfile {bool explicitlyQualified=false;};
 inline bool validOriginal(Parameter parameter,OriginalValue value) noexcept {
-    constexpr float lows[]={0,-48,0,-30,1,0,-18,-12,0,20,0,0};
-    constexpr float highs[]={1,0,1,24,400,1,18,12,100,20000,2,1};
+    constexpr float lows[]={0,-48,0,-60,1,0,-18,-12,0,20,0,0};
+    constexpr float highs[]={1,0,1,12,400,1,18,12,100,20000,2,1};
     const unsigned i=unsigned(parameter);
     if(i>=parameterCount || !std::isfinite(value.normalized) ||
        value.normalized<0.f || value.normalized>1.f ||

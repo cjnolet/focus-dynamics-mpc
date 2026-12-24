@@ -1,0 +1,119 @@
+{
+  "scope": "Unreleased gain-control and meter-range alignment; local macOS checks, not a new hardware or reference-audio qualification",
+  "base_commit": "d4b583ab3ce13b1082aba6d5f11214060dd6d3e3",
+  "dsp_lab_commit": "03203c60cb7696298a334a9690db41f1ab7d548a",
+  "contract": {
+    "gain_db": [
+      -60,
+      12
+    ],
+    "meter_dbfs": [
+      -60,
+      12
+    ],
+    "default_gain_db": 0,
+    "scale_labels_db": [
+      12,
+      0,
+      -12,
+      -24,
+      -36,
+      -48,
+      -60
+    ],
+    "new_images": false,
+    "native_parameter_count": 387,
+    "native_uid": "FQsg",
+    "programs": 4,
+    "ordinary_state_version": 2,
+    "ordinary_state_bytes": 8944
+  },
+  "checks": {
+    "core_and_native_ctest": {
+      "passed": 33,
+      "failed": 0
+    },
+    "skin_tests": {
+      "passed": 46,
+      "failed": 0
+    },
+    "native_gain_checks": 35,
+    "desktop_state_cases": 20,
+    "builds": [
+      "SDK native",
+      "SDK ARM32",
+      "SDK ARM64",
+      "experimental matching VST3"
+    ],
+    "sdk_host": {
+      "passed": 19,
+      "warnings": 0,
+      "failed": 0
+    },
+    "native_core_automation": {
+      "comparisons": 96,
+      "maximum_absolute_error": 0,
+      "all_bit_exact": true,
+      "sample_rates_hz": [
+        44100,
+        48000,
+        96000
+      ],
+      "reported_latency_samples": 0,
+      "measured_latency_samples": 0
+    }
+  },
+  "preservation": {
+    "callback_batching": {
+      "reference_commit": "f3a245b90fb8cdc9d8404067dffed02d28a3ab65",
+      "optimization": [
+        "O2",
+        "O3"
+      ],
+      "rate_block_pairs": [
+        [
+          44100,
+          1
+        ],
+        [
+          48000,
+          37
+        ],
+        [
+          96000,
+          128
+        ],
+        [
+          192000,
+          511
+        ]
+      ],
+      "all_exact": true,
+      "physical_output_range_db": [
+        -30,
+        12
+      ],
+      "gain_or_delay_fit": false,
+      "scope": "Same current probe supplied to both revisions. Current endpoints and clamping are tested separately. Historical +24 dB cohorts are unchanged and are not claimed equivalent."
+    },
+    "runtime_reuse": {
+      "reference_commit": "fcb47986a34505c962ddc3767203dcade0a1908e",
+      "fp_contraction": [
+        "off",
+        "on"
+      ],
+      "all_exact": true,
+      "probe_output_db": 0
+    }
+  },
+  "state": {
+    "native": "Legacy physical dB recall; validate and rebind legacy exact Output extension before mutation; values above +12 dB clamp. Existing state envelope and parameter IDs retained.",
+    "desktop": "Current saves mark focus_gain_range=2. Validate old Output extension before rebinding; reject unknown version and malformed/out-of-range exact gain.",
+    "automation_limit": "Existing normalized host automation lanes change physical gain mapping and require review; this change does not migrate them."
+  },
+  "limits": [
+    "Source change not installed on MPC for this validation. ARM cross-builds do not establish hardware touch, CPU or audio acceptance.",
+    "No new comparison against reference audio or universal sonic-identity claim.",
+    "Published 1.2.0 assets and tag remain unchanged."
+  ]
+}

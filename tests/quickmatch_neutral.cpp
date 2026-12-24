@@ -39,11 +39,11 @@ int main() {
     try {
         unsigned neutral = 0, freshRequests = 0, unsettledRequests = 0;
         unsigned audibleMismatch = 0, history = 0, reset = 0;
-        // The SDK uses binary32 normalized/plain conversions for the Output
-        // range. This exact host conversion leaves a tiny positive plain value.
+        // Retain the old SDK range roundtrip as a legacy near-zero fixture.
+        // The new range can represent its default exactly; both are tested.
         volatile float normalizedZero = (0.f + 30.f) / 54.f;
         const float sdkZero = -30.f + normalizedZero * 54.f;
-        require(sdkZero != 0.f, "host-roundtrip fixture became exact zero");
+        require(sdkZero != 0.f, "legacy roundtrip fixture became exact zero");
         for (int rate : {44100, 48000, 96000}) for (int partition : {37, 128})
             for (float mix : {35.f, 100.f}) for (float zero : {0.f, sdkZero}) {
                 focus::Parameters p;
@@ -61,11 +61,11 @@ int main() {
                 const double ratio=std::pow(10.,trim*.05);
                 const double base=core.outputTarget(p.output).db;
                 const float expected=std::abs(ratio-1.)<=double(std::numeric_limits<float>::epsilon())?
-                    p.output:float(std::clamp(base+trim,-30.,24.));
+                    p.output:float(std::clamp(base+trim,-60.,12.));
                 double proposal=0.;require(core.previewQuickMatch64(p,proposal),"processed neutral route has no valid proposal");
                 core.quickMatch(p);
                 require(bits(p.output)==bits(expected),"neutral result differs from processed source trim law");
-                require(proposal==(std::abs(ratio-1.)<=double(std::numeric_limits<float>::epsilon())?base:std::clamp(base+trim,-30.,24.)),"public64 neutral preview disagrees");
+                require(proposal==(std::abs(ratio-1.)<=double(std::numeric_limits<float>::epsilon())?base:std::clamp(base+trim,-60.,12.)),"public64 neutral preview disagrees");
                 std::cout<<"neutral rate="<<rate<<" partition="<<partition<<" mix="<<mix<<" requested_bits="<<before<<" trim="<<trim<<" actual_bits="<<bits(p.output)<<'\n';
                 ++neutral;
 
@@ -81,7 +81,7 @@ int main() {
                 const double unsettledBase=core.outputTarget(p.output).db;
                 const double unsettledTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(p.output==float(std::clamp(unsettledBase+unsettledTrim,-30.,24.)),"processed unsettled correction violates source trim law");
+                require(p.output==float(std::clamp(unsettledBase+unsettledTrim,-60.,12.)),"processed unsettled correction violates source trim law");
                 ++unsettledRequests;
 
                 // Real level errors retain bank authority.
@@ -89,7 +89,7 @@ int main() {
                 render(core, p, rate, rate / 2, position, partition);
                 const double audibleTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(p.output==float(std::clamp(-6.+audibleTrim,-30.,24.)),"audible mismatch correction differs from source observer");
+                require(p.output==float(std::clamp(-6.+audibleTrim,-60.,12.)),"audible mismatch correction differs from source observer");
                 require(p.output!=-6.f,"real gain mismatch produced no correction");
                 ++audibleMismatch;
 
@@ -102,7 +102,7 @@ int main() {
                 const double historyBase=core.outputTarget(p.output).db;
                 const double historyTrim=core.quickMatchOffsetDb();
                 core.quickMatch(p);
-                require(p.output==float(std::clamp(historyBase+historyTrim,-30.,24.)),"history correction violates source trim law");
+                require(p.output==float(std::clamp(historyBase+historyTrim,-60.,12.)),"history correction violates source trim law");
                 require(bits(p.output)!=bits(zero),"recent Output history was ignored");
                 ++history;
 

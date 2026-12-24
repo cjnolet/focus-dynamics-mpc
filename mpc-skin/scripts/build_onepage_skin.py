@@ -159,32 +159,32 @@ def build(sdk,root):
     meterTouchShield=definition('OnePageMeterTouchShield',[],[])
     def channel_strip(name,start,colour):
         # One spatial dB law covers both meter levels and gain positions.
-        # Meter readings remain -60..+6 dBFS; gain remains -30..+24 dB.
-        level_y=lambda db:11+round((24-db)/84*338)
-        ticks=[24,12,0,-12,-24,-36,-48,-60]
+        # Meters and gain faders share the full -60..+12 dB scale.
+        level_y=lambda db:11+round((12-db)/72*338)
+        ticks=[12,0,-12,-24,-36,-48,-60]
         scale=Image.new('RGBA',(64,360));d=ImageDraw.Draw(scale)
         for db in ticks:d.line((0,level_y(db),63 if db==0 else 4,level_y(db)),fill=colour if db==0 else '#c4cede',width=2 if db==0 else 1)
         scale.save(out/f'onepage-{name.lower()}-shared-scale.png')
         accent=blue if name=='Input' else purple
         children=[label('name',name,'0 12 128 32',26,accent,align='horizontallyCentred verticallyCentred'),label('scale unit','dB','0 52 128 22',18,muted,align='horizontallyCentred verticallyCentred')]
-        # Native meter tracks stay visible at silence. Forty-four static1.5dB
+        # Native meter tracks stay visible at silence. Forty-eight static1.5dB
         # LED segments avoid rescaling/clipping an editable slider as a meter.
-        meter_y=lambda db:88+11+(24-db)/84*338
+        meter_y=lambda db:88+11+(12-db)/72*338
         for channel,x in [(0,49),(1,65)]:
             monitor=start+channel
             monitor_handle=f'Parameter {monitor}'
             layers=[]
-            canonical_top=meter_y(6);canonical_height=meter_y(-60)-canonical_top
-            for segment in range(44):
+            canonical_top=meter_y(12);canonical_height=meter_y(-60)-canonical_top
+            for segment in range(48):
                 low=-60+segment*1.5;high=low+1.5
                 top=round(meter_y(high));bottom=round(meter_y(low))
                 palette=name if segment<36 else 'yellow' if segment<38 else 'orange' if segment<40 else 'red'
-                gate=f'RangedEnabling/{max(1,segment*50)}/2200/2201/{monitor_handle}'
-                layers.append(ui.entry(f'{name} meter {monitor} segment {segment}',meter_segments[palette],ui.obj(('version',1),('handleName',monitor_handle)),f'0 {top-171} 10 {bottom-top-1}','No','Show','Always',invalidating=[gate]))
-            layers.append(ui.entry(f'{name} meter {monitor} instant peak','Meter',peak_cap(monitor_handle,1,'fff4f7ff'),f'0 {canonical_top-171} 10 {canonical_height}','No','Show','Always',invalidating=['RangedEnabling/1/4095/4096/'+monitor_handle]))
+                gate=f'RangedEnabling/{max(1,segment*50)}/2400/2401/{monitor_handle}'
+                layers.append(ui.entry(f'{name} meter {monitor} segment {segment}',meter_segments[palette],ui.obj(('version',1),('handleName',monitor_handle)),f'0 {top-99} 10 {bottom-top-1}','No','Show','Always',invalidating=[gate]))
+            layers.append(ui.entry(f'{name} meter {monitor} instant peak','Meter',peak_cap(monitor_handle,1,'fff4f7ff'),f'0 {canonical_top-99} 10 {canonical_height}','No','Show','Always',invalidating=['RangedEnabling/1/4095/4096/'+monitor_handle]))
             track=definition(f'OnePage{name}Meter{monitor}Track',layers,[],'ff0c1421',ignore_mouse=True)
-            children.append(ui.entry(f'{name} meter {monitor} track',track,ui.obj(('version',1),('handleName',monitor_handle)),f'{x} 171 10 266','No','Show','Always'))
-            children.append(label(name+(' L' if channel==0 else ' R'),'L' if channel==0 else 'R',f'{x-5} 441 20 16',12,muted,align='horizontallyCentred'))
+            children.append(ui.entry(f'{name} meter {monitor} track',track,ui.obj(('version',1),('handleName',monitor_handle)),f'{x} 99 10 338','No','Show','Always'))
+            children.append(label(name+(' L' if channel==0 else ' R'),'L' if channel==0 else 'R',f'{x-5} 448 20 16',12,muted,align='horizontallyCentred'))
         # Keep the 0 dB reference continuous above both meter tracks. Fader
         # handles and touch editors are added later and remain in front.
         children.append(ui.entry(name+' shared scale','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',f'onepage-{name.lower()}-shared-scale.png')),'38 88 64 360','No','Show','Always'))
@@ -197,7 +197,7 @@ def build(sdk,root):
         gain_handle='Parameter 384' if name=='Input' else 'Parameter 0'
         # Hide the native fader's dark track so the channel-panel grey shows
         # through. Keep its moving thumb and the independent stereo meters.
-        native_gain=ui.entry('Gain fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Vertical'),('thumbImage',fader_cap),('thumbTrackVisible',False),('revealedImage',''),('handleName',gain_handle)),f'14 1 24 {338.*54./84.+20.}','No','Show','Always')
+        native_gain=ui.entry('Gain fader','Slider',ui.obj(('version',3),('sliderType','TrackAndThumb'),('direction','Vertical'),('thumbImage',fader_cap),('thumbTrackVisible',False),('revealedImage',''),('handleName',gain_handle)),'14 1 24 358','No','Show','Always')
         gain_control=definition('OnePage'+name+'GainFader',[native_gain,face_drag('0 0 56 360',gain_handle)],[])
         gain_readout=label('gain',None,'0 464 128 40',32,white,'Value',align='horizontallyCentred verticallyCentred')
         put(get(get(gain_readout,'componentData'),'data'),'handleName',gain_handle)

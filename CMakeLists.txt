@@ -84,6 +84,10 @@ endif()
 
 set(FOCUS_MPC_SDK_DIR "" CACHE PATH "Optional MPC Plugin SDK checkout for adapter parity tests")
 if(FOCUS_MPC_SDK_DIR)
+  add_executable(focus_gain_range_test tests/gain_range.cpp)
+  target_include_directories(focus_gain_range_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
+  target_link_libraries(focus_gain_range_test PRIVATE focus ${CMAKE_DL_LIBS})
+  focus_add_test(focus_gain_range_test focus_gain_range_test)
   add_executable(focus_mpc_test tests/mpc_adapter.cpp)
   target_include_directories(focus_mpc_test PRIVATE "${FOCUS_MPC_SDK_DIR}/framework")
   target_link_libraries(focus_mpc_test PRIVATE focus ${CMAKE_DL_LIBS})
@@ -155,6 +159,14 @@ if(FOCUS_BUILD_PLUGIN)
   endif()
   include(cmake/FocusExactVST3.cmake)
   focus_enable_exact_vst3(FocusDynamics_VST3 "${CMAKE_CURRENT_SOURCE_DIR}" "${FOCUS_JUCE_SOURCE_DIR}")
+  # The Output layout/state implementation is common to both desktop delivery
+  # paths; this console test loads actual Processor state without opening an editor.
+  juce_add_console_app(FocusGainRangeDesktopTest PRODUCT_NAME "Focus gain range checks")
+  target_sources(FocusGainRangeDesktopTest PRIVATE tests/desktop_gain_range.cpp)
+  target_compile_definitions(FocusGainRangeDesktopTest PRIVATE
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+  target_link_libraries(FocusGainRangeDesktopTest PRIVATE focus juce::juce_audio_utils)
+  focus_add_test(focus_desktop_gain_range FocusGainRangeDesktopTest)
 endif()
 
 find_package(Threads REQUIRED)

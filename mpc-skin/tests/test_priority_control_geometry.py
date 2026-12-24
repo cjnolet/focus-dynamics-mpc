@@ -338,7 +338,7 @@ class PriorityCurveClipping(unittest.TestCase):
         self.assertFalse(any(g.startswith('NonZero/') for g in invalidators))
         self.assertEqual(sum(g.startswith('RangedEnabling/1/4095/4096/') for g in invalidators),280)
         self.assertEqual(sum(g.startswith('RangedEnabling/0/4094/4096/') for g in invalidators),0)
-        self.assertEqual(sum('/2200/2201/' in g for g in invalidators),176)
+        self.assertEqual(sum('/2400/2401/' in g for g in invalidators),192)
 
     def test_live_freeze_floors_and_contiguous_output_rows_use_explicit_validity(self):
         instances=[n for n in self.top if ' spectrum ' in n['componentData']['name']]
@@ -348,7 +348,7 @@ class PriorityCurveClipping(unittest.TestCase):
             layers=self.definitions[f'OnePage{name}Meter{channel}Track']['componentsData']
             instances.extend(layers[-1:]);segments.extend(layers[:-1])
         self.assertEqual(len(instances),188)
-        self.assertEqual(len(segments),176)
+        self.assertEqual(len(segments),192)
         # The4096-step nearest-index gate has a half-step floor. Check both
         # sides without relying on floating-point equality at the exact tie.
         for level,shown in [(0.,False),(.49/4095,False),(.51/4095,True),(.5,True),(1.,True)]:
@@ -359,7 +359,7 @@ class PriorityCurveClipping(unittest.TestCase):
                     handle=floor.split('/',4)[4]
                     values={handle:level,'Parameter 199':mode}
                     self.assertEqual(all(valid(g,values) for g in gates),shown)
-        for level,per_channel in [(0.,0),(.49/2200,0),(.51/2200,1),(.5,23),(1.,44)]:
+        for level,per_channel in [(0.,0),(.49/2400,0),(.51/2400,1),(.5,25),(1.,48)]:
             for mode in (.5,1.):
                 lit=0
                 for node in segments:

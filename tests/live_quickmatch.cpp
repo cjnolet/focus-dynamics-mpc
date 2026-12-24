@@ -38,7 +38,7 @@ void match(focus::Dynamics& core, focus::Parameters& p) {
     check(p.output==(allowed?float(expected):before.output),"core apply differs from guarded unquantized proposal");
     check(core.quickMatchOffsetDb()==cached,"ratio reset synchronously erased float readback");
     check(sameOtherControls(before, p), "Quick Match changed a control other than Output");
-    require(std::isfinite(p.output) && p.output >= -30.f && p.output <= 24.f, "illegal Output");
+    require(std::isfinite(p.output) && p.output >= -60.f && p.output <= 12.f, "illegal Output");
 }
 struct Case {
     const char* name;
@@ -48,9 +48,9 @@ struct Case {
 };
 constexpr std::array<Case, 12> cases{{
     {"partial-mix-dc", 0, .1f, -24.f, 35.f, -6.f},
-    {"clip-boundary-dc92", 0, .92f, -1.6f, 100.f, 18.f},
-    {"clip-boundary-dc94", 0, .94f, -1.6f, 100.f, 18.f},
-    {"stereo-multitone-bursts", 1, 0.f, -18.f, 100.f, 18.f},
+    {"clip-boundary-dc92", 0, .92f, -1.6f, 100.f, 12.f},
+    {"clip-boundary-dc94", 0, .94f, -1.6f, 100.f, 12.f},
+    {"stereo-multitone-bursts", 1, 0.f, -18.f, 100.f, 12.f},
     {"threshold-lead50ms", 2, 0.f, -12.f, 100.f, -6.f, 1, 50},
     {"threshold-lead600ms", 2, 0.f, -12.f, 100.f, -6.f, 1, 600},
     {"autogain-lead50ms", 2, 0.f, -30.f, 100.f, -6.f, 2, 50},
@@ -270,7 +270,7 @@ void guardsAndOnset(int rate) {
         limited.process(left.data(), right.data(), count, q);
     }
     match(limited, q);
-    check(q.output>-30.f && q.output<=24.f,"source ratio correction has wrong direction or illegal endpoint");
+    check(q.output>-60.f && q.output<=12.f,"source ratio correction has wrong direction or illegal endpoint");
 }
 struct AnalyticObserver {
     double rate,ratio=1.;float readback=1.f;bool valid=false;
@@ -335,8 +335,8 @@ int main() {
             for (const auto& c : cases) {
                 // Independent endpoints finish before ANY button call for this
                 // case. A missing bracket remains a failure, never a dropped case.
-                const auto low = replay(c, rate, -30.f, 9);
-                const auto high = replay(c, rate, 24.f, 9);
+                const auto low = replay(c, rate, -60.f, 9);
+                const auto high = replay(c, rate, 12.f, 9);
                 focus::Dynamics core;
                 core.prepare(float(rate));
                 const auto fixed = run(core, c, rate, false);
@@ -350,7 +350,7 @@ int main() {
                 // above retains the exact SAME-schedule gate (H009/H037).
                 const bool partitionEqual=fixed.hash==irregular.hash&&fixed.output==irregular.output;
 
-                if (c.output == 18.f) check(fixed.initialClipped > 0, "clipping fixture did not clip");
+                if (c.output == 12.f) check(fixed.initialClipped > 0, "clipping fixture did not clip");
                 if (!first) std::cout << ',';
                 first = false;
                 std::cout << "{\"name\":\"" << c.name << "\",\"rate\":" << rate << ",\"hash\":" << fixed.hash

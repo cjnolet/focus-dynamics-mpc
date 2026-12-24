@@ -1,5 +1,11 @@
 # Validation
 
+The next build aligns gain controls and meter scales at -60..+12 dB. Its new
+endpoints, 0 dB defaults and legacy-state migration have separate native and
+desktop checks. Historical reference comparisons below retain their original
+control ranges and are not a requalification of the new normalized gain mapping.
+See [gain/meter range checks](validation/gain-meter-range.json) for that scope.
+
 The tested Focus DX 1.1.0 implementation fixes eight native combined-control
 failures and preserves matching native and experimental desktop output across
 the music cases below. This is finite numerical evidence for specified builds

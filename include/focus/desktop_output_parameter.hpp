@@ -23,12 +23,12 @@ public:
  juce::String getText(float n,int)const override{return juce::String(convertFrom0to1(n),1)+" dB";}
  float getValueForText(const juce::String& t)const override{return convertTo0to1(t.getFloatValue());}
  const Record& controlRecord()const noexcept{return current;}// control actor only
- bool commitClick(double db)noexcept{if(!std::isfinite(db)||db< -30.||db>24.||current.resetEpoch==UINT64_MAX)return false;current.normalized=exactNorm(db);current.effectiveDb=db;current.origin=Origin::QuickMatch;++current.resetEpoch;pending=true;publish();return true;}
+ bool commitClick(double db)noexcept{if(!std::isfinite(db)||db< -60.||db>12.||current.resetEpoch==UINT64_MAX)return false;current.normalized=exactNorm(db);current.effectiveDb=db;current.origin=Origin::QuickMatch;++current.resetEpoch;pending=true;publish();return true;}
  bool tryAudio(Record& out)const noexcept{const auto s=active.load();hazard.store(s);if(active.load()!=s){hazard.store(vacant);return false;}out=slots[s];hazard.store(vacant);return true;}
  // Serialized control save sees its current complete record; no audio state.
  bool tryValueSnapshot(unsigned,Record& out)const noexcept{out=current;return true;}
  bool tryRestoreQuiescent(float n,double db,Origin o,Record& out)noexcept{
-  if(!std::isfinite(n)||n<0||n>1||!std::isfinite(db)||db< -30||db>24||bits(canonicalNorm(n))!=bits(n))return false;
+  if(!std::isfinite(n)||n<0||n>1||!std::isfinite(db)||db< -60||db>12||bits(canonicalNorm(n))!=bits(n))return false;
   if(o!=Origin::Manual&&o!=Origin::QuickMatch&&o!=Origin::RestoredQuickMatch)return false;
   if(o==Origin::Manual?doubleBits(db)!=doubleBits(manualDb(n)):bits(n)!=bits(exactNorm(db)))return false;
   current.normalized=n;current.effectiveDb=db;current.origin=o==Origin::Manual?o:Origin::RestoredQuickMatch;pending=false;publish();out=current;return true;

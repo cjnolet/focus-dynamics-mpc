@@ -91,7 +91,7 @@ State::ParameterLayout layout(h062::HistoryGroup& historyGroup) {
     // Quantize the effective Threshold in the shared DSP so every host uses the same tie rule.
     continuous("threshold", "Threshold", -48, 0, 0.f, 0, "dB");
     choice("auto_gain", "Auto Gain", {"Manual ", "Auto "}, 1);
-    continuous("output", "Output", -30, 24, .1f, 0, "dB");
+    continuous("output", "Output", -60, 12, .1f, 0, "dB");
     continuous("speed", "Speed", 1, 400, 0.f, 10, "ms", 10);
     choice("knee", "Knee", {"Hard ", "Soft "}, 1);
     continuous("priority", "Priority", -18, 18, .1f, 0, "dB");

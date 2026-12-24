@@ -27,7 +27,7 @@ class OnePageSkin(unittest.TestCase):
             self.assertEqual(definition['backgroundData']['unfocussed']['colour'],'ff0c1421')
             self.assertEqual(track['bounds']['showWhenDataModelInvalid'],'Show')
             self.assertNotIn('additionalInvalidatingHandles',track['bounds'])
-            layers=definition['componentsData'];self.assertEqual(len(layers),45)
+            layers=definition['componentsData'];self.assertEqual(len(layers),49)
             for layer in layers:
                 d=layer['componentData']['data'];name=layer['componentData']['name']
                 if name.endswith('instant peak'):
@@ -36,7 +36,7 @@ class OnePageSkin(unittest.TestCase):
                     self.assertEqual((d['peakHoldHandle'],d['peakHoldSize'],d['peakHoldColour']),(monitor,1,'fff4f7ff'))
                 else:
                     segment=int(name.split()[-1])
-                    self.assertEqual(layer['bounds']['additionalInvalidatingHandles'],[f'RangedEnabling/{max(1,segment*50)}/2200/2201/'+monitor])
+                    self.assertEqual(layer['bounds']['additionalInvalidatingHandles'],[f'RangedEnabling/{max(1,segment*50)}/2400/2401/'+monitor])
                     self.assertEqual(d['handleName'],monitor)
                     shape=definitions[layer['componentData']['type']]
                     self.assertEqual(shape['componentsData'],[])
